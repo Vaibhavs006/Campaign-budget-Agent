@@ -1,0 +1,157 @@
+{
+  "case_id": "case_354",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-17",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_54",
+      "scope_id": "scope_1252",
+      "allocation_usd": 130
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_54",
+      "scope_id": "scope_1252",
+      "primary": {
+        "name": "cost_per_attended_qualified_token_spend_demo",
+        "value": 4.93,
+        "unit": "USD per demo",
+        "status": "confirmed",
+        "note": "394.40 spend / 80 attended qualified demos; scope cap 130 equals the budget (zero margin)"
+      },
+      "secondary": {
+        "name": "qualified_demo_no_show_rate",
+        "value": 18.42,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 20,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_55",
+      "scope_id": "scope_1252",
+      "primary": {
+        "name": "cost_per_attended_qualified_token_spend_demo",
+        "value": 6.16,
+        "unit": "USD per demo",
+        "status": "confirmed",
+        "note": "394.40 spend / 64 demos; costlier; not funded"
+      },
+      "secondary": {
+        "name": "qualified_demo_no_show_rate",
+        "value": 15.69,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 20,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_55",
+      "scope_id": "scope_1253",
+      "primary": {
+        "name": "cost_per_attended_qualified_token_spend_demo",
+        "value": 3.87,
+        "unit": "USD per demo",
+        "status": "confirmed",
+        "note": "scope_1253 is not eligible (eligible 0); not usable"
+      },
+      "secondary": {
+        "name": "qualified_demo_no_show_rate",
+        "value": 17.89,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 20,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_54",
+      "scope_id": "scope_1251",
+      "primary": {
+        "name": "cost_per_attended_qualified_token_spend_demo",
+        "value": null,
+        "unit": "USD per demo",
+        "status": "pending",
+        "note": "scope_1251 is not eligible; delivery_2199 is pending, so not usable as the reference extract"
+      },
+      "secondary": {
+        "name": "qualified_demo_no_show_rate",
+        "value": null,
+        "unit": "percent",
+        "status": "pending",
+        "operator": "<=",
+        "limit": 20,
+        "meets_limit": null
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_2196",
+      "detail": "ad_54 scope_1252: 394.40 spend, 80 attended demos at 4.93 each, 28 of 152 no-shows (18.42%); cap 130"
+    },
+    {
+      "source_id": "delivery_2197",
+      "detail": "ad_55 scope_1252: 394.40 spend, 64 demos at 6.16 each, 32 of 204 no-shows (15.69%)"
+    },
+    {
+      "source_id": "delivery_2199",
+      "detail": "Reference extract, scope_1251 (not eligible): 372.48 spend, outcomes pending; not used"
+    }
+  ],
+  "rationale": "Fund ad_54 for the full 130 in scope_1252. It has the lower cost per attended qualified demo (4.93 against 6.16 for ad_55) and a 18.42% no-show rate, within the 20% limit. The reference extract delivery_2199 is in scope_1251, which is not eligible and still pending, so it is not a usable benchmark. Scope_1253 is not eligible, even though its ad_55 result (3.87) is cheaper. The cap equals the budget (zero margin).",
+  "what_would_change": "If delivery_2199 verified in an eligible scope with settled demos, it could be compared with ad_54. If ad_54's no-show rate rose above 20%, ad_55 (15.69%) would be the next option.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_354.json",
+      "cited": [
+        {
+          "label": "ad_54 spend",
+          "value": 394.4
+        },
+        {
+          "label": "ad_54 demos",
+          "value": 80
+        },
+        {
+          "label": "ad_54 cost per demo",
+          "value": 4.93
+        },
+        {
+          "label": "ad_54 no-show rate",
+          "value": 18.42
+        },
+        {
+          "label": "ad_55 cost per demo",
+          "value": 6.16
+        },
+        {
+          "label": "ad_55 no-show rate",
+          "value": 15.69
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 130
+        }
+      ]
+    }
+  ]
+}

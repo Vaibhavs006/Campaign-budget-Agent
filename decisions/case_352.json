@@ -1,0 +1,198 @@
+{
+  "case_id": "case_352",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-11",
+  "budget_usd": 215,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_28",
+      "scope_id": "scope_299",
+      "allocation_usd": 69
+    },
+    {
+      "ad_variant_id": "ad_29",
+      "scope_id": "scope_300",
+      "allocation_usd": 75
+    }
+  ],
+  "unallocated_budget_usd": 71,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_28",
+      "scope_id": "scope_299",
+      "primary": {
+        "name": "cost_per_four_distinct_lines_active_and_ports_complete",
+        "value": 3.58,
+        "unit": "USD per household",
+        "status": "confirmed",
+        "note": "93.00 spend / 26 qualifying households; ad-limit_28 signed placement clearance 69 applies (ad-limit_29's 64 takes effect 2026-03-12, after the as-of date; ad-limit_27's 106 is superseded); shared DFW scope cap 114"
+      },
+      "secondary": {
+        "name": "number_transfer_failure_rate",
+        "value": 7.55,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_29",
+      "scope_id": "scope_300",
+      "primary": {
+        "name": "cost_per_four_distinct_lines_active_and_ports_complete",
+        "value": 4.43,
+        "unit": "USD per household",
+        "status": "confirmed",
+        "note": "93.00 spend / 21 qualifying households in Houston; scope cap 75 applies; no ad-level limit"
+      },
+      "secondary": {
+        "name": "number_transfer_failure_rate",
+        "value": 7.84,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_29",
+      "scope_id": "scope_299",
+      "primary": {
+        "name": "cost_per_four_distinct_lines_active_and_ports_complete",
+        "value": 2.82,
+        "unit": "USD per household",
+        "status": "confirmed",
+        "note": "Cheapest in DFW, but its transfer failure rate (13.11%) breaks the 10% limit; not funded"
+      },
+      "secondary": {
+        "name": "number_transfer_failure_rate",
+        "value": 13.11,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": false
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+    {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+        "current four-line offer",
+        "earlier-qualification test offer for households with fewer than four phones"
+      ],
+      "varied": [
+        "qualification prompt for households with fewer than four phones"
+      ],
+      "held_fixed": [
+        "Dallas-Fort Worth audience",
+        "platform",
+        "offer",
+        "destination",
+        "spend per arm"
+      ],
+      "decision_rule": "Switch only if the earlier-qualification arm's cost per four-line household is below the current rollout's and its transfer failure rate stays at or below 10% after both arms settle.",
+      "estimated_cost_usd": 64,
+      "available_for_test_usd": 71,
+      "fits_budget": false,
+      "feasibility": "Does not fit: after the rollout the DFW scope has 114 - 69 = 45 left, and two arms at the 32 minimum need 64. Only 45 is usable in DFW, so the test is not funded. The 71 balance is not all usable in DFW. Would need the DFW cap raised by at least 19, or a larger review window, before running."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_28",
+      "detail": "ad_28 scope_299 signed placement clearance 69, effective 2026-03-10"
+    },
+    {
+      "source_id": "ad-limit_29",
+      "detail": "ad_28 scope_299 revised clearance 64, effective 2026-03-12, after the as-of date; ignored"
+    },
+    {
+      "source_id": "ad-limit_27",
+      "detail": "ad_28 scope_299 provisional clearance 106, superseded; ignored"
+    },
+    {
+      "source_id": "delivery_768",
+      "detail": "ad_28 scope_299: 93.00 spend, 26 households at 3.58 each, 4 of 53 failures (7.55%)"
+    },
+    {
+      "source_id": "delivery_769",
+      "detail": "ad_29 scope_300 (Houston): 93.00 spend, 21 households at 4.43 each, 4 of 51 failures (7.84%); cap 75"
+    }
+  ],
+  "rationale": "Fund the approved rollout up to its caps: ad_28 at its signed DFW clearance of 69 (ad-limit_28), and ad_29 at the Houston cap of 75. That is 144, so 71 is the balance. For the separate DFW test, two arms at the 32 minimum need 64, but the DFW scope has only 45 left under its 114 cap after the rollout (114 minus 69). The test does not fit inside the DFW cap, so it is proposed and not funded. The earlier-qualification test would need the DFW cap raised by at least 19 before it can run. Ad_29 in DFW is cheaper (2.82) but its transfer failure rate of 13.11% fails the 10% limit.",
+  "what_would_change": "If the DFW cap were raised to at least 133 (69 rollout plus 64 for two arms), the test could run at 32 per arm and the 71 balance would cover it. Without that, the test stays proposed and the 71 is left unallocated.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_352.json",
+      "cited": [
+        {
+          "label": "ad_28 spend",
+          "value": 93.0
+        },
+        {
+          "label": "ad_28 households",
+          "value": 26
+        },
+        {
+          "label": "ad_28 cost per household",
+          "value": 3.58
+        },
+        {
+          "label": "ad_28 transfer failure rate",
+          "value": 7.55
+        },
+        {
+          "label": "ad_29 Houston cost per household",
+          "value": 4.43
+        },
+        {
+          "label": "ad_29 Houston transfer failure rate",
+          "value": 7.84
+        },
+        {
+          "label": "ad_29 DFW transfer failure rate",
+          "value": 13.11
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 215
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "source_id": "ad-limit_28",
+      "cited": [
+        {
+          "label": "ad_28 clearance",
+          "value": 69.0
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "source_id": "ad-limit_29",
+      "cited": [
+        {
+          "label": "ad_28 revised clearance",
+          "value": 64.0
+        }
+      ]
+    }
+  ]
+}

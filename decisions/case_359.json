@@ -1,0 +1,160 @@
+{
+  "case_id": "case_359",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-18",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_117",
+      "scope_id": "scope_1255",
+      "allocation_usd": 150
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_117",
+      "scope_id": "scope_1255",
+      "primary": {
+        "name": "cost_per_retained_eligible_soundgear_clips_order",
+        "value": 4.72,
+        "unit": "USD per order",
+        "status": "confirmed",
+        "note": "779.13 spend / 165 retained orders; scope cap 150 equals the budget (zero margin)"
+      },
+      "secondary": {
+        "name": "eligible_soundgear_clips_return_rate",
+        "value": 8.33,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_118",
+      "scope_id": "scope_1255",
+      "primary": {
+        "name": "cost_per_retained_eligible_soundgear_clips_order",
+        "value": 6.44,
+        "unit": "USD per order",
+        "status": "confirmed",
+        "note": "779.13 spend / 121 retained orders; costlier; not funded"
+      },
+      "secondary": {
+        "name": "eligible_soundgear_clips_return_rate",
+        "value": 7.14,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_118",
+      "scope_id": "scope_1256",
+      "primary": {
+        "name": "cost_per_retained_eligible_soundgear_clips_order",
+        "value": 3.34,
+        "unit": "USD per order",
+        "status": "confirmed",
+        "note": "scope_1256 is not eligible (eligible 0); not usable"
+      },
+      "secondary": {
+        "name": "eligible_soundgear_clips_return_rate",
+        "value": 7.61,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_117",
+      "element": "opening claim (peer idea)",
+      "proposed_change": "Test one concrete use-case claim in the first line, in the style of the peer's 'clearest open-ear clip-on earbuds for calls'. Keep the audience, placement, CTA and spend fixed.",
+      "reference": "Anker soundcore peer ad_122 copy: 'The world's clearest open-ear clip-on earbuds for calls'",
+      "reason": "The peer leads with a specific use case (calls), which is a concrete reason to click. The peer has no confirmed outcomes and a different goal, so it is used only as a creative idea, not as an engagement target.",
+      "source_id": "ad_122"
+    }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_2200",
+      "detail": "ad_117 scope_1255: 779.13 spend, 165 retained orders at 4.72 each, 33 of 396 returns (8.33%); cap 150"
+    },
+    {
+      "source_id": "delivery_2201",
+      "detail": "ad_118 scope_1255: 779.13 spend, 121 retained orders at 6.44 each, 30 of 420 returns (7.14%)"
+    },
+    {
+      "source_id": "delivery_2203",
+      "detail": "Reference extract, not in this case's eligible scopes: not used as a benchmark"
+    }
+  ],
+  "rationale": "Fund ad_117 for the full 150 in scope_1255. It has the lower cost per retained eligible order (4.72 against 6.44 for ad_118) and an 8.33% return rate within the 10% limit. The Anker soundcore peer cannot set an engagement target: its ads have no confirmed outcomes, and its goal and window do not match. The one usable idea is a concrete use-case opening line drawn from the peer's 'clearest open-ear clip-on earbuds for calls' copy, to be tested on ad_117. Scope_1256 is not eligible. The cap equals the budget (zero margin).",
+  "what_would_change": "If ad_117's return rate rose above 10%, ad_118 (7.14%) would be the fallback. A creative test should only be read against ad_117's own baseline of 4.72.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_359.json",
+      "cited": [
+        {
+          "label": "ad_117 spend",
+          "value": 779.13
+        },
+        {
+          "label": "ad_117 retained orders",
+          "value": 165
+        },
+        {
+          "label": "ad_117 cost per order",
+          "value": 4.72
+        },
+        {
+          "label": "ad_117 return rate",
+          "value": 8.33
+        },
+        {
+          "label": "ad_118 cost per order",
+          "value": 6.44
+        },
+        {
+          "label": "ad_118 return rate",
+          "value": 7.14
+        }
+      ]
+    },
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf_peers/case_359.json",
+      "cited": [
+        {
+          "label": "peer ad_122 spend",
+          "value": 2546.5
+        },
+        {
+          "label": "peer ad_122 confirmed deliveries",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 150
+        }
+      ]
+    }
+  ]
+}

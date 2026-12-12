@@ -1,0 +1,171 @@
+{
+  "case_id": "case_355",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-14",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_187",
+      "scope_id": "scope_248",
+      "allocation_usd": 130
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_187",
+      "scope_id": "scope_248",
+      "primary": {
+        "name": "cost_per_first_verified_assigned_workflow",
+        "value": 3.55,
+        "unit": "USD per workflow",
+        "status": "confirmed",
+        "note": "425.85 spend / 120 verified completions across the two treatment deliveries (30 + 90); the new line; scope cap 130 equals the budget (zero margin)"
+      },
+      "secondary": {
+        "name": "workflow_verification_failure_rate",
+        "value": 10.48,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_139",
+      "scope_id": "scope_248",
+      "primary": {
+        "name": "cost_per_first_verified_assigned_workflow",
+        "value": 6.55,
+        "unit": "USD per workflow",
+        "status": "confirmed",
+        "note": "425.85 spend / 65 verified completions in the control; the incumbent first sentence; not funded"
+      },
+      "secondary": {
+        "name": "workflow_verification_failure_rate",
+        "value": 10.87,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_187",
+      "element": "opening line (single edit)",
+      "proposed_change": "Keep 'Verify the assigned workflow result before finishing the exercise.' as the first line, in front of the original copy. Repeat only in this cohort.",
+      "reference": "ab-test_355: treatment ad_187 (new opening line) vs control ad_139 (original first sentence), same CTA, media, body copy and dates",
+      "reason": "The arms differ only in the added opening line. The lift in completions is credited to that line, but the treatment ran in two deliveries, so both windows should be confirmed before scaling.",
+      "source_id": "delivery_708"
+    }
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_355",
+      "arms": [
+        "arm_01 ad_139: original first sentence",
+        "arm_02 ad_187: 'Verify the assigned workflow result...' added before the original first sentence"
+      ],
+      "varied": [
+        "added opening line only"
+      ],
+      "held_fixed": [
+        "offer and CTA",
+        "media",
+        "original body copy",
+        "market",
+        "channel",
+        "delivery dates",
+        "mutually exclusive assignment roster",
+        "matched audit window"
+      ],
+      "finding": "The treatment produced 120 verified completions on 425.85 spend (3.55 each), against 65 for the control on the same spend (6.55 each). Both failure rates are within 12%. The treatment came from two delivery rows (30 and 90 completions), so the result is directional until both windows are confirmed as matched."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_708",
+      "detail": "ad_187 scope_248 treatment window 1: 255.50 spend, 30 completions"
+    },
+    {
+      "source_id": "delivery_709",
+      "detail": "ad_187 scope_248 treatment window 2: 170.35 spend, 90 completions; combined 425.85 spend, 120 completions at 3.55 each, 55 of 525 failures (10.48%); cap 130"
+    },
+    {
+      "source_id": "delivery_707",
+      "detail": "ad_139 scope_248 control: 425.85 spend, 65 completions at 6.55 each, 30 of 276 failures (10.87%)"
+    }
+  ],
+  "rationale": "Yes, on this data the new opening line improves verified completion for the Northeast cohort: 120 completions against 65 for the control on the same 425.85 spend, at 3.55 against 6.55 each. Both failure rates are within 12%. Fund ad_187 for the full 130 in scope_248. The design caveat is that the treatment ran in two delivery windows with different spend (255.50 and 170.35), so the result is directional until both windows are confirmed as matched. If the evidence came out inconclusive, I would change the design: run one matched delivery window with equal spend per arm and an audit of the assignment roster before scaling. The cap equals the budget (zero margin).",
+  "what_would_change": "If the second treatment window does not match the control's audit window, the gain should be discounted and the test rerun as one window. If the treatment's failure rate rose above 12%, the line would be reviewed.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_355_ab.json",
+      "cited": [
+        {
+          "label": "treatment completions window 1",
+          "value": 30
+        },
+        {
+          "label": "treatment completions window 2",
+          "value": 90
+        },
+        {
+          "label": "treatment spend window 1",
+          "value": 255.5
+        },
+        {
+          "label": "treatment spend window 2",
+          "value": 170.35
+        },
+        {
+          "label": "control completions",
+          "value": 65
+        },
+        {
+          "label": "control spend",
+          "value": 425.85
+        }
+      ]
+    },
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_355.json",
+      "cited": [
+        {
+          "label": "ad_187 cost per completion",
+          "value": 3.55
+        },
+        {
+          "label": "ad_187 failure rate",
+          "value": 10.48
+        },
+        {
+          "label": "ad_139 cost per completion",
+          "value": 6.55
+        },
+        {
+          "label": "ad_139 failure rate",
+          "value": 10.87
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 130
+        }
+      ]
+    }
+  ]
+}
