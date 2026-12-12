@@ -1,0 +1,166 @@
+{
+  "case_id": "case_494",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-20",
+  "budget_usd": 125,
+  "objective": "max_confirmed_outcomes",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_09",
+      "scope_id": "scope_1318",
+      "allocation_usd": 125
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_09",
+      "scope_id": "scope_1318",
+      "primary": {
+        "name": "cost_per_net_fulfilled_featured_apple_unit",
+        "value": 3.74,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "1195.36 spend / 320 net fulfilled featured units in the eligible scope; scope cap 125"
+      },
+      "secondary": {
+        "name": "late_gift_fulfillment_rate",
+        "value": 2.7,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 6,
+        "meets_limit": true,
+        "note": "16 late of 592"
+      }
+    },
+    {
+      "ad_variant_id": "ad_11",
+      "scope_id": "scope_1318",
+      "primary": {
+        "name": "cost_per_net_fulfilled_featured_apple_unit",
+        "value": 4.67,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "1195.36 spend / 256 units; costs more than ad_09 in the same scope, not funded"
+      },
+      "secondary": {
+        "name": "late_gift_fulfillment_rate",
+        "value": 4.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 6,
+        "meets_limit": true,
+        "note": "32 late of 800"
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_09",
+      "element": "peer creative idea (hypothesis, not tested)",
+      "proposed_change": "Test a gift-led opener on ad_09, as a single edit, modeled on the peer line 'When you give a Garmin, they get new ways to track their health and wellness.'",
+      "reference": "cache/query_perf_peers/case_494.json (ad_10 copy); delivery_2290",
+      "reason": "The peer copy leads with a gift frame. The peer has 0 confirmed outcomes, so the idea is a hypothesis for a test, not a benchmark."
+    }
+  ],
+  "comparisons": [
+    {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+        "control: ad_09 current copy",
+        "treatment: ad_09 with the gift-led opener"
+      ],
+      "varied": [
+        "opening line only"
+      ],
+      "held_fixed": [
+        "featured Apple offer",
+        "CTA",
+        "placement",
+        "audience",
+        "destination",
+        "scope_1318"
+      ],
+      "decision_rule": "Adopt the opener only if cost per net fulfilled featured unit is below 3.74 with late-gift fulfillment at or below 6%.",
+      "estimated_cost_usd": 0,
+      "available_for_test_usd": 0,
+      "fits_budget": false,
+      "feasibility": "Not funded. The $125 is fully used by ad_09, and no test slot or clearance exists in the data."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_2290",
+      "detail": "Peer reference extract: ad_10 Best Buy, scope_1317 (not one of this case's scopes), 908.16 spend, no confirmed outcomes or secondary report; not usable as an engagement target"
+    },
+    {
+      "source_id": "ad_10",
+      "detail": "Peer copy: 'When you give a Garmin, they get new ways to track their health and wellness.'"
+    },
+    {
+      "source_id": "scope_1319",
+      "detail": "Second market ineligible (X), ad_11 at 2.93 raw not funded"
+    }
+  ],
+  "rationale": "Best Buy cannot set an engagement target from the peer reference. delivery_2290 is the ad_10 extract in scope_1317, which is not one of this case's scopes, and it has no confirmed outcomes and no settled secondary report, so no benchmark exists. The spend that still makes sense is $125 on ad_09 in scope_1318: 3.74 per net fulfilled featured Apple unit on 320 units, with a 2.7% late-gift rate (limit 6%). ad_11 in the same scope costs more (4.67). The ineligible scope_1319 row for ad_11 (2.93) cannot back spend. One idea from the peer creative: the gift frame in its opener ('When you give a Garmin, they get new ways to track their health and wellness.'). It is a hypothesis to test as a single edit on ad_09, not a validated benchmark.",
+  "what_would_change": "A settled peer extract with confirmed outcomes in an eligible, matching scope would allow an engagement target. The gift-led test would be considered only after a clearance and budget are approved.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_494.json",
+      "cited": [
+        {
+          "label": "ad_09 spend",
+          "value": 1195.36
+        },
+        {
+          "label": "ad_09 outcomes",
+          "value": 320
+        },
+        {
+          "label": "ad_09 cost per outcome",
+          "value": 3.74
+        },
+        {
+          "label": "ad_09 late rate pct",
+          "value": 2.7
+        },
+        {
+          "label": "ad_11 cost per outcome",
+          "value": 4.67
+        }
+      ]
+    },
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf_peers/case_494.json",
+      "cited": [
+        {
+          "label": "peer ad_10 deliveries",
+          "value": 4
+        },
+        {
+          "label": "peer ad_10 confirmed deliveries",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 125
+        },
+        {
+          "label": "late gift limit pct",
+          "value": 6
+        }
+      ]
+    }
+  ]
+}

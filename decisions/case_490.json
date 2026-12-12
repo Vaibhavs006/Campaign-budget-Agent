@@ -1,0 +1,204 @@
+{
+  "case_id": "case_490",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-22",
+  "budget_usd": 204,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_75",
+      "scope_id": "scope_317",
+      "allocation_usd": 85
+    },
+    {
+      "ad_variant_id": "ad_76",
+      "scope_id": "scope_318",
+      "allocation_usd": 78
+    }
+  ],
+  "unallocated_budget_usd": 41,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_75",
+      "scope_id": "scope_317",
+      "primary": {
+        "name": "cost_per_attended_eligible_kangoo_e_tech_test_drive",
+        "value": 4.52,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "104.0 spend / 23 attended drives, Greater London; signed placement clearance ad-limit_55 (85) is the latest visible limit at 04-22; ad-limit_56 (64) takes effect 04-23, after the as-of"
+      },
+      "secondary": {
+        "name": "dealer_no_show_rate",
+        "value": 16.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 18,
+        "meets_limit": true,
+        "note": "8 no-shows of 50"
+      }
+    },
+    {
+      "ad_variant_id": "ad_76",
+      "scope_id": "scope_318",
+      "primary": {
+        "name": "cost_per_attended_eligible_kangoo_e_tech_test_drive",
+        "value": 6.5,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "104.0 spend / 16 attended drives, West Midlands; second approved market, scope_318 cap 78 applies"
+      },
+      "secondary": {
+        "name": "dealer_no_show_rate",
+        "value": 15.22,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 18,
+        "meets_limit": true,
+        "note": "7 no-shows of 46"
+      }
+    },
+    {
+      "ad_variant_id": "ad_76",
+      "scope_id": "scope_317",
+      "primary": {
+        "name": "cost_per_attended_eligible_kangoo_e_tech_test_drive",
+        "value": 3.47,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "104.0 spend / 30 attended drives, Greater London; fails the 18% no-show cap at 20.69%, not funded"
+      },
+      "secondary": {
+        "name": "dealer_no_show_rate",
+        "value": 20.69,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 18,
+        "meets_limit": false,
+        "note": "12 no-shows of 58"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+    {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+        "control: ad_75 current booking cue (Greater London)",
+        "treatment: ad_75 with a clearer booking cue"
+      ],
+      "varied": [
+        "booking cue wording only"
+      ],
+      "held_fixed": [
+        "Greater London placement (scope_317)",
+        "audience",
+        "offer",
+        "CTA",
+        "destination",
+        "featured trim"
+      ],
+      "decision_rule": "Switch to the clearer cue only if its cost per attended test drive is below 4.52 (the current London rollout) with the no-show rate at or below 18%.",
+      "estimated_cost_usd": 56,
+      "available_for_test_usd": 41,
+      "fits_budget": false,
+      "feasibility": "Not funded. The request asks for at least $28 of media per arm (56 total), but the balance after rollout is 41, so the test cannot run at the minimum. The decision deadline is 2026-04-26, and the readout timing is not stated."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_55",
+      "detail": "ad_75 scope_317 signed placement clearance 85, effective 2026-04-21; latest visible at as-of"
+    },
+    {
+      "source_id": "ad-limit_56",
+      "detail": "ad_75 revised clearance 64, effective 2026-04-23; after as-of, ignored"
+    },
+    {
+      "source_id": "ad-limit_54",
+      "detail": "ad_75 provisional 95, effective 2026-04-17; superseded"
+    },
+    {
+      "source_id": "delivery_795",
+      "detail": "ad_75 scope_317 delivery: 104.0 spend, 23 attended drives, 8 no-shows of 50"
+    },
+    {
+      "source_id": "delivery_796",
+      "detail": "ad_76 scope_318 delivery: 104.0 spend, 16 attended, 7 no-shows of 46"
+    },
+    {
+      "source_id": "delivery_797",
+      "detail": "ad_76 scope_317 delivery: 20.69% no-shows, fails the 18% cap"
+    }
+  ],
+  "rationale": "Fund the two approved rollout placements up to their applicable caps. In Greater London, ad_75 is limited to $85 by the signed clearance in effect at the as-of date (ad-limit_55); the later $64 revision (ad-limit_56) takes effect 04-23, after the cutoff, and is ignored. ad_75 costs 4.52 per attended test drive with a 16.0% no-show rate. ad_76 in London is cheaper (3.47) but its no-show rate is 20.69%, above the 18% cap, so it cannot be funded there. In West Midlands, ad_76 is funded at its $78 cap: 6.50 per attended drive, 15.22% no-shows. That is $163 of rollout, leaving $41. A useful London test needs $28 per arm, or $56, which the $41 cannot cover, so the proposed booking cue test is not funded. The decision deadline (04-26) leaves no room for a fixed readout either.",
+  "what_would_change": "If the test balance reached $56, the clearer-cue comparison could run in Greater London with the switch rule above. A signed clearance for a test slot would also be required.",
+  "evidence_used": [
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_55",
+      "cited": [
+        {
+          "label": "ad_75 London signed clearance",
+          "value": 85
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_56",
+      "cited": [
+        {
+          "label": "ad_75 revised clearance (after as-of)",
+          "value": 64
+        }
+      ]
+    },
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_490.json",
+      "cited": [
+        {
+          "label": "ad_75 cost per outcome",
+          "value": 4.52
+        },
+        {
+          "label": "ad_75 no-show rate pct",
+          "value": 16.0
+        },
+        {
+          "label": "ad_76 West Midlands cost per outcome",
+          "value": 6.5
+        },
+        {
+          "label": "ad_76 London no-show rate pct",
+          "value": 20.69
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 204
+        },
+        {
+          "label": "media per arm",
+          "value": 28
+        },
+        {
+          "label": "no-show limit pct",
+          "value": 18
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "case_id": "case_491",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-28",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_132",
+      "scope_id": "scope_964",
+      "allocation_usd": 120
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_132",
+      "scope_id": "scope_964",
+      "primary": {
+        "name": "cost_per_verified_first_sandbox_campaign_published",
+        "value": 3.56,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "648.76 spend / 182 organizations with first campaign verified as published; eligible scope; scope cap 120"
+      },
+      "secondary": {
+        "name": "first_sandbox_publish_failure_rate",
+        "value": 7.14,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "14 failed of 196"
+      }
+    },
+    {
+      "ad_variant_id": "ad_131",
+      "scope_id": "scope_964",
+      "primary": {
+        "name": "cost_per_verified_first_sandbox_campaign_published",
+        "value": 7.13,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "648.76 spend / 91 organizations; costs more than ad_132, not funded"
+      },
+      "secondary": {
+        "name": "first_sandbox_publish_failure_rate",
+        "value": 7.85,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "105 failed of 1337"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_1784",
+      "detail": "ad_132 scope_964 delivery: 648.76 spend, 182 organizations verified as published, 14 failed of 196"
+    },
+    {
+      "source_id": "delivery_1783",
+      "detail": "ad_131 scope_964 delivery: 648.76 spend, 91 organizations, 105 failed of 1337"
+    },
+    {
+      "source_id": "delivery_1781",
+      "detail": "ad_131 scope_963 delivery: ineligible (X), 4.21 raw, not funded"
+    },
+    {
+      "source_id": "delivery_1786",
+      "detail": "ad_132 scope_965 delivery: ineligible (X), 5.15 raw, not funded"
+    }
+  ],
+  "rationale": "Put the full $120 into ad_132 in scope_964, the only eligible scope with confirmed publications for this breakdown. It costs 3.56 per organization whose first campaign is verified as published (182 organizations), and its publish failure rate is 7.14% (limit 10%). ad_131 in the same scope costs more (7.13) and has a higher failure rate (7.85%). The breakdown that matters is scope eligibility. ad_131 in scope_963 (4.21) and ad_132 in scope_965 (5.15) are both ineligible (X), so their lower raw costs cannot back spend.",
+  "what_would_change": "If scope_963 or scope_965 became eligible, their rows would have to beat 3.56 per organization to take spend. ad_132's failure rate rising above 10% would also reopen the choice.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_491.json",
+      "cited": [
+        {
+          "label": "ad_132 spend",
+          "value": 648.76
+        },
+        {
+          "label": "ad_132 outcomes",
+          "value": 182
+        },
+        {
+          "label": "ad_132 cost per outcome",
+          "value": 3.56
+        },
+        {
+          "label": "ad_132 failure rate pct",
+          "value": 7.14
+        },
+        {
+          "label": "ad_131 cost per outcome",
+          "value": 7.13
+        },
+        {
+          "label": "ad_131 failure rate pct",
+          "value": 7.85
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 120
+        },
+        {
+          "label": "failure limit pct",
+          "value": 10
+        }
+      ]
+    }
+  ]
+}
