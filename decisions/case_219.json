@@ -1,0 +1,69 @@
+{
+  "case_id": "case_219",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-05",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_13", "scope_id": "scope_137", "allocation_usd": 130}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_13", "scope_id": "scope_137",
+      "primary": {"name": "cost_per_first_fulfilled_attributed_app_order", "value": 8.46, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "seven_day_uninstall_rate", "value": 8.73, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_146", "scope_id": "scope_137",
+      "primary": {"name": "cost_per_first_fulfilled_attributed_app_order", "value": 11.0, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "seven_day_uninstall_rate", "value": 8.0, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_146", "scope_id": "scope_139",
+      "primary": {"name": "cost_per_first_fulfilled_attributed_app_order", "value": 2.44, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "seven_day_uninstall_rate", "value": 10.0, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_12", "scope_id": "scope_138",
+      "primary": {"name": "cost_per_first_fulfilled_attributed_app_order", "value": 3.22, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "seven_day_uninstall_rate", "value": 9.17, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_13", "element": "caption opening (keep the incumbent first sentence)",
+     "proposed_change": "Keep the incumbent opener for the Seattle booking. Do not promote the 'Choose a pickup time in the Starbucks app before you leave.' caption.",
+     "reference": "“Choose a pickup time in the Starbucks app before you leave.” (ab-test_219 treatment)",
+     "reason": "In the eligible Seattle cohort the treatment costs more (11.00 against 8.46 per first order), and its lower-cost result comes only from the open-prospecting block, which is not eligible.",
+     "source_id": "ab-test_219"}
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_219",
+      "arms": ["arm_01 (ad_13, incumbent) delivery_539", "arm_02 (ad_146, pickup-time caption) delivery_540 (eligible) and delivery_541 (open prospecting, ineligible)"],
+      "varied": ["caption: adds 'Choose a pickup time in the Starbucks app before you leave.' before the original first sentence"],
+      "held_fixed": ["offer and CTA", "original body copy", "media", "Seattle market and delivery dates", "Facebook feed", "arm spend"],
+      "finding": "On the eligible Seattle cohort only: incumbent ad_13 produced 104 first orders at 8.46 each (8.73% uninstalls); treatment ad_146 produced 48 at 11.00 (8.0% uninstalls). The treatment's lower cost comes from delivery_541, an open-prospecting block outside the eligible cohort, so arm_02 cannot be pooled across the two blocks. The caption cannot be credited or promoted from this result."
+    }
+  ],
+  "evidence_refs": [
+    {"source_id": "ab-test_219", "detail": "Completed Seattle comparison; arm_02 spans an eligible block (delivery_540) and an open-prospecting block (delivery_541, eligible 0), so pooling is not supported"},
+    {"source_id": "delivery_539", "detail": "control ad_13 Seattle: 880.16 spend, 104 first orders, 8.46 each; 88 of 1008 uninstalls (8.73%)"},
+    {"source_id": "delivery_540", "detail": "treatment ad_146 Seattle (eligible): 528.08 spend, 48 first orders, 11.00 each; 32 of 400 uninstalls (8.0%)"},
+    {"source_id": "delivery_541", "detail": "treatment ad_146 open prospecting (scope_139, eligible 0): 2.44 each; excluded"},
+    {"source_id": "scope_137", "detail": "Seattle eligible, max spend 130"}
+  ],
+  "rationale": "The new opener cannot be credited or promoted. Its lower cost (2.44) comes from an open-prospecting block outside the eligible cohort. Within the eligible Seattle cohort it costs more (11.00 against 8.46). Fund the incumbent ad_13 in Seattle with the full $130, since it is eligible and passes the 10% uninstall limit (8.73%). The next test needs a different assignment: randomise within the eligible Seattle cohort only, with no open-prospecting block in either arm.",
+  "what_would_change": "A re-run in the eligible cohort where the pickup-time opener beats 8.46 per first order with uninstalls at or below 10% would support promoting it. Boston (ad_12 at 3.22) is not eligible.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_219_ab.json",
+     "cited": [{"label": "ad_13 cost", "value": 8.46}, {"label": "ad_13 uninstall rate", "value": 8.73}, {"label": "ad_13 orders", "value": 104},
+               {"label": "ad_146 eligible cost", "value": 11.0}, {"label": "ad_146 eligible uninstall rate", "value": 8.0}, {"label": "ad_146 open-prospecting cost", "value": 2.44}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 130}, {"label": "uninstall cap", "value": 10}]}
+  ]
+}

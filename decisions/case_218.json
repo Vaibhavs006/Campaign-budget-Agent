@@ -1,0 +1,58 @@
+{
+  "case_id": "case_218",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-05",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_81", "scope_id": "scope_429", "allocation_usd": 160}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_81", "scope_id": "scope_429",
+      "primary": {"name": "cost_per_fulfilled_first_grocery_order", "value": 5.08, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "substitution_rate", "value": 10.0, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_82", "scope_id": "scope_429",
+      "primary": {"name": "cost_per_fulfilled_first_grocery_order", "value": 7.2, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "substitution_rate", "value": 8.0, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_81", "scope_id": "scope_430",
+      "primary": {"name": "cost_per_fulfilled_first_grocery_order", "value": 4.7, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "substitution_rate", "value": 9.0, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_81", "element": "creative version",
+     "proposed_change": "Fund ad_81 in Atlanta (scope_429) with the full $160.",
+     "reference": null,
+     "reason": "Lowest cost per fulfilled first grocery order among eligible options (5.08 on 136 orders). Its substitution rate is exactly 10.0%, which meets the at-or-below cap with no margin.",
+     "source_id": "delivery_967"},
+    {"ad_variant_id": "ad_82", "element": "creative version (lower-risk alternative)",
+     "proposed_change": "Hold ad_82 as the fallback if ad_81's substitution rate moves above 10%.",
+     "reference": null,
+     "reason": "7.20 per order with 8.0% substitutions, a two-point margin under the cap.",
+     "source_id": "delivery_968"}
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_967", "detail": "ad_81 Atlanta (scope_429, eligible): 691.2 spend, 136 fulfilled first grocery orders, 5.08 each; 73 of 730 substitutions (10.0%)"},
+    {"source_id": "delivery_968", "detail": "ad_82 Atlanta (scope_429): 7.20 each on 96 orders; 64 of 800 substitutions (8.0%)"},
+    {"source_id": "delivery_969", "detail": "ad_81 Chicago (scope_430, eligible 0): 4.70 each; not eligible"},
+    {"source_id": "scope_429", "detail": "Atlanta eligible, max spend 160"}
+  ],
+  "rationale": "Fund ad_81 in Atlanta with the full $160. It is the lowest-cost eligible option (5.08 per first grocery order) and its substitution rate is exactly 10.0%, which meets the at-or-below-10% cap. Like the other exact-boundary cases, the margin is zero, so ad_82 (7.20, 8.0%) is the lower-risk fallback. Chicago is not eligible even though ad_81 is cheaper there (4.70).",
+  "what_would_change": "If ad_81's substitution rate settles above 10% on the next window, move the budget to ad_82 in Atlanta. A Chicago eligibility change would make ad_81 there (4.70) a candidate.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_218_ab.json",
+     "cited": [{"label": "ad_81 Atlanta cost", "value": 5.08}, {"label": "ad_81 Atlanta substitution rate", "value": 10.0}, {"label": "ad_81 Atlanta orders", "value": 136},
+               {"label": "ad_82 Atlanta cost", "value": 7.2}, {"label": "ad_82 Atlanta substitution rate", "value": 8.0}, {"label": "ad_81 Chicago cost", "value": 4.7}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 160}, {"label": "substitution cap", "value": 10}]}
+  ]
+}

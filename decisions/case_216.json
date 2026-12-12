@@ -1,0 +1,245 @@
+{
+  "case_id": "case_216",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-26",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_195",
+      "scope_id": "scope_1169",
+      "allocation_usd": 160
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_195",
+      "scope_id": "scope_1169",
+      "primary": {
+        "name": "cost_per_retained_fold8_switcher_order",
+        "value": 8.34,
+        "unit": "USD",
+        "status": "confirmed"
+      },
+      "secondary": {
+        "name": "eligible_fold8_return_rate",
+        "value": 6.56,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_194",
+      "scope_id": "scope_1169",
+      "primary": {
+        "name": "cost_per_retained_fold8_switcher_order",
+        "value": 11.24,
+        "unit": "USD",
+        "status": "confirmed"
+      },
+      "secondary": {
+        "name": "eligible_fold8_return_rate",
+        "value": 7.46,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_45",
+      "scope_id": "scope_1170",
+      "primary": {
+        "name": "cost_per_retained_fold8_switcher_order",
+        "value": 5.55,
+        "unit": "USD",
+        "status": "confirmed"
+      },
+      "secondary": {
+        "name": "eligible_fold8_return_rate",
+        "value": 7.77,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_195",
+      "element": "video opening: 'SAMSUNG presents' cast-led introduction (0:00 to 0:05)",
+      "proposed_change": "Renew ad_195 as served: keep the cast-led opening with the 'SAMSUNG presents' introduction in the first second.",
+      "reference": "media/samsung/fold8-quick-share-2640137879781161.mp4, 0:00.5: 'SAMSUNG presents' over the cast on the couch; 0:02 to 0:05 cast scenes",
+      "reason": "The signed renewal (ad-limit_783) requires the 'Samsung presents' introduction visible in the served window. The played window (0 to 5.2 s) shows it at 0.5 s.",
+      "source_id": "ad-limit_783"
+    },
+    {
+      "ad_variant_id": "ad_194",
+      "element": "video window 0:07.8 to 0:12.0 (Quick Share screen, no intro)",
+      "proposed_change": "Do not renew ad_194 as served. Its played window does not show the 'Samsung presents' introduction.",
+      "reference": "media/samsung/fold8-quick-share-2640137879781161.mp4, 0:08 to 0:12: product and 'Quick Share' screen; no introduction in the window",
+      "reason": "The signed renewal (ad-limit_784) applies to the footage that actually played, and that window lacks the required introduction.",
+      "source_id": "ad-limit_784"
+    }
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_216",
+      "arms": [
+        "arm_01 (ad_194, played 7.8 to 12.0 s: Quick Share screen, no introduction)",
+        "arm_02 (ad_195, played 0 to 5.2 s: cast-led 'Samsung presents' opening)"
+      ],
+      "varied": [
+        "played footage window of the same 15 s video: cast-led introduction (arm_02) versus the product and Quick Share screen (arm_01)"
+      ],
+      "held_fixed": [
+        "eligible randomized California audience (scope_1169)",
+        "Facebook feed",
+        "iOS mobile",
+        "offer",
+        "destination",
+        "CTA Learn More",
+        "spend 775.44 per arm"
+      ],
+      "finding": "The cast-led window (ad_195) produced 93 retained orders at 8.34 each; the Quick Share window (ad_194) produced 69 at 11.24 each. Return rates were 6.56% and 7.46%, both within 10%. The arms played different windows of the same video, so the 2.90 gap cannot be credited to one edit. Only the cast-led window meets the renewal."
+    },
+    {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+        "current cast-led opening with the 'SAMSUNG presents' introduction",
+        "same opening with the introduction removed (cast scene only)"
+      ],
+      "varied": [
+        "the 'Samsung presents' introduction in the first second"
+      ],
+      "held_fixed": [
+        "cast-led scene and footage",
+        "Quick Share screen later in the video",
+        "California audience (scope_1169)",
+        "Facebook feed",
+        "CTA Learn More",
+        "offer",
+        "destination",
+        "spend per arm"
+      ],
+      "decision_rule": "Keep the introduction only if its cost per retained Fold8 switcher order is below 8.34 and its return rate stays at or below 10% after both arms settle, with both windows played as planned."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_783",
+      "detail": "Signed renewal for ad_195 (effective 2026-03-25): cast-led opening in the teaser slot; 'Samsung presents' must be visible in the served window; limit applies to played footage; $160"
+    },
+    {
+      "source_id": "ad-limit_784",
+      "detail": "Same renewal rule for ad_194"
+    },
+    {
+      "source_id": "ad-limit_779",
+      "detail": "Superseded preliminary Quick Share spec for ad_195; not the current brief"
+    },
+    {
+      "source_id": "ad-limit_781",
+      "detail": "Superseded preliminary Quick Share spec for ad_194; not the current brief"
+    },
+    {
+      "source_id": "ab-test_216",
+      "detail": "Completed California comparison, both arms confirmed; played windows differ"
+    },
+    {
+      "source_id": "delivery_2083",
+      "detail": "ad_195 California (played 0 to 5.2 s): 775.44 spend, 93 retained orders, 8.34 each; 28 of 427 returns (6.56%)"
+    },
+    {
+      "source_id": "delivery_2084",
+      "detail": "ad_194 California (played 7.8 to 12.0 s): 775.44 spend, 69 retained orders, 11.24 each; 40 of 536 returns (7.46%)"
+    },
+    {
+      "source_id": "delivery_2085",
+      "detail": "ad_45 Texas (scope_1170, eligible 0): 5.55 each; not eligible"
+    },
+    {
+      "source_id": "cache/frames/samsung_fold8_quickshare/",
+      "detail": "Frames 0.5 to 12.5 s: 'SAMSUNG presents' at 0.5 s; Quick Share screen at 9.5 and 11.0 s; no introduction after 0.5 s"
+    },
+    {
+      "source_id": "scope_1169",
+      "detail": "California eligible, max spend 160"
+    }
+  ],
+  "rationale": "Renew ad_195 in California with the full $160. Its played window (0 to 5.2 s) includes the 'SAMSUNG presents' cast-led introduction at 0.5 s, which the signed renewal requires. ad_194's played window (7.8 to 12.0 s) shows the Quick Share screen and no introduction, so it fails the renewal, even though it had the same video. On the completed trial ad_195 is cheaper (8.34 against 11.24), with returns under 10%. The team can use the lift only as the cast-led window's result: the 2.90 gap also comes from the different played footage, so it should not be claimed as a single-edit gain. A follow-up should isolate the introduction in the first second. Texas is not eligible.",
+  "what_would_change": "If the introduction is removed in the follow-up and the cost rises above 8.34, the introduction is worth keeping. If ad_195's return rate settles above 10%, re-check the renewal.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_216_ab.json",
+      "cited": [
+        {
+          "label": "ad_195 cost",
+          "value": 8.34
+        },
+        {
+          "label": "ad_195 return rate",
+          "value": 6.56
+        },
+        {
+          "label": "ad_195 retained orders",
+          "value": 93
+        },
+        {
+          "label": "ad_194 cost",
+          "value": 11.24
+        },
+        {
+          "label": "ad_194 return rate",
+          "value": 7.46
+        },
+        {
+          "label": "ad_194 retained orders",
+          "value": 69
+        },
+        {
+          "label": "arm spend",
+          "value": 775.44
+        },
+        {
+          "label": "ad_45 Texas cost",
+          "value": 5.55
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "source_id": "ad-limit_783",
+      "cited": [
+        {
+          "label": "ad_195 renewal cap",
+          "value": 160
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 160
+        },
+        {
+          "label": "return cap",
+          "value": 10
+        }
+      ]
+    }
+  ]
+}

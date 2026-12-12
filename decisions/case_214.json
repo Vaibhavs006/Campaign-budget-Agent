@@ -1,0 +1,59 @@
+{
+  "case_id": "case_214",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-20",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_86", "scope_id": "scope_778", "allocation_usd": 120}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_86", "scope_id": "scope_778",
+      "primary": {"name": "cost_per_completed_first_app_order", "value": 4.16, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "first_order_delivery_failure_rate", "value": 7.73, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_85", "scope_id": "scope_778",
+      "primary": {"name": "cost_per_completed_first_app_order", "value": 9.56, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "first_order_delivery_failure_rate", "value": 6.9, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_85", "scope_id": "scope_777",
+      "primary": {"name": "cost_per_completed_first_app_order", "value": 5.03, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "first_order_delivery_failure_rate", "value": 7.38, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_86", "scope_id": "scope_779",
+      "primary": {"name": "cost_per_completed_first_app_order", "value": 5.83, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "first_order_delivery_failure_rate", "value": 8.11, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_86", "element": "creative version (Hyderabad Android)",
+     "proposed_change": "Fund ad_86 on the Hyderabad Android placement (scope_778) with the full $120.",
+     "reference": null,
+     "reason": "The lowest cost per completed first app order among placements that can take spend (4.16 on 230 orders), with 7.73% failures under the 10% limit.",
+     "source_id": "delivery_1508"}
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_1508", "detail": "ad_86 Hyderabad Android (scope_778, eligible): 956.3 spend, 230 completed first orders, 4.16 each; 150 of 1940 failures (7.73%)"},
+    {"source_id": "delivery_1505", "detail": "ad_85 Hyderabad iOS (scope_777, eligible 0): 5.03 each; not eligible"},
+    {"source_id": "delivery_1510", "detail": "ad_86 Pune (scope_779, eligible 0): 5.83 each; not eligible"},
+    {"source_id": "scope_778", "detail": "Hyderabad Android eligible, max spend 120"}
+  ],
+  "rationale": "The breakdown that matters is the device and OS scope. The cheaper Hyderabad iOS placement (scope_777, ad_85 at 5.03) and the Pune placement (5.83) are ineligible for this request. The eligible Hyderabad Android placement has ad_86 at 4.16 per completed first order, the lowest cost among eligible options, with 7.73% failures under the 10% limit. The full $120 goes there.",
+  "what_would_change": "If ad_86's failure rate settles above 10%, move the budget to ad_85 in the Android scope (6.90%, 9.56 each). An iOS or Pune eligibility change would bring the cheaper placements into play.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_214_ab.json",
+     "cited": [{"label": "ad_86 Android cost", "value": 4.16}, {"label": "ad_86 Android failure rate", "value": 7.73}, {"label": "ad_86 Android orders", "value": 230},
+               {"label": "ad_85 Android cost", "value": 9.56}, {"label": "ad_85 iOS cost", "value": 5.03}, {"label": "ad_86 Pune cost", "value": 5.83}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 120}, {"label": "failure cap", "value": 10}]}
+  ]
+}

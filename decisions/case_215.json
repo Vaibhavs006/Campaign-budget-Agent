@@ -1,0 +1,54 @@
+{
+  "case_id": "case_215",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-04",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_82", "scope_id": "scope_781", "allocation_usd": 160}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_82", "scope_id": "scope_781",
+      "primary": {"name": "cost_per_fulfilled_first_grocery_order", "value": 4.17, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "substitution_rate", "value": 7.55, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_81", "scope_id": "scope_781",
+      "primary": {"name": "cost_per_fulfilled_first_grocery_order", "value": 9.6, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "substitution_rate", "value": 7.32, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_81", "scope_id": "scope_780",
+      "primary": {"name": "cost_per_fulfilled_first_grocery_order", "value": 5.05, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "substitution_rate", "value": 7.27, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_82", "element": "creative version (Atlanta desktop)",
+     "proposed_change": "Fund ad_82 on the Atlanta desktop placement (scope_781) with the full $160.",
+     "reference": null,
+     "reason": "The lowest cost per fulfilled first grocery order among placements that can take spend (4.17 on 115 orders), with 7.55% substitutions under the 10% limit.",
+     "source_id": "delivery_1514"}
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_1514", "detail": "ad_82 Atlanta desktop (scope_781, eligible): 479.75 spend, 115 fulfilled first grocery orders, 4.17 each; 20 of 265 substitutions (7.55%)"},
+    {"source_id": "delivery_1511", "detail": "ad_81 Atlanta iOS mobile (scope_780, eligible 0): 5.05 each; not eligible"},
+    {"source_id": "delivery_1513", "detail": "ad_81 Atlanta desktop: 9.60 each on 50 orders; 15 of 205 substitutions (7.32%)"},
+    {"source_id": "delivery_1516", "detail": "ad_82 Chicago (scope_782, eligible 0): 5.85 each; not eligible"},
+    {"source_id": "scope_781", "detail": "Atlanta desktop eligible, max spend 160"}
+  ],
+  "rationale": "The breakdown that matters is device and eligibility. The cheaper Atlanta iOS mobile placement (scope_780, ad_81 at 5.05) is ineligible, and so is Chicago. The eligible Atlanta desktop placement has ad_82 at 4.17 per fulfilled first grocery order, the lowest cost among eligible options, with 7.55% substitutions under the 10% limit. The full $160 goes there.",
+  "what_would_change": "If ad_82's substitution rate settles above 10%, move the budget to ad_81 in Atlanta desktop (7.32%, 9.60 each). An Atlanta iOS eligibility change would bring ad_81 (5.05) there into play.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_215_ab.json",
+     "cited": [{"label": "ad_82 desktop cost", "value": 4.17}, {"label": "ad_82 desktop substitution rate", "value": 7.55}, {"label": "ad_82 desktop orders", "value": 115},
+               {"label": "ad_81 desktop cost", "value": 9.6}, {"label": "ad_81 iOS cost", "value": 5.05}, {"label": "ad_82 Chicago cost", "value": 5.85}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 160}, {"label": "substitution cap", "value": 10}]}
+  ]
+}

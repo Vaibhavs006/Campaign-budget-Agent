@@ -1,0 +1,61 @@
+{
+  "case_id": "case_217",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-29",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_131", "scope_id": "scope_1172", "allocation_usd": 120}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_131", "scope_id": "scope_1172",
+      "primary": {"name": "cost_per_verified_first_sandbox_campaign", "value": 7.18, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "first_sandbox_publish_failure_rate", "value": 8.33, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_132", "scope_id": "scope_1172",
+      "primary": {"name": "cost_per_verified_first_sandbox_campaign", "value": 9.23, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "first_sandbox_publish_failure_rate", "value": 7.69, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_131", "scope_id": "scope_1171",
+      "primary": {"name": "cost_per_verified_first_sandbox_campaign", "value": null, "unit": "USD", "status": "pending"},
+      "secondary": {"name": "first_sandbox_publish_failure_rate", "value": null, "unit": "percent", "status": "pending",
+                    "operator": "<=", "limit": 10, "meets_limit": null}
+    },
+    {
+      "ad_variant_id": "ad_132", "scope_id": "scope_1173",
+      "primary": {"name": "cost_per_verified_first_sandbox_campaign", "value": 5.44, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "first_sandbox_publish_failure_rate", "value": 8.0, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_131", "element": "creative version (Texas)",
+     "proposed_change": "Fund ad_131 in the eligible Texas scope (scope_1172) with the full $120.",
+     "reference": null,
+     "reason": "Lowest confirmed cost per verified first campaign among eligible placements (7.18 on 72), with 8.33% publish failures under the 10% limit.",
+     "source_id": "delivery_2086"}
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_2089", "detail": "Reference extract: ad_131 in scope_1171 (eligible 0), outcomes and failures pending at 2026-08-29; not usable as a benchmark"},
+    {"source_id": "delivery_2086", "detail": "ad_131 Texas eligible (scope_1172): 516.88 spend, 72 verified first campaigns, 7.18 each; 16 of 192 failures (8.33%)"},
+    {"source_id": "delivery_2087", "detail": "ad_132 Texas (scope_1172): 9.23 each on 56 campaigns; 7.69% failures"},
+    {"source_id": "delivery_2088", "detail": "ad_132 New York (scope_1173, eligible 0): 5.44 each; not eligible"},
+    {"source_id": "scope_1172", "detail": "Texas eligible, max spend 120"}
+  ],
+  "rationale": "The past report is not a usable benchmark: the reference extract delivery_2089 is pending and sits in scope_1171, which is not eligible. Fund ad_131 in the eligible Texas scope (scope_1172) with the full $120. It has the lowest confirmed cost per verified first campaign among eligible options (7.18) and passes the 10% failure limit (8.33%). New York (5.44) is not eligible.",
+  "what_would_change": "If ad_131's failure rate settles above 10%, move the budget to ad_132 in Texas (7.69%, 9.23 each). A New York eligibility change would make ad_132 (5.44) there a candidate.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_217_ab.json",
+     "cited": [{"label": "ad_131 Texas cost", "value": 7.18}, {"label": "ad_131 Texas failure rate", "value": 8.33}, {"label": "ad_132 Texas cost", "value": 9.23},
+               {"label": "ad_132 Texas failure rate", "value": 7.69}, {"label": "ad_132 New York cost", "value": 5.44}, {"label": "ad_131 Texas campaigns", "value": 72}]},
+    {"tool": "record", "source_id": "delivery_2089", "cited": [{"label": "reference spend", "value": 488.16}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 120}, {"label": "failure cap", "value": 10}]}
+  ]
+}
