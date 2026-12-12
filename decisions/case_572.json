@@ -1,0 +1,152 @@
+{
+  "case_id": "case_572",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-27",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_131",
+      "scope_id": "scope_1337",
+      "allocation_usd": 120
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_131",
+      "scope_id": "scope_1337",
+      "primary": {
+        "name": "cost_per_verified_first_sandbox_campaign_published",
+        "value": 8.48,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "457.8 spend / 54 verified first publishes; the only shipped copy that carries the first sandbox publish walkthrough"
+      },
+      "secondary": {
+        "name": "first_sandbox_publish_failure_rate",
+        "value": 7.84,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "24 failed of 306"
+      }
+    },
+    {
+      "ad_variant_id": "ad_132",
+      "scope_id": "scope_1337",
+      "primary": {
+        "name": "cost_per_verified_first_sandbox_campaign_published",
+        "value": 8.48,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "457.8 spend / 54 verified publishes; equal cost, but its copy ('3M+ views and no conversions?') is not the walkthrough copy, so not eligible under the placement approval"
+      },
+      "secondary": {
+        "name": "first_sandbox_publish_failure_rate",
+        "value": 6.35,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "24 failed of 378"
+      }
+    },
+    {
+      "ad_variant_id": "ad_134",
+      "scope_id": "scope_1338",
+      "primary": {
+        "name": "cost_per_verified_first_sandbox_campaign_published",
+        "value": 6.2,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "scope_1338 is ineligible (X); excluded"
+      },
+      "secondary": {
+        "name": "first_sandbox_publish_failure_rate",
+        "value": 7.75,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "66 failed of 852"
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_131",
+      "element": "copy and placement as shipped",
+      "proposed_change": "Keep ad_131's copy as shipped: 'New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.' with Learn More and the existing image. Do not move the draft-to-publish step ahead of the audience hook without a separate test.",
+      "reference": "ads record ad_131 (campaign_28)",
+      "reason": "The placement approval requires the first sandbox publish walkthrough copy, and ad_131 already carries it; reordering would change the approved copy."
+    }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_2315",
+      "detail": "ad_131 scope_1337 delivery: 457.8 spend, 54 verified first publishes, 24 failed of 306"
+    },
+    {
+      "source_id": "delivery_2316",
+      "detail": "ad_132 scope_1337 delivery: 457.8 spend, 54 verified publishes, 24 failed of 378; copy not the walkthrough"
+    },
+    {
+      "source_id": "delivery_2317",
+      "detail": "ad_134 scope_1338 delivery: ineligible (X), excluded"
+    }
+  ],
+  "rationale": "Fund ad_131 in scope_1337 at the full $120. It is the only existing ad whose shipped copy uses the first sandbox publish walkthrough ('take your first campaign from draft to published'), which the placement approval requires. ad_132 has the same 8.48 cost per verified first publish and a lower failure rate (6.35% vs 7.84%), but its copy is a performance hook, so it does not meet the approval. ad_131 passes the 10% failure limit at 7.84%. On the visibility question: keep the copy as shipped, including the draft-to-publish step, which the approval names. The order of the hook and the walkthrough is not a condition of the approval, so moving the walkthrough ahead of the benefit would be a separate single-edit test, not part of this placement.",
+  "what_would_change": "If a sandbox-walkthrough version of ad_132's copy were approved, that version could be compared with ad_131 on the same cost; the current cost is tied at 8.48.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_572.json",
+      "cited": [
+        {
+          "label": "ad_131 cost per outcome",
+          "value": 8.48
+        },
+        {
+          "label": "ad_132 cost per outcome",
+          "value": 8.48
+        },
+        {
+          "label": "ad_131 secondary rate pct",
+          "value": 7.84
+        },
+        {
+          "label": "ad_132 secondary rate pct",
+          "value": 6.35
+        },
+        {
+          "label": "ad_131 spend",
+          "value": 457.8
+        },
+        {
+          "label": "ad_131 outcomes",
+          "value": 54
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 120
+        },
+        {
+          "label": "failure limit pct",
+          "value": 10
+        }
+      ]
+    }
+  ]
+}

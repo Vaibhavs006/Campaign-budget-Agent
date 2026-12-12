@@ -1,0 +1,182 @@
+{
+  "case_id": "case_570",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-04",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_12",
+      "scope_id": "scope_1335",
+      "allocation_usd": 130
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_12",
+      "scope_id": "scope_1335",
+      "primary": {
+        "name": "cost_per_first_fulfilled_paid_app_order_per_attributed_new_install",
+        "value": 7.04,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "732.08 spend / 104 first fulfilled orders; caption-only approval ad-limit_632 at 130 governs as of 06-04 (06-05 release is after the as-of)"
+      },
+      "secondary": {
+        "name": "seven_day_uninstall_rate",
+        "value": 6.52,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "21 of 322"
+      }
+    },
+    {
+      "ad_variant_id": "ad_13",
+      "scope_id": "scope_1335",
+      "primary": {
+        "name": "cost_per_first_fulfilled_paid_app_order_per_attributed_new_install",
+        "value": 7.04,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "732.08 spend / 104 orders; equal result, but its shipped version has an attached motion video, which the signed caption-only placement does not allow"
+      },
+      "secondary": {
+        "name": "seven_day_uninstall_rate",
+        "value": 7.84,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "24 of 306"
+      }
+    },
+    {
+      "ad_variant_id": "ad_146",
+      "scope_id": "scope_1336",
+      "primary": {
+        "name": "cost_per_first_fulfilled_paid_app_order_per_attributed_new_install",
+        "value": 5.45,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "scope_1336 is ineligible (X); excluded"
+      },
+      "secondary": {
+        "name": "seven_day_uninstall_rate",
+        "value": 7.33,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "44 of 600"
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_12",
+      "element": "placement and copy as signed",
+      "proposed_change": "Ship ad_12 as it is: the pickup-time copy ('On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.') with Install Now, and no attached image or video (no media file on the record).",
+      "reference": "ad-limit_632 (effective 2026-06-03)",
+      "reason": "The signed caption-only placement requires the pickup-time promise in copy and no attached media; ad_12 has none, while ad_13 carries an mp4."
+    },
+    {
+      "ad_variant_id": "ad_12",
+      "element": "one wording change for a future test",
+      "proposed_change": "Lead the caption with the pickup-time promise, e.g. 'Pick your pickup time in the Starbucks app before you arrive.', keeping Install Now and no media.",
+      "reference": "ad_12 copy and ad-limit_632",
+      "reason": "Puts the promise first in the caption-only slot; test it against the current copy as a single edit."
+    }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_632",
+      "detail": "ad_12 scope_1335 caption-only placement, effective 2026-06-03; no image or video"
+    },
+    {
+      "source_id": "ad-limit_635",
+      "detail": "ad_13 scope_1335 same caption-only sign-off, effective 2026-06-03"
+    },
+    {
+      "source_id": "ad-limit_633",
+      "detail": "ad_12 motion release effective 2026-06-05, after the as-of; ignored"
+    },
+    {
+      "source_id": "ad-limit_631",
+      "detail": "ad_12 preliminary motion quote 2026-05-31; superseded"
+    },
+    {
+      "source_id": "delivery_2313",
+      "detail": "ad_12 scope_1335 delivery: 732.08 spend, 104 orders, 21 uninstalls of 322"
+    },
+    {
+      "source_id": "delivery_2312",
+      "detail": "ad_13 scope_1335 delivery: 732.08 spend, 104 orders, not eligible for the signed placement (attached motion video)"
+    }
+  ],
+  "rationale": "Yes, fill Seattle's pickup placement with ad_12 at the full $130, without a new asset. The signed placement note (ad-limit_632) requires the pickup-time promise in copy with Install Now and no attached image or video. ad_12 has no media file, so it meets that note. ad_13 has the same cost (7.04 per first fulfilled order, 104 orders) and the same copy, but it carries an attached motion video, so it does not meet the note even though it has more creative evidence; the motion release (ad-limit_633, 06-05) is after the as-of. ad_12's uninstall rate is 6.52% (limit 10%). ad_146 in scope_1336 is ineligible. One wording change for a later test: lead the caption with the pickup-time promise.",
+  "what_would_change": "When the motion inventory release takes effect (06-05), ad_13's video would become eligible for the placement; a later test could compare motion against caption-only.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_570.json",
+      "cited": [
+        {
+          "label": "ad_12 cost per outcome",
+          "value": 7.04
+        },
+        {
+          "label": "ad_13 cost per outcome",
+          "value": 7.04
+        },
+        {
+          "label": "ad_12 spend",
+          "value": 732.08
+        },
+        {
+          "label": "ad_12 outcomes",
+          "value": 104
+        },
+        {
+          "label": "ad_12 uninstall rate pct",
+          "value": 6.52
+        },
+        {
+          "label": "ad_13 uninstall rate pct",
+          "value": 7.84
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_632",
+      "cited": [
+        {
+          "label": "ad_12 approval",
+          "value": 130
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 130
+        },
+        {
+          "label": "uninstall limit pct",
+          "value": 10
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "case_id": "case_571",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-09",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_23",
+      "scope_id": "scope_628",
+      "allocation_usd": 67
+    }
+  ],
+  "unallocated_budget_usd": 68,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_23",
+      "scope_id": "scope_628",
+      "primary": {
+        "name": "cost_per_confirmed_eligible_gift_claim",
+        "value": 8.8,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "528 spend / 60 confirmed claims; approved ceiling ad-limit_123 at 67"
+      },
+      "secondary": {
+        "name": "rejected_eligible_area_claim_rate",
+        "value": 6.06,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true,
+        "note": "30 rejected of 495"
+      }
+    },
+    {
+      "ad_variant_id": "ad_21",
+      "scope_id": "scope_628",
+      "primary": {
+        "name": "cost_per_confirmed_eligible_gift_claim",
+        "value": null,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "444.6 spend, settled zero confirmed claims (0 of 444.6); no approved ceiling visible, so not funded"
+      },
+      "secondary": {
+        "name": "rejected_eligible_area_claim_rate",
+        "value": 5.97,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true,
+        "note": "40 rejected of 670"
+      }
+    },
+    {
+      "ad_variant_id": "ad_21",
+      "scope_id": "scope_629",
+      "primary": {
+        "name": "cost_per_confirmed_eligible_gift_claim",
+        "value": 18.53,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "scope_629 is ineligible (X); excluded"
+      },
+      "secondary": {
+        "name": "rejected_eligible_area_claim_rate",
+        "value": 4.92,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true,
+        "note": "18 rejected of 366"
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_21",
+      "element": "follow-up creative test",
+      "proposed_change": "Run a follow-up creative test for ad_21 only once it has a visible approved ceiling in scope_628; the test is allowed because its current cohort has a settled count of zero (0 confirmed on 444.6).",
+      "reference": "delivery_1272",
+      "reason": "The account note allows a follow-up test only when the settled count is zero; this is settled zero, not pending."
+    }
+  ],
+  "comparisons": [
+    {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+        "control: ad_23 (current, funded at 67)",
+        "treatment: ad_21 (current cohort settled at zero)"
+      ],
+      "varied": [
+        "creative (one ad against the other)"
+      ],
+      "held_fixed": [
+        "audience",
+        "placement",
+        "offer",
+        "destination",
+        "CTA",
+        "market scope_628"
+      ],
+      "decision_rule": "Keep ad_21 only if it reaches confirmed claims at a rate worth funding against ad_23 at 8.80 per claim within the rejection limit of 8%.",
+      "estimated_cost_usd": 0,
+      "available_for_test_usd": 68,
+      "fits_budget": false,
+      "feasibility": "Not funded now: no approved ceiling for ad_21 in scope_628, so the test cannot be placed; the remaining 68 stays unallocated."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_123",
+      "detail": "ad_23 scope_628 current approved ceiling 67, effective 2026-12-08"
+    },
+    {
+      "source_id": "delivery_1272",
+      "detail": "ad_21 scope_628 delivery: 444.6 spend, 0 confirmed claims, settled zero"
+    },
+    {
+      "source_id": "delivery_1273",
+      "detail": "ad_23 scope_628 delivery: 528 spend, 60 confirmed claims, 30 rejected of 495"
+    },
+    {
+      "source_id": "delivery_1274",
+      "detail": "ad_21 scope_629 delivery: ineligible (X), excluded"
+    }
+  ],
+  "rationale": "Commit $67 now, to ad_23 in scope_628, which is its approved ceiling (ad-limit_123). It has 60 confirmed eligible claims at 8.80 each with a 6.06% rejection rate (limit 8%). ad_21 has a settled zero in scope_628 (0 claims on 444.6), which is the trigger the account note sets for a follow-up creative test; it is not pending. But ad_21 has no visible approved ceiling in that scope, so the test cannot be placed or funded now. The other ad_21 result (18.53 in scope_629) is ineligible and excluded. The remaining $68 stays unallocated until a ceiling for the follow-up test is approved.",
+  "what_would_change": "An approved ceiling for ad_21 in scope_628 would allow the follow-up test with the remaining $68; if ad_21 still shows zero settled claims, the test rule holds.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_571.json",
+      "cited": [
+        {
+          "label": "ad_23 cost per outcome",
+          "value": 8.8
+        },
+        {
+          "label": "ad_23 spend",
+          "value": 528
+        },
+        {
+          "label": "ad_23 outcomes",
+          "value": 60
+        },
+        {
+          "label": "ad_23 secondary rate pct",
+          "value": 6.06
+        },
+        {
+          "label": "ad_21 spend",
+          "value": 444.6
+        },
+        {
+          "label": "ad_21 scope_629 cost per outcome",
+          "value": 18.53
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_123",
+      "cited": [
+        {
+          "label": "ad_23 ceiling",
+          "value": 67
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 135
+        },
+        {
+          "label": "rejection limit pct",
+          "value": 8
+        }
+      ]
+    }
+  ]
+}
