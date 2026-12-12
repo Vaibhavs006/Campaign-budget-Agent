@@ -1,0 +1,119 @@
+{
+  "case_id": "case_481",
+  "campaign_id": "campaign_23",
+  "as_of": "2026-10-25",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_107",
+      "scope_id": "scope_572",
+      "allocation_usd": 140
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_107",
+      "scope_id": "scope_572",
+      "primary": {
+        "name": "cost_per_first_completed_assigned_test_mode_checkout",
+        "value": 3.73,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "283.2 spend / 76 completed test-mode checkouts; scope_572 eligible with no cap printed, budget governs"
+      },
+      "secondary": {
+        "name": "live_mode_misrouting_rate",
+        "value": 2.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 2,
+        "meets_limit": true,
+        "note": "7 misrouted of 350; exactly at the 2% cap, passes with zero margin"
+      }
+    },
+    {
+      "ad_variant_id": "ad_108",
+      "scope_id": "scope_572",
+      "primary": {
+        "name": "cost_per_first_completed_assigned_test_mode_checkout",
+        "value": 5.06,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "283.2 spend / 56 checkouts; costs more than ad_107, not funded"
+      },
+      "secondary": {
+        "name": "live_mode_misrouting_rate",
+        "value": 0.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 2,
+        "meets_limit": true,
+        "note": "0 of 400"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_1184",
+      "detail": "ad_107 scope_572 delivery: 283.2 spend, 76 completed test-mode checkouts, 7 misrouted of 350"
+    },
+    {
+      "source_id": "delivery_1185",
+      "detail": "ad_108 scope_572 delivery: 283.2 spend, 56 checkouts, 0 misrouted of 400"
+    },
+    {
+      "source_id": "delivery_1186",
+      "detail": "ad_107 scope_573 delivery: ineligible (X), 3.54 raw, not funded"
+    }
+  ],
+  "rationale": "Put the full $140 into ad_107 in scope_572. It costs 3.73 per first completed assigned test-mode checkout (76 checkouts) and its live-mode misrouting rate is 2.0% (7 of 350), which equals the 2% cap. Under the rule (<=), equality passes, with zero margin, so the choice should be re-checked if the rate moves. ad_108 has a cleaner misrouting rate (0 of 400) but costs more per checkout (5.06 on 56). The scope_573 row for ad_107 (3.54) is ineligible and is not a funding source.",
+  "what_would_change": "If ad_107's misrouting rate rose above 2% in a settled report, the spend would move to ad_108 (0.0%, 5.06 per checkout).",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_481.json",
+      "cited": [
+        {
+          "label": "ad_107 spend",
+          "value": 283.2
+        },
+        {
+          "label": "ad_107 outcomes",
+          "value": 76
+        },
+        {
+          "label": "ad_107 cost per outcome",
+          "value": 3.73
+        },
+        {
+          "label": "ad_107 misrouting rate pct",
+          "value": 2.0
+        },
+        {
+          "label": "ad_108 cost per outcome",
+          "value": 5.06
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 140
+        },
+        {
+          "label": "misrouting limit pct",
+          "value": 2
+        }
+      ]
+    }
+  ]
+}

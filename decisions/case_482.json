@@ -1,0 +1,170 @@
+{
+  "case_id": "case_482",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-22",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_101",
+      "scope_id": "scope_574",
+      "allocation_usd": 67
+    }
+  ],
+  "unallocated_budget_usd": 68,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_101",
+      "scope_id": "scope_574",
+      "primary": {
+        "name": "cost_per_fulfilled_paid_featured_tiramisu_drink_order",
+        "value": 11.25,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "540.0 spend / 48 fulfilled paid featured orders; approved ceiling 67 (ad-limit_113) applies"
+      },
+      "secondary": {
+        "name": "paid_pickup_cancellation_rate",
+        "value": 5.94,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true,
+        "note": "18 cancellations of 303"
+      }
+    },
+    {
+      "ad_variant_id": "ad_102",
+      "scope_id": "scope_574",
+      "primary": {
+        "name": "cost_per_fulfilled_paid_featured_tiramisu_drink_order",
+        "value": null,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "454.72 spend / 0 settled fulfilled paid featured orders; cost per outcome undefined; not funded"
+      },
+      "secondary": {
+        "name": "paid_pickup_cancellation_rate",
+        "value": 5.56,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true,
+        "note": "18 cancellations of 324"
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_102",
+      "element": "creative revision",
+      "proposed_change": "Follow-up creative test for ad_102 only, with its opening line changed; the current ad_102 cohort has a settled count of zero.",
+      "reference": "ad_102 scope_574 cohort, delivery_1187",
+      "reason": "The account note allows the follow-up test only when the current cohort has a settled count of zero, and this cohort has 0 fulfilled featured orders on 454.72 of spend."
+    }
+  ],
+  "comparisons": [
+    {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+        "control: ad_102 current copy (0 settled orders)",
+        "treatment: ad_102 with revised opening line"
+      ],
+      "varied": [
+        "ad_102 opening line only"
+      ],
+      "held_fixed": [
+        "featured tiramisu offer",
+        "CTA",
+        "placement (scope_574)",
+        "audience",
+        "destination"
+      ],
+      "decision_rule": "Keep the revision only if the revised arm reaches a settled count above zero at or below the 8% cancellation cap, judged after settlement.",
+      "estimated_cost_usd": 0,
+      "available_for_test_usd": 68,
+      "fits_budget": false,
+      "feasibility": "Not funded now. No quote or placement clearance for a test slot is in the data, and the $68 left has no approved line. Run only after a clearance is signed."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_113",
+      "detail": "ad_101 scope_574 current approved ceiling 67, effective 2026-07-21"
+    },
+    {
+      "source_id": "delivery_1188",
+      "detail": "ad_101 scope_574 delivery: 540.0 spend, 48 fulfilled featured orders, 18 cancellations of 303"
+    },
+    {
+      "source_id": "delivery_1187",
+      "detail": "ad_102 scope_574 delivery: 454.72 spend, 0 fulfilled featured orders, 18 cancellations of 324; settled count zero"
+    },
+    {
+      "source_id": "delivery_1189",
+      "detail": "ad_102 scope_575 delivery: ineligible (X), 8 orders, not funded"
+    }
+  ],
+  "rationale": "Commit $67 now, to ad_101 in scope_574, its approved ceiling (ad-limit_113). It has 48 fulfilled paid featured tiramisu orders on $540, at 11.25 each, with a 5.94% cancellation rate (limit 8%). ad_102 in the same scope has no settled fulfilled orders on $454.72 of spend, so it has no cost per outcome to fund. The account note makes its follow-up creative test eligible, because the cohort has a settled count of zero. That test is proposed, not funded: no quote or placement clearance for a test slot exists in the data. The remaining $68 is unallocated until a clearance is signed. ad_102 in scope_575 is ineligible (X).",
+  "what_would_change": "A signed test clearance for ad_102 would let the follow-up run from the $68 left. If ad_101's approval rose, the extra room could take spend at 11.25 per order, although the ceiling currently blocks it.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_482.json",
+      "cited": [
+        {
+          "label": "ad_101 spend",
+          "value": 540.0
+        },
+        {
+          "label": "ad_101 outcomes",
+          "value": 48
+        },
+        {
+          "label": "ad_101 cost per outcome",
+          "value": 11.25
+        },
+        {
+          "label": "ad_101 cancellation rate pct",
+          "value": 5.94
+        },
+        {
+          "label": "ad_102 scope_574 outcomes",
+          "value": 0
+        },
+        {
+          "label": "ad_102 spend",
+          "value": 454.72
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_113",
+      "cited": [
+        {
+          "label": "ad_101 approved ceiling",
+          "value": 67
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 135
+        },
+        {
+          "label": "cancellation cap pct",
+          "value": 8
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "case_id": "case_480",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-08",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_58",
+      "scope_id": "scope_955",
+      "allocation_usd": 135
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_58",
+      "scope_id": "scope_955",
+      "primary": {
+        "name": "cost_per_first_verified_two_channel_cross_post",
+        "value": 5.17,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "392.72 spend / 76 workspaces confirmed live on both channels; updated operations approval 135 (ad-limit_379) is the latest visible limit; the 04-12 release is after the as-of"
+      },
+      "secondary": {
+        "name": "two_channel_publication_failure_rate",
+        "value": 8.75,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true,
+        "note": "28 failed of 320"
+      }
+    },
+    {
+      "ad_variant_id": "ad_61",
+      "scope_id": "scope_956",
+      "primary": {
+        "name": "cost_per_first_verified_two_channel_cross_post",
+        "value": 7.55,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "392.72 spend / 52 workspaces; approved local backup 67 (ad-limit_381), costs more than ad_58, not funded because the budget is used"
+      },
+      "secondary": {
+        "name": "two_channel_publication_failure_rate",
+        "value": 9.21,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true,
+        "note": "28 failed of 304"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_379",
+      "detail": "ad_58 scope_955 updated operations approval 135, effective 2026-04-07; latest visible at as-of; availability local and not transferable"
+    },
+    {
+      "source_id": "ad-limit_380",
+      "detail": "ad_58 next release 135, effective 2026-04-12, after as-of; ignored"
+    },
+    {
+      "source_id": "ad-limit_378",
+      "detail": "ad_58 provisional 135, effective 2026-04-02; superseded"
+    },
+    {
+      "source_id": "ad-limit_381",
+      "detail": "ad_61 scope_956 approved local backup 67, effective 2026-04-07"
+    },
+    {
+      "source_id": "delivery_1773",
+      "detail": "ad_58 scope_955 delivery: 392.72 spend, 76 workspaces, 28 failures of 320"
+    },
+    {
+      "source_id": "delivery_1774",
+      "detail": "ad_61 scope_956 delivery: 392.72 spend, 52 workspaces, 28 failures of 304"
+    }
+  ],
+  "rationale": "The full $135 can be used on ad_58 in scope_955. Its latest visible approval is 135 (ad-limit_379, effective 04-07), and the 135 release (ad-limit_380) takes effect 04-12, after the 04-08 as-of date. It costs 5.17 per workspace confirmed live on both channels (76 workspaces), with an 8.75% publication failure rate (limit 12%). ad_61 in scope_956 has approved backup capacity of 67 but costs more (7.55), and the budget is used up by ad_58, so it is not funded. The availability at ad_58's workspaces is local and cannot be moved.",
+  "what_would_change": "If ad_58's approval fell below 135, the remainder would go to ad_61 (up to 67, 7.55 per workspace).",
+  "evidence_used": [
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_379",
+      "cited": [
+        {
+          "label": "ad_58 approval",
+          "value": 135
+        }
+      ]
+    },
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_480.json",
+      "cited": [
+        {
+          "label": "ad_58 cost per outcome",
+          "value": 5.17
+        },
+        {
+          "label": "ad_58 failure rate pct",
+          "value": 8.75
+        },
+        {
+          "label": "ad_61 cost per outcome",
+          "value": 7.55
+        },
+        {
+          "label": "ad_61 failure rate pct",
+          "value": 9.21
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 135
+        },
+        {
+          "label": "failure limit pct",
+          "value": 12
+        }
+      ]
+    }
+  ]
+}

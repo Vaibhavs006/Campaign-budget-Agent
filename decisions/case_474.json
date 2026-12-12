@@ -1,0 +1,170 @@
+{
+  "case_id": "case_474",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-20",
+  "budget_usd": 155,
+  "objective": "net_value",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_182",
+      "scope_id": "scope_231",
+      "allocation_usd": 155
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_182",
+      "scope_id": "scope_231",
+      "primary": {
+        "name": "net_value_per_dollar_retained_coastal_collection_order",
+        "value": 10.51,
+        "unit": "net value per USD spent",
+        "status": "confirmed",
+        "derived": true,
+        "note": "42.0 x 176 retained orders / 642.32 spend, minus 1; treatment arm of ab-test_474 in New York; scope cap 155"
+      },
+      "secondary": {
+        "name": "coastal_collection_return_rate",
+        "value": 7.53,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true,
+        "note": "56 returns of 744; close to the 8% limit"
+      }
+    },
+    {
+      "ad_variant_id": "ad_123",
+      "scope_id": "scope_231",
+      "primary": {
+        "name": "net_value_per_dollar_retained_coastal_collection_order",
+        "value": 5.8,
+        "unit": "net value per USD spent",
+        "status": "confirmed",
+        "derived": true,
+        "note": "42.0 x 104 / 642.32 - 1; control arm of ab-test_474, not funded"
+      },
+      "secondary": {
+        "name": "coastal_collection_return_rate",
+        "value": 6.61,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true,
+        "note": "40 returns of 605"
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_182",
+      "element": "opening line",
+      "proposed_change": "Apply 'Check availability for the Coastal Collection open earbuds first.' above the existing copy in New York; keep the Bose Sport Open Earbuds line and Shop Now button.",
+      "reference": "ab-test_474, delivery_682",
+      "reason": "This is the single line the completed comparison tested. It was served in New York with 176 retained orders against 104 for the control, and its return rate (7.53%) is under the 8% limit."
+    }
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_474",
+      "arms": [
+        "arm_01 control ad_123: original copy with 'Looking for the open-ear option?' opener (delivery_681)",
+        "arm_02 treatment ad_182: opener 'Check availability for the Coastal Collection open earbuds first.' (delivery_682)"
+      ],
+      "varied": [
+        "opening line only"
+      ],
+      "held_fixed": [
+        "audience",
+        "placement (Instagram feed, New York)",
+        "delivery dates",
+        "media asset",
+        "offer",
+        "body copy",
+        "CTA 'Shop Now'",
+        "total arm spend 642.32"
+      ],
+      "finding": "Treatment: 176 retained orders on 642.32 (3.65 each), return rate 7.53%. Control: 104 on 642.32 (6.18 each), return rate 6.61%. Same spend; the treatment adds 72 retained orders, with returns 0.92 points higher but still under 8%.",
+      "estimated_cost_usd": 0,
+      "available_for_test_usd": 0,
+      "fits_budget": true,
+      "feasibility": "Completed comparison; no new spend."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "ab-test_474",
+      "detail": "Single-edit comparison (opening line only), New York Instagram feed"
+    },
+    {
+      "source_id": "delivery_682",
+      "detail": "Treatment: 642.32 spend, 176 retained orders, 56 returns of 744"
+    },
+    {
+      "source_id": "delivery_681",
+      "detail": "Control: 642.32 spend, 104 retained orders, 40 returns of 605"
+    },
+    {
+      "source_id": "scope_232",
+      "detail": "Second market ineligible (X), ad_124 at 2.53 raw not funded"
+    }
+  ],
+  "rationale": "Yes, the team can apply the edit in New York before the next flight. The completed comparison (ab-test_474) is a single-line change: the treatment's opener 'Check availability for the Coastal Collection open earbuds first.' brought 176 retained Coastal Collection orders on the same $642.32, against 104 for the control. Net value per dollar is 10.51 for the treatment (42 per order x 176 / 642.32, minus 1) against 5.80 for the control. Returns rose to 7.53% from 6.61%, which is still under the 8% limit but close to it, so the margin is worth watching. Fund ad_182 in scope_231 at the full $155. The second market (scope_232) is ineligible.",
+  "what_would_change": "If the treatment's return rate rose above 8% in a settled report, the edit would be pulled back to ad_123.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_474_ab.json",
+      "cited": [
+        {
+          "label": "ad_182 retained orders",
+          "value": 176
+        },
+        {
+          "label": "ad_123 retained orders",
+          "value": 104
+        },
+        {
+          "label": "ad_182 spend",
+          "value": 642.32
+        }
+      ]
+    },
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_474.json",
+      "cited": [
+        {
+          "label": "ad_182 secondary rate pct",
+          "value": 7.53
+        },
+        {
+          "label": "ad_123 secondary rate pct",
+          "value": 6.61
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 155
+        },
+        {
+          "label": "value per order",
+          "value": 42
+        },
+        {
+          "label": "return limit pct",
+          "value": 8
+        }
+      ]
+    }
+  ]
+}

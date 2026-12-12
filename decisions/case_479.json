@@ -1,0 +1,168 @@
+{
+  "case_id": "case_479",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-17",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_181",
+      "scope_id": "scope_227",
+      "allocation_usd": 150
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_181",
+      "scope_id": "scope_227",
+      "primary": {
+        "name": "cost_per_retained_eligible_soundgear_clips_order",
+        "value": 5.87,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "1109.88 spend / 189 retained orders; treatment arm of ab-test_479 (California); scope cap 150"
+      },
+      "secondary": {
+        "name": "eligible_soundgear_clips_return_rate",
+        "value": 8.74,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "54 returns of 618"
+      }
+    },
+    {
+      "ad_variant_id": "ad_117",
+      "scope_id": "scope_227",
+      "primary": {
+        "name": "cost_per_retained_eligible_soundgear_clips_order",
+        "value": 10.28,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "1109.88 spend / 108 retained orders; control arm, not funded"
+      },
+      "secondary": {
+        "name": "eligible_soundgear_clips_return_rate",
+        "value": 9.32,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "44 returns of 472"
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_181",
+      "element": "opening line",
+      "proposed_change": "Apply 'See how the clip sits around your ear before choosing a pair.' above the existing copy in California, with the Soundgear Clips fit line and Shop now button unchanged.",
+      "reference": "ab-test_479, delivery_676",
+      "reason": "This is the single line the completed comparison tested. It was served in California with 189 retained orders against 108 for the control, and its return rate (8.74%) is under the 10% limit."
+    }
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_479",
+      "arms": [
+        "arm_01 control ad_117: 'Curious what open-ear clips look like on?' opener (delivery_675)",
+        "arm_02 treatment ad_181: opener 'See how the clip sits around your ear before choosing a pair.' (delivery_676)"
+      ],
+      "varied": [
+        "opening line only"
+      ],
+      "held_fixed": [
+        "audience",
+        "placement (California)",
+        "delivery dates",
+        "media asset",
+        "offer",
+        "body copy 'Take a closer look at the fit of JBL Soundgear Clips.'",
+        "CTA 'Shop now'",
+        "total arm spend 1109.88"
+      ],
+      "finding": "Treatment: 189 retained orders on 1109.88 (5.87 each), return rate 8.74%. Control: 108 on 1109.88 (10.28 each), return rate 9.32%. Same spend; the treatment adds 81 retained orders and lower returns, both under the 10% limit.",
+      "estimated_cost_usd": 0,
+      "available_for_test_usd": 0,
+      "fits_budget": true,
+      "feasibility": "Completed comparison; no new spend."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "ab-test_479",
+      "detail": "Single-edit comparison (opening line only), California"
+    },
+    {
+      "source_id": "delivery_676",
+      "detail": "Treatment: 1109.88 spend, 189 retained orders, 54 returns of 618"
+    },
+    {
+      "source_id": "delivery_675",
+      "detail": "Control: 1109.88 spend, 108 retained orders, 44 returns of 472"
+    },
+    {
+      "source_id": "scope_228",
+      "detail": "Second market ineligible (X), ad_118 at 4.03 raw not funded"
+    }
+  ],
+  "rationale": "Yes, the team can apply the edit in California before the next flight. The completed comparison (ab-test_479) is a single-line change: the treatment's opener 'See how the clip sits around your ear before choosing a pair.' produced 189 retained Soundgear Clips orders on $1,109.88 against 108 for the control (5.87 against 10.28 per order). Returns were 8.74% against 9.32% for the control, so the edit does not raise returns and stays under the 10% limit. Fund ad_181 in scope_227 at the full $150. The second market (scope_228) is ineligible.",
+  "what_would_change": "If the treatment's return rate rose above 10% in a settled report, the edit would be pulled back to ad_117.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_479_ab.json",
+      "cited": [
+        {
+          "label": "ad_181 retained orders",
+          "value": 189
+        },
+        {
+          "label": "ad_117 retained orders",
+          "value": 108
+        },
+        {
+          "label": "ad_181 spend",
+          "value": 1109.88
+        }
+      ]
+    },
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_479.json",
+      "cited": [
+        {
+          "label": "ad_181 cost per outcome",
+          "value": 5.87
+        },
+        {
+          "label": "ad_117 cost per outcome",
+          "value": 10.28
+        },
+        {
+          "label": "ad_181 return rate pct",
+          "value": 8.74
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 150
+        },
+        {
+          "label": "return limit pct",
+          "value": 10
+        }
+      ]
+    }
+  ]
+}
