@@ -1,0 +1,139 @@
+{
+  "case_id": "case_364",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-21",
+  "budget_usd": 155,
+  "objective": "net_value",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_123",
+      "scope_id": "scope_1258",
+      "allocation_usd": 155
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_123",
+      "scope_id": "scope_1258",
+      "primary": {
+        "name": "net_contribution_per_ad_dollar",
+        "value": 8.73,
+        "unit": "USD net per USD",
+        "status": "confirmed",
+        "note": "42.00 value x 266 retained orders / 1148.28 spend = 9.73 gross, minus 1 = 8.73 net; scope cap 155 equals the budget (zero margin)",
+        "derived": true
+      },
+      "secondary": {
+        "name": "coastal_collection_return_rate",
+        "value": 4.55,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_124",
+      "scope_id": "scope_1258",
+      "primary": {
+        "name": "net_contribution_per_ad_dollar",
+        "value": 6.68,
+        "unit": "USD net per USD",
+        "status": "confirmed",
+        "note": "42.00 x 210 / 1148.28 = 7.68 gross, minus 1 = 6.68 net; lower than ad_123; not funded",
+        "derived": true
+      },
+      "secondary": {
+        "name": "coastal_collection_return_rate",
+        "value": 6.35,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_123",
+      "scope_id": "scope_1257",
+      "primary": {
+        "name": "net_contribution_per_ad_dollar",
+        "value": null,
+        "unit": "USD net per USD",
+        "status": "pending",
+        "note": "scope_1257 is not eligible; delivery_2207 is pending, so not usable as the reference extract"
+      },
+      "secondary": {
+        "name": "coastal_collection_return_rate",
+        "value": null,
+        "unit": "percent",
+        "status": "pending",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": null
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_2204",
+      "detail": "ad_123 scope_1258: 1148.28 spend, 266 retained orders, 25 of 550 returns (4.55%); cap 155"
+    },
+    {
+      "source_id": "delivery_2205",
+      "detail": "ad_124 scope_1258: 1148.28 spend, 210 retained orders, 40 of 630 returns (6.35%)"
+    },
+    {
+      "source_id": "delivery_2207",
+      "detail": "Reference extract, scope_1257 (not eligible): 1084.44 spend, outcomes pending; not used"
+    }
+  ],
+  "rationale": "Fund ad_123 for the full 155 in scope_1258. It gives the higher net contribution per ad dollar (8.73 against 6.68 for ad_124, using the 42.00 value per order) and a 4.55% return rate within the 8% ceiling. The reference extract delivery_2207 is in scope_1257, which is not eligible and still pending, so it is not used as a benchmark. Scope_1259 is not eligible. The cap equals the budget (zero margin).",
+  "what_would_change": "If ad_124's net per dollar rose above 8.73, or ad_123's return rate rose above 8%, the lead would be reconsidered.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_364.json",
+      "cited": [
+        {
+          "label": "ad_123 spend",
+          "value": 1148.28
+        },
+        {
+          "label": "ad_123 orders",
+          "value": 266
+        },
+        {
+          "label": "ad_123 return rate",
+          "value": 4.55
+        },
+        {
+          "label": "ad_124 orders",
+          "value": 210
+        },
+        {
+          "label": "ad_124 return rate",
+          "value": 6.35
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 155
+        },
+        {
+          "label": "value per order",
+          "value": 42.0
+        }
+      ]
+    }
+  ]
+}

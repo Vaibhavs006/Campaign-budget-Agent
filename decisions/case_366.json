@@ -1,0 +1,176 @@
+{
+  "case_id": "case_366",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-11",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_29",
+      "scope_id": "scope_517",
+      "allocation_usd": 72
+    }
+  ],
+  "unallocated_budget_usd": 73,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_29",
+      "scope_id": "scope_517",
+      "primary": {
+        "name": "cost_per_four_distinct_lines_active_and_ports_complete",
+        "value": 10.26,
+        "unit": "USD per household",
+        "status": "confirmed",
+        "note": "615.80 spend / 60 qualifying households; ad-limit_106 approved ceiling 72 applies"
+      },
+      "secondary": {
+        "name": "number_transfer_failure_rate",
+        "value": 7.55,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_28",
+      "scope_id": "scope_517",
+      "primary": {
+        "name": "cost_per_four_distinct_lines_active_and_ports_complete",
+        "value": null,
+        "unit": "USD per household",
+        "status": "pending",
+        "note": "518.60 spend with 0 settled qualifying households (delivery_1101 pending); the cohort settled count is zero, so the follow-up test is recommended; not funded as a rollout"
+      },
+      "secondary": {
+        "name": "number_transfer_failure_rate",
+        "value": 7.87,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_28",
+      "scope_id": "scope_518",
+      "primary": {
+        "name": "cost_per_four_distinct_lines_active_and_ports_complete",
+        "value": 25.93,
+        "unit": "USD per household",
+        "status": "confirmed",
+        "note": "scope_518 is not eligible (eligible 0); not usable"
+      },
+      "secondary": {
+        "name": "number_transfer_failure_rate",
+        "value": 8.22,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_28",
+      "element": "follow-up creative test (for ad_28)",
+      "proposed_change": "Test a revised ad_28 creative against the current one, changing one element only. Keep the audience, placement, offer, destination and spend per arm fixed. The revised creative must come from the client.",
+      "reference": "ad_28 in scope_517 with 0 settled households; ad_29 at 10.26 per household on its capped 72",
+      "reason": "Account note: a follow-up test for ad_28 is recommended only when the current cohort has a settled count of zero. ad_28 has 0 settled qualifying households in scope_517, so the test is warranted.",
+      "source_id": "delivery_1101"
+    }
+  ],
+  "comparisons": [
+    {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+        "current ad_28 creative",
+        "revised ad_28 creative supplied by the client"
+      ],
+      "varied": [
+        "one creative element of ad_28"
+      ],
+      "held_fixed": [
+        "audience",
+        "placement",
+        "offer",
+        "destination",
+        "spend per arm"
+      ],
+      "decision_rule": "Switch only if the revised arm's cost per four-line household is below ad_29's 10.26 and its transfer failure rate stays at or below 10% after both arms settle.",
+      "estimated_cost_usd": 73,
+      "available_for_test_usd": 73,
+      "fits_budget": true,
+      "feasibility": "Fits the 73 left unallocated; per-arm spend to be set when the test is approved. Not funded as a rollout, since ad_28 has no settled outcome to justify it."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_106",
+      "detail": "ad_29 scope_517 current approved ceiling 72, effective 2026-03-10"
+    },
+    {
+      "source_id": "delivery_1102",
+      "detail": "ad_29 scope_517: 615.80 spend, 60 qualifying households at 10.26 each, 40 of 530 failures (7.55%)"
+    },
+    {
+      "source_id": "delivery_1101",
+      "detail": "ad_28 scope_517: 518.60 spend, 0 settled qualifying households, pending; 50 of 635 failures (7.87%)"
+    }
+  ],
+  "rationale": "Commit 72 now to ad_29 in scope_517, its approved ceiling (ad-limit_106). It has 60 qualifying households at 10.26 each, and a 7.55% transfer failure rate within the 10% limit. Ad_28 has no settled qualifying households in this cohort, so the account note makes a follow-up creative test for ad_28 the right move, and it is proposed with the 73 left unallocated as its source. Ad_28 in scope_518 is not eligible. The revised creative must come from the client.",
+  "what_would_change": "If ad_28's cohort settled with qualifying households, the follow-up test would no longer be warranted, and ad_28 could be judged on its own cost. If ad_29's ceiling were raised, it could take more of the 145.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_366.json",
+      "cited": [
+        {
+          "label": "ad_29 spend",
+          "value": 615.8
+        },
+        {
+          "label": "ad_29 households",
+          "value": 60
+        },
+        {
+          "label": "ad_29 cost per household",
+          "value": 10.26
+        },
+        {
+          "label": "ad_29 failure rate",
+          "value": 7.55
+        },
+        {
+          "label": "ad_28 failure rate",
+          "value": 7.87
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 145
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "source_id": "ad-limit_106",
+      "cited": [
+        {
+          "label": "ad_29 ceiling",
+          "value": 72.0
+        }
+      ]
+    }
+  ]
+}

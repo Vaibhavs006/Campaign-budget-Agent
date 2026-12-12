@@ -1,0 +1,145 @@
+{
+  "case_id": "case_365",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-06",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_127",
+      "scope_id": "scope_877",
+      "allocation_usd": 160
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_127",
+      "scope_id": "scope_877",
+      "primary": {
+        "name": "cost_per_retained_order_with_featured_creme_bar",
+        "value": 4.79,
+        "unit": "USD per order",
+        "status": "confirmed",
+        "note": "1609.58 spend / 336 retained orders; ad-limit_297 operations approval (effective 2026-05-05) sets the cap at 160; ad-limit_298 (effective 2026-05-11) is after the as-of date; cap equals the budget (zero margin)"
+      },
+      "secondary": {
+        "name": "featured_bar_substitution_rate",
+        "value": 6.38,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_128",
+      "scope_id": "scope_878",
+      "primary": {
+        "name": "cost_per_retained_order_with_featured_creme_bar",
+        "value": 6.39,
+        "unit": "USD per order",
+        "status": "confirmed",
+        "note": "1609.58 spend / 252 retained orders; approved local backup cap 80 (ad-limit_299); costlier; not funded at the level of ad_127"
+      },
+      "secondary": {
+        "name": "featured_bar_substitution_rate",
+        "value": 7.59,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_297",
+      "detail": "ad_127 scope_877 operations approval, cap 160, effective 2026-05-05; local availability, not transferable"
+    },
+    {
+      "source_id": "ad-limit_298",
+      "detail": "ad_127 scope_877 next release 160, effective 2026-05-11, after the as-of date; ignored"
+    },
+    {
+      "source_id": "ad-limit_299",
+      "detail": "ad_128 scope_878 approved local backup cap 80, effective 2026-05-05"
+    },
+    {
+      "source_id": "delivery_1662",
+      "detail": "ad_127 scope_877: 1609.58 spend, 336 retained orders at 4.79 each, 42 of 658 substitutions (6.38%); cap 160"
+    },
+    {
+      "source_id": "delivery_1663",
+      "detail": "ad_128 scope_878: 1609.58 spend, 252 retained orders at 6.39 each, 110 of 1450 substitutions (7.59%)"
+    }
+  ],
+  "rationale": "Fund ad_127 for the full 160 in scope_877. Its operations approval (ad-limit_297, effective 2026-05-05) sets the cap at 160, which covers the budget, and it has the lowest cost per retained order with a featured Creme Bar (4.79) and a 6.38% substitution rate within the 10% limit. The next release (ad-limit_298) takes effect after the as-of date and is not applied. Ad_128 is in scope_878, where its approved backup cap is 80 and its cost is higher (6.39), so it is not the first use of the money. The cap equals the budget (zero margin).",
+  "what_would_change": "If ad_127's stock availability changed under the operations approval, the cap would need review. If ad_127's substitution rate rose above 10%, ad_128 (7.59%, capped at 80) would be the fallback.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_365.json",
+      "cited": [
+        {
+          "label": "ad_127 spend",
+          "value": 1609.58
+        },
+        {
+          "label": "ad_127 retained orders",
+          "value": 336
+        },
+        {
+          "label": "ad_127 cost per order",
+          "value": 4.79
+        },
+        {
+          "label": "ad_127 substitution rate",
+          "value": 6.38
+        },
+        {
+          "label": "ad_128 cost per order",
+          "value": 6.39
+        },
+        {
+          "label": "ad_128 substitution rate",
+          "value": 7.59
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 160
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "source_id": "ad-limit_297",
+      "cited": [
+        {
+          "label": "ad_127 cap",
+          "value": 160.0
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "source_id": "ad-limit_299",
+      "cited": [
+        {
+          "label": "ad_128 cap",
+          "value": 80.0
+        }
+      ]
+    }
+  ]
+}

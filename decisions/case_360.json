@@ -1,0 +1,137 @@
+{
+  "case_id": "case_360",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-20",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_68",
+      "scope_id": "scope_511",
+      "allocation_usd": 145
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_68",
+      "scope_id": "scope_511",
+      "primary": {
+        "name": "cost_per_fulfilled_featured_multipack_order",
+        "value": 3.19,
+        "unit": "USD per order",
+        "status": "confirmed",
+        "note": "786.76 spend / 247 fulfilled orders; scope_511 has no max spend, so the request budget governs; the stock-related cancellation rate of 6.0% is within the 8% cap"
+      },
+      "secondary": {
+        "name": "stock_related_cancellation_rate",
+        "value": 6.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_67",
+      "scope_id": "scope_511",
+      "primary": {
+        "name": "cost_per_fulfilled_featured_multipack_order",
+        "value": 2.52,
+        "unit": "USD per order",
+        "status": "confirmed",
+        "note": "786.76 spend / 312 fulfilled orders; cheaper, but its stock-related cancellation rate (9.0%) breaks the 8% cap, so it cannot be funded"
+      },
+      "secondary": {
+        "name": "stock_related_cancellation_rate",
+        "value": 9.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": false
+      }
+    },
+    {
+      "ad_variant_id": "ad_67",
+      "scope_id": "scope_512",
+      "primary": {
+        "name": "cost_per_fulfilled_featured_multipack_order",
+        "value": 2.52,
+        "unit": "USD per order",
+        "status": "confirmed",
+        "note": "scope_512 is not eligible (eligible 0); not usable"
+      },
+      "secondary": {
+        "name": "stock_related_cancellation_rate",
+        "value": 7.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_1093",
+      "detail": "ad_68 scope_511: 786.76 spend, 247 fulfilled orders at 3.19 each, 39 of 650 cancellations (6.0%)"
+    },
+    {
+      "source_id": "delivery_1092",
+      "detail": "ad_67 scope_511: 786.76 spend, 312 fulfilled orders at 2.52 each, 72 of 800 cancellations (9.0%), above the 8% cap"
+    },
+    {
+      "source_id": "delivery_1094",
+      "detail": "ad_67 scope_512 (not eligible): excluded"
+    }
+  ],
+  "rationale": "Fund ad_68 for the full 145 in scope_511. Ad_67 is cheaper (2.52 against 3.19), but its stock-related cancellation rate is 9.0%, above the 8% cap, so it cannot take money. Ad_68 is at 6.0%, within the cap. Scope_512 is not eligible. Scope_511 has no max spend, so the full 145 goes to ad_68.",
+  "what_would_change": "If ad_67's stock-related cancellation rate settled at or below 8%, it would be the cheaper option and could take the budget at 2.52 per order. If ad_68's rate rose above 8%, the plan would be reviewed.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_360.json",
+      "cited": [
+        {
+          "label": "ad_68 spend",
+          "value": 786.76
+        },
+        {
+          "label": "ad_68 orders",
+          "value": 247
+        },
+        {
+          "label": "ad_68 cost per order",
+          "value": 3.19
+        },
+        {
+          "label": "ad_68 cancellation rate",
+          "value": 6.0
+        },
+        {
+          "label": "ad_67 cost per order",
+          "value": 2.52
+        },
+        {
+          "label": "ad_67 cancellation rate",
+          "value": 9.0
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 145
+        }
+      ]
+    }
+  ]
+}
