@@ -1,0 +1,199 @@
+{
+  "case_id": "case_328",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-14",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_117",
+      "scope_id": "scope_1409",
+      "allocation_usd": 90
+    },
+    {
+      "ad_variant_id": "ad_118",
+      "scope_id": "scope_1410",
+      "allocation_usd": 60
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_117",
+      "scope_id": "scope_1409",
+      "primary": {
+        "name": "cost_per_retained_eligible_soundgear_clips_order",
+        "value": 3.8,
+        "unit": "USD per order",
+        "status": "confirmed",
+        "note": "751.77 spend / 198 retained orders; ad-limit_542 signed clearance 90 applies (ad-limit_544's 150 takes effect 2026-07-18, after the as-of date)"
+      },
+      "secondary": {
+        "name": "eligible_soundgear_clips_return_rate",
+        "value": 6.45,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_118",
+      "scope_id": "scope_1410",
+      "primary": {
+        "name": "cost_per_retained_eligible_soundgear_clips_order",
+        "value": 5.57,
+        "unit": "USD per order",
+        "status": "confirmed",
+        "note": "751.77 spend / 135 retained orders; ad-limit_543 signed clearance 85 applies; funded at 60 to complete the 150 split"
+      },
+      "secondary": {
+        "name": "eligible_soundgear_clips_return_rate",
+        "value": 6.67,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_121",
+      "scope_id": "scope_1409",
+      "primary": {
+        "name": "cost_per_retained_eligible_soundgear_clips_order",
+        "value": 2.78,
+        "unit": "USD per order",
+        "status": "confirmed",
+        "note": "Cheapest, but its return rate (14.94%) breaks the 10% limit; not funded"
+      },
+      "secondary": {
+        "name": "eligible_soundgear_clips_return_rate",
+        "value": 14.94,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": false
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+    {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+        "current first shot",
+        "first shot that shows the ear fit"
+      ],
+      "varied": [
+        "first shot: ear fit shown"
+      ],
+      "held_fixed": [
+        "use case",
+        "audience",
+        "platform and placement",
+        "copy",
+        "CTA",
+        "spend per arm"
+      ],
+      "decision_rule": "Adopt the ear-fit first shot only if its cost per retained order is below the current rollout's and its return rate stays at or below 10% after both arms settle.",
+      "estimated_cost_usd": 0,
+      "available_for_test_usd": 0,
+      "fits_budget": false,
+      "feasibility": "Awaiting approval and not funded from this booking: the full 150 is allocated to the rollout. It should not change today's spend."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_2413",
+      "detail": "ad_117 scope_1409: 751.77 spend, 198 retained orders at 3.80 each, 18 of 279 returns (6.45%)"
+    },
+    {
+      "source_id": "delivery_2414",
+      "detail": "ad_118 scope_1410: 751.77 spend, 135 retained orders at 5.57 each, 27 of 405 returns (6.67%); cap 85"
+    },
+    {
+      "source_id": "ad-limit_542",
+      "detail": "ad_117 scope_1409 signed clearance 90, effective 2026-07-13"
+    },
+    {
+      "source_id": "ad-limit_543",
+      "detail": "ad_118 scope_1410 signed clearance 85, effective 2026-07-13"
+    }
+  ],
+  "rationale": "Split 90 to ad_117 in scope_1409, at its signed clearance, and 60 to ad_118 in scope_1410, within its clearance of 85. Both pass the 10% return limit (6.45% and 6.67%). Ad_117 is the cheaper option at 3.80 per retained order. Ad_121 is cheapest (2.78) but its return rate is 14.94%, so it is not funded. The ear-fit comparison is awaiting approval and does not change today's spend. The split fully uses the 150.",
+  "what_would_change": "If the 150 clearance for ad_117 (effective 2026-07-18) applied before the flight, ad_117 could take more of the split. If the ear-fit first shot lowered cost per retained order with returns at or below 10%, it could replace the current first shot.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_328.json",
+      "cited": [
+        {
+          "label": "ad_117 spend",
+          "value": 751.77
+        },
+        {
+          "label": "ad_117 retained orders",
+          "value": 198
+        },
+        {
+          "label": "ad_117 cost per order",
+          "value": 3.8
+        },
+        {
+          "label": "ad_117 return rate",
+          "value": 6.45
+        },
+        {
+          "label": "ad_118 retained orders",
+          "value": 135
+        },
+        {
+          "label": "ad_118 cost per order",
+          "value": 5.57
+        },
+        {
+          "label": "ad_118 return rate",
+          "value": 6.67
+        },
+        {
+          "label": "ad_121 return rate",
+          "value": 14.94
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 150
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "source_id": "ad-limit_542",
+      "cited": [
+        {
+          "label": "ad_117 clearance",
+          "value": 90.0
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "source_id": "ad-limit_543",
+      "cited": [
+        {
+          "label": "ad_118 clearance",
+          "value": 85.0
+        }
+      ]
+    }
+  ]
+}

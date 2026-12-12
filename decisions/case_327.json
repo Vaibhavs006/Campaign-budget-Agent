@@ -1,0 +1,119 @@
+{
+  "case_id": "case_327",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-17",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_86",
+      "scope_id": "scope_492",
+      "allocation_usd": 60
+    }
+  ],
+  "unallocated_budget_usd": 60,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_86",
+      "scope_id": "scope_492",
+      "primary": {
+        "name": "cost_per_first_paid_delivered_eligible_app_order",
+        "value": 6.33,
+        "unit": "USD per order",
+        "status": "confirmed",
+        "note": "82.23 spend / 13 confirmed orders (above the 11-outcome proof bar); ad-limit_104 approved ceiling 60 applies"
+      },
+      "secondary": {
+        "name": "first_order_delivery_failure_rate",
+        "value": 8.22,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_85",
+      "scope_id": "scope_492",
+      "primary": {
+        "name": "cost_per_first_paid_delivered_eligible_app_order",
+        "value": null,
+        "unit": "USD per order",
+        "status": "pending",
+        "note": "delivery_1064 has 0 confirmed orders and is pending; below the 11-outcome proof bar, so not funded"
+      },
+      "secondary": {
+        "name": "first_order_delivery_failure_rate",
+        "value": 7.08,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_104",
+      "detail": "ad_86 scope_492 approved ceiling 60, effective 2026-11-16"
+    },
+    {
+      "source_id": "delivery_1065",
+      "detail": "ad_86 scope_492: 82.23 spend, 13 confirmed orders at 6.33 each, 6 of 73 failures (8.22%); cap 120"
+    },
+    {
+      "source_id": "delivery_1064",
+      "detail": "ad_85 scope_492: 82.23 spend, 0 confirmed, pending; not funded"
+    }
+  ],
+  "rationale": "Commit 60 to ad_86, the only option with 13 confirmed orders (over the 11-outcome proof bar). Its approved ceiling is 60 (ad-limit_104), so the other 60 of the 120 cannot go to it. Ad_85 has no confirmed orders and is still pending, so it is not funded. The 60 left unallocated should wait for ad_85 to confirm or for the ad_86 ceiling to change. Its failure rate of 8.22% is within the 10% limit.",
+  "what_would_change": "If ad_85 confirmed at least 11 orders with a failure rate at or below 10%, it could take part of the remaining 60. If ad_86's ceiling were raised, it could take more.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_327.json",
+      "cited": [
+        {
+          "label": "ad_86 spend",
+          "value": 82.23
+        },
+        {
+          "label": "ad_86 confirmed orders",
+          "value": 13
+        },
+        {
+          "label": "ad_86 cost per order",
+          "value": 6.33
+        },
+        {
+          "label": "ad_86 failure rate",
+          "value": 8.22
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 120
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "source_id": "ad-limit_104",
+      "cited": [
+        {
+          "label": "ad_86 ceiling",
+          "value": 60.0
+        }
+      ]
+    }
+  ]
+}

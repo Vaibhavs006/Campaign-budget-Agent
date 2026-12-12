@@ -1,0 +1,142 @@
+{
+  "case_id": "case_326",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-09",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_61",
+      "scope_id": "scope_1240",
+      "allocation_usd": 135
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_61",
+      "scope_id": "scope_1240",
+      "primary": {
+        "name": "cost_per_first_confirmed_two_channel_cross_post",
+        "value": 4.81,
+        "unit": "USD per workspace",
+        "status": "confirmed",
+        "note": "216.54 spend / 45 workspaces confirmed live on both channels; the only ad whose copy carries the scheduled-post preview wording and the checklist; scope cap 135 equals the budget (zero margin)"
+      },
+      "secondary": {
+        "name": "two_channel_publication_failure_rate",
+        "value": 8.2,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_58",
+      "scope_id": "scope_1240",
+      "primary": {
+        "name": "cost_per_first_confirmed_two_channel_cross_post",
+        "value": 4.81,
+        "unit": "USD per workspace",
+        "status": "confirmed",
+        "note": "Ties ad_61 on cost, but its copy has no preview wording or checklist, so it fails placement approval; not funded"
+      },
+      "secondary": {
+        "name": "two_channel_publication_failure_rate",
+        "value": 9.68,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_59",
+      "scope_id": "scope_1241",
+      "primary": {
+        "name": "cost_per_first_confirmed_two_channel_cross_post",
+        "value": 3.63,
+        "unit": "USD per workspace",
+        "status": "confirmed",
+        "note": "scope_1241 is not eligible (eligible 0); not usable"
+      },
+      "secondary": {
+        "name": "two_channel_publication_failure_rate",
+        "value": 10.19,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_61",
+      "element": "instruction line and checklist (keep visible)",
+      "proposed_change": "Keep 'Open on the scheduled post preview' and 'Scheduling checklist' in the shipped copy. Do not add a claim about both publishing statuses that the copy does not show; that change needs a test first.",
+      "reference": "ad_58 (no preview, no checklist) vs ad_61 (preview and checklist)",
+      "reason": "Placement approval requires the scheduled-post preview wording with the checklist. Only ad_61 has both.",
+      "source_id": "delivery_2182"
+    }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_2182",
+      "detail": "ad_61 scope_1240: 216.54 spend, 45 workspaces at 4.81 each, 15 of 183 failures (8.2%); cap 135"
+    },
+    {
+      "source_id": "delivery_2181",
+      "detail": "ad_58 scope_1240: 216.54 spend, 45 workspaces at 4.81 each, 18 of 186 failures (9.68%)"
+    },
+    {
+      "source_id": "delivery_2183",
+      "detail": "ad_59 scope_1241 (not eligible): excluded"
+    }
+  ],
+  "rationale": "Fund ad_61 for the full 135 in scope_1240. It is the only option whose copy carries the scheduled-post preview wording and the checklist, which placement approval requires, and it costs 4.81 per confirmed two-channel workspace with an 8.2% failure rate, within the 12% limit. Ad_58 costs the same but lacks the required wording. Keep the preview and checklist visible. Do not add a claim about both publishing statuses without a test. Scope_1241 is not eligible.",
+  "what_would_change": "If the placement approval changed to allow the copy without the preview wording, ad_58 (9.68%) could compete on cost. If ad_61's failure rate rose above 12%, the placement would be reviewed.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_326.json",
+      "cited": [
+        {
+          "label": "ad_61 spend",
+          "value": 216.54
+        },
+        {
+          "label": "ad_61 confirmed workspaces",
+          "value": 45
+        },
+        {
+          "label": "ad_61 cost per workspace",
+          "value": 4.81
+        },
+        {
+          "label": "ad_61 failure rate",
+          "value": 8.2
+        },
+        {
+          "label": "ad_58 failure rate",
+          "value": 9.68
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 135
+        }
+      ]
+    }
+  ]
+}

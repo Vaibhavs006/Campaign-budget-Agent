@@ -1,0 +1,137 @@
+{
+  "case_id": "case_329",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-21",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_72",
+      "scope_id": "scope_493",
+      "allocation_usd": 150
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_72",
+      "scope_id": "scope_493",
+      "primary": {
+        "name": "cost_per_verified_eligible_in_store_purchase",
+        "value": 2.8,
+        "unit": "USD per purchase",
+        "status": "confirmed",
+        "note": "335.76 spend / 120 receipt-verified purchases; scope cap 150 equals the budget (zero margin). The directions-tap count is not a verified purchase and is not used for this decision"
+      },
+      "secondary": {
+        "name": "invalid_campaign_code_rate",
+        "value": 8.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_71",
+      "scope_id": "scope_494",
+      "primary": {
+        "name": "cost_per_verified_eligible_in_store_purchase",
+        "value": 4.0,
+        "unit": "USD per purchase",
+        "status": "confirmed",
+        "note": "335.76 spend / 84 verified purchases; costlier; not funded"
+      },
+      "secondary": {
+        "name": "invalid_campaign_code_rate",
+        "value": 6.67,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_72",
+      "scope_id": "scope_495",
+      "primary": {
+        "name": "cost_per_verified_eligible_in_store_purchase",
+        "value": 2.24,
+        "unit": "USD per purchase",
+        "status": "confirmed",
+        "note": "scope_495 is not eligible (eligible 0); not usable"
+      },
+      "secondary": {
+        "name": "invalid_campaign_code_rate",
+        "value": 7.07,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_1066",
+      "detail": "ad_72 scope_493: 335.76 spend, 120 verified purchases at 2.80 each, 26 of 325 invalid codes (8.0%); cap 150"
+    },
+    {
+      "source_id": "delivery_1067",
+      "detail": "ad_71 scope_494: 335.76 spend, 84 verified purchases at 4.00 each, 30 of 450 invalid codes (6.67%)"
+    },
+    {
+      "source_id": "delivery_1068",
+      "detail": "ad_72 scope_495 (not eligible): excluded"
+    }
+  ],
+  "rationale": "Fund ad_72 for the full 150 in scope_493. The plan is judged on receipt-verified purchases only; the directions-tap count is not a verified purchase, so it does not decide the budget. On verified purchases, ad_72 in scope_493 costs 2.80 each and has an invalid code rate of 8.0%, within the 10% limit. Ad_71 in scope_494 costs 4.00, so the budget goes to ad_72. Scope_495 is not eligible. The cap equals the budget (zero margin). The gap between taps and results was not traced in this data, so it is flagged as open.",
+  "what_would_change": "If scope_493's invalid-code rate rose above 10%, ad_71 (6.67%, 4.00 per purchase) would be the next option. The taps count should be reconciled with receipts before it is used for any decision.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_329.json",
+      "cited": [
+        {
+          "label": "ad_72 spend",
+          "value": 335.76
+        },
+        {
+          "label": "ad_72 verified purchases",
+          "value": 120
+        },
+        {
+          "label": "ad_72 cost per purchase",
+          "value": 2.8
+        },
+        {
+          "label": "ad_72 invalid rate",
+          "value": 8.0
+        },
+        {
+          "label": "ad_71 cost per purchase",
+          "value": 4.0
+        },
+        {
+          "label": "ad_71 invalid rate",
+          "value": 6.67
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 150
+        }
+      ]
+    }
+  ]
+}

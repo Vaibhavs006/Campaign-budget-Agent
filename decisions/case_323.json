@@ -1,0 +1,141 @@
+{
+  "case_id": "case_323",
+  "campaign_id": "campaign_01",
+  "as_of": "2026-01-29",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_05",
+      "scope_id": "scope_490",
+      "allocation_usd": 120
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_05",
+      "scope_id": "scope_490",
+      "primary": {
+        "name": "cost_per_eligible_wall_anchoring_kit_request",
+        "value": 6.58,
+        "unit": "USD per request",
+        "status": "confirmed",
+        "note": "111.83 spend / 17 requests on the latest signed seven-day reconciliation; scope cap 120 equals the budget (zero margin)"
+      },
+      "secondary": {
+        "name": "kit_eligibility_rejection_rate",
+        "value": 9.62,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_01",
+      "scope_id": "scope_490",
+      "primary": {
+        "name": "cost_per_eligible_wall_anchoring_kit_request",
+        "value": 8.6,
+        "unit": "USD per request",
+        "status": "confirmed",
+        "note": "111.83 spend / 13 requests; costlier than ad_05; not funded"
+      },
+      "secondary": {
+        "name": "kit_eligibility_rejection_rate",
+        "value": 9.3,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_01",
+      "scope_id": "scope_491",
+      "primary": {
+        "name": "cost_per_eligible_wall_anchoring_kit_request",
+        "value": 3.99,
+        "unit": "USD per request",
+        "status": "confirmed",
+        "note": "scope_491 is not eligible (eligible 0); not usable"
+      },
+      "secondary": {
+        "name": "kit_eligibility_rejection_rate",
+        "value": 9.68,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_1062",
+      "detail": "ad_05 scope_490: 111.83 spend, 17 eligible requests at 6.58 each, 10 of 104 rejections (9.62%); cap 120"
+    },
+    {
+      "source_id": "delivery_1061",
+      "detail": "ad_01 scope_490: 111.83 spend, 13 eligible requests at 8.60 each, 12 of 129 rejections (9.3%)"
+    },
+    {
+      "source_id": "delivery_1063",
+      "detail": "ad_01 scope_491 (not eligible): excluded"
+    }
+  ],
+  "rationale": "Fund ad_05 for the full 120 in scope_490. Counted on the latest signed seven-day reconciliation (the dashboard export is not used for funding), it has the lower cost per eligible request (6.58 against 8.60) and a 9.62% rejection rate within the 12% limit. Scope_491 is not eligible, so its cheaper ad_01 result (3.99) cannot be funded. The cap equals the budget (zero margin).",
+  "what_would_change": "If the next signed reconciliation changed the request counts for ad_05 or ad_01, the ranking could move. If ad_05's rejection rate rose above 12%, ad_01 (9.3%) would be the next option.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_323.json",
+      "cited": [
+        {
+          "label": "ad_05 spend",
+          "value": 111.83
+        },
+        {
+          "label": "ad_05 requests",
+          "value": 17
+        },
+        {
+          "label": "ad_05 cost per request",
+          "value": 6.58
+        },
+        {
+          "label": "ad_05 rejection rate",
+          "value": 9.62
+        },
+        {
+          "label": "ad_01 requests",
+          "value": 13
+        },
+        {
+          "label": "ad_01 cost per request",
+          "value": 8.6
+        },
+        {
+          "label": "ad_01 rejection rate",
+          "value": 9.3
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 120
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "case_id": "case_325",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-23",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_46",
+      "scope_id": "scope_1238",
+      "allocation_usd": 120
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_46",
+      "scope_id": "scope_1238",
+      "primary": {
+        "name": "cost_per_unique_confirmed_ai_factory_guide_download",
+        "value": 4.86,
+        "unit": "USD per download",
+        "status": "confirmed",
+        "note": "291.36 spend / 60 unique confirmed downloads; scope cap 120 equals the budget (zero margin)"
+      },
+      "secondary": {
+        "name": "failed_guide_delivery_rate",
+        "value": 4.08,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_47",
+      "scope_id": "scope_1238",
+      "primary": {
+        "name": "cost_per_unique_confirmed_ai_factory_guide_download",
+        "value": 6.07,
+        "unit": "USD per download",
+        "status": "confirmed",
+        "note": "291.36 spend / 48 downloads; costlier; not funded"
+      },
+      "secondary": {
+        "name": "failed_guide_delivery_rate",
+        "value": 6.12,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_47",
+      "scope_id": "scope_1239",
+      "primary": {
+        "name": "cost_per_unique_confirmed_ai_factory_guide_download",
+        "value": 3.81,
+        "unit": "USD per download",
+        "status": "confirmed",
+        "note": "scope_1239 is not eligible (eligible 0); not usable"
+      },
+      "secondary": {
+        "name": "failed_guide_delivery_rate",
+        "value": 5.51,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_46",
+      "scope_id": "scope_1237",
+      "primary": {
+        "name": "cost_per_unique_confirmed_ai_factory_guide_download",
+        "value": null,
+        "unit": "USD per download",
+        "status": "pending",
+        "note": "scope_1237 is not eligible; delivery_2180 is pending, so not usable as the reference extract"
+      },
+      "secondary": {
+        "name": "failed_guide_delivery_rate",
+        "value": null,
+        "unit": "percent",
+        "status": "pending",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": null
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_2177",
+      "detail": "ad_46 scope_1238: 291.36 spend, 60 unique confirmed downloads at 4.86 each, 4 of 98 failed deliveries (4.08%); cap 120"
+    },
+    {
+      "source_id": "delivery_2178",
+      "detail": "ad_47 scope_1238: 291.36 spend, 48 downloads at 6.07 each, 9 of 147 failed (6.12%)"
+    },
+    {
+      "source_id": "delivery_2180",
+      "detail": "Reference extract, scope_1237 (not eligible): 275.16 spend, outcomes pending; not used"
+    }
+  ],
+  "rationale": "Fund ad_46 for the full 120 in scope_1238. It has the lower cost per unique confirmed guide download (4.86 against 6.07 for ad_47) and a 4.08% failed-delivery rate, within the 8% limit. The reference extract delivery_2180 is in scope_1237, which is not eligible and still pending, so it cannot be used as a benchmark. Scope_1239 is not eligible. The cap equals the budget (zero margin).",
+  "what_would_change": "If delivery_2180 verified in an eligible scope with settled downloads, it could be compared with ad_46. If ad_46's failed-delivery rate rose above 8%, ad_47 (6.12%) would be the next option.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_325.json",
+      "cited": [
+        {
+          "label": "ad_46 spend",
+          "value": 291.36
+        },
+        {
+          "label": "ad_46 downloads",
+          "value": 60
+        },
+        {
+          "label": "ad_46 cost per download",
+          "value": 4.86
+        },
+        {
+          "label": "ad_46 failed rate",
+          "value": 4.08
+        },
+        {
+          "label": "ad_47 cost per download",
+          "value": 6.07
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 120
+        }
+      ]
+    }
+  ]
+}
