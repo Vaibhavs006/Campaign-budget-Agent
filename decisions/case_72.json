@@ -1,0 +1,65 @@
+{
+  "case_id": "case_72",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-21",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_85", "scope_id": "scope_1097", "allocation_usd": 120}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_85", "scope_id": "scope_1097",
+      "primary": {"name": "cost_per_completed_first_app_order", "value": 5.23, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "first_order_delivery_failure_rate", "value": 6.25, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_86", "scope_id": "scope_1097",
+      "primary": {"name": "cost_per_completed_first_app_order", "value": 6.46, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "first_order_delivery_failure_rate", "value": 6.9, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_86", "scope_id": "scope_1098",
+      "primary": {"name": "cost_per_completed_first_app_order", "value": 4.17, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "first_order_delivery_failure_rate", "value": 7.69, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_85", "element": "opening line",
+     "proposed_change": "Test a line that states the first-order terms and delivery terms from the Meesho peer ad: first-order discount, free delivery, cash on delivery and easy returns. Keep the Flipkart offer and CTA unchanged.",
+     "reference": "Peer ad_91 (Meesho): 'Get up to 35% off on your first order! Also enjoy Free Delivery, Cash-on-delivery, Easy returns'",
+     "reason": "The peer's first-order and delivery-terms wording is a plausible idea for a first-order audience. The peer is not a benchmark, so this is only a test candidate.",
+     "source_id": "delivery_1984"}
+  ],
+  "comparisons": [
+    {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": ["current ad_85 copy", "ad_85 with delivery and returns terms added to the opening line"],
+      "varied": ["added delivery and returns terms (free delivery, cash on delivery, easy returns)"],
+      "held_fixed": ["Hyderabad audience (scope_1097)", "Facebook feed", "iOS mobile", "media", "CTA Shop Now", "offer", "spend per arm"],
+      "decision_rule": "Switch if the new line lowers cost per completed first app order below 5.23 and the first-order delivery-failure rate stays at or below 10% after both arms settle."
+    }
+  ],
+  "evidence_refs": [
+    {"source_id": "delivery_1981", "detail": "ad_85 Hyderabad: 768.74 spend, 147 completed first app orders, 5.23 each, 6.25% delivery failures"},
+    {"source_id": "delivery_1982", "detail": "ad_86 Hyderabad: 768.74 spend, 119 orders, 6.46 each, 6.9% failures"},
+    {"source_id": "delivery_1983", "detail": "ad_86 Pune: 4.17 each, but scope_1098 is not eligible"},
+    {"source_id": "delivery_1984", "detail": "Reference extract: peer ad_91 (Meesho), scope_1096, not a client scope; 1387.82 spend. Not a benchmark: its scope and audience differ from the client's. A peer engagement target is not comparable because the client's primary metric is cost per completed first order"},
+    {"source_id": "scope_1097", "detail": "Hyderabad eligible, max spend 120"}
+  ],
+  "rationale": "Meesho cannot set an engagement target for this test. delivery_1984 is a peer ad in a non-client scope, and the client's primary metric is cost per completed first app order, not engagement. The client spend that still makes sense is Hyderabad: ad_85 has the lowest eligible cost per completed first order (5.23) and passes the 10% delivery-failure limit (6.25%), so the full $120 goes there. Pune is not eligible even though its cost is lower (4.17). The peer's first-order and delivery-terms wording is a test candidate only.",
+  "what_would_change": "If ad_85's delivery-failure rate settles above 10%, move the budget to ad_86 (6.9%, 6.46). A Pune eligibility change would make ad_86 there (4.17) a candidate.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_72_ab.json",
+     "cited": [{"label": "ad_85 spend", "value": 768.74}, {"label": "ad_85 orders", "value": 147}, {"label": "ad_85 cost", "value": 5.23},
+               {"label": "ad_85 failure rate", "value": 6.25}, {"label": "ad_86 cost", "value": 6.46}, {"label": "ad_86 failure rate", "value": 6.9},
+               {"label": "ad_86 Pune cost", "value": 4.17}]},
+    {"tool": "record", "source_id": "delivery_1984", "cited": [{"label": "peer spend", "value": 1387.82}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 120}, {"label": "failure cap", "value": 10}]}
+  ]
+}

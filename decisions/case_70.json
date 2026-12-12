@@ -1,0 +1,46 @@
+{
+  "case_id": "case_70",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-23",
+  "budget_usd": 125,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_92", "scope_id": "scope_351", "allocation_usd": 125}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_92", "scope_id": "scope_351",
+      "primary": {"name": "cost_per_retained_air_monarch_iv_order", "value": 4.18, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "eligible_air_monarch_iv_return_rate", "value": 7.89, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_93", "scope_id": "scope_351",
+      "primary": {"name": "cost_per_retained_air_monarch_iv_order", "value": 7.95, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "eligible_air_monarch_iv_return_rate", "value": 7.69, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_92", "element": "creative version", "proposed_change": "Keep ad_92 as the funded creative for the last $125.",
+     "reference": null, "reason": "Lowest confirmed cost per retained order (4.18, 19 orders) with a 7.89% return rate under the limit.",
+     "source_id": "delivery_846"}
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_846", "detail": "ad_92 California (scope_351): 79.45 spend, 19 confirmed retained orders, 4.18 each, 3 of 38 returns (7.89%)"},
+    {"source_id": "delivery_847", "detail": "ad_93 California: 79.45 spend, 10 confirmed retained orders, 7.95 each, 3 of 39 returns (7.69%)"},
+    {"source_id": "ad-limit_73", "detail": "ad_93 approved ceiling of 62 (not binding because ad_93 is the weaker option)"},
+    {"source_id": "scope_351", "detail": "California eligible, no scope cap"}
+  ],
+  "rationale": "Commit the last $125 to ad_92 in California. Both ads have at least 8 confirmed outcomes (19 and 10), so neither is unproven. ad_92 has the lower cost per retained order (4.18 against 7.95) and passes the 10% return limit (7.89%). Scaling from about $79 of historical spend to $125 is a caveat: the cost per order is an extrapolation.",
+  "what_would_change": "If ad_92's return rate settles above 10% at the larger spend, move the budget to ad_93, capped at its approved 62 with the remainder unallocated.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_70_ab.json",
+     "cited": [{"label": "ad_92 spend", "value": 79.45}, {"label": "ad_92 outcomes", "value": 19}, {"label": "ad_92 cost", "value": 4.18},
+               {"label": "ad_92 return rate", "value": 7.89}, {"label": "ad_93 outcomes", "value": 10}, {"label": "ad_93 cost", "value": 7.95},
+               {"label": "ad_93 return rate", "value": 7.69}, {"label": "ad_93 ceiling", "value": 62.0}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 125}, {"label": "return cap", "value": 10}, {"label": "minimum confirmed outcomes", "value": 8}]}
+  ]
+}

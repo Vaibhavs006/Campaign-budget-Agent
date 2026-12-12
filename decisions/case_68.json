@@ -1,0 +1,66 @@
+{
+  "case_id": "case_68",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-27",
+  "budget_usd": 125,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_92", "scope_id": "scope_1092", "allocation_usd": 125}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_92", "scope_id": "scope_1092",
+      "primary": {"name": "cost_per_retained_air_monarch_iv_order", "value": 4.54, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "eligible_air_monarch_iv_return_rate", "value": 6.25, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_93", "scope_id": "scope_1092",
+      "primary": {"name": "cost_per_retained_air_monarch_iv_order", "value": 6.19, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "eligible_air_monarch_iv_return_rate", "value": 7.35, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_93", "scope_id": "scope_1093",
+      "primary": {"name": "cost_per_retained_air_monarch_iv_order", "value": 3.21, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "eligible_air_monarch_iv_return_rate", "value": 8.0, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": null, "element": "new idea: in-store availability cue",
+     "proposed_change": "Test a line that shows size availability and store directions for Air Monarch IV, as the peer uses a 'Get Directions' CTA. Keep the client's own copy and media otherwise.",
+     "reference": "Peer ad_95 (New Balance) CTA 'Get Directions'; copy 'Take up to 40% off select styles... participating stores'",
+     "reason": "The peer creative points to an in-store step. It is only an idea: the peer's goal (store offer and traffic) and its measurement are not comparable, and its delivery shows no settled outcomes.",
+     "source_id": "delivery_1977"}
+  ],
+  "comparisons": [
+    {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": ["current ad_92 copy", "ad_92 with size availability and store directions line"],
+      "varied": ["added size-availability and store-directions line"],
+      "held_fixed": ["California audience (scope_1092)", "Facebook feed", "iOS mobile", "media", "CTA", "spend per arm"],
+      "decision_rule": "Switch if the new line lowers cost per retained Air Monarch IV order below 4.54 and the return rate stays at or below 10% after both arms settle.",
+      "feasibility": "No test prices are given. New Balance cannot set an engagement target from this peer: its delivery has no confirmed outcomes and a different goal."
+    }
+  ],
+  "evidence_refs": [
+    {"source_id": "delivery_1974", "detail": "ad_92 California: 885.82 spend, 195 retained orders, 4.54 each, 6.25% returns"},
+    {"source_id": "delivery_1975", "detail": "ad_93 California: 885.82 spend, 143 retained orders, 6.19 each, 7.35% returns"},
+    {"source_id": "delivery_1976", "detail": "ad_93 New York: 3.21 each, but scope_1093 is not eligible"},
+    {"source_id": "delivery_1977", "detail": "Reference extract: New Balance peer ad_95 in scope_1091, a peer scope with 603.54 spend and no settled outcomes. It is not a client benchmark and its goal and window differ"},
+    {"source_id": "scope_1092", "detail": "California eligible, max spend 125"}
+  ],
+  "rationale": "The reference extract does not support an engagement target. delivery_1977 is a peer delivery in a non-client scope with no settled outcomes, and its goal (store offers) does not match retained Air Monarch IV orders. Spend makes sense only in California (scope_1092): ad_92 has the lowest eligible cost per retained order (4.54) and passes the 10% return limit (6.25%), so the full $125 goes there. New York is not eligible. The peer idea (a store-directions cue) is a test candidate, not a funded change.",
+  "what_would_change": "A settled test showing the size-availability line below 4.54 per retained order with returns at or below 10% would justify it. If ad_92's return rate rises above 10%, move spend to ad_93 (7.35%, 6.19 each).",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_68_ab.json",
+     "cited": [{"label": "ad_92 spend", "value": 885.82}, {"label": "ad_92 retained orders", "value": 195}, {"label": "ad_92 cost", "value": 4.54},
+               {"label": "ad_92 return rate", "value": 6.25}, {"label": "ad_93 cost", "value": 6.19}, {"label": "ad_93 return rate", "value": 7.35},
+               {"label": "ad_93 New York cost", "value": 3.21}]},
+    {"tool": "record", "source_id": "delivery_1977", "cited": [{"label": "peer spend", "value": 603.54}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 125}, {"label": "return cap", "value": 10}]}
+  ]
+}

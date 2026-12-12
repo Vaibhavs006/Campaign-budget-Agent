@@ -1,0 +1,55 @@
+{
+  "case_id": "case_73",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-10",
+  "budget_usd": 125,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_135", "scope_id": "scope_1100", "allocation_usd": 125}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_135", "scope_id": "scope_1100",
+      "primary": {"name": "cost_per_first_verified_agent_change_review", "value": 4.91, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "first_exercise_test_failure_rate", "value": 10.0, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 12, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_136", "scope_id": "scope_1100",
+      "primary": {"name": "cost_per_first_verified_agent_change_review", "value": 6.22, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "first_exercise_test_failure_rate", "value": 9.8, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 12, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_135", "scope_id": "scope_1099",
+      "primary": {"name": "cost_per_first_verified_agent_change_review", "value": null, "unit": "USD", "status": "pending"},
+      "secondary": {"name": "first_exercise_test_failure_rate", "value": null, "unit": "percent", "status": "pending",
+                    "operator": "<=", "limit": 12, "meets_limit": null}
+    },
+    {
+      "ad_variant_id": "ad_136", "scope_id": "scope_1101",
+      "primary": {"name": "cost_per_first_verified_agent_change_review", "value": 3.79, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "first_exercise_test_failure_rate", "value": 9.24, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 12, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_1988", "detail": "Reference extract: ad_135 in scope_1099, pending at 2026-10-10 and not eligible (eligible = 0), so it cannot be a client benchmark"},
+    {"source_id": "delivery_1985", "detail": "ad_135 Northeast eligible (scope_1100): 373.04 spend, 76 confirmed reviews, 4.91 each, 16 of 160 failures (10.0%)"},
+    {"source_id": "delivery_1986", "detail": "ad_136 Northeast eligible: 373.04 spend, 60 confirmed reviews, 6.22 each, 9.8% failures"},
+    {"source_id": "delivery_1987", "detail": "ad_136 West Coast: 3.79 each, but scope_1101 is not eligible"},
+    {"source_id": "scope_1100", "detail": "Northeast eligible scope, max spend 125"}
+  ],
+  "rationale": "The past report is not a usable benchmark: the reference extract delivery_1988 is pending and sits in scope_1099, which is not eligible. Fund ad_135 in the eligible Northeast scope (scope_1100) with the full $125. It has the lowest confirmed cost per verified review among eligible options (4.91) and a 10.0% test-failure rate, under the 12% limit. ad_136 in the same scope is a passing alternative (6.22) but the scope cap is shared. The West Coast option (3.79) is not eligible.",
+  "what_would_change": "If ad_135's test-failure rate settles above 12%, move the budget to ad_136 (9.8%, 6.22). A West Coast or pending-scope eligibility change would make ad_136 there (3.79) a candidate.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_73_ab.json",
+     "cited": [{"label": "ad_135 Northeast spend", "value": 373.04}, {"label": "ad_135 reviews", "value": 76}, {"label": "ad_135 cost", "value": 4.91},
+               {"label": "ad_135 failure rate", "value": 10.0}, {"label": "ad_136 cost", "value": 6.22}, {"label": "ad_136 failure rate", "value": 9.8},
+               {"label": "ad_136 West Coast cost", "value": 3.79}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 125}, {"label": "failure cap", "value": 12}]}
+  ]
+}

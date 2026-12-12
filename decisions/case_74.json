@@ -1,0 +1,45 @@
+{
+  "case_id": "case_74",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-05",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_127", "scope_id": "scope_352", "allocation_usd": 160}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_127", "scope_id": "scope_352",
+      "primary": {"name": "cost_per_retained_order_with_creme_bar", "value": 3.53, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "featured_bar_substitution_rate", "value": 7.27, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_128", "scope_id": "scope_352",
+      "primary": {"name": "cost_per_retained_order_with_creme_bar", "value": 5.97, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "featured_bar_substitution_rate", "value": 8.11, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_127", "element": "creative version", "proposed_change": "Keep ad_127 as the funded creative for the last $160.",
+     "reference": null, "reason": "Lowest confirmed cost per retained Creme Bar order (3.53, 22 orders) with a 7.27% substitution rate under the 10% limit.",
+     "source_id": "delivery_848"}
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_848", "detail": "ad_127 Northeast: 77.56 spend, 22 confirmed retained Creme Bar orders, 3.53 each, 4 of 55 substitutions (7.27%)"},
+    {"source_id": "delivery_849", "detail": "ad_128 Northeast: 77.56 spend, 13 confirmed orders, 5.97 each, 6 of 74 substitutions (8.11%); approved ceiling 80 (ad-limit_74)"},
+    {"source_id": "scope_352", "detail": "Northeast eligible; no scope cap"}
+  ],
+  "rationale": "Commit the last $160 to ad_127 in the Northeast scope. It has the lowest confirmed cost per retained Creme Bar order (3.53) and passes the 10% substitution limit (7.27%). Both ads clear the 11-order minimum (22 and 13 confirmed), so neither is unproven, and the decision rests on the cost gap. The plan extrapolates from about $78 of historical spend to $160, which is a caveat.",
+  "what_would_change": "If ad_127's substitution rate settles above 10%, or its cost per retained order rises above 5.97 at the larger spend, move the budget to ad_128 (capped at its approved 80 ceiling, with the rest unallocated).",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_74_ab.json",
+     "cited": [{"label": "ad_127 spend", "value": 77.56}, {"label": "ad_127 orders", "value": 22}, {"label": "ad_127 cost", "value": 3.53},
+               {"label": "ad_127 substitution rate", "value": 7.27}, {"label": "ad_128 orders", "value": 13}, {"label": "ad_128 cost", "value": 5.97},
+               {"label": "ad_128 substitution rate", "value": 8.11}, {"label": "ad_128 ceiling", "value": 80.0}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 160}, {"label": "substitution cap", "value": 10}, {"label": "minimum confirmed outcomes", "value": 11}]}
+  ]
+}
