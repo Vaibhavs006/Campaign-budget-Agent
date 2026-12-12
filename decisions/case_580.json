@@ -1,0 +1,144 @@
+{
+  "case_id": "case_580",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-05",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_82",
+      "scope_id": "scope_634",
+      "allocation_usd": 160
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_82",
+      "scope_id": "scope_634",
+      "primary": {
+        "name": "cost_per_fulfilled_eligible_first_grocery_order",
+        "value": 8.32,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "1198.68 spend / 144 fulfilled first orders; the only option in the eligible market that meets the substitution cap; scope cap 160"
+      },
+      "secondary": {
+        "name": "substitution_rate",
+        "value": 8.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "96 substituted of 1200"
+      }
+    },
+    {
+      "ad_variant_id": "ad_81",
+      "scope_id": "scope_634",
+      "primary": {
+        "name": "cost_per_fulfilled_eligible_first_grocery_order",
+        "value": 5.88,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "1198.68 spend / 204 orders; cheaper but substitution 11.0% fails the 10% cap, not funded"
+      },
+      "secondary": {
+        "name": "substitution_rate",
+        "value": 11.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": false,
+        "note": "121 substituted of 1100"
+      }
+    },
+    {
+      "ad_variant_id": "ad_81",
+      "scope_id": "scope_635",
+      "primary": {
+        "name": "cost_per_fulfilled_eligible_first_grocery_order",
+        "value": 5.43,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "scope_635 is ineligible (X); excluded"
+      },
+      "secondary": {
+        "name": "substitution_rate",
+        "value": 9.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "108 of 1200"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_1282",
+      "detail": "ad_82 scope_634 delivery: 1198.68 spend, 144 first orders, 96 substituted of 1200"
+    },
+    {
+      "source_id": "delivery_1281",
+      "detail": "ad_81 scope_634 delivery: 1198.68 spend, 204 first orders, 121 substituted of 1100 (11.0%), fails the cap"
+    },
+    {
+      "source_id": "delivery_1283",
+      "detail": "ad_81 scope_635 delivery: ineligible (X), excluded"
+    }
+  ],
+  "rationale": "Fund ad_82 in scope_634 at the full $160. ad_81 is cheaper per first grocery order (5.88 vs 8.32), but its substitution rate is 11.0% (121 of 1100), above the 10% cap. ad_82 passes at 8.0% (96 of 1200). scope_635 shows ad_81 at 5.43, but it is ineligible and excluded. The cap is the binding constraint, so the plan gives up the cheaper option.",
+  "what_would_change": "If ad_81's substitution rate fell to 10% or lower on a larger sample, it would be the cheaper option to fund in scope_634.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_580.json",
+      "cited": [
+        {
+          "label": "ad_82 cost per outcome",
+          "value": 8.32
+        },
+        {
+          "label": "ad_81 cost per outcome",
+          "value": 5.88
+        },
+        {
+          "label": "ad_82 secondary rate pct",
+          "value": 8.0
+        },
+        {
+          "label": "ad_81 secondary rate pct",
+          "value": 11.0
+        },
+        {
+          "label": "ad_82 spend",
+          "value": 1198.68
+        },
+        {
+          "label": "ad_82 outcomes",
+          "value": 144
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 160
+        },
+        {
+          "label": "substitution limit pct",
+          "value": 10
+        }
+      ]
+    }
+  ]
+}

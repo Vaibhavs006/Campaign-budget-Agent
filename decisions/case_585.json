@@ -1,0 +1,159 @@
+{
+  "case_id": "case_585",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-15",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_118",
+      "scope_id": "scope_1035",
+      "allocation_usd": 75
+    }
+  ],
+  "unallocated_budget_usd": 75,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_118",
+      "scope_id": "scope_1035",
+      "primary": {
+        "name": "cost_per_retained_eligible_soundgear_clips_order",
+        "value": 3.58,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "838.11 spend / 234 retained orders; placement approval ad-limit_458 at 75 = shared scope cap 75"
+      },
+      "secondary": {
+        "name": "eligible_soundgear_clips_return_rate",
+        "value": 6.67,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "22 returned of 330"
+      }
+    },
+    {
+      "ad_variant_id": "ad_117",
+      "scope_id": "scope_1035",
+      "primary": {
+        "name": "cost_per_retained_eligible_soundgear_clips_order",
+        "value": 5.37,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "838.11 spend / 156 retained orders; costs more than ad_118 and shares the 75 cap"
+      },
+      "secondary": {
+        "name": "eligible_soundgear_clips_return_rate",
+        "value": 7.59,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "55 returned of 725"
+      }
+    },
+    {
+      "ad_variant_id": "ad_118",
+      "scope_id": "scope_1036",
+      "primary": {
+        "name": "cost_per_retained_eligible_soundgear_clips_order",
+        "value": 7.61,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "890.5 spend / 117 retained orders; eligible market but no placement approval visible for ad_118 here, so not fundable"
+      },
+      "secondary": {
+        "name": "eligible_soundgear_clips_return_rate",
+        "value": 7.28,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "55 returned of 755"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_458",
+      "detail": "ad_118 scope_1035 placement approval 75, effective 2026-07-14"
+    },
+    {
+      "source_id": "ad-limit_459",
+      "detail": "ad_117 scope_1035 placement approval 75, effective 2026-07-14; shares the cap"
+    },
+    {
+      "source_id": "delivery_1885",
+      "detail": "ad_118 scope_1035 delivery: 838.11 spend, 234 retained orders, 22 returned of 330"
+    },
+    {
+      "source_id": "delivery_1887",
+      "detail": "ad_118 scope_1036 delivery: 890.5 spend, 117 retained orders, no visible approval"
+    }
+  ],
+  "rationale": "Fund ad_118 in scope_1035 at $75, the shared cap that both approvals sit under. It is the cheapest retained eligible Soundgear Clips order (3.58 on 234 orders), with a 6.67% return rate (limit 10%). ad_117 costs more (5.37) and shares the same cap, so it gets nothing. The second eligible market, scope_1036, has ad_118 at 7.61 per order, but no placement approval is visible there, so that room cannot be used. The remaining $75 is unallocated.",
+  "what_would_change": "A visible placement approval for ad_118 in scope_1036 would let up to $75 go there, at 7.61 per order.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_585.json",
+      "cited": [
+        {
+          "label": "ad_118 cost per outcome",
+          "value": 3.58
+        },
+        {
+          "label": "ad_117 cost per outcome",
+          "value": 5.37
+        },
+        {
+          "label": "ad_118 spend",
+          "value": 838.11
+        },
+        {
+          "label": "ad_118 outcomes",
+          "value": 234
+        },
+        {
+          "label": "ad_118 secondary rate pct",
+          "value": 6.67
+        },
+        {
+          "label": "ad_118 scope_1036 cost per outcome",
+          "value": 7.61
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_458",
+      "cited": [
+        {
+          "label": "ad_118 approval",
+          "value": 75
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 150
+        },
+        {
+          "label": "return limit pct",
+          "value": 10
+        }
+      ]
+    }
+  ]
+}

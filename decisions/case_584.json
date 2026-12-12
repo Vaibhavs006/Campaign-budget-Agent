@@ -1,0 +1,159 @@
+{
+  "case_id": "case_584",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-25",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_42",
+      "scope_id": "scope_1033",
+      "allocation_usd": 80
+    }
+  ],
+  "unallocated_budget_usd": 80,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_42",
+      "scope_id": "scope_1033",
+      "primary": {
+        "name": "cost_per_retained_eligible_fold8_switcher_order",
+        "value": 6.16,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "948.09 spend / 154 retained orders; placement approval ad-limit_457 at 80 = shared scope cap 80"
+      },
+      "secondary": {
+        "name": "eligible_fold8_return_rate",
+        "value": 6.25,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "43 returned of 688"
+      }
+    },
+    {
+      "ad_variant_id": "ad_41",
+      "scope_id": "scope_1033",
+      "primary": {
+        "name": "cost_per_retained_eligible_fold8_switcher_order",
+        "value": 10.77,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "948.09 spend / 88 retained orders; costs more than ad_42 and shares the 80 cap"
+      },
+      "secondary": {
+        "name": "eligible_fold8_return_rate",
+        "value": 7.06,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "42 returned of 595"
+      }
+    },
+    {
+      "ad_variant_id": "ad_42",
+      "scope_id": "scope_1034",
+      "primary": {
+        "name": "cost_per_retained_eligible_fold8_switcher_order",
+        "value": 18.32,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "1007.38 spend / 55 retained orders; eligible market but no placement approval visible for ad_42 here, so not fundable"
+      },
+      "secondary": {
+        "name": "eligible_fold8_return_rate",
+        "value": 7.25,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "35 returned of 483"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_457",
+      "detail": "ad_42 scope_1033 placement approval 80, effective 2026-03-24; shares the scope cap"
+    },
+    {
+      "source_id": "ad-limit_456",
+      "detail": "ad_41 scope_1033 placement approval 80, effective 2026-03-24"
+    },
+    {
+      "source_id": "delivery_1883",
+      "detail": "ad_42 scope_1033 delivery: 948.09 spend, 154 retained orders, 43 returned of 688"
+    },
+    {
+      "source_id": "delivery_1884",
+      "detail": "ad_42 scope_1034 delivery: 1007.38 spend, 55 retained orders, no visible approval"
+    }
+  ],
+  "rationale": "Fund ad_42 in scope_1033 at $80, the shared cap that both approvals (ad-limit_456 and ad-limit_457) sit under. It is the cheapest retained Fold8 switcher order in that market (6.16 on 154 orders), with a 6.25% return rate (limit 10%). ad_41 costs more (10.77) and shares the same cap, so it gets nothing. The second eligible market, scope_1034, has ad_42 at 18.32 per order, but no placement approval is visible for ad_42 there, so that room cannot be used; at that cost it would also be the least efficient use. The remaining $80 is unallocated.",
+  "what_would_change": "A visible placement approval for ad_42 in scope_1034 would let up to $80 go there, at 18.32 per order.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_584.json",
+      "cited": [
+        {
+          "label": "ad_42 cost per outcome",
+          "value": 6.16
+        },
+        {
+          "label": "ad_41 cost per outcome",
+          "value": 10.77
+        },
+        {
+          "label": "ad_42 spend",
+          "value": 948.09
+        },
+        {
+          "label": "ad_42 outcomes",
+          "value": 154
+        },
+        {
+          "label": "ad_42 secondary rate pct",
+          "value": 6.25
+        },
+        {
+          "label": "ad_42 scope_1034 cost per outcome",
+          "value": 18.32
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_457",
+      "cited": [
+        {
+          "label": "ad_42 approval",
+          "value": 80
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 160
+        },
+        {
+          "label": "return limit pct",
+          "value": 10
+        }
+      ]
+    }
+  ]
+}

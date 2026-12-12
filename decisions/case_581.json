@@ -1,0 +1,148 @@
+{
+  "case_id": "case_581",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-18",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_67",
+      "scope_id": "scope_1344",
+      "allocation_usd": 145
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_67",
+      "scope_id": "scope_1344",
+      "primary": {
+        "name": "cost_per_fulfilled_featured_multipack_order",
+        "value": 4.48,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "609.76 spend / 136 fulfilled orders; the only ad whose copy and video both match the placement (get-together copy with the festive get-together video); scope cap 145"
+      },
+      "secondary": {
+        "name": "stock_related_cancellation_rate",
+        "value": 5.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true,
+        "note": "24 cancelled of 480"
+      }
+    },
+    {
+      "ad_variant_id": "ad_68",
+      "scope_id": "scope_1344",
+      "primary": {
+        "name": "cost_per_fulfilled_featured_multipack_order",
+        "value": 4.48,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "609.76 spend / 136 orders; same result, but its copy is a weekend pickup line, not the get-together copy the placement requires; not funded"
+      },
+      "secondary": {
+        "name": "stock_related_cancellation_rate",
+        "value": 6.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true,
+        "note": "24 of 400"
+      }
+    },
+    {
+      "ad_variant_id": "ad_70",
+      "scope_id": "scope_1345",
+      "primary": {
+        "name": "cost_per_fulfilled_featured_multipack_order",
+        "value": 3.94,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "scope_1345 is ineligible (X); excluded"
+      },
+      "secondary": {
+        "name": "stock_related_cancellation_rate",
+        "value": 5.79,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true,
+        "note": "56 of 968"
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_67",
+      "element": "shipped creative as is",
+      "proposed_change": "Keep the shipped order: the 'Getting together over the holidays?' copy and the festive get-together montage open the video (0-3.5 s, reindeer and friends dancing); the closing card 'Red Bull gives you wiiings.' follows. Keep the caption line 'Look for the featured Red Bull multipack at a participating retailer.' as the closing line.",
+      "reference": "media/red-bull/festive-plans-1-1141689365129194.mp4 frames at 0.5, 1.5, 2.5, 3.5 s",
+      "reason": "The placement requires the festive get-together multipack video; the montage is the get-together content and must lead."
+    }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_2325",
+      "detail": "ad_67 scope_1344 delivery: 609.76 spend, 136 fulfilled orders, 24 cancelled of 480"
+    },
+    {
+      "source_id": "delivery_2326",
+      "detail": "ad_68 scope_1344 delivery: 609.76 spend, 136 orders, 24 cancelled of 400"
+    },
+    {
+      "source_id": "delivery_2327",
+      "detail": "ad_70 scope_1345 delivery: ineligible (X), excluded"
+    }
+  ],
+  "rationale": "Fund ad_67 in scope_1344 at the full $145. It is the existing ad whose shipped creative meets the placement note: its copy ('Getting together over the holidays?') and its video (festive-plans-1) open with a festive get-together montage (reindeer and friends dancing, 0-3.5 s) before the product card. ad_68 has an identical 4.48 cost and passes the 8% cancellation limit too, but its copy is a weekend pickup line and does not match the placement's get-together requirement, so it is not funded. ad_67's cancellation rate is 5.0% (24 of 480). Keep the montage first. Retailer availability should not move ahead of the montage: the availability line ('Look for the featured Red Bull multipack at a participating retailer') is caption copy, and the approved get-together order puts the montage first, with availability as the closing line. ad_70 is ineligible.",
+  "what_would_change": "If the placement required availability to appear first, ad_67's caption would need a new signed approval; nothing in the current approval requires it.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_581.json",
+      "cited": [
+        {
+          "label": "ad_67 outcomes",
+          "value": 136
+        },
+        {
+          "label": "ad_68 outcomes",
+          "value": 136
+        },
+        {
+          "label": "ad_67 spend",
+          "value": 609.76
+        },
+        {
+          "label": "ad_67 secondary rate pct",
+          "value": 5.0
+        },
+        {
+          "label": "ad_68 secondary rate pct",
+          "value": 6.0
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 145
+        },
+        {
+          "label": "cancellation limit pct",
+          "value": 8
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "case_id": "case_582",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-23",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_72",
+      "scope_id": "scope_1347",
+      "allocation_usd": 150
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_72",
+      "scope_id": "scope_1347",
+      "primary": {
+        "name": "cost_per_receipt_verified_eligible_in_store_purchase",
+        "value": 5.63,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "337.76 spend / 60 receipt-verified purchases in the eligible market; no ad ceiling visible; scope cap 150"
+      },
+      "secondary": {
+        "name": "invalid_campaign_code_rate",
+        "value": 7.5,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "12 invalid of 160"
+      }
+    },
+    {
+      "ad_variant_id": "ad_71",
+      "scope_id": "scope_1348",
+      "primary": {
+        "name": "cost_per_receipt_verified_eligible_in_store_purchase",
+        "value": 7.68,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "337.76 spend / 44 purchases in a second eligible market; costs more than ad_72; not funded this round"
+      },
+      "secondary": {
+        "name": "invalid_campaign_code_rate",
+        "value": 7.69,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "20 invalid of 260"
+      }
+    },
+    {
+      "ad_variant_id": "ad_72",
+      "scope_id": "scope_1346",
+      "primary": {
+        "name": "cost_per_receipt_verified_eligible_in_store_purchase",
+        "value": null,
+        "unit": "USD per outcome",
+        "status": "pending",
+        "note": "reference extract delivery_2331: 319.0 spend, 0 settled purchases, pending; scope_1346 is ineligible (X); not a benchmark"
+      },
+      "secondary": {
+        "name": "invalid_campaign_code_rate",
+        "value": null,
+        "unit": "percent",
+        "status": "pending",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": null,
+        "note": "pending on delivery_2331"
+      }
+    },
+    {
+      "ad_variant_id": "ad_71",
+      "scope_id": "scope_1349",
+      "primary": {
+        "name": "cost_per_receipt_verified_eligible_in_store_purchase",
+        "value": 3.98,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "scope_1349 is ineligible (X); excluded"
+      },
+      "secondary": {
+        "name": "invalid_campaign_code_rate",
+        "value": 7.5,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "36 invalid of 480"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_2331",
+      "detail": "reference extract in scope_1346 (X): 319.0 spend, 0 settled purchases, pending; not a usable benchmark"
+    },
+    {
+      "source_id": "delivery_2328",
+      "detail": "ad_72 scope_1347 delivery: 337.76 spend, 60 purchases, 12 invalid of 160"
+    },
+    {
+      "source_id": "delivery_2329",
+      "detail": "ad_71 scope_1348 delivery: 337.76 spend, 44 purchases, 20 invalid of 260"
+    },
+    {
+      "source_id": "delivery_2330",
+      "detail": "ad_71 scope_1349 delivery: ineligible (X), excluded"
+    }
+  ],
+  "rationale": "The past report is not a usable benchmark. delivery_2331 is in scope_1346 (ineligible, X) with no settled purchases and pending figures; pending is not zero. Fund ad_72 in scope_1347, the eligible market with the lowest cost per receipt-verified purchase (5.63 on 60 purchases), at the full $150. Its invalid campaign code rate is 7.5% (limit 10%). ad_71 is eligible in scope_1348 at 7.68, costlier and not funded this round. scope_1349 shows ad_71 cheaper at 3.98, but it is ineligible and excluded.",
+  "what_would_change": "If scope_1348 became the cheaper eligible market, or if ad_72's invalid-code rate rose above 10%, the split would change.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_582.json",
+      "cited": [
+        {
+          "label": "ad_72 cost per outcome",
+          "value": 5.63
+        },
+        {
+          "label": "ad_71 cost per outcome",
+          "value": 7.68
+        },
+        {
+          "label": "ad_72 spend",
+          "value": 337.76
+        },
+        {
+          "label": "ad_72 outcomes",
+          "value": 60
+        },
+        {
+          "label": "ad_72 secondary rate pct",
+          "value": 7.5
+        },
+        {
+          "label": "ad_71 scope_1349 cost per outcome",
+          "value": 3.98
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 150
+        },
+        {
+          "label": "invalid code limit pct",
+          "value": 10
+        }
+      ]
+    }
+  ]
+}
