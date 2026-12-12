@@ -1,0 +1,52 @@
+{
+  "case_id": "case_236",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-04",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_13", "scope_id": "scope_1179", "allocation_usd": 105}
+  ],
+  "unallocated_budget_usd": 25,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_13", "scope_id": "scope_1179",
+      "primary": {"name": "cost_per_first_fulfilled_attributed_app_order", "value": 6.41, "unit": "USD per order", "status": "confirmed",
+                  "note": "666.32 spend / 104 first fulfilled orders; ceiling 105 under ad-limit_626"},
+      "secondary": {"name": "seven_day_uninstall_rate", "value": 7.84, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_12", "scope_id": "scope_1179",
+      "primary": {"name": "cost_per_first_fulfilled_attributed_app_order", "value": 6.41, "unit": "USD per order", "status": "confirmed",
+                  "note": "Not bookable: ad_12 has no media file, and its latest approval (ad-limit_629) requires a working pickup-time choice in the video itself"},
+      "secondary": {"name": "seven_day_uninstall_rate", "value": 6.52, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_13", "element": "video opening (later test)",
+     "proposed_change": "Test opening the clip on the working pickup-time choice (the 'Pick the time that works for you' card with the 3-6 min and schedule dropdown) rather than the 'Coffee break?' open, with the order-ahead message, Install Now CTA and destination fixed.",
+     "reference": "cache/creative/ad_13.json: segment 4000-7800 ms has 244 CTA clicks on 6772 starts; the 0-3000 ms opening has 114 CTA clicks on 12736 starts. Frames t04.50 to t07.00 show the pickup-time choice.",
+     "reason": "The clip's pickup-time window draws the most CTA clicks per play, while the current opening (coffee and order-ahead title cards) draws far fewer. The shown interaction needs to be in the video itself, as ad-limit_626 requires.",
+     "source_id": "delivery_2097"}
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_2097", "detail": "ad_13 Seattle: 666.32 spend, 104 first fulfilled orders at 6.41 each, 7.84% uninstall rate (32 of 408); ceiling 105 (ad-limit_626, effective 2026-06-03)"},
+    {"source_id": "delivery_2098", "detail": "ad_12 Seattle: 666.32 spend, 104 orders at 6.41; ad_12 has no media file, so its video approval cannot be met"},
+    {"source_id": "scope_1179", "detail": "Seattle eligible, max spend 130"}
+  ],
+  "rationale": "Book ad_13 at $105, its latest visible approval for the Seattle mobile video placement (ad-limit_626, effective 2026-06-03). That approval requires the order-ahead message and a working pickup-time choice in the video itself, and ad_13's clip shows that choice from about 4.5 to 7 seconds. It has 104 first fulfilled orders on $666.32 of spend, which is $6.41 each, and a 7.84% uninstall rate under the 10% cap. ad_12 has the same cost but no media file, so it cannot meet the video requirement and is not bookable. The later caption-only approvals (ad-limit_627 and ad-limit_630) take effect on 2026-06-05, after the cutoff. The remaining $25 stays unallocated because the ceiling for ad_13 is $105.",
+  "what_would_change": "If the Seattle video ceiling rises above $105, the remaining $25 could go to ad_13. If the caption-only units (effective 2026-06-05) become the only available placement, ad_13 would have to be re-booked on a caption unit and the video opening would not apply.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_236_ab.json",
+     "cited": [{"label": "ad_13 cost per order", "value": 6.41}, {"label": "ad_13 orders", "value": 104}, {"label": "ad_13 spend", "value": 666.32},
+               {"label": "ad_13 uninstall rate", "value": 7.84}, {"label": "ad_13 ceiling", "value": 105.0}, {"label": "ad_12 uninstall rate", "value": 6.52},
+               {"label": "Seattle scope cap", "value": 130.0}]},
+    {"tool": "inspect_creative", "cache": "cache/creative/ad_13.json",
+     "cited": [{"label": "ad_13 CTA clicks, 4000-7800 ms segment", "value": 244}, {"label": "ad_13 starts, 4000-7800 ms segment", "value": 6772},
+               {"label": "ad_13 CTA clicks, 0-3000 ms segment", "value": 114}, {"label": "ad_13 starts, 0-3000 ms segment", "value": 12736}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 130}]}
+  ]
+}

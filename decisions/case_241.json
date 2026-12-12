@@ -1,0 +1,75 @@
+{
+  "case_id": "case_241",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-20",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_211", "scope_id": "scope_1186", "allocation_usd": 140}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_211", "scope_id": "scope_1186",
+      "primary": {"name": "cost_per_unique_confirmed_guide_download", "value": 8.21, "unit": "USD per download", "status": "confirmed",
+                  "note": "558.46 spend / 68 confirmed downloads; general-edition cover, bookable under ad-limit_879"},
+      "secondary": {"name": "failed_guide_delivery_rate", "value": 5.56, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_210", "scope_id": "scope_1186",
+      "primary": {"name": "cost_per_unique_confirmed_guide_download", "value": 6.07, "unit": "USD per download", "status": "confirmed",
+                  "note": "Not bookable: the served cover is the FinServ edition, which ad-limit_880 excludes; these downloads are not the approved guide"},
+      "secondary": {"name": "failed_guide_delivery_rate", "value": 5.88, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_210", "element": "cover artwork",
+     "proposed_change": "Retire the FinServ cover (media api-platform-finserv-guide) from this placement. Any replacement must show the general cover with the title 'API Platform Engineering' and no 'for Financial Services' label.",
+     "reference": "media/postman/api-platform-finserv-guide-4126846444292440.jpg: cover title reads 'Platform Engineering for Financial Services'; media/postman/api-platform-guide-908447204974668.jpg reads 'API Platform Engineering'",
+     "reason": "ad-limit_880 (signed trafficking handoff) says the visible cover must be the general edition with no 'for Financial Services' label, and the approved package uses the served asset. The 92 downloads on ad_210 are for the FinServ guide, so they cannot be credited to the approved offer.",
+     "source_id": "delivery_2108"},
+    {"ad_variant_id": "ad_211", "element": "audience-message test (follow-up)",
+     "proposed_change": "A/B test on the rollout creative: arm A keeps 'Download the assigned Postman guide to managing API sprawl.'; arm B changes the first line to a line for engineering managers planning an API governance review. Cover, cue, destination, CTA and the general edition stay fixed.",
+     "reference": "ad_211 cover: general edition 'API Platform Engineering' (matches the audience of engineering managers); ad_210 cover shows the FinServ label, which cannot be used",
+     "reason": "The audience is US engineering managers, and the general cover is the cleared asset. Changing only the opening line isolates the message effect without changing the cleared artwork.",
+     "source_id": "delivery_2107"}
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_241",
+      "arms": ["arm_01 ad_211 (general cover): 68 confirmed downloads at 8.21", "arm_02 ad_210 (FinServ cover): 92 confirmed downloads at 6.07"],
+      "varied": "Advertised PDF edition and destination (general vs FinServ)",
+      "held_fixed": "Audience, placement, dates and qualifying cohort; destination chosen for the edition in each delivered asset",
+      "finding": "The 92-vs-68 gap is not a fair test of the creative. The arms advertised different PDF editions with different destinations, and only the general edition is cleared this flight. ad_210's extra downloads cannot be credited as the approved guide, so the result does not support funding ad_210."
+    },
+    {
+      "status": "proposed",
+      "comparison_id": "proposed-241-audience-line",
+      "arms": ["ad_211 current opening line", "ad_211 with engineering-manager opening line"],
+      "varied": "First line of ad copy (audience message)",
+      "held_fixed": "General cover, cue, audience, placement, offer, destination and CTA",
+      "decision_rule": "Switch to arm B only if its cost per confirmed download is at or below ad_211's 8.21 with failures at or below 8%, after at least 32 USD of media per arm.",
+      "estimated_cost_usd": 64,
+      "available_for_test_usd": 0,
+      "fits_budget": false,
+      "feasibility": "Not fundable under the request budget of 140, which the rollout uses in full. The brief's testing allowance is on a 560 total that the request row does not carry, so it needs approval first."
+    }
+  ],
+  "evidence_refs": [
+    {"source_id": "delivery_2107", "detail": "ad_211 US (scope_1186): 558.46 spend, 68 confirmed downloads at 8.21 each, 20 of 360 failed deliveries (5.56%); general cover; ceiling 140 (ad-limit_879, effective 2026-02-19)"},
+    {"source_id": "delivery_2108", "detail": "ad_210 US (scope_1186): 558.46 spend, 92 confirmed downloads at 6.07 each, 17 of 289 failed (5.88%); FinServ cover is excluded by ad-limit_880"},
+    {"source_id": "scope_1186", "detail": "US eligible, max spend 140"}
+  ],
+  "rationale": "Book ad_211 at $140 today. Its served cover is the general edition 'API Platform Engineering' with no 'for Financial Services' label, as ad-limit_879 requires, and its 68 confirmed downloads on $558.46 of spend come to $8.21 each, with a 5.56% failed-delivery rate under the 8% cap. ad_210 gets the lower cost ($6.07) and the higher count (92), but its cover reads 'Platform Engineering for Financial Services', which ad-limit_880 excludes, so its downloads are for a guide that is not cleared. The completed comparison confounds the edition with the creative, so it cannot show which creative earns more. The 'one edit' test is an audience-message change on the cleared ad, but its $64 for two arms exceeds the $0 left after the rollout, so it is proposed and not funded.",
+  "what_would_change": "If the client clears the FinServ edition for this audience, ad_210 could be reconsidered, but only with its own cover and destination. If the test's budget is approved, the engineering-manager opening line could be run against ad_211 at 8.21 per download.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_241_ab.json",
+     "cited": [{"label": "ad_211 cost per download", "value": 8.21}, {"label": "ad_211 downloads", "value": 68}, {"label": "ad_211 spend", "value": 558.46},
+               {"label": "ad_211 failed rate", "value": 5.56}, {"label": "ad_210 cost per download", "value": 6.07}, {"label": "ad_210 downloads", "value": 92},
+               {"label": "ad_210 failed rate", "value": 5.88}, {"label": "ad_211 ceiling", "value": 140.0}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 140}]}
+  ]
+}

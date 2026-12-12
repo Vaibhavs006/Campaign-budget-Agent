@@ -1,0 +1,50 @@
+{
+  "case_id": "case_240",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-10",
+  "budget_usd": 125,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_135", "scope_id": "scope_1184", "allocation_usd": 125}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_135", "scope_id": "scope_1184",
+      "primary": {"name": "cost_per_first_verified_agent_change_review", "value": 5.6, "unit": "USD per review", "status": "confirmed",
+                  "note": "425.60 spend / 76 confirmed reviews"},
+      "secondary": {"name": "first_exercise_test_failure_rate", "value": 10.0, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 12, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_136", "scope_id": "scope_1184",
+      "primary": {"name": "cost_per_first_verified_agent_change_review", "value": 7.09, "unit": "USD per review", "status": "confirmed",
+                  "note": "Eligible but costlier than ad_135 in the same cap; not funded"},
+      "secondary": {"name": "first_exercise_test_failure_rate", "value": 9.8, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 12, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_135", "scope_id": "scope_1183",
+      "primary": {"name": "cost_per_first_verified_agent_change_review", "value": null, "unit": "USD per review", "status": "pending",
+                  "note": "Reference extract delivery_2106; scope is not eligible and the confirmed count is still pending"},
+      "secondary": {"name": "first_exercise_test_failure_rate", "value": null, "unit": "percent", "status": "pending",
+                    "operator": "<=", "limit": 12, "meets_limit": null}
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_2103", "detail": "ad_135 Northeast (scope_1184): 425.60 spend, 76 confirmed reviews at 5.60 each, 10.0% failure rate (16 of 160); cap 125 (scope_1184)"},
+    {"source_id": "delivery_2104", "detail": "ad_136 Northeast (scope_1184): 425.60 spend, 60 confirmed reviews at 7.09 each, 9.8% failure rate (20 of 204)"},
+    {"source_id": "delivery_2106", "detail": "Reference extract: scope_1183 is not eligible (eligible 0); its review count is pending, and its outcome rows are a landing-session dashboard export, so it is not a usable benchmark"}
+  ],
+  "rationale": "Fund ad_135 at $125, the eligible Northeast desktop scope's cap. It has 76 confirmed reviews on $425.60, which is $5.60 per first verified review, and a 10.0% first exercise test failure rate under the 12% cap. ad_136 is eligible but costs $7.09 per review, so it gets nothing from the shared cap. The past campaign report (delivery_2106) cannot be used as a benchmark: its scope is not eligible, its confirmed review count is still pending, and the rows it does have are landing-session counts from a dashboard export. Its apparent strength does not carry over to this client's first-review goal.",
+  "what_would_change": "If delivery_2106's scope became eligible and its reviews settled, its results could be compared with ad_135, but that would not change the current allocation unless it beat $5.60 per review. If scope_1184's cap rises, more of the budget could go to ad_135.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_240_ab.json",
+     "cited": [{"label": "ad_135 cost per review", "value": 5.6}, {"label": "ad_135 reviews", "value": 76}, {"label": "ad_135 spend", "value": 425.6},
+               {"label": "ad_135 failure rate", "value": 10.0}, {"label": "ad_136 cost per review", "value": 7.09}, {"label": "ad_136 failure rate", "value": 9.8},
+               {"label": "scope ceiling", "value": 125.0}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 125}]}
+  ]
+}

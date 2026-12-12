@@ -1,0 +1,55 @@
+{
+  "case_id": "case_237",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-11",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_23", "scope_id": "scope_1181", "allocation_usd": 135}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_23", "scope_id": "scope_1181",
+      "primary": {"name": "cost_per_confirmed_free_gift_claim", "value": 5.14, "unit": "USD per claim", "status": "confirmed", "derived": true,
+                  "note": "554.64 spend / 108 confirmed claims; silent graphic cut, bookable under ad-limit_674"},
+      "secondary": {"name": "rejected_eligible_area_claim_rate", "value": 4.55, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_21", "scope_id": "scope_1181",
+      "primary": {"name": "cost_per_confirmed_free_gift_claim", "value": 5.14, "unit": "USD per claim", "status": "confirmed", "derived": true,
+                  "note": "Not bookable as delivered: the 6 s clip opens on a live performer; the silent graphic cut is required"},
+      "secondary": {"name": "rejected_eligible_area_claim_rate", "value": 5.0, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_21", "element": "opening (performer)",
+     "proposed_change": "Do not book the live-booth clip. Use the silent graphic cut (ad_23's 10 s file), which shows the gift promise and search line in the first second.",
+     "reference": "cache/frames/cadbury_jeff: t00.20 shows the Cadbury logo over a curtain, t00.90 shows a live performer raising an arm, and the 'Send a free gift secretly' sign appears at t01.50",
+     "reason": "ad-limit_677 says a live performer opening is outside this booking, and the gift promise is not visible in the first second of this clip.",
+     "source_id": "delivery_2100"},
+    {"ad_variant_id": "ad_23", "element": "first-second copy (retain)",
+     "proposed_change": "Keep 'Send a free gift secretly to someone special' and 'Search Cadbury Secret Santa' on screen in the first second; the gift promise is fully legible by 0.9 s.",
+     "reference": "cache/frames/cadbury_shushing: t00.20 to t00.50 fade in the gift promise, t00.90 shows it in full with 'Search Cadbury Secret Santa' at the bottom; no performer through 2.5 s",
+     "reason": "ad-limit_674 requires both lines in the first second. They are the wording that must be retained in any edit.",
+     "source_id": "delivery_2101"}
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_2101", "detail": "ad_23 London: 554.64 spend, 108 confirmed claims at 5.14 each, 4.55% rejected-area rate (12 of 264); ceiling 135 (ad-limit_674, effective 2026-12-10)"},
+    {"source_id": "delivery_2100", "detail": "ad_21 London: 554.64 spend, 108 confirmed claims at 5.14 each, 5.0% rejected-area rate; its media is the live-booth clip, not the silent graphic cut"},
+    {"source_id": "scope_1181", "detail": "Greater London eligible, max spend 135"}
+  ],
+  "rationale": "Book ad_23 at $135, the Greater London scope cap and its approved ceiling. Its silent graphic cut shows 'Send a free gift secretly to someone special' fading in from 0.2 s, fully legible by 0.9 s, with 'Search Cadbury Secret Santa' at the bottom, and no performer through 2.5 s. That meets ad-limit_674, which requires the gift promise and the search line in the first second. It has 108 confirmed claims on $554.64, which is $5.14 per claim, and a 4.55% rejected-area rate under the 8% cap. ad_21 has the same claim numbers, but its file is the live-booth clip: a performer is visible at 0.9 s and the sign only at 1.5 s, which ad-limit_677 excludes, so it is not bookable. The later talent-clearance limits (ad-limit_675 and ad-limit_678) take effect on 2026-12-12, after the cutoff, so they are not applied.",
+  "what_would_change": "If talent clearance for the live booth is confirmed before the later review and the booth cut is approved, ad_21's live-booth clip could be considered in place of the silent cut. Otherwise ad_23 stays the booked version.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_237_ab.json",
+     "cited": [{"label": "ad_23 claims", "value": 108}, {"label": "ad_23 spend", "value": 554.64}, {"label": "ad_23 rejected-area rate", "value": 4.55},
+               {"label": "ad_21 rejected-area rate", "value": 5.0}, {"label": "ad_23 ceiling", "value": 135.0}]},
+    {"tool": "inspect_creative", "cache": "cache/creative/ad_21.json",
+     "cited": [{"label": "ad_21 6 s clip duration", "value": 6.059}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 135}]}
+  ]
+}

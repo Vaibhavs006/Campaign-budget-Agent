@@ -1,0 +1,43 @@
+{
+  "case_id": "case_238",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-14",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_97", "scope_id": "scope_444", "allocation_usd": 130}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_97", "scope_id": "scope_444",
+      "primary": {"name": "cost_per_fulfilled_first_app_order", "value": 6.01, "unit": "USD per order", "status": "confirmed",
+                  "note": "120.13 spend / 20 confirmed orders; above the 9-order minimum"},
+      "secondary": {"name": "seven_day_uninstall_rate", "value": 7.25, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_98", "scope_id": "scope_444",
+      "primary": {"name": "cost_per_fulfilled_first_app_order", "value": 10.92, "unit": "USD per order", "status": "confirmed",
+                  "note": "120.13 spend / 11 confirmed orders; above the 9-order minimum, but costlier than ad_97"},
+      "secondary": {"name": "seven_day_uninstall_rate", "value": 7.95, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_989", "detail": "ad_97 Colorado: 120.13 spend, 20 confirmed fulfilled first orders at 6.01 each, 7.25% uninstall rate (5 of 69); no active limit"},
+    {"source_id": "delivery_990", "detail": "ad_98 Colorado: 120.13 spend, 11 confirmed orders at 10.92 each, 7.95% uninstall rate (7 of 88); active limit 65 (ad-limit_95)"},
+    {"source_id": "scope_444", "detail": "Colorado eligible, max spend 130 shared across ads in scope"}
+  ],
+  "rationale": "Yes, the last $130 can be committed today to ad_97 in Colorado. It has 20 confirmed fulfilled first app orders on $120.13 of spend, which is $6.01 per order, and a 7.25% seven-day uninstall rate under the 10% cap. It is above the 9-confirmed-outcome minimum, so it is a proven option. ad_98 also clears the 9-order minimum (11 orders) but costs $10.92 per order, so it gets nothing from the shared $130 this round. ad_97 has no ad limit, so the full scope cap goes to it.",
+  "what_would_change": "If ad_98's cost per order falls below ad_97's $6.01 with at least 9 confirmed orders and an uninstall rate at or below 10%, the split should be revisited. If ad_97's uninstall rate rises above 10%, the allocation should move to ad_98 within its $65 ceiling.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_238_ab.json",
+     "cited": [{"label": "ad_97 cost per order", "value": 6.01}, {"label": "ad_97 orders", "value": 20}, {"label": "ad_97 spend", "value": 120.13},
+               {"label": "ad_97 uninstall rate", "value": 7.25}, {"label": "ad_98 cost per order", "value": 10.92}, {"label": "ad_98 orders", "value": 11},
+               {"label": "ad_98 ceiling", "value": 65.0}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 130}]}
+  ]
+}

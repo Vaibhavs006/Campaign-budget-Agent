@@ -1,0 +1,50 @@
+{
+  "case_id": "case_235",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-13",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_55", "scope_id": "scope_442", "allocation_usd": 65}
+  ],
+  "unallocated_budget_usd": 65,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_55", "scope_id": "scope_442",
+      "primary": {"name": "cost_per_attended_qualified_demo", "value": 9.86, "unit": "USD per demo", "status": "confirmed",
+                  "note": "493.10 spend / 50 attended demos"},
+      "secondary": {"name": "qualified_demo_no_show_rate", "value": 18.06, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 20, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_54", "scope_id": "scope_442",
+      "primary": {"name": "cost_per_attended_qualified_demo", "value": null, "unit": "USD per demo", "status": "pending",
+                  "note": "delivery_986 (415.25 spend) has no settled attendance count; not zero"},
+      "secondary": {"name": "qualified_demo_no_show_rate", "value": 17.65, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 20, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_54", "scope_id": "scope_443",
+      "primary": {"name": "cost_per_attended_qualified_demo", "value": 20.76, "unit": "USD per demo", "status": "confirmed",
+                  "note": "West Coast scope is not eligible (eligible 0); not funded"},
+      "secondary": {"name": "qualified_demo_no_show_rate", "value": 16.98, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 20, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_987", "detail": "ad_55 Northeast: 493.10 spend, 50 attended qualified demos at 9.86 each, 18.06% no-show (52 of 288); active limit 65 (ad-limit_94, effective 2026-01-12)"},
+    {"source_id": "delivery_986", "detail": "ad_54 Northeast: 415.25 spend; attendance pending, 0 settled; no-show 17.65% (30 of 170); no follow-up test because the settled count is not zero"},
+    {"source_id": "scope_442", "detail": "Northeast eligible; no scope cap listed, so ad-limit_94 (65) and the request budget (130) apply"}
+  ],
+  "rationale": "Commit $65 now to ad_55 in the Northeast, its approved ceiling (ad-limit_94). It has 50 attended qualified demos on $493.10, which is $9.86 per demo, and an 18.06% no-show rate under the 20% cap. ad_54 has no settled attended count yet (its $415.25 is pending), so its ratio cannot be computed and it is not funded. The client's question about revising ad_54's creative cannot be answered from settled data, and the account note allows a follow-up test only when the settled count is zero. Because it is pending, not zero, no test is recommended. The West Coast scope is not eligible. The remaining $65 stays unallocated until ad_54's attendance settles.",
+  "what_would_change": "If ad_54's delivery_986 settles at zero attended demos, the account note would allow a follow-up creative test for ad_54. If ad_54 settles with attended demos at a cost below $9.86 and a no-show rate at or below 20%, it could take part of the unallocated $65. A higher ceiling for ad_55 would let more of the $65 go to it.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_235_ab.json",
+     "cited": [{"label": "ad_55 cost per demo", "value": 9.86}, {"label": "ad_55 demos", "value": 50}, {"label": "ad_55 spend", "value": 493.1},
+               {"label": "ad_55 no-show rate", "value": 18.06}, {"label": "ad_55 ceiling", "value": 65.0}, {"label": "ad_54 no-show rate", "value": 17.65},
+               {"label": "ad_54 West Coast cost per demo", "value": 20.76}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 130}]}
+  ]
+}
