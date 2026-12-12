@@ -1,0 +1,198 @@
+{
+  "case_id": "case_375",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-04",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_113",
+      "scope_id": "scope_1415",
+      "allocation_usd": 82
+    },
+    {
+      "ad_variant_id": "ad_114",
+      "scope_id": "scope_1416",
+      "allocation_usd": 48
+    }
+  ],
+  "unallocated_budget_usd": 15,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_113",
+      "scope_id": "scope_1415",
+      "primary": {
+        "name": "cost_per_verified_first_published_project",
+        "value": 6.51,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "664.2 spend / 102 outcomes; ad-limit_554 signed clearance 82 applies"
+      },
+      "secondary": {
+        "name": "post_publish_verification_failure_rate",
+        "value": 7.69,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_114",
+      "scope_id": "scope_1416",
+      "primary": {
+        "name": "cost_per_verified_first_published_project",
+        "value": 10.06,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "664.2 spend / 66 outcomes; ad-limit_555 clearance 63 is above the 48 funded"
+      },
+      "secondary": {
+        "name": "post_publish_verification_failure_rate",
+        "value": 7.45,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+    {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+        "current workflow-check timing in the ad",
+        "workflow check placed at the proposed time"
+      ],
+      "varied": [
+        "timing of when the workflow check appears in the ad"
+      ],
+      "held_fixed": [
+        "audience",
+        "platform",
+        "placement",
+        "offer",
+        "CTA",
+        "destination",
+        "spend per arm"
+      ],
+      "decision_rule": "Adopt the new check timing only if its cost per verified first published project is below 6.51 and post-publish verification failure stays at or below 10% after both arms settle.",
+      "estimated_cost_usd": null,
+      "available_for_test_usd": 15,
+      "fits_budget": false,
+      "feasibility": "Not funded. The request states no per-arm or setup cost, so the test cannot be sized to fit. Only 15 is unallocated after the rollout, and the test is awaiting approval."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_553",
+      "detail": "scope_1415 ad_113 provisional cap 94, effective 2026-01-28; superseded, ignored"
+    },
+    {
+      "source_id": "ad-limit_554",
+      "detail": "scope_1415 ad_113 signed clearance 82, effective 2026-02-03; binding"
+    },
+    {
+      "source_id": "ad-limit_555",
+      "detail": "scope_1416 ad_114 signed clearance 63, effective 2026-02-03"
+    },
+    {
+      "source_id": "ad-limit_556",
+      "detail": "scope_1415 ad_113 next-window 145, effective 2026-02-08; after as-of, ignored"
+    },
+    {
+      "source_id": "delivery_2420",
+      "detail": "ad_113 scope_1415 delivery, 664.2 spend, 102 outcomes, 42 failures of 546"
+    },
+    {
+      "source_id": "delivery_2421",
+      "detail": "ad_114 scope_1416 delivery, 664.2 spend, 66 outcomes, 42 failures of 564"
+    },
+    {
+      "source_id": "request",
+      "detail": "shared cap published 2026-02-03 is $130; the 2026-01-28 $153 cap is superseded"
+    }
+  ],
+  "rationale": "Allocate $130 of the $145 across the two ads under the $130 shared cap published 2026-02-03 (zero margin). ad_113 has the lower cost per verified first published project (6.51 vs 10.06), so it takes its signed $82 clearance (ad-limit_554). ad_114 takes the remaining $48 of the shared cap, under its own $63 clearance (ad-limit_555). Both secondary rates (7.69% and 7.45%) are within the 10% limit. The $15 left is unallocated. The second-variant test is proposed, not funded: the request states no test cost and only $15 remains.",
+  "what_would_change": "If the shared cap rose above $130, or the provisional $94 cap (ad-limit_553) were reinstated, ad_114 could take up to its $63 clearance. A confirmed test cost of $15 or less would let the test run from the unallocated balance.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_375.json",
+      "cited": [
+        {
+          "label": "ad_113 spend",
+          "value": 664.2
+        },
+        {
+          "label": "ad_113 outcomes",
+          "value": 102
+        },
+        {
+          "label": "ad_113 cost per outcome",
+          "value": 6.51
+        },
+        {
+          "label": "ad_113 secondary rate pct",
+          "value": 7.69
+        },
+        {
+          "label": "ad_114 outcomes",
+          "value": 66
+        },
+        {
+          "label": "ad_114 cost per outcome",
+          "value": 10.06
+        },
+        {
+          "label": "ad_114 secondary rate pct",
+          "value": 7.45
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 145
+        },
+        {
+          "label": "shared cap 2026-02-03",
+          "value": 130
+        },
+        {
+          "label": "shared cap 2026-01-28 superseded",
+          "value": 153
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_554",
+      "cited": [
+        {
+          "label": "ad_113 clearance",
+          "value": 82
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_555",
+      "cited": [
+        {
+          "label": "ad_114 clearance",
+          "value": 63
+        }
+      ]
+    }
+  ]
+}

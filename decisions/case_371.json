@@ -1,0 +1,160 @@
+{
+  "case_id": "case_371",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-26",
+  "budget_usd": 155,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_75",
+      "scope_id": "scope_1261",
+      "allocation_usd": 155
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_75",
+      "scope_id": "scope_1261",
+      "primary": {
+        "name": "cost_per_attended_eligible_kangoo_e_tech_test_drive",
+        "value": 5.01,
+        "unit": "USD per test drive",
+        "status": "confirmed",
+        "note": "600.88 spend / 120 attended eligible test drives; scope cap 155 equals the budget (zero margin)"
+      },
+      "secondary": {
+        "name": "dealer_no_show_rate",
+        "value": 14.29,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 18,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_76",
+      "scope_id": "scope_1261",
+      "primary": {
+        "name": "cost_per_attended_eligible_kangoo_e_tech_test_drive",
+        "value": 6.83,
+        "unit": "USD per test drive",
+        "status": "confirmed",
+        "note": "600.88 spend / 88 attended test drives; costlier; not funded"
+      },
+      "secondary": {
+        "name": "dealer_no_show_rate",
+        "value": 14.06,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 18,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_76",
+      "scope_id": "scope_1262",
+      "primary": {
+        "name": "cost_per_attended_eligible_kangoo_e_tech_test_drive",
+        "value": 3.54,
+        "unit": "USD per test drive",
+        "status": "confirmed",
+        "note": "scope_1262 is not eligible (eligible 0); not usable"
+      },
+      "secondary": {
+        "name": "dealer_no_show_rate",
+        "value": 15.38,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 18,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_75",
+      "element": "concrete test-drive offer line (peer idea)",
+      "proposed_change": "Test one concrete test-drive detail in the copy, in the style of the peer's '72-hour test drive' line, but only with terms the client supplies. Do not state a length or grant the client has not confirmed.",
+      "reference": "Ford Pro UK peer ad_77 copy: 'Experience a 72-hour test drive in the Ranger Plug-In Hybrid.'",
+      "reason": "The peer names a specific test-drive window, which gives a reason to book now. The peer has no confirmed outcomes and a different product, so it is used only as a creative idea. The Renault copy cannot carry a window it has not confirmed.",
+      "source_id": "ad_77"
+    }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_2208",
+      "detail": "ad_75 scope_1261: 600.88 spend, 120 attended test drives at 5.01 each, 25 of 175 no-shows (14.29%); cap 155"
+    },
+    {
+      "source_id": "delivery_2209",
+      "detail": "ad_76 scope_1261: 600.88 spend, 88 attended test drives at 6.83 each, 27 of 192 no-shows (14.06%)"
+    },
+    {
+      "source_id": "delivery_2211",
+      "detail": "Reference extract, not in this case's eligible scope: not used as a benchmark"
+    }
+  ],
+  "rationale": "Fund ad_75 for the full 155 in scope_1261. It has the lower cost per attended eligible Kangoo E-Tech test drive (5.01, against 6.83 for ad_76) and a 14.29% dealer no-show rate within the 18% limit. The Ford Pro UK peer cannot set an engagement target: its ads have no confirmed outcomes and a different product and goal. The one usable idea is a concrete test-drive detail from its copy, applied only with terms the client confirms. Scope_1262 is not eligible. The cap equals the budget (zero margin).",
+  "what_would_change": "If ad_75's no-show rate rose above 18%, ad_76 (14.06%) would be the next option. A test of the test-drive detail should only be read against ad_75's own baseline of 5.01.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_371.json",
+      "cited": [
+        {
+          "label": "ad_75 spend",
+          "value": 600.88
+        },
+        {
+          "label": "ad_75 attended drives",
+          "value": 120
+        },
+        {
+          "label": "ad_75 cost per test drive",
+          "value": 5.01
+        },
+        {
+          "label": "ad_75 no-show rate",
+          "value": 14.29
+        },
+        {
+          "label": "ad_76 cost per test drive",
+          "value": 6.83
+        },
+        {
+          "label": "ad_76 no-show rate",
+          "value": 14.06
+        }
+      ]
+    },
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf_peers/case_371.json",
+      "cited": [
+        {
+          "label": "peer ad_77 spend",
+          "value": 957.65
+        },
+        {
+          "label": "peer ad_77 confirmed deliveries",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 155
+        }
+      ]
+    }
+  ]
+}

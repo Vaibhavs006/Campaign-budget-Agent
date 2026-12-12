@@ -1,0 +1,206 @@
+{
+  "case_id": "case_374",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-13",
+  "budget_usd": 207,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_33",
+      "scope_id": "scope_305",
+      "allocation_usd": 88
+    },
+    {
+      "ad_variant_id": "ad_34",
+      "scope_id": "scope_306",
+      "allocation_usd": 82
+    }
+  ],
+  "unallocated_budget_usd": 37,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_33",
+      "scope_id": "scope_305",
+      "primary": {
+        "name": "cost_per_retained_eligible_stack_case_order",
+        "value": 5.0,
+        "unit": "USD per order",
+        "status": "confirmed",
+        "note": "100.00 spend / 20 retained orders (Mumbai); ad-limit_37 signed clearance 88 applies (ad-limit_38's 55 takes effect 2026-05-14, after the as-of date); Mumbai cap 106 leaves 18 for a test"
+      },
+      "secondary": {
+        "name": "eligible_case_return_rate",
+        "value": 6.38,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_34",
+      "scope_id": "scope_306",
+      "primary": {
+        "name": "cost_per_retained_eligible_stack_case_order",
+        "value": 7.14,
+        "unit": "USD per order",
+        "status": "confirmed",
+        "note": "100.00 spend / 14 retained orders (Delhi NCR); scope cap 82 applies"
+      },
+      "secondary": {
+        "name": "eligible_case_return_rate",
+        "value": 6.82,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_34",
+      "scope_id": "scope_305",
+      "primary": {
+        "name": "cost_per_retained_eligible_stack_case_order",
+        "value": 3.7,
+        "unit": "USD per order",
+        "status": "confirmed",
+        "note": "Cheapest in Mumbai, but its return rate (12.73%) breaks the 10% limit; not funded"
+      },
+      "secondary": {
+        "name": "eligible_case_return_rate",
+        "value": 12.73,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": false
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+    {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+        "current order: fit detail first, colour choices first",
+        "compatibility check leads before colour choice (the phone-model check)"
+      ],
+      "varied": [
+        "compatibility check placed first, before the colour choice"
+      ],
+      "held_fixed": [
+        "Mumbai audience (shoppers with compatible iPhones)",
+        "platform",
+        "offer",
+        "CTA",
+        "spend per arm"
+      ],
+      "decision_rule": "Switch to compatibility-first only if its cost per retained eligible order is below the current Mumbai rollout's 5.00 and its return rate stays at or below 10% after both arms settle.",
+      "estimated_cost_usd": 56,
+      "available_for_test_usd": 37,
+      "fits_budget": false,
+      "feasibility": "Does not fit: a useful comparison needs at least 20 of media per arm plus a 16 one-time setup fee (56 total), and the balance after the rollout is 37. It is not funded. The review date is not stated in the request, so the budget does not support a test now."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_37",
+      "detail": "ad_33 scope_305 signed placement clearance 88, effective 2026-05-12"
+    },
+    {
+      "source_id": "ad-limit_38",
+      "detail": "ad_33 scope_305 revised clearance 55, effective 2026-05-14, after the as-of date; ignored"
+    },
+    {
+      "source_id": "ad-limit_36",
+      "detail": "ad_33 scope_305 provisional clearance 98, superseded; ignored"
+    },
+    {
+      "source_id": "delivery_777",
+      "detail": "ad_33 scope_305 (Mumbai): 100.00 spend, 20 retained orders at 5.00 each, 3 of 47 returns (6.38%)"
+    },
+    {
+      "source_id": "delivery_778",
+      "detail": "ad_34 scope_306 (Delhi NCR): 100.00 spend, 14 retained orders at 7.14 each, 3 of 44 returns (6.82%); cap 82"
+    },
+    {
+      "source_id": "delivery_779",
+      "detail": "ad_34 scope_305 (Mumbai): 100.00 spend, 27 orders at 3.70 each, 7 of 55 returns (12.73%)"
+    }
+  ],
+  "rationale": "Roll out ad_33 at its signed Mumbai clearance of 88 (ad-limit_37), and ad_34 in Delhi NCR up to its scope cap of 82. Both pass the 10% return ceiling (6.38% and 6.82%). That uses 170 of the 207, leaving 37. The compatibility-first test would need at least 56 (two arms at 20 each plus the 16 setup fee), and 37 does not cover it, so the test is proposed and not funded. Ad_34 in Mumbai is cheapest (3.70) but its return rate of 12.73% fails the limit. The Mumbai shared cap of 106 also leaves only 18 after ad_33's 88.",
+  "what_would_change": "If the balance rose to at least 56, or the request's review date freed more Mumbai room, the compatibility-first test could be run as proposed. If ad_33's return rate rose above 10%, the Mumbai allocation would be reviewed.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_374.json",
+      "cited": [
+        {
+          "label": "ad_33 spend",
+          "value": 100.0
+        },
+        {
+          "label": "ad_33 orders",
+          "value": 20
+        },
+        {
+          "label": "ad_33 cost per order",
+          "value": 5.0
+        },
+        {
+          "label": "ad_33 return rate",
+          "value": 6.38
+        },
+        {
+          "label": "ad_34 Delhi cost per order",
+          "value": 7.14
+        },
+        {
+          "label": "ad_34 Delhi return rate",
+          "value": 6.82
+        },
+        {
+          "label": "ad_34 Mumbai cost per order",
+          "value": 3.7
+        },
+        {
+          "label": "ad_34 Mumbai return rate",
+          "value": 12.73
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 207
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "source_id": "ad-limit_37",
+      "cited": [
+        {
+          "label": "ad_33 clearance",
+          "value": 88.0
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "source_id": "ad-limit_38",
+      "cited": [
+        {
+          "label": "ad_33 revised clearance",
+          "value": 55.0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "case_id": "case_372",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-17",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_118",
+      "scope_id": "scope_886",
+      "allocation_usd": 150
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_118",
+      "scope_id": "scope_886",
+      "primary": {
+        "name": "cost_per_retained_eligible_soundgear_clips_order",
+        "value": 4.69,
+        "unit": "USD per order",
+        "status": "confirmed",
+        "note": "979.77 spend / 209 retained orders; scope cap 150 equals the budget (zero margin)"
+      },
+      "secondary": {
+        "name": "eligible_soundgear_clips_return_rate",
+        "value": 6.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_117",
+      "scope_id": "scope_886",
+      "primary": {
+        "name": "cost_per_retained_eligible_soundgear_clips_order",
+        "value": 14.84,
+        "unit": "USD per order",
+        "status": "confirmed",
+        "note": "979.77 spend / 66 retained orders; costlier in this scope; not funded"
+      },
+      "secondary": {
+        "name": "eligible_soundgear_clips_return_rate",
+        "value": 8.11,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_118",
+      "scope_id": "scope_885",
+      "primary": {
+        "name": "cost_per_retained_eligible_soundgear_clips_order",
+        "value": 12.72,
+        "unit": "USD per order",
+        "status": "confirmed",
+        "note": "scope_885 is not eligible (eligible 0); not usable"
+      },
+      "secondary": {
+        "name": "eligible_soundgear_clips_return_rate",
+        "value": 8.24,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_118",
+      "scope_id": "scope_887",
+      "primary": {
+        "name": "cost_per_retained_eligible_soundgear_clips_order",
+        "value": 6.23,
+        "unit": "USD per order",
+        "status": "confirmed",
+        "note": "scope_887 is not eligible (eligible 0); not usable"
+      },
+      "secondary": {
+        "name": "eligible_soundgear_clips_return_rate",
+        "value": 7.43,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_1672",
+      "detail": "ad_117 scope_886: 979.77 spend, 66 retained orders at 14.84 each"
+    },
+    {
+      "source_id": "delivery_1673",
+      "detail": "ad_118 scope_886: 979.77 spend, 209 retained orders at 4.69 each, 33 of 550 returns (6.0%); cap 150"
+    },
+    {
+      "source_id": "delivery_1671",
+      "detail": "ad_118 scope_885 (not eligible): excluded"
+    }
+  ],
+  "rationale": "Fund ad_118 for the full 150 in scope_886. Only scope_886 is eligible, and within it ad_118 has the lowest cost per retained order (4.69, against 14.84 for ad_117), with a 6.0% return rate within the 10% limit. The breakdown that matters is eligibility: scope_885, scope_887 and scope_886's ad_117 look different, but the eligible scope with the best creative is scope_886 with ad_118. The cap equals the budget (zero margin).",
+  "what_would_change": "If another scope became eligible, its ad_118 result would be compared with 4.69 before any spend moved. If ad_118's return rate rose above 10%, ad_117 (8.11%) would be reviewed, though it costs 14.84.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_372.json",
+      "cited": [
+        {
+          "label": "ad_118 spend",
+          "value": 979.77
+        },
+        {
+          "label": "ad_118 orders",
+          "value": 209
+        },
+        {
+          "label": "ad_118 cost per order",
+          "value": 4.69
+        },
+        {
+          "label": "ad_118 return rate",
+          "value": 6.0
+        },
+        {
+          "label": "ad_117 cost per order",
+          "value": 14.84
+        },
+        {
+          "label": "ad_117 return rate",
+          "value": 8.11
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 150
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "case_id": "case_367",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-03",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_12",
+      "scope_id": "scope_880",
+      "allocation_usd": 65
+    }
+  ],
+  "unallocated_budget_usd": 65,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_12",
+      "scope_id": "scope_880",
+      "primary": {
+        "name": "cost_per_first_fulfilled_attributed_app_order",
+        "value": 8.16,
+        "unit": "USD per order",
+        "status": "confirmed",
+        "note": "742.91 spend / 91 first fulfilled orders; ad-limit_303 approved local backup 65 applies"
+      },
+      "secondary": {
+        "name": "seven_day_uninstall_rate",
+        "value": 6.45,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_13",
+      "scope_id": "scope_879",
+      "primary": {
+        "name": "cost_per_first_fulfilled_attributed_app_order",
+        "value": 5.59,
+        "unit": "USD per order",
+        "status": "confirmed",
+        "note": "Cheapest, but ad-limit_301 (effective 2026-06-02) sets it to 0 for local store pickup slots that cannot be transferred; the 130 release (ad-limit_302) takes effect 2026-06-06, after the as-of date; not funded"
+      },
+      "secondary": {
+        "name": "seven_day_uninstall_rate",
+        "value": 7.41,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_301",
+      "detail": "ad_13 scope_879 operations approval 0, effective 2026-06-02 (latest visible at the as-of date)"
+    },
+    {
+      "source_id": "ad-limit_302",
+      "detail": "ad_13 scope_879 next release 130, effective 2026-06-06, after the as-of date; ignored"
+    },
+    {
+      "source_id": "ad-limit_303",
+      "detail": "ad_12 scope_880 approved local backup capacity 65, effective 2026-06-02"
+    },
+    {
+      "source_id": "delivery_1665",
+      "detail": "ad_12 scope_880: 742.91 spend, 91 first orders at 8.16 each, 14 of 217 uninstalls (6.45%)"
+    },
+    {
+      "source_id": "delivery_1664",
+      "detail": "ad_13 scope_879: 742.91 spend, 133 orders at 5.59 each; capacity is 0 on the as-of date"
+    }
+  ],
+  "rationale": "Only 65 of additional spend can be used, on ad_12 in scope_880 (ad-limit_303, approved local backup). It costs 8.16 per first fulfilled order with a 6.45% seven-day uninstall rate, within the 10% limit. Ad_13 is cheaper (5.59), but its latest visible limit is 0 (ad-limit_301, operations approval, local pickup slots that cannot be transferred). The later 130 release takes effect after the as-of date and is not applied. The remaining 65 of the 130 stays unallocated.",
+  "what_would_change": "If ad-limit_302's 130 release for ad_13 took effect before the operating cutoff, ad_13 could take up to 130 at 5.59 per order, and the unallocated 65 could go there.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_367.json",
+      "cited": [
+        {
+          "label": "ad_12 spend",
+          "value": 742.91
+        },
+        {
+          "label": "ad_12 orders",
+          "value": 91
+        },
+        {
+          "label": "ad_12 cost per order",
+          "value": 8.16
+        },
+        {
+          "label": "ad_12 uninstall rate",
+          "value": 6.45
+        },
+        {
+          "label": "ad_13 cost per order",
+          "value": 5.59
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 130
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "source_id": "ad-limit_303",
+      "cited": [
+        {
+          "label": "ad_12 cap",
+          "value": 65.0
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "source_id": "ad-limit_301",
+      "cited": [
+        {
+          "label": "ad_13 cap",
+          "value": 0.0
+        }
+      ]
+    }
+  ]
+}

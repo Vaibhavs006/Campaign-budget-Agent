@@ -1,0 +1,141 @@
+{
+  "case_id": "case_370",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-25",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_42",
+      "scope_id": "scope_884",
+      "allocation_usd": 80
+    }
+  ],
+  "unallocated_budget_usd": 80,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_42",
+      "scope_id": "scope_884",
+      "primary": {
+        "name": "cost_per_retained_eligible_fold8_switcher_order",
+        "value": 5.67,
+        "unit": "USD per order",
+        "status": "confirmed",
+        "note": "679.84 spend / 120 retained switcher orders; ad-limit_311 approved local backup 80 applies"
+      },
+      "secondary": {
+        "name": "eligible_fold8_return_rate",
+        "value": 4.88,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_41",
+      "scope_id": "scope_883",
+      "primary": {
+        "name": "cost_per_retained_eligible_fold8_switcher_order",
+        "value": 4.05,
+        "unit": "USD per order",
+        "status": "confirmed",
+        "note": "Cheapest, but ad-limit_309 (effective 2026-03-24) sets it to 0 for local inventory that cannot be transferred; the 160 release (ad-limit_310) takes effect 2026-03-29, after the as-of date; not funded"
+      },
+      "secondary": {
+        "name": "eligible_fold8_return_rate",
+        "value": 7.94,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_309",
+      "detail": "ad_41 scope_883 operations approval 0, effective 2026-03-24 (latest visible at the as-of date)"
+    },
+    {
+      "source_id": "ad-limit_310",
+      "detail": "ad_41 scope_883 next release 160, effective 2026-03-29, after the as-of date; ignored"
+    },
+    {
+      "source_id": "ad-limit_311",
+      "detail": "ad_42 scope_884 approved local backup capacity 80, effective 2026-03-24"
+    },
+    {
+      "source_id": "delivery_1669",
+      "detail": "ad_42 scope_884: 679.84 spend, 120 retained orders at 5.67 each, 16 of 328 returns (4.88%)"
+    },
+    {
+      "source_id": "delivery_1668",
+      "detail": "ad_41 scope_883: 679.84 spend, 168 orders at 4.05 each; capacity is 0 on the as-of date"
+    }
+  ],
+  "rationale": "Only 80 of additional spend can be used, on ad_42 in scope_884 (ad-limit_311, approved local backup). It costs 5.67 per retained switcher order with a 4.88% return rate, within the 10% limit. Ad_41 is cheaper (4.05), but its latest visible limit is 0 (ad-limit_309, operations approval, local inventory that cannot be transferred). The later 160 release takes effect after the as-of date. The remaining 80 of the 160 stays unallocated.",
+  "what_would_change": "If ad-limit_310's 160 release for ad_41 took effect before the operating cutoff, ad_41 could take up to 160 at 4.05 per order, and the unallocated 80 could go there.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_370.json",
+      "cited": [
+        {
+          "label": "ad_42 spend",
+          "value": 679.84
+        },
+        {
+          "label": "ad_42 orders",
+          "value": 120
+        },
+        {
+          "label": "ad_42 cost per order",
+          "value": 5.67
+        },
+        {
+          "label": "ad_42 return rate",
+          "value": 4.88
+        },
+        {
+          "label": "ad_41 cost per order",
+          "value": 4.05
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 160
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "source_id": "ad-limit_311",
+      "cited": [
+        {
+          "label": "ad_42 cap",
+          "value": 80.0
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "source_id": "ad-limit_309",
+      "cited": [
+        {
+          "label": "ad_41 cap",
+          "value": 0.0
+        }
+      ]
+    }
+  ]
+}
