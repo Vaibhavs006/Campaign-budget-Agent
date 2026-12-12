@@ -1,0 +1,165 @@
+{
+  "case_id": "case_396",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-20",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_46",
+      "scope_id": "scope_898",
+      "allocation_usd": 60
+    },
+    {
+      "ad_variant_id": "ad_47",
+      "scope_id": "scope_899",
+      "allocation_usd": 35
+    }
+  ],
+  "unallocated_budget_usd": 25,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_46",
+      "scope_id": "scope_898",
+      "primary": {
+        "name": "cost_per_unique_confirmed_ai_factory_guide_download",
+        "value": 3.6,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "478.38 spend / 133 downloads; ad-limit_318 approval 60 and scope_898 cap 60 apply"
+      },
+      "secondary": {
+        "name": "failed_guide_delivery_rate",
+        "value": 6.06,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_47",
+      "scope_id": "scope_899",
+      "primary": {
+        "name": "cost_per_unique_confirmed_ai_factory_guide_download",
+        "value": 7.26,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "508.27 spend / 70 downloads; second approved market, scope_899 cap 35 applies"
+      },
+      "secondary": {
+        "name": "failed_guide_delivery_rate",
+        "value": 4.84,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_47",
+      "scope_id": "scope_898",
+      "primary": {
+        "name": "cost_per_unique_confirmed_ai_factory_guide_download",
+        "value": 5.26,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "478.38 spend / 91 downloads; not funded: scope_898 shared cap of 60 is used by ad_46"
+      },
+      "secondary": {
+        "name": "failed_guide_delivery_rate",
+        "value": 5.84,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_318",
+      "detail": "ad_46 scope_898 placement approval 60, effective 2026-08-19; binding"
+    },
+    {
+      "source_id": "ad-limit_319",
+      "detail": "ad_47 scope_898 placement approval 60, effective 2026-08-19; scope cap already used by ad_46"
+    },
+    {
+      "source_id": "delivery_1693",
+      "detail": "ad_46 scope_898 delivery: 478.38 spend, 133 downloads, 28 failures of 462"
+    },
+    {
+      "source_id": "delivery_1695",
+      "detail": "ad_47 scope_899 delivery: 508.27 spend, 70 downloads, 21 failures of 434; second market room used"
+    }
+  ],
+  "rationale": "Fund the strongest version, ad_46, in scope_898 at its $60 cap (cost per unique confirmed download 3.60, failed delivery 6.06%, limit 8%). Under the account note, the remaining room in each approved market is used where delivery-level results support it. scope_898's cap is full, so ad_47 takes the second approved market, scope_899, at $35 (its cap). Its delivery-level results pass: 7.26 per download and a 4.84% failure rate. $25 is unallocated: ad_47 in scope_898 has no room left, and no other eligible placement is supported.",
+  "what_would_change": "If scope_898's cap rose, ad_47 there (5.26 per download, 5.84% failure) would be the cheaper use of additional spend. If scope_899 gained room, ad_47 could use up to the remaining $25.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_396.json",
+      "cited": [
+        {
+          "label": "ad_46 spend",
+          "value": 478.38
+        },
+        {
+          "label": "ad_46 outcomes",
+          "value": 133
+        },
+        {
+          "label": "ad_46 cost per outcome",
+          "value": 3.6
+        },
+        {
+          "label": "ad_46 secondary rate pct",
+          "value": 6.06
+        },
+        {
+          "label": "ad_47 scope_899 outcomes",
+          "value": 70
+        },
+        {
+          "label": "ad_47 scope_899 cost per outcome",
+          "value": 7.26
+        },
+        {
+          "label": "ad_47 scope_899 secondary rate pct",
+          "value": 4.84
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_318",
+      "cited": [
+        {
+          "label": "ad_46 limit",
+          "value": 60
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 120
+        },
+        {
+          "label": "secondary limit pct",
+          "value": 8
+        }
+      ]
+    }
+  ]
+}

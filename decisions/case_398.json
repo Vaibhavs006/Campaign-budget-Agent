@@ -1,0 +1,155 @@
+{
+  "case_id": "case_398",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-07",
+  "budget_usd": 125,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_135",
+      "scope_id": "scope_900",
+      "allocation_usd": 125
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_135",
+      "scope_id": "scope_900",
+      "primary": {
+        "name": "cost_per_first_submitted_review_of_passing_agent_change",
+        "value": 4.06,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "446.95 spend / 110 reviews; ad-limit_321 latest visible approval 125 applies"
+      },
+      "secondary": {
+        "name": "first_exercise_test_failure_rate",
+        "value": 9.72,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_136",
+      "scope_id": "scope_901",
+      "primary": {
+        "name": "cost_per_first_submitted_review_of_passing_agent_change",
+        "value": 5.59,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "446.95 spend / 80 reviews; ranked second, no room after ad_135 takes the 125"
+      },
+      "secondary": {
+        "name": "first_exercise_test_failure_rate",
+        "value": 10.34,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_321",
+      "detail": "ad_135 scope_900 updated operations approval 125, effective 2026-10-06; latest visible at as-of"
+    },
+    {
+      "source_id": "ad-limit_322",
+      "detail": "ad_135 next release 125, effective 2026-10-11; after as-of, ignored"
+    },
+    {
+      "source_id": "ad-limit_320",
+      "detail": "ad_135 provisional 125, effective 2026-10-01; superseded"
+    },
+    {
+      "source_id": "ad-limit_323",
+      "detail": "ad_136 scope_901 approved local backup 62, effective 2026-10-06"
+    },
+    {
+      "source_id": "delivery_1696",
+      "detail": "ad_135 scope_900 delivery: 446.95 spend, 110 reviews, 49 failures of 504"
+    },
+    {
+      "source_id": "delivery_1697",
+      "detail": "ad_136 scope_901 delivery: 446.95 spend, 80 reviews, 39 failures of 377"
+    }
+  ],
+  "rationale": "Fund ad_135 at $125, the full remaining budget and the latest visible approval in scope_900 (ad-limit_321, effective 2026-10-06). It costs 4.06 per first submitted review of a passing change, on 110 reviews, with a 9.72% first-exercise test failure rate (limit 12%). ad_136 costs more (5.59) and is limited to its local backup of 62, so it is not funded because the budget is used up. The next release (ad-limit_322, effective 2026-10-11) and the superseded provisional limit are not applied.",
+  "what_would_change": "The next release for ad_135 (ad-limit_322, 125, effective 2026-10-11) would apply after the cutoff, so it does not add spend today. If the budget grew, ad_136 could take up to its 62 backup at 5.59 per review.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_398.json",
+      "cited": [
+        {
+          "label": "ad_135 spend",
+          "value": 446.95
+        },
+        {
+          "label": "ad_135 outcomes",
+          "value": 110
+        },
+        {
+          "label": "ad_135 cost per outcome",
+          "value": 4.06
+        },
+        {
+          "label": "ad_135 secondary rate pct",
+          "value": 9.72
+        },
+        {
+          "label": "ad_136 outcomes",
+          "value": 80
+        },
+        {
+          "label": "ad_136 cost per outcome",
+          "value": 5.59
+        },
+        {
+          "label": "ad_136 secondary rate pct",
+          "value": 10.34
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_321",
+      "cited": [
+        {
+          "label": "ad_135 approval",
+          "value": 125
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_323",
+      "cited": [
+        {
+          "label": "ad_136 backup",
+          "value": 62
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 125
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "case_id": "case_395",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-21",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_86",
+      "scope_id": "scope_530",
+      "allocation_usd": 120
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_86",
+      "scope_id": "scope_530",
+      "primary": {
+        "name": "cost_per_first_paid_delivered_eligible_app_order",
+        "value": 5.3,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "826.54 spend / 156 orders; scope_530 cap 120 applies"
+      },
+      "secondary": {
+        "name": "first_order_delivery_failure_rate",
+        "value": 8.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_85",
+      "scope_id": "scope_530",
+      "primary": {
+        "name": "cost_per_first_paid_delivered_eligible_app_order",
+        "value": 3.74,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "826.54 spend / 221 orders; cheaper but fails the 10% delivery-failure cap, not funded"
+      },
+      "secondary": {
+        "name": "first_order_delivery_failure_rate",
+        "value": 11.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": false
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_1121",
+      "detail": "ad_85 scope_530 delivery: 826.54 spend, 221 orders, 143 failures of 1300"
+    },
+    {
+      "source_id": "delivery_1122",
+      "detail": "ad_86 scope_530 delivery: 826.54 spend, 156 orders, 104 failures of 1300"
+    },
+    {
+      "source_id": "delivery_1123",
+      "detail": "ad_85 scope_531 delivery; scope_531 is ineligible (X), not funded"
+    }
+  ],
+  "rationale": "Fund ad_86 at the full $120 of scope_530's cap. ad_85 is cheaper (3.74 vs 5.30 per first paid delivered eligible order) but its first-order delivery failure rate is 11.0% (143 of 1300), above the 10% cap, so it does not qualify. ad_86 meets the cap at 8.0% (104 of 1300) and costs 5.30 per order on 156 orders. Scope_531 is ineligible for ad_85's other cheaper row.",
+  "what_would_change": "If ad_85's delivery failure rate fell to 10% or below, it would be the lower-cost option and take the budget. A higher cap in scope_530 would let ad_86 scale further.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_395.json",
+      "cited": [
+        {
+          "label": "ad_86 spend",
+          "value": 826.54
+        },
+        {
+          "label": "ad_86 outcomes",
+          "value": 156
+        },
+        {
+          "label": "ad_86 cost per outcome",
+          "value": 5.3
+        },
+        {
+          "label": "ad_86 secondary rate pct",
+          "value": 8.0
+        },
+        {
+          "label": "ad_85 outcomes",
+          "value": 221
+        },
+        {
+          "label": "ad_85 cost per outcome",
+          "value": 3.74
+        },
+        {
+          "label": "ad_85 secondary rate pct",
+          "value": 11.0
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 120
+        },
+        {
+          "label": "delivery failure cap pct",
+          "value": 10
+        }
+      ]
+    }
+  ]
+}

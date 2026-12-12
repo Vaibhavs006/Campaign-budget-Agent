@@ -1,0 +1,216 @@
+{
+  "case_id": "case_397",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-07",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_209",
+      "scope_id": "scope_1277",
+      "allocation_usd": 160
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_209",
+      "scope_id": "scope_1277",
+      "primary": {
+        "name": "cost_per_retained_order_with_featured_creme_bar",
+        "value": 10.55,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "791.44 spend / 75 retained orders; ad-limit_874 clearance 160 applies; legible Salted Caramel Creme wrapper in the opening second"
+      },
+      "secondary": {
+        "name": "featured_bar_substitution_rate",
+        "value": 7.41,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_208",
+      "scope_id": "scope_1277",
+      "primary": {
+        "name": "cost_per_retained_order_with_featured_creme_bar",
+        "value": 7.84,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "791.44 spend / 101 retained orders; cheaper but its opening second lacks a legible wrapper (ad-limit_873), not funded"
+      },
+      "secondary": {
+        "name": "featured_bar_substitution_rate",
+        "value": 6.52,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_208",
+      "element": "opening second (flavor label)",
+      "proposed_change": "Do not run in the flavor-first retailer placement; its opening shows the bar without a legible Salted Caramel Creme wrapper",
+      "reference": "ad-limit_873",
+      "reason": "Frames at 0.3 s and 0.7 s show a train rider with the bar; the HERSHEY'S mark is visible at 0.7 s but the flavor label is not legible. The handoff requires a legible wrapper in the opening second",
+      "source_id": "ad-limit_873"
+    }
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_397",
+      "arms": [
+        "ad_208 (arm_01, delivery_2232): 15-second commuter-story cut",
+        "ad_209 (arm_02, delivery_2233): 6-second flavor-first cut"
+      ],
+      "varied": [
+        "cut and presentation (commuter story vs flavor-first); the cut lengths also differ (15s vs 6s), so the change is bundled"
+      ],
+      "held_fixed": [
+        "audience",
+        "placement",
+        "offer",
+        "destination",
+        "CTA 'Shop Now'",
+        "spend per arm 791.44"
+      ],
+      "finding": "ad_208 costs 7.84 per retained order (101) vs 10.55 for ad_209 (75) on equal spend (791.44 each). Because the cut and length changed together, the gap cannot be credited to one element. Only ad_209 meets the flavor-first wrapper requirement, so the cheaper arm does not support a live claim for this placement."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_873",
+      "detail": "ad_208 scope_1277 signed flavor-first handoff 160, effective 2026-05-06; requires a legible wrapper in the opening second; not met by ad_208"
+    },
+    {
+      "source_id": "ad-limit_874",
+      "detail": "ad_209 scope_1277 signed flavor-first handoff 160, effective 2026-05-06; wrapper legible at 0.3 s and 0.7 s"
+    },
+    {
+      "source_id": "ad-limit_870",
+      "detail": "ad_208 next booking proposal 160, effective 2026-05-08; after as-of, ignored"
+    },
+    {
+      "source_id": "delivery_2232",
+      "detail": "ad_208 played cut: 0-1000 ms opening, wrapper not legible"
+    },
+    {
+      "source_id": "delivery_2233",
+      "detail": "ad_209 played cut: 0-1000 ms opening, 'HERSHEY'S Salted Caramel Creme' legible"
+    },
+    {
+      "source_id": "delivery_2234",
+      "detail": "ad_130 scope_1278 delivery; scope_1278 is ineligible (X), not funded"
+    }
+  ],
+  "rationale": "Run ad_209 at the full $160 of scope_1277's cap. The flavor-first retailer placement requires a legible Salted Caramel Creme wrapper in the opening second (ad-limit_874). ad_209's played opening (0-1000 ms) shows the wrapper legibly, with the HERSHEY'S mark and the flavor name in frame at 0.3 s and 0.7 s. It costs 10.55 per retained order with a 7.41% substitution rate (limit 10%). ad_208 is cheaper (7.84) but its opening second shows the bar without a legible flavor label, so it does not meet the handoff. The finished A/B bundles cut and length, so it supports only the observation that the cheaper cut is not cleared here. The next test is one element on ad_209.",
+  "what_would_change": "If ad_208's opening second showed a legible wrapper, its 7.84 cost would make it the lower-cost option. The proposed single-element test would run only if budget is freed.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_397.json",
+      "cited": [
+        {
+          "label": "ad_209 spend",
+          "value": 791.44
+        },
+        {
+          "label": "ad_209 outcomes",
+          "value": 75
+        },
+        {
+          "label": "ad_209 cost per outcome",
+          "value": 10.55
+        },
+        {
+          "label": "ad_209 secondary rate pct",
+          "value": 7.41
+        },
+        {
+          "label": "ad_208 outcomes",
+          "value": 101
+        },
+        {
+          "label": "ad_208 cost per outcome",
+          "value": 7.84
+        },
+        {
+          "label": "ad_208 secondary rate pct",
+          "value": 6.52
+        }
+      ]
+    },
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_397_ab.json",
+      "cited": [
+        {
+          "label": "ab-test_397 ad_208 outcomes",
+          "value": 101
+        },
+        {
+          "label": "ab-test_397 ad_209 outcomes",
+          "value": 75
+        }
+      ]
+    },
+    {
+      "tool": "inspect_creative",
+      "cache": "cache/creative/ad_209.json",
+      "cited": [
+        {
+          "label": "ad_209 delivery_2233 0-1000 ms playbacks at start",
+          "value": 15685
+        },
+        {
+          "label": "ad_209 delivery_2233 0-1000 ms CTA clicks",
+          "value": 61
+        }
+      ]
+    },
+    {
+      "tool": "inspect_creative",
+      "cache": "cache/creative/ad_208.json",
+      "cited": [
+        {
+          "label": "ad_208 delivery_2232 0-1000 ms playbacks at start",
+          "value": 15070
+        },
+        {
+          "label": "ad_208 delivery_2232 0-1000 ms CTA clicks",
+          "value": 47
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_874",
+      "cited": [
+        {
+          "label": "ad_209 clearance",
+          "value": 160
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 160
+        }
+      ]
+    }
+  ]
+}

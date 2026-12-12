@@ -1,0 +1,136 @@
+{
+  "case_id": "case_400",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-20",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_46",
+      "scope_id": "scope_902",
+      "allocation_usd": 120
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_46",
+      "scope_id": "scope_902",
+      "primary": {
+        "name": "cost_per_unique_confirmed_ai_factory_guide_download",
+        "value": 5.85,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "631.86 spend / 108 downloads; ad-limit_325 latest visible approval 120 applies"
+      },
+      "secondary": {
+        "name": "failed_guide_delivery_rate",
+        "value": 5.56,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_47",
+      "scope_id": "scope_903",
+      "primary": {
+        "name": "cost_per_unique_confirmed_ai_factory_guide_download",
+        "value": 8.78,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "631.86 spend / 72 downloads; ranked second, no room after ad_46 takes the 120"
+      },
+      "secondary": {
+        "name": "failed_guide_delivery_rate",
+        "value": 5.73,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_325",
+      "detail": "ad_46 scope_902 updated operations approval 120, effective 2026-08-19; latest visible at as-of"
+    },
+    {
+      "source_id": "ad-limit_326",
+      "detail": "ad_46 next release 120, effective 2026-08-24; after as-of, ignored"
+    },
+    {
+      "source_id": "ad-limit_327",
+      "detail": "ad_47 scope_903 approved local backup 60, effective 2026-08-19"
+    },
+    {
+      "source_id": "delivery_1698",
+      "detail": "ad_46 scope_902 delivery: 631.86 spend, 108 downloads, 24 failures of 432"
+    },
+    {
+      "source_id": "delivery_1699",
+      "detail": "ad_47 scope_903 delivery: 631.86 spend, 72 downloads, 33 failures of 576"
+    }
+  ],
+  "rationale": "The remaining $120 can be used on ad_46 in scope_902. Its latest visible approval is 120 (ad-limit_325, effective 2026-08-19), and it costs 5.85 per unique confirmed download with a 5.56% failure rate (limit 8%). ad_47 in scope_903 is eligible but costs more (8.78), so it is not funded once the budget is used. The next release (ad-limit_326, effective 2026-08-24) is after the as-of date and is not applied.",
+  "what_would_change": "If the approval were lowered, the spend would shift to ad_47 in scope_903 up to its 60 backup. The 2026-08-24 release is after the cutoff and does not change today's allocation.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_400.json",
+      "cited": [
+        {
+          "label": "ad_46 spend",
+          "value": 631.86
+        },
+        {
+          "label": "ad_46 outcomes",
+          "value": 108
+        },
+        {
+          "label": "ad_46 cost per outcome",
+          "value": 5.85
+        },
+        {
+          "label": "ad_46 secondary rate pct",
+          "value": 5.56
+        },
+        {
+          "label": "ad_47 outcomes",
+          "value": 72
+        },
+        {
+          "label": "ad_47 cost per outcome",
+          "value": 8.78
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_325",
+      "cited": [
+        {
+          "label": "ad_46 approval",
+          "value": 120
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 120
+        }
+      ]
+    }
+  ]
+}

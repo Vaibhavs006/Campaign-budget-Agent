@@ -1,0 +1,163 @@
+{
+  "case_id": "case_399",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-20",
+  "budget_usd": 155,
+  "objective": "net_value",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_123",
+      "scope_id": "scope_233",
+      "allocation_usd": 155
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_123",
+      "scope_id": "scope_233",
+      "primary": {
+        "name": "net_value_per_dollar_retained_coastal_collection_order",
+        "value": 6.31,
+        "unit": "USD net per USD spend",
+        "status": "confirmed",
+        "derived": true,
+        "note": "value 42.00 x 65 retained orders / 373.4 spend, minus 1; no incentive"
+      },
+      "secondary": {
+        "name": "coastal_collection_return_rate",
+        "value": 6.61,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_182",
+      "scope_id": "scope_233",
+      "primary": {
+        "name": "net_value_per_dollar_retained_coastal_collection_order",
+        "value": null,
+        "unit": "USD net per USD spend",
+        "status": "pending",
+        "note": "110 orders but return-rate settlement pending (delivery_685); pending is not zero and the net cannot be confirmed; not funded"
+      },
+      "secondary": {
+        "name": "coastal_collection_return_rate",
+        "value": null,
+        "unit": "percent",
+        "status": "pending",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": null
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_182",
+      "element": "opening line",
+      "proposed_change": "Apply the opening line in New York only after its return rate settles at or below 8%",
+      "reference": "ab-test_399",
+      "reason": "The arms differ only in the opening line; both keep CTA 'Shop Now', so the single edit is credited to the line, but its return rate is still pending",
+      "source_id": "ab-test_399"
+    }
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_399",
+      "arms": [
+        "ad_123 (arm_01, delivery_684): control, no opening line",
+        "ad_182 (arm_02, delivery_685): opening line added"
+      ],
+      "varied": [
+        "opening line added to the caption (single edit; CTA 'Shop Now' in both arms)"
+      ],
+      "held_fixed": [
+        "audience",
+        "platform",
+        "placement",
+        "offer",
+        "destination",
+        "CTA",
+        "spend per arm 373.4"
+      ],
+      "finding": "The opening line arm delivered 110 orders vs 65 for the control on equal spend (373.4 each). Its return rate is still pending settlement, so the net contribution and the 8% limit cannot be confirmed. The claim is not ready to apply."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_684",
+      "detail": "ad_123 control: 373.4 spend, 65 retained orders, 16 returns of 242 (confirmed)"
+    },
+    {
+      "source_id": "delivery_685",
+      "detail": "ad_182 treatment: 373.4 spend, 110 orders, return rate pending settlement"
+    },
+    {
+      "source_id": "delivery_686",
+      "detail": "ad_124 scope_234 delivery; scope_234 is ineligible (X), not funded"
+    }
+  ],
+  "rationale": "Fund ad_123, the control, at the full $155 of scope_233's cap. Its net value is 6.31 per dollar (42.00 value x 65 retained orders / 373.4 spend, minus 1) and its return rate is 6.61%, within the 8% limit. The creative edit cannot be applied in New York yet: ad_182 has 110 orders on the same spend, but its return-rate settlement is pending, and pending counts are not treated as zero, so its net value and 8% limit are unconfirmed. ad_124 is in an ineligible scope.",
+  "what_would_change": "Once delivery_685's return rate settles at or below 8%, the opening-line edit could be applied and its net value compared with ad_123's 6.31. A settled rate above 8% would rule it out.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_399.json",
+      "cited": [
+        {
+          "label": "ad_123 spend",
+          "value": 373.4
+        },
+        {
+          "label": "ad_123 outcomes",
+          "value": 65
+        },
+        {
+          "label": "ad_123 secondary rate pct",
+          "value": 6.61
+        },
+        {
+          "label": "ad_182 outcomes",
+          "value": 110
+        }
+      ]
+    },
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_399_ab.json",
+      "cited": [
+        {
+          "label": "ab-test_399 ad_123 outcomes",
+          "value": 65
+        },
+        {
+          "label": "ab-test_399 ad_182 outcomes",
+          "value": 110
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "outcome value per order",
+          "value": 42.0
+        },
+        {
+          "label": "budget",
+          "value": 155
+        },
+        {
+          "label": "return rate limit pct",
+          "value": 8
+        }
+      ]
+    }
+  ]
+}
