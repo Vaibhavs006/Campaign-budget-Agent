@@ -1,0 +1,53 @@
+{
+  "case_id": "case_178",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-22",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_46", "scope_id": "scope_744", "allocation_usd": 120}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_46", "scope_id": "scope_744",
+      "primary": {"name": "cost_per_unique_confirmed_guide_download", "value": 4.71, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "failed_guide_delivery_rate", "value": 4.76, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_47", "scope_id": "scope_744",
+      "primary": {"name": "cost_per_unique_confirmed_guide_download", "value": 8.9, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "failed_guide_delivery_rate", "value": 6.25, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_47", "scope_id": "scope_745",
+      "primary": {"name": "cost_per_unique_confirmed_guide_download", "value": 3.81, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "failed_guide_delivery_rate", "value": 6.29, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_46", "element": "creative version (Northeast iOS mobile)",
+     "proposed_change": "Fund ad_46 in the Northeast iOS mobile placement (scope_744) with the full $120.",
+     "reference": null,
+     "reason": "The lowest confirmed cost per download among placements that can take spend (4.71 on 68 downloads), with 4.76% failures under the 8% limit.",
+     "source_id": "delivery_1452"}
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_1452", "detail": "ad_46 Northeast iOS mobile (scope_744, eligible): 320.44 spend, 68 confirmed downloads, 4.71 each; 12 of 252 failures (4.76%)"},
+    {"source_id": "delivery_1455", "detail": "ad_47 Northeast desktop (scope_745): 3.81 each on 84 downloads, but scope_745 has a max spend of 0"},
+    {"source_id": "delivery_1456", "detail": "ad_46 West Coast (scope_746, eligible 0): 10.68 each; not eligible"},
+    {"source_id": "scope_744", "detail": "Northeast iOS mobile eligible, max spend 120"}
+  ],
+  "rationale": "The breakdown that matters is the device scope. The cheapest placement, ad_47 on Northeast desktop (3.81), has an approved maximum of $0, so it cannot take spend. The Northeast iOS mobile placement (scope_744) can, and ad_46 there costs 4.71 per confirmed download with 4.76% failures under the 8% limit. The full $120 goes there. West Coast is not eligible.",
+  "what_would_change": "If the Northeast desktop cap rises above zero, ad_47 there (3.81) would be the cheapest option. If ad_46's failed-delivery rate rises above 8%, move the budget to ad_47 in the iOS scope (6.25%, 8.90 each).",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_178_ab.json",
+     "cited": [{"label": "ad_46 iOS cost", "value": 4.71}, {"label": "ad_46 iOS failure rate", "value": 4.76}, {"label": "ad_46 iOS downloads", "value": 68},
+               {"label": "ad_47 desktop cost", "value": 3.81}, {"label": "ad_47 iOS cost", "value": 8.9}, {"label": "ad_46 West Coast cost", "value": 10.68}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 120}, {"label": "failed-delivery cap", "value": 8}]}
+  ]
+}

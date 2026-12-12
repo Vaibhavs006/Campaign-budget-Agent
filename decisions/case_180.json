@@ -1,0 +1,161 @@
+{
+  "case_id": "case_180",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-20",
+  "budget_usd": 125,
+  "objective": "net_value",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_50",
+      "scope_id": "scope_411",
+      "allocation_usd": 125
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_50",
+      "scope_id": "scope_411",
+      "primary": {
+        "name": "net_contribution_per_usd_spent",
+        "value": 4.18,
+        "unit": "USD per USD",
+        "status": "confirmed",
+        "derived": true,
+        "note": "26 x 209 / 1048.08 = 5.18 gross per $; minus 1 = 4.18 net per $"
+      },
+      "secondary": {
+        "name": "late_gift_delivery_rate",
+        "value": 8.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_51",
+      "scope_id": "scope_411",
+      "primary": {
+        "name": "net_contribution_per_usd_spent",
+        "value": 2.82,
+        "unit": "USD per USD",
+        "status": "confirmed",
+        "derived": true,
+        "note": "26 x 154 / 1048.08 = 3.82 gross per $; minus 1 = 2.82 net per $"
+      },
+      "secondary": {
+        "name": "late_gift_delivery_rate",
+        "value": 6.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_50",
+      "scope_id": "scope_412",
+      "primary": {
+        "name": "net_contribution_per_usd_spent",
+        "value": 4.46,
+        "unit": "USD per USD",
+        "status": "confirmed",
+        "derived": true,
+        "note": "26 x 275 / 1310.1 = 5.46 gross per $ in Midwest; minus 1 = 4.46; not eligible"
+      },
+      "secondary": {
+        "name": "late_gift_delivery_rate",
+        "value": 7.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_50",
+      "element": "creative version",
+      "proposed_change": "Fund ad_50 in the Northeast Instagram placement (scope_411) with the full $125.",
+      "reference": null,
+      "reason": "The highest net contribution per dollar in the eligible scope (4.18) with 209 retained playset orders at 5.01 each.",
+      "source_id": "delivery_940"
+    }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_940",
+      "detail": "ad_50 Northeast (scope_411): 1048.08 spend, 209 retained orders, 5.01 each; 52 of 650 late (8.0%)"
+    },
+    {
+      "source_id": "delivery_941",
+      "detail": "ad_51 Northeast: 1048.08 spend, 154 retained orders, 6.81 each; 66 of 1100 late (6.0%)"
+    },
+    {
+      "source_id": "delivery_942",
+      "detail": "ad_50 Midwest (scope_412, eligible 0): 275 orders, not eligible"
+    },
+    {
+      "source_id": "scope_411",
+      "detail": "Northeast eligible, max spend 125"
+    }
+  ],
+  "rationale": "Fund ad_50 in the Northeast with the full $125. It has the highest net contribution per dollar (4.18 at a $26 value per order, against 2.82 for ad_51). ad_50's late-delivery rate is 8.0%, which meets the 8% cap exactly, so the margin is zero. ad_51 (6.0%) is the lower-risk alternative with a lower net return. The Midwest placement is not eligible even though ad_50 has more orders there.",
+  "what_would_change": "If ad_50's late-delivery rate settles above 8%, move the budget to ad_51 in the Northeast (6.0%, 2.82 net per dollar).",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_180_ab.json",
+      "cited": [
+        {
+          "label": "ad_50 Northeast spend",
+          "value": 1048.08
+        },
+        {
+          "label": "ad_50 retained orders",
+          "value": 209
+        },
+        {
+          "label": "ad_50 cost",
+          "value": 5.01
+        },
+        {
+          "label": "ad_50 late delivery",
+          "value": 8.0
+        },
+        {
+          "label": "ad_51 retained orders",
+          "value": 154
+        },
+        {
+          "label": "ad_51 late delivery",
+          "value": 6.0
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 125
+        },
+        {
+          "label": "value per order",
+          "value": 26
+        },
+        {
+          "label": "late-delivery cap",
+          "value": 8
+        }
+      ]
+    }
+  ]
+}

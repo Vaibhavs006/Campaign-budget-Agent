@@ -1,0 +1,74 @@
+{
+  "case_id": "case_182",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-13",
+  "budget_usd": 196,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_54", "scope_id": "scope_307", "allocation_usd": 60},
+    {"ad_variant_id": "ad_55", "scope_id": "scope_308", "allocation_usd": 73}
+  ],
+  "unallocated_budget_usd": 63,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_54", "scope_id": "scope_307",
+      "primary": {"name": "cost_per_attended_qualified_demo", "value": 4.08, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "qualified_demo_no_show_rate", "value": 17.31, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 20, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_55", "scope_id": "scope_307",
+      "primary": {"name": "cost_per_attended_qualified_demo", "value": 3.19, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "qualified_demo_no_show_rate", "value": 23.33, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 20, "meets_limit": false}
+    },
+    {
+      "ad_variant_id": "ad_55", "scope_id": "scope_308",
+      "primary": {"name": "cost_per_attended_qualified_demo", "value": 5.10, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "qualified_demo_no_show_rate", "value": 18.0, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 20, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_54", "element": "concrete cost-ownership example (proposed test)",
+     "proposed_change": "Test a version of ad_54 that adds one concrete cost-ownership example to the copy, against the current copy, in the Northeast test slot. Hold the rest fixed.",
+     "reference": null,
+     "reason": "The request asks whether a concrete example makes the offer clearer. The approved Northeast creative already uses the ownership offer, so the example is the single added change.",
+     "source_id": "ad_54"}
+  ],
+  "comparisons": [
+    {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": ["current ad_54 copy (ownership offer, no worked example)", "ad_54 with one concrete cost-ownership example"],
+      "varied": ["adds one concrete cost-ownership example to the copy"],
+      "held_fixed": ["Northeast qualified finance and operations teams (scope_307)", "Facebook feed", "desktop", "CTA", "offer", "media", "spend per arm $24"],
+      "decision_rule": "Switch to the example version only if its cost per attended qualified demo is below 4.08 and its no-show rate stays at or below 20% after both arms settle.",
+      "estimated_cost_usd": 60,
+      "cost_breakdown": "2 arms x $24 media + $12 one-time setup",
+      "available_for_test_usd": 63,
+      "fits_budget": true,
+      "remaining_after_test_usd": 3,
+      "fits_deadline": null,
+      "feasibility": "The request states no review date for the test result, so no timing check is applied. The $63 balance covers both arms and the setup fee with $3 left."
+    }
+  ],
+  "evidence_refs": [
+    {"source_id": "ad-limit_40", "detail": "Signed Northeast placement clearance for ad_54: $60 (effective 2026-01-12); the $90 provisional is superseded"},
+    {"source_id": "ad-limit_41", "detail": "Not yet effective at the cutoff; not applied"},
+    {"source_id": "delivery_780", "detail": "ad_54 Northeast: 102 spend, 25 attended demos, 4.08 each; 9 of 52 no-shows (17.31%)"},
+    {"source_id": "delivery_782", "detail": "ad_55 Northeast: 3.19 each on 32 demos, but 14 of 60 no-shows (23.33%) fails the 20% cap"},
+    {"source_id": "delivery_781", "detail": "ad_55 West Coast: 5.10 each on 20 demos; 9 of 50 no-shows (18.0%); cap 73"},
+    {"source_id": "scope_307", "detail": "Northeast eligible, max spend 98"},
+    {"source_id": "scope_308", "detail": "West Coast eligible, max spend 73"}
+  ],
+  "rationale": "Fund the two rollouts first. Northeast ad_54 takes its signed $60 clearance (4.08 per demo, 17.31% no-shows); the $90 provisional is superseded. West Coast ad_55 takes its $73 scope cap (5.10 per demo, 18.0% no-shows). Northeast ad_55 is cheaper (3.19) but its 23.33% no-show rate fails the 20% cap, so it is excluded. The rollout totals $133, which leaves $63. The concrete-example test costs $60 ($24 x 2 arms plus $12 setup), so the balance funds it with $3 left. The request sets no review date, so the timing is not checked.",
+  "what_would_change": "Switch to the example copy only if it beats 4.08 per demo with no-shows at or below 20%. If the Northeast clearance changes at the next signed review, the balance changes with it.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_182_ab.json",
+     "cited": [{"label": "ad_54 Northeast cost", "value": 4.08}, {"label": "ad_54 no-show rate", "value": 17.31}, {"label": "ad_55 Northeast no-show rate", "value": 23.33},
+               {"label": "ad_55 West Coast cost", "value": 5.1}, {"label": "ad_55 West Coast no-show rate", "value": 18.0}, {"label": "West Coast cap", "value": 73.0}]},
+    {"tool": "record", "source_id": "ad-limit_40", "cited": [{"label": "ad_54 signed clearance", "value": 60}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 196}, {"label": "media per arm", "value": 24}, {"label": "setup fee", "value": 12}, {"label": "no-show cap", "value": 20}]}
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "case_id": "case_176",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-28",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_41", "scope_id": "scope_1154", "allocation_usd": 160}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_41", "scope_id": "scope_1154",
+      "primary": {"name": "cost_per_retained_fold8_switcher_order", "value": 6.18, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "eligible_fold8_return_rate", "value": 7.69, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_42", "scope_id": "scope_1154",
+      "primary": {"name": "cost_per_retained_fold8_switcher_order", "value": 8.43, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "eligible_fold8_return_rate", "value": 7.94, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_42", "scope_id": "scope_1155",
+      "primary": {"name": "cost_per_retained_fold8_switcher_order", "value": 4.37, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "eligible_fold8_return_rate", "value": 7.69, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_41", "element": "creative version",
+     "proposed_change": "Fund ad_41 for the California placement with the full $160.",
+     "reference": null,
+     "reason": "The lowest confirmed cost per retained switcher order among eligible options (6.18 on 195 orders) with a 7.69% return rate under the limit.",
+     "source_id": "delivery_2061"},
+    {"ad_variant_id": null, "element": "new idea from the peer (proposed test)",
+     "proposed_change": "Test a short 'see it in your group chats' line that shows the messaging-continuity feature (chats and photos moving with the phone), inspired by the peer's messaging-feature framing. Keep the client's copy, media, CTA and offer otherwise.",
+     "reference": "Peer ad_44 (Google Pixel, delivery_2064): 'Your inner circle just got brighter. HiLight now glows with Google Messages and @WhatsApp.'",
+     "reason": "The peer leads with a messaging-continuity feature. It is only a test candidate: the peer's goal (feature awareness) and audience are not comparable to Fold8 switcher orders.",
+     "source_id": "delivery_2064"}
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_2064", "detail": "Reference extract: peer ad_44 (Google Pixel) in scope_1153 (peer scope), 1531.2 spend. Not a client benchmark: different brand, goal and window"},
+    {"source_id": "delivery_2061", "detail": "ad_41 California: 1205.36 spend, 195 retained orders, 6.18 each; 39 of 507 returns (7.69%)"},
+    {"source_id": "delivery_2062", "detail": "ad_42 California: 8.43 each on 143 orders; 7.94% returns"},
+    {"source_id": "delivery_2063", "detail": "ad_42 Texas (scope_1155, eligible 0): 4.37 each; not eligible"},
+    {"source_id": "scope_1154", "detail": "California eligible, max spend 160"}
+  ],
+  "rationale": "Google Pixel cannot set an engagement target: the reference extract (delivery_2064) is a peer delivery in another scope, for a feature-awareness goal, and the client's primary metric is cost per retained switcher order. The client spend that still makes sense is California. ad_41 has the lowest eligible cost (6.18) and passes the 10% return limit (7.69%), so the full $160 goes there. Texas is not eligible even though ad_42 is cheaper there (4.37). The peer's messaging-continuity framing is a test candidate only.",
+  "what_would_change": "If ad_41's return rate settles above 10%, move the budget to ad_42 in California (7.94%, 8.43 each). A Texas eligibility change would make ad_42 (4.37) there a candidate.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_176_ab.json",
+     "cited": [{"label": "ad_41 cost", "value": 6.18}, {"label": "ad_41 return rate", "value": 7.69}, {"label": "ad_41 orders", "value": 195},
+               {"label": "ad_42 California cost", "value": 8.43}, {"label": "ad_42 Texas cost", "value": 4.37}]},
+    {"tool": "record", "source_id": "delivery_2064", "cited": [{"label": "peer spend", "value": 1531.2}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 160}, {"label": "return cap", "value": 10}]}
+  ]
+}

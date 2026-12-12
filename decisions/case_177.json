@@ -1,0 +1,48 @@
+{
+  "case_id": "case_177",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-16",
+  "budget_usd": 125,
+  "objective": "net_value",
+  "allocations": [
+    {"ad_variant_id": "ad_50", "scope_id": "scope_408", "allocation_usd": 125}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_50", "scope_id": "scope_408",
+      "primary": {"name": "net_contribution_per_usd_spent", "value": 3.78, "unit": "USD per USD", "status": "confirmed", "derived": true,
+                  "note": "26 x 22 / 119.68 = 4.78 gross per $; minus 1 = 3.78 net per $"},
+      "secondary": {"name": "late_gift_delivery_rate", "value": 6.06, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_51", "scope_id": "scope_408",
+      "primary": {"name": "net_contribution_per_usd_spent", "value": 1.82, "unit": "USD per USD", "status": "confirmed", "derived": true,
+                  "note": "26 x 13 / 119.68 = 2.82 gross per $; minus 1 = 1.82 net per $; capped at 62 by ad-limit_89 and the shared scope cap"},
+      "secondary": {"name": "late_gift_delivery_rate", "value": 5.68, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_50", "element": "creative version",
+     "proposed_change": "Fund ad_50 as the playset creative for the last $125 in the Northeast tablet placement.",
+     "reference": null,
+     "reason": "The highest net contribution per dollar (3.78) with 22 retained playset orders at 5.44 each and 6.06% late deliveries under the 8% limit.",
+     "source_id": "delivery_935"}
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_935", "detail": "ad_50 Northeast tablet (scope_408): 119.68 spend, 22 confirmed retained playset orders, 5.44 each; 6 of 99 late (6.06%)"},
+    {"source_id": "delivery_936", "detail": "ad_51 Northeast tablet: 119.68 spend, 13 confirmed orders (proven, above the 11 minimum), 9.21 each; 5 of 88 late (5.68%); approved ceiling 62 (ad-limit_89)"},
+    {"source_id": "scope_408", "detail": "Northeast tablet eligible, max spend 125"}
+  ],
+  "rationale": "Commit the last $125 to ad_50, the Northeast tablet playset creative. It has the highest net contribution per dollar (3.78 at the $26 value per order), confirmed on 22 orders, above the 11-order minimum, and passes the 8% late-delivery limit (6.06%). Its approval is the scope cap of $125, so the full budget fits. ad_51 has 13 confirmed orders and a positive net (1.82 per dollar) but is lower, so it is not needed for the full budget.",
+  "what_would_change": "If ad_50's late-delivery rate settles above 8%, move budget to ad_51 up to its $62 ceiling. Scaling from about $120 of historical spend to $125 is a small extrapolation.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_177_ab.json",
+     "cited": [{"label": "ad_50 spend", "value": 119.68}, {"label": "ad_50 orders", "value": 22}, {"label": "ad_50 cost", "value": 5.44},
+               {"label": "ad_50 late rate", "value": 6.06}, {"label": "ad_51 orders", "value": 13}, {"label": "ad_51 late rate", "value": 5.68}, {"label": "ad_51 ceiling", "value": 62.0}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 125}, {"label": "value per order", "value": 26}, {"label": "minimum confirmed outcomes", "value": 11}, {"label": "late-delivery cap", "value": 8}]}
+  ]
+}
