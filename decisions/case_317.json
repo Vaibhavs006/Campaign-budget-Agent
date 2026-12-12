@@ -1,0 +1,175 @@
+{
+  "case_id": "case_317",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-14",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_151",
+      "scope_id": "scope_148",
+      "allocation_usd": 145
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_151",
+      "scope_id": "scope_148",
+      "primary": {
+        "name": "cost_per_four_distinct_lines_active_and_ports_complete",
+        "value": 4.4,
+        "unit": "USD per household",
+        "status": "confirmed",
+        "note": "475.56 spend / 108 qualifying households in the treatment arm; scope cap 145 equals the budget (zero margin)"
+      },
+      "secondary": {
+        "name": "number_transfer_failure_rate",
+        "value": 8.73,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_28",
+      "scope_id": "scope_148",
+      "primary": {
+        "name": "cost_per_four_distinct_lines_active_and_ports_complete",
+        "value": 9.15,
+        "unit": "USD per household",
+        "status": "confirmed",
+        "note": "475.56 spend / 52 qualifying households in the control arm; the A/B control, not a new buy"
+      },
+      "secondary": {
+        "name": "number_transfer_failure_rate",
+        "value": 8.57,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_29",
+      "scope_id": "scope_149",
+      "primary": {
+        "name": "cost_per_four_distinct_lines_active_and_ports_complete",
+        "value": 3.16,
+        "unit": "USD per household",
+        "status": "confirmed",
+        "note": "scope_149 is not eligible (eligible 0); not usable"
+      },
+      "secondary": {
+        "name": "number_transfer_failure_rate",
+        "value": 8.51,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_151",
+      "element": "opening line (single edit)",
+      "proposed_change": "Claim the opening line only: 'Check all four devices before you start switching your household.' The CTA stayed 'Shop Now' in both arms. Repeat in scope_148 (Dallas-Fort Worth) only.",
+      "reference": "ab-test_317: treatment ad_151 vs control ad_28 in Dallas-Fort Worth, same CTA and media, opening line added",
+      "reason": "The only change is the added opening line, so the lift can be credited to that element. Scope_149 is not eligible, so it is not a place to repeat it.",
+      "source_id": "delivery_556"
+    }
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_317",
+      "arms": [
+        "control ad_28: 'Bring four eligible phones...', CTA Shop Now",
+        "treatment ad_151: 'Check all four devices...', CTA Shop Now"
+      ],
+      "varied": [
+        "added opening line only"
+      ],
+      "held_fixed": [
+        "audience eligibility",
+        "platform and placement",
+        "delivery dates",
+        "media asset",
+        "offer",
+        "original body copy",
+        "CTA",
+        "total arm spend"
+      ],
+      "finding": "The treatment reached 108 qualifying households against 52 for the control, on equal spend of 475.56 (4.40 vs 9.15 each). The change is a single edit, so the opening line is credited."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_556",
+      "detail": "ad_151 scope_148 treatment: 475.56 spend, 108 households at 4.40 each, 44 of 504 transfer failures (8.73%); cap 145"
+    },
+    {
+      "source_id": "delivery_555",
+      "detail": "ad_28 scope_148 control: 475.56 spend, 52 households at 9.15 each, 24 of 280 failures (8.57%)"
+    },
+    {
+      "source_id": "scope_149",
+      "detail": "Not eligible; not a repeat target"
+    }
+  ],
+  "rationale": "Claim the opening line alone. The CTA stayed 'Shop Now' in both arms, so the treatment (added opening line 'Check all four devices before you start switching your household') is a single edit. It took households from 9.15 to 4.40 each on equal spend (108 against 52). Fund ad_151 for the full 145 in scope_148, where the test ran. Transfer failure is 8.73%, within the 10% limit. Repeat only in scope_148, since scope_149 is not eligible.",
+  "what_would_change": "If the single-edit result did not hold on the next settlement, the claim would be withdrawn. The edit should not be credited to scope_149 until it is tested there and that scope is eligible.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_317_ab.json",
+      "cited": [
+        {
+          "label": "treatment households",
+          "value": 108
+        },
+        {
+          "label": "control households",
+          "value": 52
+        },
+        {
+          "label": "treatment spend",
+          "value": 475.56
+        }
+      ]
+    },
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_317.json",
+      "cited": [
+        {
+          "label": "ad_151 cost per household",
+          "value": 4.4
+        },
+        {
+          "label": "ad_151 failure rate",
+          "value": 8.73
+        },
+        {
+          "label": "ad_28 cost per household",
+          "value": 9.15
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 145
+        }
+      ]
+    }
+  ]
+}

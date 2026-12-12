@@ -1,0 +1,198 @@
+{
+  "case_id": "case_319",
+  "campaign_id": "campaign_08",
+  "as_of": "2026-11-04",
+  "budget_usd": 155,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_37",
+      "scope_id": "scope_1405",
+      "allocation_usd": 92
+    },
+    {
+      "ad_variant_id": "ad_38",
+      "scope_id": "scope_1406",
+      "allocation_usd": 63
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_37",
+      "scope_id": "scope_1405",
+      "primary": {
+        "name": "cost_per_first_completed_eligible_trade_in_estimate",
+        "value": 8.15,
+        "unit": "USD per estimate",
+        "status": "confirmed",
+        "note": "1084.09 spend / 133 completed estimates; ad-limit_534 signed clearance 92 applies (ad-limit_536's 155 takes effect 2026-11-09, after the as-of date)"
+      },
+      "secondary": {
+        "name": "invalid_estimate_rate",
+        "value": 6.25,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_38",
+      "scope_id": "scope_1406",
+      "primary": {
+        "name": "cost_per_first_completed_eligible_trade_in_estimate",
+        "value": 12.91,
+        "unit": "USD per estimate",
+        "status": "confirmed",
+        "note": "1084.09 spend / 84 completed estimates; ad-limit_535 signed clearance 88 applies; funded at 63 to complete the 155 split"
+      },
+      "secondary": {
+        "name": "invalid_estimate_rate",
+        "value": 5.59,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_154",
+      "scope_id": "scope_1405",
+      "primary": {
+        "name": "cost_per_first_completed_eligible_trade_in_estimate",
+        "value": 5.74,
+        "unit": "USD per estimate",
+        "status": "confirmed",
+        "note": "1084.09 spend / 189 estimates, but its invalid estimate rate (13.4%) breaks the 8% limit; not funded"
+      },
+      "secondary": {
+        "name": "invalid_estimate_rate",
+        "value": 13.4,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": false
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+    {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+        "current creative",
+        "explicit model check before the start of the estimate"
+      ],
+      "varied": [
+        "model check made explicit"
+      ],
+      "held_fixed": [
+        "both approved markets",
+        "audience",
+        "placement",
+        "offer",
+        "spend per arm"
+      ],
+      "decision_rule": "Adopt the explicit model check only if it lowers the invalid estimate rate below 8% in both markets without raising the cost per completed estimate above the current rollout's.",
+      "estimated_cost_usd": 0,
+      "available_for_test_usd": 0,
+      "fits_budget": false,
+      "feasibility": "Awaiting approval and not funded from this booking: the full 155 is allocated to the rollout. It should not change today's spend."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_2407",
+      "detail": "ad_37 scope_1405: 1084.09 spend, 133 estimates at 8.15 each, 28 of 448 invalid (6.25%); cap 92"
+    },
+    {
+      "source_id": "delivery_2408",
+      "detail": "ad_38 scope_1406: 1084.09 spend, 84 estimates at 12.91 each, 63 of 1127 invalid (5.59%); cap 88"
+    },
+    {
+      "source_id": "ad-limit_534",
+      "detail": "ad_37 scope_1405 signed clearance 92, effective 2026-11-03"
+    },
+    {
+      "source_id": "ad-limit_535",
+      "detail": "ad_38 scope_1406 signed clearance 88, effective 2026-11-03"
+    }
+  ],
+  "rationale": "Split the 155 as 92 to ad_37 in scope_1405 and 63 to ad_38 in scope_1406. Ad_37 is at its signed clearance of 92 and has 8.15 cost per completed estimate with a 6.25% invalid rate. Ad_38 is the second approved market at 12.91 per estimate and 5.59% invalid, and takes the remaining 63 within its clearance of 88. Ad_154 is the cheapest in its scope (5.74), but its invalid rate is 13.4%, above the 8% limit, so it is not funded. The explicit model-check comparison is awaiting approval and does not change today's spend. The split fully uses the 155.",
+  "what_would_change": "If the 155 clearance for ad_37 (effective 2026-11-09) applied before the flight, ad_37 could take more and the split would move toward scope_1405. If the model-check test shows an invalid rate below 8% at a comparable cost, it could replace the current wording later.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_319.json",
+      "cited": [
+        {
+          "label": "ad_37 spend",
+          "value": 1084.09
+        },
+        {
+          "label": "ad_37 estimates",
+          "value": 133
+        },
+        {
+          "label": "ad_37 cost per estimate",
+          "value": 8.15
+        },
+        {
+          "label": "ad_37 invalid rate",
+          "value": 6.25
+        },
+        {
+          "label": "ad_38 estimates",
+          "value": 84
+        },
+        {
+          "label": "ad_38 cost per estimate",
+          "value": 12.91
+        },
+        {
+          "label": "ad_38 invalid rate",
+          "value": 5.59
+        },
+        {
+          "label": "ad_154 invalid rate",
+          "value": 13.4
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 155
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "source_id": "ad-limit_534",
+      "cited": [
+        {
+          "label": "ad_37 clearance",
+          "value": 92.0
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "source_id": "ad-limit_535",
+      "cited": [
+        {
+          "label": "ad_38 clearance",
+          "value": 88.0
+        }
+      ]
+    }
+  ]
+}

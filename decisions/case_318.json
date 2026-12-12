@@ -1,0 +1,175 @@
+{
+  "case_id": "case_318",
+  "campaign_id": "campaign_08",
+  "as_of": "2026-11-07",
+  "budget_usd": 155,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_154",
+      "scope_id": "scope_156",
+      "allocation_usd": 155
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_154",
+      "scope_id": "scope_156",
+      "primary": {
+        "name": "cost_per_first_completed_eligible_trade_in_estimate",
+        "value": 3.83,
+        "unit": "USD per estimate",
+        "status": "confirmed",
+        "note": "574.98 spend / 150 completed estimates; scope cap 155 equals the budget (zero margin)"
+      },
+      "secondary": {
+        "name": "invalid_estimate_rate",
+        "value": 6.9,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_37",
+      "scope_id": "scope_156",
+      "primary": {
+        "name": "cost_per_first_completed_eligible_trade_in_estimate",
+        "value": 8.71,
+        "unit": "USD per estimate",
+        "status": "confirmed",
+        "note": "574.98 spend / 66 estimates; the control arm of ab-test_318; not funded as a new buy"
+      },
+      "secondary": {
+        "name": "invalid_estimate_rate",
+        "value": 7.02,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_38",
+      "scope_id": "scope_157",
+      "primary": {
+        "name": "cost_per_first_completed_eligible_trade_in_estimate",
+        "value": 2.71,
+        "unit": "USD per estimate",
+        "status": "confirmed",
+        "note": "scope_157 is not eligible (eligible 0); not usable"
+      },
+      "secondary": {
+        "name": "invalid_estimate_rate",
+        "value": 6.9,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_154",
+      "element": "opening line (single edit)",
+      "proposed_change": "Claim the opening line only: 'Check whether your Android model qualifies before starting an estimate.' The CTA 'Check trade-in value' is the same in both arms. Repeat in scope_156 (California) only.",
+      "reference": "ab-test_318: treatment ad_154 vs control ad_37 in California, same CTA and media, opening line added",
+      "reason": "The only change between the arms is the added opening line, so the lift can be credited to it. Scope_157 is not eligible, so it is not a repeat target.",
+      "source_id": "delivery_568"
+    }
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_318",
+      "arms": [
+        "control ad_37: 'Save on a new iPhone 18 Pro by trading in your Android phone.'",
+        "treatment ad_154: 'Check whether your Android model qualifies before starting an estimate.' added above it"
+      ],
+      "varied": [
+        "added opening line only"
+      ],
+      "held_fixed": [
+        "audience",
+        "platform and placement",
+        "delivery dates",
+        "media asset",
+        "offer",
+        "original body copy",
+        "CTA 'Check trade-in value'",
+        "spend (574.98 per arm)"
+      ],
+      "finding": "The treatment reached 150 completed estimates against 66 for the control on equal spend (3.83 vs 8.71 each). Both invalid-estimate rates are within 8%."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_568",
+      "detail": "ad_154 scope_156 treatment: 574.98 spend, 150 estimates at 3.83 each, 34 of 696 invalid (6.9%); cap 155"
+    },
+    {
+      "source_id": "delivery_567",
+      "detail": "ad_37 scope_156 control: 574.98 spend, 66 estimates at 8.71 each, 32 of 456 invalid (7.02%)"
+    },
+    {
+      "source_id": "delivery_569",
+      "detail": "ad_38 scope_157 (not eligible): excluded"
+    }
+  ],
+  "rationale": "Claim the opening line alone. The CTA is the same in both arms, and the treatment added the opening line 'Check whether your Android model qualifies before starting an estimate.' It took completed estimates from 66 to 150 on equal spend (8.71 to 3.83 each). Fund ad_154 for the full 155 in scope_156, where the test ran; its invalid estimate rate is 6.9%, within the 8% limit. Repeat only in scope_156, since scope_157 is not eligible.",
+  "what_would_change": "If the single-edit result did not hold on the next settlement, the claim would be withdrawn. Other markets should not get the edit until it is tested there.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_318_ab.json",
+      "cited": [
+        {
+          "label": "treatment estimates",
+          "value": 150
+        },
+        {
+          "label": "control estimates",
+          "value": 66
+        },
+        {
+          "label": "arm spend",
+          "value": 574.98
+        }
+      ]
+    },
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_318.json",
+      "cited": [
+        {
+          "label": "ad_154 cost per estimate",
+          "value": 3.83
+        },
+        {
+          "label": "ad_154 invalid rate",
+          "value": 6.9
+        },
+        {
+          "label": "ad_37 cost per estimate",
+          "value": 8.71
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 155
+        }
+      ]
+    }
+  ]
+}

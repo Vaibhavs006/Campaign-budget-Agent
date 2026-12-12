@@ -1,0 +1,157 @@
+{
+  "case_id": "case_316",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-21",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_25",
+      "scope_id": "scope_843",
+      "allocation_usd": 140
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_25",
+      "scope_id": "scope_843",
+      "primary": {
+        "name": "cost_per_confirmed_intended_guide_download",
+        "value": 2.57,
+        "unit": "USD per download",
+        "status": "confirmed",
+        "note": "269.55 spend / 105 unique confirmed downloads; scope cap 140 equals the budget (zero margin)"
+      },
+      "secondary": {
+        "name": "failed_guide_delivery_rate",
+        "value": 5.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_25",
+      "scope_id": "scope_842",
+      "primary": {
+        "name": "cost_per_confirmed_intended_guide_download",
+        "value": 3.0,
+        "unit": "USD per download",
+        "status": "confirmed",
+        "note": "scope_842 is not eligible (eligible 0); not usable"
+      },
+      "secondary": {
+        "name": "failed_guide_delivery_rate",
+        "value": 5.77,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_24",
+      "scope_id": "scope_840",
+      "primary": {
+        "name": "cost_per_confirmed_intended_guide_download",
+        "value": 2.34,
+        "unit": "USD per download",
+        "status": "confirmed",
+        "note": "scope_840 is eligible but max_spend_usd is 0, so nothing can be funded there; not funded"
+      },
+      "secondary": {
+        "name": "failed_guide_delivery_rate",
+        "value": 6.35,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_24",
+      "scope_id": "scope_841",
+      "primary": {
+        "name": "cost_per_confirmed_intended_guide_download",
+        "value": 3.59,
+        "unit": "USD per download",
+        "status": "confirmed",
+        "note": "269.55 spend / 75 confirmed unique downloads at 3.59 each; costlier than ad_25 in scope_843; not funded"
+      },
+      "secondary": {
+        "name": "failed_guide_delivery_rate",
+        "value": 5.56,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_1607",
+      "detail": "ad_25 scope_843: 269.55 spend, 105 confirmed downloads at 2.57 each, 25 of 500 failed deliveries (5.0%); cap 140"
+    },
+    {
+      "source_id": "delivery_1606",
+      "detail": "ad_25 scope_842 (not eligible): 269.55 spend, 90 downloads at 3.00 each, excluded"
+    },
+    {
+      "source_id": "delivery_1604",
+      "detail": "ad_24 scope_840 (zero cap): 269.55 spend, 115 downloads at 2.34 each, not fundable"
+    }
+  ],
+  "rationale": "Fund ad_25 for the full 140 in scope_843. It has the lowest cost per confirmed intended guide download among the places that can take money (2.57), with a 5.0% failed-delivery rate, within the 8% limit. The breakdown that matters is the scope: scope_840 shows 2.34 but has a zero cap, and scope_842 is not eligible. The cap equals the budget (zero margin).",
+  "what_would_change": "If scope_840's cap were raised above zero, ad_24 there (2.34 per download) would be the better buy. If ad_25's failed-delivery rate rose above 8%, ad_24 in scope_841 (5.56%, 3.59 per download) would be the next option.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_316.json",
+      "cited": [
+        {
+          "label": "ad_25 spend",
+          "value": 269.55
+        },
+        {
+          "label": "ad_25 downloads",
+          "value": 105
+        },
+        {
+          "label": "ad_25 cost per download",
+          "value": 2.57
+        },
+        {
+          "label": "ad_25 failed delivery rate",
+          "value": 5.0
+        },
+        {
+          "label": "ad_24 scope_840 cost per download",
+          "value": 2.34
+        },
+        {
+          "label": "ad_24 scope_841 cost per download",
+          "value": 3.59
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 140
+        }
+      ]
+    }
+  ]
+}
