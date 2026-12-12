@@ -1,0 +1,160 @@
+{
+  "case_id": "case_331",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-21",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_85",
+      "scope_id": "scope_1243",
+      "allocation_usd": 120
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_85",
+      "scope_id": "scope_1243",
+      "primary": {
+        "name": "cost_per_first_paid_delivered_eligible_app_order",
+        "value": 5.3,
+        "unit": "USD per order",
+        "status": "confirmed",
+        "note": "778.61 spend / 147 first paid delivered orders; scope cap 120 equals the budget (zero margin)"
+      },
+      "secondary": {
+        "name": "first_order_delivery_failure_rate",
+        "value": 6.25,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_86",
+      "scope_id": "scope_1243",
+      "primary": {
+        "name": "cost_per_first_paid_delivered_eligible_app_order",
+        "value": 6.54,
+        "unit": "USD per order",
+        "status": "confirmed",
+        "note": "778.61 spend / 119 orders; costlier than ad_85; not funded"
+      },
+      "secondary": {
+        "name": "first_order_delivery_failure_rate",
+        "value": 6.9,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_86",
+      "scope_id": "scope_1244",
+      "primary": {
+        "name": "cost_per_first_paid_delivered_eligible_app_order",
+        "value": 4.23,
+        "unit": "USD per order",
+        "status": "confirmed",
+        "note": "scope_1244 is not eligible (eligible 0); the reference extract delivery_2187 is not usable"
+      },
+      "secondary": {
+        "name": "first_order_delivery_failure_rate",
+        "value": 7.69,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_85",
+      "element": "opening offer line (test idea from the peer)",
+      "proposed_change": "Test one concrete first-order payoff in the first line of the copy, in the style of the peer line 'Get up to 35% off on your first order!'. Keep the audience, placement, CTA and spend fixed.",
+      "reference": "Meesho peer ad_91 copy: 'Another reason to try Meesho? Get up to 35% off on your first order! Also enjoy Free Delivery'",
+      "reason": "The peer's first-order offer is a concrete payoff for the same kind of first purchase. The peer is not a benchmark (goal and window differ) and its 10.97 cost per outcome is not a target, so it is used only as a creative idea.",
+      "source_id": "ad_91"
+    }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_2184",
+      "detail": "ad_85 scope_1243: 778.61 spend, 147 first paid delivered orders at 5.30 each, 14 of 224 failures (6.25%); cap 120"
+    },
+    {
+      "source_id": "delivery_2185",
+      "detail": "ad_86 scope_1243: 778.61 spend, 119 orders at 6.54 each"
+    },
+    {
+      "source_id": "delivery_2187",
+      "detail": "Reference extract, scope_1244 (not eligible): not used for a target"
+    }
+  ],
+  "rationale": "Fund ad_85 for the full 120 in scope_1243. It has the lower cost per first paid delivered eligible order (5.30 against 6.54 for ad_86) and a 6.25% failure rate within the 10% limit. Do not set the engagement target from Meesho's peer data: the peer results are not benchmarks for this goal and window, and the reference extract delivery_2187 is in an ineligible scope. The creative idea (a concrete first-order offer line) is worth one test on ad_85. Scope_1244 is not eligible.",
+  "what_would_change": "If ad_85's failure rate rose above 10%, ad_86 (6.9%) would be the next option. A test of the offer line would only be read against ad_85's own baseline of 5.30.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_331.json",
+      "cited": [
+        {
+          "label": "ad_85 spend",
+          "value": 778.61
+        },
+        {
+          "label": "ad_85 orders",
+          "value": 147
+        },
+        {
+          "label": "ad_85 cost per order",
+          "value": 5.3
+        },
+        {
+          "label": "ad_85 failure rate",
+          "value": 6.25
+        },
+        {
+          "label": "ad_86 cost per order",
+          "value": 6.54
+        }
+      ]
+    },
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf_peers/case_331.json",
+      "cited": [
+        {
+          "label": "peer ad_91 spend",
+          "value": 2808.29
+        },
+        {
+          "label": "peer ad_91 outcomes",
+          "value": 256
+        },
+        {
+          "label": "peer ad_91 cost per outcome",
+          "value": 10.97
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 120
+        }
+      ]
+    }
+  ]
+}

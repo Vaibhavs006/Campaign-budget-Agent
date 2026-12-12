@@ -1,0 +1,160 @@
+{
+  "case_id": "case_330",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-10",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_21",
+      "scope_id": "scope_848",
+      "allocation_usd": 67
+    },
+    {
+      "ad_variant_id": "ad_23",
+      "scope_id": "scope_849",
+      "allocation_usd": 35
+    }
+  ],
+  "unallocated_budget_usd": 33,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_21",
+      "scope_id": "scope_848",
+      "primary": {
+        "name": "cost_per_confirmed_eligible_gift_claim",
+        "value": 6.47,
+        "unit": "USD per claim",
+        "status": "confirmed",
+        "note": "905.50 spend / 140 confirmed gift claims; ad-limit_278 placement approval caps it at 67 (zero margin)"
+      },
+      "secondary": {
+        "name": "rejected_eligible_area_claim_rate",
+        "value": 4.08,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_23",
+      "scope_id": "scope_848",
+      "primary": {
+        "name": "cost_per_confirmed_eligible_gift_claim",
+        "value": 11.32,
+        "unit": "USD per claim",
+        "status": "confirmed",
+        "note": "905.50 spend / 80 claims; costlier than ad_21 in the same market; not funded"
+      },
+      "secondary": {
+        "name": "rejected_eligible_area_claim_rate",
+        "value": 5.26,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_23",
+      "scope_id": "scope_849",
+      "primary": {
+        "name": "cost_per_confirmed_eligible_gift_claim",
+        "value": 19.24,
+        "unit": "USD per claim",
+        "status": "confirmed",
+        "note": "962.10 spend / 50 claims; the second approved market (cap 35) where its delivery results pass the rejection limit; costlier, funded only to use the room the account note allows"
+      },
+      "secondary": {
+        "name": "rejected_eligible_area_claim_rate",
+        "value": 6.12,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_1613",
+      "detail": "ad_21 scope_848: 905.50 spend, 140 claims at 6.47 each, 20 of 490 rejections (4.08%); cap 67"
+    },
+    {
+      "source_id": "delivery_1614",
+      "detail": "ad_23 scope_848: 905.50 spend, 80 claims at 11.32 each, 40 of 760 rejections (5.26%)"
+    },
+    {
+      "source_id": "delivery_1615",
+      "detail": "ad_23 scope_849: 962.10 spend, 50 claims at 19.24 each, 30 of 490 rejections (6.12%); cap 35"
+    },
+    {
+      "source_id": "ad-limit_278",
+      "detail": "ad_21 scope_848 placement approval, cap 67, effective 2026-12-09"
+    }
+  ],
+  "rationale": "Fund ad_21 for 67 in scope_848, its approved ceiling. It is the cheapest confirmed gift claim (6.47) and its rejection rate is 4.08%, within the 8% limit. Use the room in the second approved market (scope_849, cap 35) for ad_23, since its delivery results pass the rejection limit (6.12%) and have confirmed claims. Its cost (19.24) is the highest in the table, so this allocation is a use of room the account note allows, not a cost win. The remaining 33 stays unallocated because no further room has delivery support.",
+  "what_would_change": "If ad_23's cost in scope_849 settled well above ad_23's cost in scope_848, the 35 should move to the lower-cost market or stay unallocated. If ad_21's ceiling rose, it could take more of the 135.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_330.json",
+      "cited": [
+        {
+          "label": "ad_21 spend",
+          "value": 905.5
+        },
+        {
+          "label": "ad_21 claims",
+          "value": 140
+        },
+        {
+          "label": "ad_21 cost per claim",
+          "value": 6.47
+        },
+        {
+          "label": "ad_21 rejection rate",
+          "value": 4.08
+        },
+        {
+          "label": "ad_23 scope_848 cost per claim",
+          "value": 11.32
+        },
+        {
+          "label": "ad_23 scope_849 cost per claim",
+          "value": 19.24
+        },
+        {
+          "label": "ad_23 scope_849 rejection rate",
+          "value": 6.12
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 135
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "source_id": "ad-limit_278",
+      "cited": [
+        {
+          "label": "ad_21 cap",
+          "value": 67.0
+        }
+      ]
+    }
+  ]
+}

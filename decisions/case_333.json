@@ -1,0 +1,182 @@
+{
+  "case_id": "case_333",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-19",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_72",
+      "scope_id": "scope_1413",
+      "allocation_usd": 85
+    },
+    {
+      "ad_variant_id": "ad_71",
+      "scope_id": "scope_1414",
+      "allocation_usd": 50
+    }
+  ],
+  "unallocated_budget_usd": 15,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_72",
+      "scope_id": "scope_1413",
+      "primary": {
+        "name": "cost_per_receipt_verified_eligible_in_store_purchase",
+        "value": 5.21,
+        "unit": "USD per purchase",
+        "status": "confirmed",
+        "note": "677.65 spend / 130 verified purchases; ad-limit_550 clearance 85 applies (ad-limit_552's 150 takes effect 2026-05-22)"
+      },
+      "secondary": {
+        "name": "invalid_campaign_code_rate",
+        "value": 8.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_71",
+      "scope_id": "scope_1414",
+      "primary": {
+        "name": "cost_per_receipt_verified_eligible_in_store_purchase",
+        "value": 6.78,
+        "unit": "USD per purchase",
+        "status": "confirmed",
+        "note": "677.65 spend / 100 verified purchases; ad-limit_551 clearance 65 applies; funded at 50 after ad_72 takes 85 under the shared 135 cap"
+      },
+      "secondary": {
+        "name": "invalid_campaign_code_rate",
+        "value": 9.09,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+    {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+        "current order: location after the basket",
+        "parlour name shown first"
+      ],
+      "varied": [
+        "parlour name placed first"
+      ],
+      "held_fixed": [
+        "scope",
+        "platform",
+        "offer",
+        "CTA",
+        "spend per arm"
+      ],
+      "decision_rule": "Adopt parlour-name-first only if it lowers location errors without raising cost per verified purchase above the current rollout's, with invalid codes at or below 10%.",
+      "estimated_cost_usd": 0,
+      "available_for_test_usd": 15,
+      "fits_budget": false,
+      "feasibility": "Awaiting approval. The 15 left under the shared cap is too small to fund two arms, so the test is not funded and should not change today's spend."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "request",
+      "detail": "Shared cap for ad_72 and ad_71 published and effective 2026-05-18: $135 (the 2026-05-12 cap of $158 is superseded)"
+    },
+    {
+      "source_id": "ad-limit_550",
+      "detail": "ad_72 scope_1413 signed clearance 85, effective 2026-05-18"
+    },
+    {
+      "source_id": "ad-limit_551",
+      "detail": "ad_71 scope_1414 signed clearance 65, effective 2026-05-18"
+    },
+    {
+      "source_id": "delivery_2418",
+      "detail": "ad_72 scope_1413: 677.65 spend, 130 verified purchases at 5.21 each, 30 of 375 invalid codes (8.0%)"
+    },
+    {
+      "source_id": "delivery_2419",
+      "detail": "ad_71 scope_1414: 677.65 spend, 100 verified purchases at 6.78 each, 15 of 165 invalid codes (9.09%)"
+    }
+  ],
+  "rationale": "The shared cap effective 2026-05-18 is 135, which binds next week for ad_72 and ad_71 together (the 158 from 2026-05-12 is superseded). Within it, fill the cheaper ad first: ad_72 takes 85, its signed clearance (5.21 per verified purchase, 8.0% invalid codes), and ad_71 takes the remaining 50 under its clearance of 65 (6.78 per purchase, 9.09% invalid). That uses 135 of the 150 left, so 15 stays unallocated. The parlour-name test is awaiting approval and is not funded at this size.",
+  "what_would_change": "If the shared cap were raised to the 150 left, the extra 15 would go to ad_71 (within its 65 clearance). If ad_72's clearance rose to 150 on 2026-05-22, it could take more of the cap.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_333.json",
+      "cited": [
+        {
+          "label": "ad_72 spend",
+          "value": 677.65
+        },
+        {
+          "label": "ad_72 verified purchases",
+          "value": 130
+        },
+        {
+          "label": "ad_72 cost per purchase",
+          "value": 5.21
+        },
+        {
+          "label": "ad_72 invalid rate",
+          "value": 8.0
+        },
+        {
+          "label": "ad_71 verified purchases",
+          "value": 100
+        },
+        {
+          "label": "ad_71 cost per purchase",
+          "value": 6.78
+        },
+        {
+          "label": "ad_71 invalid rate",
+          "value": 9.09
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 150
+        },
+        {
+          "label": "shared cap 2026-05-18",
+          "value": 135
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "source_id": "ad-limit_550",
+      "cited": [
+        {
+          "label": "ad_72 clearance",
+          "value": 85.0
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "source_id": "ad-limit_551",
+      "cited": [
+        {
+          "label": "ad_71 clearance",
+          "value": 65.0
+        }
+      ]
+    }
+  ]
+}
