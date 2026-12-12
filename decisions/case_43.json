@@ -1,0 +1,46 @@
+{
+  "case_id": "case_43",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-24",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_41", "scope_id": "scope_333", "allocation_usd": 160}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_41", "scope_id": "scope_333",
+      "primary": {"name": "cost_per_retained_fold8_switcher_order", "value": 4.15, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "eligible_fold8_return_rate", "value": 7.14, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_42", "scope_id": "scope_333",
+      "primary": {"name": "cost_per_retained_fold8_switcher_order", "value": 7.54, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "eligible_fold8_return_rate", "value": 7.41, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_41", "element": "creative version", "proposed_change": "Keep ad_41 as the funded creative for the last $160.",
+     "reference": null, "reason": "Cheapest confirmed retained order (4.15, 20 outcomes) with a 7.14% return rate, under the 10% limit.",
+     "source_id": "delivery_820"}
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_820", "detail": "ad_41 California: 82.98 spend, 20 confirmed retained orders, 4.15 per order, 4 of 56 returns (7.14%)"},
+    {"source_id": "delivery_821", "detail": "ad_42 California: 82.98 spend, 11 confirmed retained orders, 7.54 per order, 6 of 81 returns (7.41%)"},
+    {"source_id": "ad-limit_71", "detail": "ad_42 has an approved ceiling of 80 for this delivery line"},
+    {"source_id": "scope_333", "detail": "California scope eligible with max spend 160"}
+  ],
+  "rationale": "Both ads clear the request's minimum of 9 confirmed outcomes and pass the 10% return limit (7.14% and 7.41%). ad_41 costs 4.15 per retained order against 7.54 for ad_42, about 45% less, and the scope cap of 160 fits the full budget with no ad-specific cap on ad_41. The plan extrapolates the historical cost from about $83 of spend to $160, which is a caveat and not verified.",
+  "what_would_change": "Split toward ad_42 (up to its approved 80) if ad_41's cost per retained order rises above about 7.54 at the higher spend, or if its return rate settles above 10%.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_43_ab.json",
+     "cited": [{"label": "ad_41 spend", "value": 82.98}, {"label": "ad_41 outcomes", "value": 20}, {"label": "ad_41 cost", "value": 4.15},
+               {"label": "ad_41 return rate", "value": 7.14}, {"label": "ad_42 outcomes", "value": 11}, {"label": "ad_42 cost", "value": 7.54},
+               {"label": "ad_42 return rate", "value": 7.41}, {"label": "ad_42 approved ceiling", "value": 80.0}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 160}, {"label": "minimum confirmed outcomes", "value": 9}]}
+  ]
+}

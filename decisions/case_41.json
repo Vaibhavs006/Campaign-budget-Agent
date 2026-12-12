@@ -1,0 +1,64 @@
+{
+  "case_id": "case_41",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-12",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_147", "scope_id": "scope_140", "allocation_usd": 135}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_147", "scope_id": "scope_140",
+      "primary": {"name": "cost_per_confirmed_gift_claim", "value": 3.80, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "rejected_eligible_area_claim_rate", "value": 6.86, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_21", "scope_id": "scope_140",
+      "primary": {"name": "cost_per_confirmed_gift_claim", "value": 8.64, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "rejected_eligible_area_claim_rate", "value": 7.27, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_23", "scope_id": "scope_141",
+      "primary": {"name": "cost_per_confirmed_gift_claim", "value": 2.69, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "rejected_eligible_area_claim_rate", "value": 7.23, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_147", "element": "caption opening line",
+     "proposed_change": "Keep the opening that tells people to find a participating Secret Santa poster; use it as the base for the next London ad.",
+     "reference": "The caption opens with “Find a participating Secret Santa poster to ...”",
+     "reason": "In the completed London test the treatment with this opening produced 175 confirmed claims on the same 665.35 spend, against 77 for the control.",
+     "source_id": "ab-test_41"}
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_41",
+      "arms": ["arm_01 (ad_21, control)", "arm_02 (ad_147, treatment)"],
+      "varied": ["caption opening line: 'What if you could send a free gift, in secret' (control) versus 'Find a participating Secret Santa poster to...' (treatment)"],
+      "held_fixed": ["audience eligibility", "platform and placement", "delivery dates", "media asset", "offer", "CTA label", "arm spend 665.35"],
+      "finding": "Treatment ad_147 produced 175 confirmed claims at 3.80 per claim; control ad_21 produced 77 at 8.64. Rejected-area rates were 6.86% and 7.27%, both within the 8% limit. The result supports keeping the treatment opening in Greater London."
+    }
+  ],
+  "evidence_refs": [
+    {"source_id": "ab-test_41", "detail": "Completed London comparison, both arms confirmed and reported 2026-12-02"},
+    {"source_id": "delivery_543", "detail": "control ad_21 in Greater London: 665.35 spend, 77 confirmed claims, 8.64 per claim, 7.27% rejected-area rate"},
+    {"source_id": "delivery_544", "detail": "treatment ad_147 in Greater London: 665.35 spend, 175 confirmed claims, 3.80 per claim, 6.86% rejected-area rate"},
+    {"source_id": "delivery_545", "detail": "ad_23 West Midlands: 2.69 per claim, but scope_141 is not eligible"},
+    {"source_id": "scope_141", "detail": "West Midlands scope eligible = 0"}
+  ],
+  "rationale": "Fund ad_147 with the full $135 in Greater London, the only eligible scope with an active cap of 135. It has the lowest confirmed cost per claim (3.80) and passes the 8% rejected-area limit (6.86%). The completed London test isolates the opening line and shows the treatment roughly doubling claims at equal spend. West Midlands has the cheapest claim cost (2.69) but is not eligible, so the claim that the edit repeats there is unsupported; this is the reason the repeat is limited to London.",
+  "what_would_change": "If ad_147's rejected-area rate settles above 8% in the next window, or if the West Midlands scope becomes eligible, test the opening line in West Midlands (ad_23 is the reference) before rolling it out.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_41_ab.json",
+     "cited": [{"label": "ad_147 spend", "value": 665.35}, {"label": "ad_147 claims", "value": 175}, {"label": "ad_147 cost", "value": 3.8},
+               {"label": "ad_147 rejected-area rate", "value": 6.86}, {"label": "ad_21 claims", "value": 77}, {"label": "ad_21 cost", "value": 8.64},
+               {"label": "ad_21 rejected-area rate", "value": 7.27}, {"label": "ad_23 cost", "value": 2.69}, {"label": "ad_23 rejected-area rate", "value": 7.23}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 135}, {"label": "rejected-area cap percent", "value": 8}]}
+  ]
+}

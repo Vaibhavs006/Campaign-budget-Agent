@@ -1,0 +1,53 @@
+{
+  "case_id": "case_38",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-20",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_67", "scope_id": "scope_329", "allocation_usd": 145}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_67", "scope_id": "scope_329",
+      "primary": {"name": "cost_per_outcome", "value": 2.62, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "stock_related_cancellation_rate", "value": 8.0, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_68", "scope_id": "scope_329",
+      "primary": {"name": "cost_per_outcome", "value": 3.31, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "stock_related_cancellation_rate", "value": 6.0, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_67", "scope_id": "scope_330",
+      "primary": {"name": "cost_per_outcome", "value": 2.62, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "stock_related_cancellation_rate", "value": 7.0, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_67", "element": "creative version", "proposed_change": "Keep ad_67 as the funded creative for the next $145.",
+     "reference": null, "reason": "Lowest confirmed cost per verified multipack order (2.62) in the only eligible scope, with stock-related cancellations exactly at the 8.00% limit.",
+     "source_id": "delivery_814"}
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_814", "detail": "ad_67 Greater London: 1007.36 spend, 384 confirmed multipack orders, 2.62 per order, 82 of 1025 stock-related cancellations (8.00%)"},
+    {"source_id": "delivery_815", "detail": "ad_68 Greater London: 1007.36 spend, 304 confirmed orders, 3.31 per order, 48 of 800 cancellations (6.00%)"},
+    {"source_id": "delivery_816", "detail": "ad_67 West Midlands: 1259.2 spend, 480 orders, but scope_330 is not eligible"},
+    {"source_id": "scope_330", "detail": "West Midlands scope eligible = 0, so it cannot be funded"}
+  ],
+  "rationale": "Fund ad_67 in Greater London with the full $145. It has the lowest confirmed cost per verified multipack order (2.62) and its stock-related cancellation rate is 8.00%, which meets the at-or-below-8% limit. ad_68 is the lower-risk fallback at 3.31 per order and 6.00% cancellations. The West Midlands result is not fundable because the scope is ineligible for this request.",
+  "what_would_change": "If ad_67's stock-related cancellation rate settles above 8.00% on the next settled window, move the budget to ad_68 (6.00%, 3.31 per order). A West Midlands eligibility change would make ad_67 in scope_330 (2.62 per order, 7.00% cancellations) fundable.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_38_ab.json",
+     "cited": [{"label": "ad_67 spend", "value": 1007.36}, {"label": "ad_67 outcomes", "value": 384}, {"label": "ad_67 cost", "value": 2.62},
+               {"label": "ad_67 cancellations", "value": 82}, {"label": "ad_67 cancellation denominator", "value": 1025},
+               {"label": "ad_68 cost", "value": 3.31}, {"label": "ad_68 cancellation rate", "value": 6.0},
+               {"label": "ad_67 West Midlands cancellation rate", "value": 7.0}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 145}, {"label": "cancellation cap percent", "value": 8}]}
+  ]
+}

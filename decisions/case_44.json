@@ -1,0 +1,43 @@
+{
+  "case_id": "case_44",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-16",
+  "budget_usd": 125,
+  "objective": "net_value",
+  "allocations": [
+    {"ad_variant_id": "ad_50", "scope_id": "scope_1380", "allocation_usd": 125}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_50", "scope_id": "scope_1380",
+      "primary": {"name": "contribution_per_usd_spent", "value": 5.68, "unit": "USD per USD", "status": "confirmed", "derived": true,
+                  "note": "22 signed contribution x 200 retained orders / 775.1 spend; cost per order 3.88"},
+      "secondary": {"name": "late_gift_delivery_rate", "value": 4.29, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_51", "scope_id": "scope_1380",
+      "primary": {"name": "contribution_per_usd_spent", "value": 5.16, "unit": "USD per USD", "status": "confirmed", "derived": true,
+                  "note": "25 signed contribution x 160 retained orders / 775.1 spend; cost per order 4.84"},
+      "secondary": {"name": "late_gift_delivery_rate", "value": 4.84, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_2374", "detail": "ad_50 Northeast: 775.1 spend, 200 confirmed retained playset orders, 3.88 per order, 4.29% late delivery"},
+    {"source_id": "delivery_2375", "detail": "ad_51 Northeast: 775.1 spend, 160 confirmed retained playset orders, 4.84 per order, 4.84% late delivery"},
+    {"source_id": "request case_44", "detail": "Signed contributions effective 2026-12-15: $22 for ad_50, $25 for ad_51; $125 block; late-delivery limit 8%"}
+  ],
+  "rationale": "ad_50 should lead. Both ads are confirmed and within the 8% late-delivery limit. Per dollar of spend, ad_50 yields 5.68 of signed contribution against 5.16 for ad_51, so the full $125 goes to ad_50 in scope_1380, the only eligible scope, whose cap is $125.",
+  "what_would_change": "ad_51 would lead if its signed contribution rose above about $27.50 per order, or if ad_50's late-delivery rate rose above 8% on the next settled window.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_44_ab.json",
+     "cited": [{"label": "ad_50 spend", "value": 775.1}, {"label": "ad_50 outcomes", "value": 200}, {"label": "ad_50 cost", "value": 3.88},
+               {"label": "ad_50 late delivery", "value": 4.29}, {"label": "ad_51 outcomes", "value": 160}, {"label": "ad_51 cost", "value": 4.84},
+               {"label": "ad_51 late delivery", "value": 4.84}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "ad_50 signed contribution", "value": 22}, {"label": "ad_51 signed contribution", "value": 25}, {"label": "budget", "value": 125}, {"label": "late-delivery limit", "value": 8}]}
+  ]
+}

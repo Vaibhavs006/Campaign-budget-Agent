@@ -1,0 +1,131 @@
+{
+  "case_id": "case_36",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-16",
+  "budget_usd": 125,
+  "objective": "net_value",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_09",
+      "scope_id": "scope_1379",
+      "allocation_usd": 125
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_09",
+      "scope_id": "scope_1379",
+      "primary": {
+        "name": "contribution_per_usd_spent",
+        "value": 4.6,
+        "unit": "USD per USD",
+        "status": "confirmed",
+        "note": "22 signed contribution x 280 units / 1340.64 spend; cost per unit 4.79",
+        "derived": true
+      },
+      "secondary": {
+        "name": "late_gift_fulfillment_rate",
+        "value": 3.61,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 6,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_11",
+      "scope_id": "scope_1379",
+      "primary": {
+        "name": "contribution_per_usd_spent",
+        "value": 4.18,
+        "unit": "USD per USD",
+        "status": "confirmed",
+        "note": "25 signed contribution x 224 units / 1340.64 spend; cost per unit 5.99",
+        "derived": true
+      },
+      "secondary": {
+        "name": "late_gift_fulfillment_rate",
+        "value": 3.85,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 6,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_2372",
+      "detail": "ad_09 Twin Cities delivery: 1340.64 spend, 280 confirmed net fulfilled units, cost 4.79 per unit"
+    },
+    {
+      "source_id": "delivery_2373",
+      "detail": "ad_11 Twin Cities delivery: 1340.64 spend, 224 confirmed net fulfilled units, cost 5.99 per unit"
+    },
+    {
+      "source_id": "request case_36",
+      "detail": "Signed contribution terms effective 2026-12-15: $22 for ad_09, $25 for ad_11; budget $125"
+    }
+  ],
+  "rationale": "ad_09 should lead. Both ads are confirmed and pass the late-gift limit (3.61% and 3.85% against <=6%). Per dollar of spend, ad_09 returns 4.60 USD of signed contribution against 4.18 for ad_11, so the full $125 block goes to ad_09 in scope_1379, which is the only eligible scope and has a $125 cap.",
+  "what_would_change": "ad_11 would lead if its signed contribution per unit rose above about $27.50, or if ad_09's late-gift rate rose above 6% on the next settled window.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_36_ab.json",
+      "cited": [
+        {
+          "label": "ad_09 spend",
+          "value": 1340.64
+        },
+        {
+          "label": "ad_09 outcomes",
+          "value": 280
+        },
+        {
+          "label": "ad_09 cost per unit",
+          "value": 4.79
+        },
+        {
+          "label": "ad_09 late-gift rate",
+          "value": 3.61
+        },
+        {
+          "label": "ad_11 outcomes",
+          "value": 224
+        },
+        {
+          "label": "ad_11 cost per unit",
+          "value": 5.99
+        },
+        {
+          "label": "ad_11 late-gift rate",
+          "value": 3.85
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "ad_09 signed contribution",
+          "value": 22
+        },
+        {
+          "label": "ad_11 signed contribution",
+          "value": 25
+        },
+        {
+          "label": "budget",
+          "value": 125
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "case_id": "case_37",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-15",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_98", "scope_id": "scope_655", "allocation_usd": 65},
+    {"ad_variant_id": "ad_98", "scope_id": "scope_656", "allocation_usd": 35}
+  ],
+  "unallocated_budget_usd": 30,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_98", "scope_id": "scope_655",
+      "primary": {"name": "cost_per_outcome", "value": 6.79, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "seven_day_uninstall_rate", "value": 7.91, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_97", "scope_id": "scope_655",
+      "primary": {"name": "cost_per_outcome", "value": 11.88, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "seven_day_uninstall_rate", "value": 5.88, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_98", "scope_id": "scope_656",
+      "primary": {"name": "cost_per_outcome", "value": 20.19, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "seven_day_uninstall_rate", "value": 6.25, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_98", "element": "creative version", "proposed_change": "Keep ad_98 as the funded version in Colorado (scope_655).",
+     "reference": null, "reason": "Lowest confirmed cost per first app order in the scope with a 7.91% uninstall rate, under the 10% limit.",
+     "source_id": "delivery_1314"}
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_1314", "detail": "ad_98 Colorado: 1045.0 spend, 154 confirmed first app orders, 6.79 per order"},
+    {"source_id": "delivery_1315", "detail": "ad_97 Colorado: 1045.0 spend, 88 confirmed orders, 11.88 per order"},
+    {"source_id": "delivery_1316", "detail": "ad_98 Texas: 1110.34 spend, 55 confirmed orders, 20.19 per order"},
+    {"source_id": "ad-limit_131", "detail": "ad_98 Colorado approved up to 65 (effective 2026-10-14)"},
+    {"source_id": "ad-limit_132", "detail": "ad_97 Colorado approved up to 65 (effective 2026-10-14)"},
+    {"source_id": "scope_655", "detail": "Colorado scope eligible, max spend 65"},
+    {"source_id": "scope_656", "detail": "Texas scope eligible, max spend 35; no ad-specific limit for ad_98"}
+  ],
+  "rationale": "Fund ad_98 in Colorado up to its 65 cap, which is also the scope cap, because it has the lowest confirmed cost per first app order (6.79) and passes the 10% uninstall limit (7.91%). Fund ad_98 in Texas up to its 35 scope cap at 20.19 per order, the only other confirmed option that passes the limit. No ad_97 spend in Texas and no ad_98 spend above the caps: 30 stays unallocated. The deck's credited creative is not named in the request, so the deck is not used as evidence.",
+  "what_would_change": "If ad_98's Colorado uninstall rate settles above 10%, move the 65 to ad_97 (5.88% uninstall, 11.88 per order). A Texas ad_97 result, or an improved Texas ad_98 result below about 11.88 per order, would justify spending the 30 that is currently unallocated. A higher Colorado cap would let the Colorado allocation grow beyond 65.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_37_ab.json",
+     "cited": [{"label": "ad_98 Colorado spend", "value": 1045.0}, {"label": "ad_98 Colorado outcomes", "value": 154}, {"label": "ad_98 Colorado cost", "value": 6.79},
+               {"label": "ad_98 Colorado uninstall", "value": 7.91}, {"label": "ad_97 cost", "value": 11.88}, {"label": "ad_97 uninstall", "value": 5.88},
+               {"label": "ad_98 Texas spend", "value": 1110.34}, {"label": "ad_98 Texas outcomes", "value": 55}, {"label": "ad_98 Texas cost", "value": 20.19},
+               {"label": "ad_98 Texas uninstall", "value": 6.25}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 130}]}
+  ]
+}
