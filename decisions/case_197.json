@@ -1,0 +1,60 @@
+{
+  "case_id": "case_197",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-24",
+  "budget_usd": 155,
+  "objective": "max_confirmed_outcomes",
+  "allocations": [
+    {"ad_variant_id": "ad_76", "scope_id": "scope_417", "allocation_usd": 142}
+  ],
+  "unallocated_budget_usd": 13,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_76", "scope_id": "scope_417",
+      "primary": {"name": "projected_attended_eligible_test_drives", "value": 32, "unit": "drives", "status": "projected", "derived": true,
+                  "note": "floor(142 / 432.6 historical spend x 100 outcomes) = floor(32.82)"},
+      "secondary": {"name": "dealer_no_show_rate", "value": 15.31, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 18, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_75", "scope_id": "scope_417",
+      "primary": {"name": "projected_attended_eligible_test_drives", "value": 20, "unit": "drives", "status": "projected", "derived": true,
+                  "note": "floor(69 / 432.6 historical spend x 130 outcomes) = floor(20.73); the 69 block is an alternative"},
+      "secondary": {"name": "dealer_no_show_rate", "value": 15.66, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 18, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_75", "scope_id": "scope_418",
+      "primary": {"name": "cost_per_attended_eligible_test_drive", "value": 2.79, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "dealer_no_show_rate", "value": 15.38, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 18, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_76", "element": "creative version",
+     "proposed_change": "Book the $142 ad_76 block in Greater London.",
+     "reference": null,
+     "reason": "Its signed block projects the most attended drives (32 against 20 for the $69 ad_75 block), and its 15.31% no-show rate is under the 18% limit.",
+     "source_id": "delivery_950"}
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "ad-limit_727", "detail": "Signed indivisible booking for ad_76: $142 total, one market and ad, effective 2026-04-23"},
+    {"source_id": "ad-limit_725", "detail": "Signed indivisible booking for ad_75: $69 total, effective 2026-04-23"},
+    {"source_id": "ad-limit_726", "detail": "Earlier provisional quote for ad_75 at $75, superseded by the signed $69"},
+    {"source_id": "delivery_950", "detail": "ad_76 London: 432.6 spend, 100 attended drives, 4.33 each; 30 of 196 no-shows (15.31%)"},
+    {"source_id": "delivery_949", "detail": "ad_75 London: 432.6 spend, 130 attended drives, 3.33 each; 39 of 249 no-shows (15.66%)"},
+    {"source_id": "delivery_951", "detail": "ad_75 Lyon (scope_418, eligible 0): 2.79 each, not eligible"},
+    {"source_id": "scope_417", "detail": "Greater London eligible"}
+  ],
+  "rationale": "Book one block only. The London ad_76 block at $142 projects 32 attended drives (floor of 142 / 432.6 x 100). The London ad_75 block at $69 projects 20 (floor of 69 / 432.6 x 130), so ad_76 likely brings in more eligible businesses. The $142 block also passes the 18% no-show limit (15.31%). Lyon is not eligible. The signed $142 block is booked and $13 stays unallocated, since no partial blocks are allowed.",
+  "what_would_change": "If ad_76's no-show rate settles above 18%, the $69 ad_75 block (15.66%) becomes the alternative. A signed quote change for either block would change the projection.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_197_ab.json",
+     "cited": [{"label": "ad_76 London spend", "value": 432.6}, {"label": "ad_76 drives", "value": 100}, {"label": "ad_76 no-show rate", "value": 15.31},
+               {"label": "ad_75 London drives", "value": 130}, {"label": "ad_75 no-show rate", "value": 15.66}, {"label": "ad_75 Lyon cost", "value": 2.79}]},
+    {"tool": "record", "source_id": "ad-limit_727", "cited": [{"label": "ad_76 signed block", "value": 142}]},
+    {"tool": "record", "source_id": "ad-limit_725", "cited": [{"label": "ad_75 signed block", "value": 69}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 155}, {"label": "no-show cap", "value": 18}]}
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "case_id": "case_193",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-26",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_102", "scope_id": "scope_1164", "allocation_usd": 135}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_102", "scope_id": "scope_1164",
+      "primary": {"name": "cost_per_fulfilled_featured_drink_order", "value": 3.92, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "paid_pickup_cancellation_rate", "value": 4.35, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_101", "scope_id": "scope_1164",
+      "primary": {"name": "cost_per_fulfilled_featured_drink_order", "value": 4.97, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "paid_pickup_cancellation_rate", "value": 5.56, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_101", "scope_id": "scope_1165",
+      "primary": {"name": "cost_per_fulfilled_featured_drink_order", "value": 3.03, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "paid_pickup_cancellation_rate", "value": 5.05, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_102", "scope_id": "scope_1163",
+      "primary": {"name": "cost_per_fulfilled_featured_drink_order", "value": null, "unit": "USD", "status": "pending"},
+      "secondary": {"name": "paid_pickup_cancellation_rate", "value": null, "unit": "percent", "status": "pending",
+                    "operator": "<=", "limit": 8, "meets_limit": null}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_102", "element": "peer idea: a trio or bundle framing (proposed test)",
+     "proposed_change": "Test a bundle line in the opener, borrowed from the peer's three-item framing, against the current oolong-or-matcha question. Keep the client's media, CTA and offer.",
+     "reference": "Peer ad_105 (Gong cha Vietnam): 'TRIPLE MINT JOY... nằm ngay trong bộ ba Mint Series' (the mint trio is in the Mint Series set)",
+     "reason": "The peer leads with a trio offer. It is only a test candidate: its goal and market are not comparable to the client's, and the peer is not a benchmark.",
+     "source_id": "delivery_2078"}
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_2075", "detail": "ad_102 LA iOS mobile (scope_1164, eligible): 596.32 spend, 152 fulfilled orders, 3.92 each; 13 of 299 cancellations (4.35%)"},
+    {"source_id": "delivery_2076", "detail": "ad_101 LA iOS mobile (scope_1164): 4.97 each on 120 orders; 24 of 432 cancellations (5.56%)"},
+    {"source_id": "delivery_2077", "detail": "ad_101 Orange County (scope_1165, eligible 0): 3.03 each; not eligible"},
+    {"source_id": "delivery_2078", "detail": "Reference extract: ad_102 in scope_1163 (eligible 0), outcomes pending at 2026-07-26; not usable as a benchmark"},
+    {"source_id": "scope_1164", "detail": "LA iOS mobile eligible, max spend 135"}
+  ],
+  "rationale": "Gong cha Vietnam cannot set an engagement target. Its peer ad (ad_105) is a different brand with a seasonal trio goal. The reference extract delivery_2078 is an ineligible scope with pending outcomes. The client spend that still makes sense is the eligible Los Angeles iOS scope (scope_1164): ad_102 has the lowest eligible cost (3.92) and passes the 8% cancellation limit (4.35%), so the full $135 goes there. Orange County is not eligible even though ad_101 is cheaper there (3.03).",
+  "what_would_change": "If ad_102's cancellation rate settles above 8%, move the budget to ad_101 in Los Angeles (5.56%, 4.97 each). If the pending scope settles and becomes eligible, it would be compared with scope_1164.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_193_ab.json",
+     "cited": [{"label": "ad_102 LA cost", "value": 3.92}, {"label": "ad_102 LA cancellation", "value": 4.35}, {"label": "ad_101 LA cost", "value": 4.97},
+               {"label": "ad_101 LA cancellation", "value": 5.56}, {"label": "ad_101 Orange County cost", "value": 3.03}, {"label": "ad_102 LA spend", "value": 596.32}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 135}, {"label": "cancellation cap", "value": 8}]}
+  ]
+}

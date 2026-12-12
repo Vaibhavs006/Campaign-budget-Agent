@@ -1,0 +1,64 @@
+{
+  "case_id": "case_196",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-04",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_170", "scope_id": "scope_198", "allocation_usd": 160}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_170", "scope_id": "scope_198",
+      "primary": {"name": "cost_per_fulfilled_first_grocery_order", "value": 5.1, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "substitution_rate", "value": 9.09, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_81", "scope_id": "scope_198",
+      "primary": {"name": "cost_per_fulfilled_first_grocery_order", "value": 8.63, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "substitution_rate", "value": 8.85, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_82", "scope_id": "scope_199",
+      "primary": {"name": "cost_per_fulfilled_first_grocery_order", "value": 3.53, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "substitution_rate", "value": 9.17, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_170", "element": "caption opening line",
+     "proposed_change": "Apply the proposed edit in Atlanta: open with 'Check grocery delivery for your ZIP code before buil...' in place of the control's opener.",
+     "reference": "“Check grocery delivery for your ZIP code before buil...” (ab-test_196 treatment)",
+     "reason": "In the completed Atlanta comparison it produced 132 first grocery orders against 78 for the control, on equal spend (673.5), at 5.10 against 8.63 per order, with substitution rates of 9.09% and 8.85%, both settled and within 10%.",
+     "source_id": "ab-test_196"}
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_196",
+      "arms": ["arm_01 (ad_81, Amazon control)", "arm_02 (ad_170, treatment)"],
+      "varied": ["caption opening: 'Planning dinners for the week? Build your first Amazon...' (control) versus 'Check grocery delivery for your ZIP code before buil...' (treatment)"],
+      "held_fixed": ["audience eligibility", "platform and placement", "delivery dates", "media asset", "offer", "original body copy", "arm spend 673.5"],
+      "finding": "Treatment ad_170 produced 132 fulfilled first grocery orders at 5.10 each; control ad_81 produced 78 at 8.63 each. Substitution rates were 9.09% and 8.85%, both settled and within 10%. The edit can be applied in Atlanta before the next flight, because both arms have settled."
+    }
+  ],
+  "evidence_refs": [
+    {"source_id": "ab-test_196", "detail": "Completed Atlanta comparison, both arms confirmed, reported 2026-06-28"},
+    {"source_id": "delivery_631", "detail": "control ad_81 Atlanta: 673.5 spend, 78 orders, 8.63 each; 60 of 678 substitutions (8.85%)"},
+    {"source_id": "delivery_632", "detail": "treatment ad_170 Atlanta: 673.5 spend, 132 orders, 5.10 each; 48 of 528 substitutions (9.09%)"},
+    {"source_id": "delivery_633", "detail": "ad_82 Chicago (scope_199, eligible 0): 3.53 each, not eligible"},
+    {"source_id": "scope_198", "detail": "Atlanta eligible, max spend 160"}
+  ],
+  "rationale": "Yes, the team can apply the edit in Atlanta before the next flight. Both arms are settled, and the treatment is the cheaper option (5.10 against 8.63 per order) with a 9.09% substitution rate under the 10% limit. Fund ad_170 in Atlanta with the full $160. Chicago is not eligible. The margin on substitutions is under one point, so the next settled window should be checked.",
+  "what_would_change": "If ad_170's substitution rate settles above 10% on the next window, revert to the control opener. A Chicago eligibility change would make ad_82 (3.53) a candidate to test.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_196_ab.json",
+     "cited": [{"label": "arm spend", "value": 673.5}, {"label": "ad_170 orders", "value": 132}, {"label": "ad_170 cost", "value": 5.1},
+               {"label": "ad_170 substitution rate", "value": 9.09}, {"label": "ad_81 orders", "value": 78}, {"label": "ad_81 cost", "value": 8.63},
+               {"label": "ad_81 substitution rate", "value": 8.85}, {"label": "ad_82 Chicago cost", "value": 3.53}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 160}, {"label": "substitution cap", "value": 10}]}
+  ]
+}

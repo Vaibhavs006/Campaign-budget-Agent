@@ -1,0 +1,74 @@
+{
+  "case_id": "case_192",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-16",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_201", "scope_id": "scope_1161", "allocation_usd": 150}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_201", "scope_id": "scope_1161",
+      "primary": {"name": "cost_per_retained_soundgear_clips_order", "value": 9.94, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "eligible_soundgear_clips_return_rate", "value": 6.35, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_200", "scope_id": "scope_1161",
+      "primary": {"name": "cost_per_retained_soundgear_clips_order", "value": 13.45, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "eligible_soundgear_clips_return_rate", "value": 6.67, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_181", "scope_id": "scope_1162",
+      "primary": {"name": "cost_per_retained_soundgear_clips_order", "value": 4.75, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "eligible_soundgear_clips_return_rate", "value": 7.08, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_201", "element": "video window 0:31.7 to 0:35.8: side-on view of the blue clip while moving",
+     "proposed_change": "Go live with ad_201 as delivered. Its played window contains the side-on view with the blue open-ear clip visible at the ear, which is what the fit placement requires.",
+     "reference": "media/jbl/soundgear-sisters-training-1022795287549995.mp4, 0:34.0: side profile of the wearer with the blue clip at the ear; 0:32.0 to 0:35.5 street footage",
+     "reason": "The signed fit-placement handoff (ad-limit_826) requires a side-on view that makes the position of the blue clip visible while moving. The frame at 0:34.0 shows it inside the played window.",
+     "source_id": "ad-limit_826"},
+    {"ad_variant_id": "ad_200", "element": "video window 0:00.4 to 0:04.4: forward-facing caption",
+     "proposed_change": "Do not run ad_200 in this fit placement as delivered.",
+     "reference": "media/jbl/soundgear-sisters-training-1022795287549995.mp4, 0:00.5 to 0:04.0: forward-facing speaker with the training-camp caption; no side-on clip view in the window",
+     "reason": "The played window of ad_200 does not show the side-on blue-clip view that ad-limit_825 requires for this placement.",
+     "source_id": "ad-limit_825"}
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_192",
+      "arms": ["arm_01 (ad_201, played 31.7 to 35.8 s)", "arm_02 (ad_200, played 0.4 to 4.4 s)"],
+      "varied": ["played footage window of the same 54 s video: side-on clip view (ad_201) versus forward-facing opening (ad_200)"],
+      "held_fixed": ["eligible randomized California audience (scope_1161)", "Instagram feed", "iOS mobile", "offer", "destination", "CTA Shop now", "spend 685.71 per arm"],
+      "finding": "The side-on window (ad_201) produced 69 retained orders at 9.94 each; the forward-facing opening (ad_200) produced 51 at 13.45 each. Return rates were 6.35% and 6.67%, both within 10%. The arms played different footage windows, so the cost gap is an observed result, not a clean single-edit effect. Only the side-on window meets the fit placement's requirement."
+    }
+  ],
+  "evidence_refs": [
+    {"source_id": "ad-limit_826", "detail": "Signed fit-placement handoff for ad_201 ($150, effective 2026-07-15): side-on view with the blue clip visible while moving; limit applies to the footage that played"},
+    {"source_id": "ad-limit_825", "detail": "Same handoff for ad_200"},
+    {"source_id": "ad-limit_821", "detail": "Superseded training-story spec (forward-facing footage with the training caption); not the current rule"},
+    {"source_id": "ab-test_192", "detail": "Completed California comparison, both arms confirmed; played windows differ"},
+    {"source_id": "delivery_2073", "detail": "ad_201 California (played 31.7 to 35.8 s): 685.71 spend, 69 retained orders, 9.94 each; 20 of 315 returns (6.35%)"},
+    {"source_id": "delivery_2072", "detail": "ad_200 California (played 0.4 to 4.4 s): 685.71 spend, 51 retained orders, 13.45 each; 20 of 300 returns (6.67%)"},
+    {"source_id": "delivery_2074", "detail": "ad_181 Florida (scope_1162, eligible 0): 4.75 each; not eligible"},
+    {"source_id": "cache/frames/jbl_soundgear_training/t34.00.png", "detail": "Frame at 34.0 s: side profile of the wearer with the blue open-ear clip at the ear"},
+    {"source_id": "scope_1161", "detail": "California eligible, max spend 150"}
+  ],
+  "rationale": "Buy ad_201 in California (scope_1161) for the full $150. The fit placement's signed handoff (ad-limit_826) requires a side-on view that makes the blue open-ear clip visible while the wearer moves. ad_201's played window (31.7 to 35.8 s) includes that view at about 34 seconds. ad_200's played window (0.4 to 4.4 s) is the forward-facing opening with the training-camp caption and has no side-on clip view. ad_201 is also cheaper on the completed trial (9.94 against 13.45) with returns under 10%. Florida is not eligible. The trial compared different footage windows, so the cost gap cannot be credited to one edit.",
+  "what_would_change": "If the handoff is re-issued to allow the forward-facing opener, ad_200 could be reconsidered. A follow-up test that puts the side-on clip view in the first four seconds of ad_201 would change the opener only if it beats 9.94 with returns at or below 10%.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_192_ab.json",
+     "cited": [{"label": "ad_201 cost", "value": 9.94}, {"label": "ad_201 return rate", "value": 6.35}, {"label": "ad_201 retained orders", "value": 69},
+               {"label": "ad_200 cost", "value": 13.45}, {"label": "ad_200 return rate", "value": 6.67}, {"label": "ad_200 retained orders", "value": 51},
+               {"label": "arm spend", "value": 685.71}, {"label": "ad_181 Florida cost", "value": 4.75}]},
+    {"tool": "record", "source_id": "ad-limit_826", "cited": [{"label": "ad_201 signed handoff", "value": 150}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 150}, {"label": "return cap", "value": 10}]}
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "case_id": "case_195",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-05",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_127", "scope_id": "scope_1390", "allocation_usd": 60},
+    {"ad_variant_id": "ad_128", "scope_id": "scope_1391", "allocation_usd": 90}
+  ],
+  "unallocated_budget_usd": 10,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_127", "scope_id": "scope_1390",
+      "primary": {"name": "cost_per_retained_order_with_creme_bar", "value": 4.98, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "featured_bar_substitution_rate", "value": 7.98, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_129", "scope_id": "scope_1390",
+      "primary": {"name": "cost_per_retained_order_with_creme_bar", "value": 3.56, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "featured_bar_substitution_rate", "value": 15.38, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": false}
+    },
+    {
+      "ad_variant_id": "ad_128", "scope_id": "scope_1391",
+      "primary": {"name": "cost_per_retained_order_with_creme_bar", "value": 7.66, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "featured_bar_substitution_rate", "value": 7.62, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_127", "element": "creative version (Northeast)",
+     "proposed_change": "Keep ad_127 in the Northeast at its signed $60 clearance.",
+     "reference": null,
+     "reason": "Lowest cost among eligible placements that pass the 10% substitution cap in the Northeast (4.98 on 320 orders, 7.98% substitutions).",
+     "source_id": "delivery_2387"},
+    {"ad_variant_id": "ad_129", "element": "two-flavour creative",
+     "proposed_change": "Do not fund ad_129 for this plan.",
+     "reference": null,
+     "reason": "It is cheaper (3.56) but its substitution rate (15.38%) is over the 10% limit.",
+     "source_id": "delivery_2389"}
+  ],
+  "comparisons": [
+    {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": ["current opening (ad_127, multi-flavour shot)", "isolated first-flavor shot as the opening"],
+      "varied": ["opening shot: isolated first-flavor shot versus the current multi-flavour opening"],
+      "held_fixed": ["Northeast and Midwest shoppers (scope_1390 for the test slot)", "Facebook feed", "copy", "CTA", "offer", "destination", "spend per arm"],
+      "decision_rule": "Switch to the isolated first-flavor shot only if its cost per retained Creme Bar order is below 4.98 and its substitution rate stays at or below 10% after both arms settle.",
+      "feasibility": "The test is awaiting approval, so it does not change today's spend. No test prices are given."
+    }
+  ],
+  "evidence_refs": [
+    {"source_id": "ad-limit_506", "detail": "Current signed spend clearance for ad_127 in the Northeast: $60 (effective 2026-05-04); the $75 provisional is superseded"},
+    {"source_id": "ad-limit_507", "detail": "Current signed spend clearance for ad_128 in the Midwest: $90 (effective 2026-05-04)"},
+    {"source_id": "ad-limit_508", "detail": "Not yet effective at the cutoff; not applied"},
+    {"source_id": "delivery_2387", "detail": "ad_127 Northeast: 1593.44 spend, 320 retained orders, 4.98 each; 143 of 1793 substitutions (7.98%)"},
+    {"source_id": "delivery_2389", "detail": "ad_129 Northeast: 3.56 each on 448 orders; 194 of 1261 substitutions (15.38%) fails the 10% limit"},
+    {"source_id": "delivery_2388", "detail": "ad_128 Midwest tablet: 1593.44 spend, 208 retained orders, 7.66 each; 136 of 1785 substitutions (7.62%)"},
+    {"source_id": "scope_1390", "detail": "Northeast eligible, max spend 160"},
+    {"source_id": "scope_1391", "detail": "Midwest tablet eligible, max spend 160"}
+  ],
+  "rationale": "Split the $160 by cost per retained order among placements that pass the 10% substitution cap. The Northeast takes ad_127 at its signed $60 clearance (the $75 provisional is superseded). The Midwest takes ad_128 at its signed $90 clearance (7.66 per order, 7.62% substitutions). That is $150, which leaves $10 unallocated. ad_129 is cheaper (3.56) but its 15.38% substitution rate fails the cap. The isolated first-flavor shot is a proposed test awaiting approval, so it does not change today's spend.",
+  "what_would_change": "If ad_127's substitution rate settles above 10%, move its share to ad_128 within its $90 clearance. If the first-flavor shot is approved and beats 4.98 with substitutions at or below 10%, it could replace the Northeast opening.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_195_ab.json",
+     "cited": [{"label": "ad_127 Northeast cost", "value": 4.98}, {"label": "ad_127 substitution rate", "value": 7.98}, {"label": "ad_129 substitution rate", "value": 15.38},
+               {"label": "ad_128 Midwest cost", "value": 7.66}, {"label": "ad_128 substitution rate", "value": 7.62}, {"label": "ad_128 signed clearance", "value": 90.0}]},
+    {"tool": "record", "source_id": "ad-limit_506", "cited": [{"label": "ad_127 signed clearance", "value": 60}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 160}, {"label": "substitution cap", "value": 10}]}
+  ]
+}

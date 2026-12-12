@@ -1,0 +1,54 @@
+{
+  "case_id": "case_198",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-05",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_81", "scope_id": "scope_1167", "allocation_usd": 160}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_81", "scope_id": "scope_1167",
+      "primary": {"name": "cost_per_fulfilled_first_grocery_order", "value": 3.99, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "substitution_rate", "value": 6.25, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_82", "scope_id": "scope_1167",
+      "primary": {"name": "cost_per_fulfilled_first_grocery_order", "value": 4.92, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "substitution_rate", "value": 7.94, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_81", "scope_id": "scope_1166",
+      "primary": {"name": "cost_per_fulfilled_first_grocery_order", "value": null, "unit": "USD", "status": "pending"},
+      "secondary": {"name": "substitution_rate", "value": null, "unit": "percent", "status": "pending",
+                    "operator": "<=", "limit": 10, "meets_limit": null}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_81", "element": "creative version",
+     "proposed_change": "Fund ad_81 in the eligible Atlanta iOS scope (scope_1167).",
+     "reference": null,
+     "reason": "The lowest confirmed cost per fulfilled first grocery order among eligible options (3.99 on 315 orders), with 6.25% substitutions under the 10% limit.",
+     "source_id": "delivery_2079"}
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_2082", "detail": "Reference extract: ad_81 in scope_1166 (eligible 0), outcomes and substitutions pending at 2026-07-05; not usable as a benchmark"},
+    {"source_id": "delivery_2079", "detail": "ad_81 Atlanta iOS (scope_1167, eligible): 1255.65 spend, 315 confirmed first grocery orders, 3.99 each; 30 of 480 substitutions (6.25%)"},
+    {"source_id": "delivery_2080", "detail": "ad_82 Atlanta iOS (scope_1167): 4.92 each on 255 orders; 75 of 945 substitutions (7.94%)"},
+    {"source_id": "delivery_2081", "detail": "ad_82 Chicago (scope_1168, eligible 0): 3.18 each; not eligible"},
+    {"source_id": "scope_1167", "detail": "Atlanta iOS eligible, max spend 160"}
+  ],
+  "rationale": "The past report is not a usable benchmark: the reference extract delivery_2082 is in an ineligible scope with pending outcomes. Fund ad_81 in the eligible Atlanta iOS scope (scope_1167) with the full $160. It has the lowest confirmed cost among eligible options (3.99) and 6.25% substitutions under the 10% limit. Chicago (3.18) is not eligible, and the Atlanta scope 1166 is also ineligible.",
+  "what_would_change": "If ad_81's substitution rate settles above 10%, move the budget to ad_82 in Atlanta (7.94%, 4.92 each). A Chicago eligibility change would make ad_82 (3.18) a candidate.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_198_ab.json",
+     "cited": [{"label": "ad_81 Atlanta cost", "value": 3.99}, {"label": "ad_81 Atlanta substitution rate", "value": 6.25}, {"label": "ad_81 Atlanta orders", "value": 315},
+               {"label": "ad_82 Atlanta cost", "value": 4.92}, {"label": "ad_82 Chicago cost", "value": 3.18}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 160}, {"label": "substitution cap", "value": 10}]}
+  ]
+}
