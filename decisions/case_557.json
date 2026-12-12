@@ -1,0 +1,148 @@
+{
+  "case_id": "case_557",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-17",
+  "budget_usd": 125,
+  "objective": "net_value",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_51",
+      "scope_id": "scope_1018",
+      "allocation_usd": 62
+    }
+  ],
+  "unallocated_budget_usd": 63,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_51",
+      "scope_id": "scope_1018",
+      "primary": {
+        "name": "net_value_per_dollar_retained_eligible_playset_order",
+        "value": 3.6,
+        "unit": "net value per USD spent",
+        "status": "confirmed",
+        "derived": true,
+        "note": "26 value x 208 retained orders / 1175.07 spend, minus 1; backup approval ad-limit_431 at 62 binds"
+      },
+      "secondary": {
+        "name": "late_gift_delivery_rate",
+        "value": 5.56,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true,
+        "note": "31 late of 558"
+      }
+    },
+    {
+      "ad_variant_id": "ad_50",
+      "scope_id": "scope_1017",
+      "primary": {
+        "name": "net_value_per_dollar_retained_eligible_playset_order",
+        "value": 5.33,
+        "unit": "net value per USD spent",
+        "status": "confirmed",
+        "derived": true,
+        "note": "26 value x 286 retained orders / 1175.07 spend, minus 1; highest net per dollar, but ad-limit_429 sets this scope's approval for ad_50 to 0 (local stock cannot move), so not fundable"
+      },
+      "secondary": {
+        "name": "late_gift_delivery_rate",
+        "value": 5.19,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true,
+        "note": "35 late of 675"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_429",
+      "detail": "ad_50 scope_1017 updated operations approval 0, effective 2026-12-16; availability local and cannot be transferred"
+    },
+    {
+      "source_id": "ad-limit_430",
+      "detail": "ad_50 scope_1017 next release 125, effective 2026-12-21, after the as-of; ignored"
+    },
+    {
+      "source_id": "ad-limit_428",
+      "detail": "ad_50 scope_1017 provisional 125, effective 2026-12-11; superseded"
+    },
+    {
+      "source_id": "ad-limit_431",
+      "detail": "ad_51 scope_1018 approved local backup 62, effective 2026-12-16"
+    },
+    {
+      "source_id": "delivery_1864",
+      "detail": "ad_50 scope_1017 delivery: 1175.07 spend, 286 retained orders, 35 late of 675"
+    },
+    {
+      "source_id": "delivery_1865",
+      "detail": "ad_51 scope_1018 delivery: 1175.07 spend, 208 retained orders, 31 late of 558"
+    }
+  ],
+  "rationale": "Only $62 of additional spend can be used, on ad_51 in scope_1018. ad_50 has the best net per dollar (5.33 on 286 retained playset orders), but its latest visible approval is 0 (ad-limit_429, effective 12-16), because its playset stock is local and cannot be transferred; the 125 next release starts 12-21, after the cutoff, and the provisional 125 is superseded. ad_51 is the approved backup: 3.60 net per dollar on 208 retained orders, with a 5.56% late rate (limit 8%), capped at 62 by its approval (ad-limit_431). The remaining $63 is unallocated.",
+  "what_would_change": "A visible approval for ad_50 above 0 before the cutoff would let it take the 5.33 result; the next release at 125 would only apply from 12-21.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_557.json",
+      "cited": [
+        {
+          "label": "ad_50 outcomes",
+          "value": 286
+        },
+        {
+          "label": "ad_51 outcomes",
+          "value": 208
+        },
+        {
+          "label": "ad_51 spend",
+          "value": 1175.07
+        },
+        {
+          "label": "ad_51 secondary rate pct",
+          "value": 5.56
+        },
+        {
+          "label": "ad_50 secondary rate pct",
+          "value": 5.19
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_431",
+      "cited": [
+        {
+          "label": "ad_51 backup approval",
+          "value": 62
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 125
+        },
+        {
+          "label": "outcome value usd",
+          "value": 26
+        },
+        {
+          "label": "late limit pct",
+          "value": 8
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,191 @@
+{
+  "case_id": "case_561",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-19",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_67",
+      "scope_id": "scope_187",
+      "allocation_usd": 145
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_67",
+      "scope_id": "scope_187",
+      "primary": {
+        "name": "cost_per_fulfilled_featured_multipack_order",
+        "value": 6.54,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "641.41 spend / 98 fulfilled multipack orders in Greater London; current live creative (control arm); scope cap 145"
+      },
+      "secondary": {
+        "name": "stock_related_cancellation_rate",
+        "value": 7.29,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true,
+        "note": "49 cancelled of 672"
+      }
+    },
+    {
+      "ad_variant_id": "ad_166",
+      "scope_id": "scope_187",
+      "primary": {
+        "name": "cost_per_fulfilled_featured_multipack_order",
+        "value": 3.98,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "641.41 spend / 161 fulfilled orders; treatment with the added opening line; not funded yet because its guardrail is pending"
+      },
+      "secondary": {
+        "name": "stock_related_cancellation_rate",
+        "value": null,
+        "unit": "percent",
+        "status": "pending",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": null,
+        "note": "0 settled cancellation denominators; delivery_615 still pending; pending is not a zero rate"
+      }
+    },
+    {
+      "ad_variant_id": "ad_68",
+      "scope_id": "scope_188",
+      "primary": {
+        "name": "cost_per_fulfilled_featured_multipack_order",
+        "value": 2.78,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "scope_188 is ineligible (X); excluded"
+      },
+      "secondary": {
+        "name": "stock_related_cancellation_rate",
+        "value": 6.54,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true,
+        "note": "49 of 749"
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_166",
+      "element": "opening line in Greater London",
+      "proposed_change": "Hold the opening-line edit (added before the original caption) until delivery_615's stock-related cancellation rate settles at or below 8%.",
+      "reference": "ab-test_561 arm_02 vs arm_01 in scope_187",
+      "reason": "The primary gain is clear (3.98 vs 6.54 per fulfilled order on equal spend), but the guardrail for the treatment is still pending, so the edit cannot be cleared for the next flight yet."
+    }
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_561",
+      "arms": [
+        "arm_01 ad_67: original caption (control, delivery_614)",
+        "arm_02 ad_166: caption with an added opening line (treatment, delivery_615)"
+      ],
+      "varied": [
+        "added opening line only"
+      ],
+      "held_fixed": [
+        "audience eligibility",
+        "platform and placement",
+        "media asset",
+        "offer",
+        "original body copy",
+        "delivery dates"
+      ],
+      "finding": "Treatment ad_166 gives 161 fulfilled multipack orders on 641.41 spend (3.98 each) vs 98 for the control ad_67 (6.54 each). Its stock-related cancellation rate has not settled (delivery_615 pending), so the edit is not yet cleared.",
+      "estimated_cost_usd": 0,
+      "available_for_test_usd": 0,
+      "fits_budget": true,
+      "feasibility": "Completed single-edit comparison; the guardrail for the treatment must settle before applying it."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "ab-test_561",
+      "detail": "single-edit opening-line test in Greater London scope_187"
+    },
+    {
+      "source_id": "delivery_615",
+      "detail": "ad_166 treatment: 641.41 spend, 161 fulfilled orders; cancellation rate pending"
+    },
+    {
+      "source_id": "delivery_614",
+      "detail": "ad_67 control: 641.41 spend, 98 fulfilled orders, 49 cancelled of 672"
+    },
+    {
+      "source_id": "delivery_616",
+      "detail": "ad_68 scope_188: ineligible (X), excluded"
+    }
+  ],
+  "rationale": "Not yet. The A/B shows a strong primary gain for the opening-line edit in Greater London: 161 fulfilled featured multipack orders vs 98 on equal spend (3.98 vs 6.54 each). But the treatment's stock-related cancellation rate is still pending in delivery_615, and pending is not zero, so the 8% guardrail cannot be confirmed for the edit. Fund the current creative ad_67 in scope_187 at the full $145; its cancellation rate is 7.29% (49 of 672), under the limit. Apply the edit when delivery_615 settles at or below 8%. ad_68 in scope_188 is cheaper (2.78) but that market is ineligible.",
+  "what_would_change": "Once delivery_615 settles with a cancellation rate at or below 8%, the edit can be applied in the next flight and ad_166 could take the funded share at 3.98 per order.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_561_ab.json",
+      "cited": [
+        {
+          "label": "ad_166 outcomes",
+          "value": 161
+        },
+        {
+          "label": "ad_67 outcomes",
+          "value": 98
+        },
+        {
+          "label": "ad_166 spend",
+          "value": 641.41
+        }
+      ]
+    },
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_561.json",
+      "cited": [
+        {
+          "label": "ad_67 cost per outcome",
+          "value": 6.54
+        },
+        {
+          "label": "ad_166 cost per outcome",
+          "value": 3.98
+        },
+        {
+          "label": "ad_67 secondary rate pct",
+          "value": 7.29
+        },
+        {
+          "label": "ad_68 scope_188 cost per outcome",
+          "value": 2.78
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 145
+        },
+        {
+          "label": "cancellation limit pct",
+          "value": 8
+        }
+      ]
+    }
+  ]
+}
