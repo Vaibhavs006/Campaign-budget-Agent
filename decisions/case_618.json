@@ -1,0 +1,212 @@
+{
+  "case_id": "case_618",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-24",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_41",
+      "scope_id": "scope_1447",
+      "allocation_usd": 95
+    },
+    {
+      "ad_variant_id": "ad_42",
+      "scope_id": "scope_1448",
+      "allocation_usd": 65
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_41",
+      "scope_id": "scope_1447",
+      "primary": {
+        "name": "cost_per_retained_eligible_fold8_switcher_order",
+        "value": 5.43,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "1671.74 spend / 308 retained orders in California; current signed clearance ad-limit_614 at 95 (03-23); ad-limit_616 (160, 03-28) is the next window after the as-of and ignored"
+      },
+      "secondary": {
+        "name": "eligible_fold8_return_rate",
+        "value": 5.56,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "28 returned of 504"
+      }
+    },
+    {
+      "ad_variant_id": "ad_42",
+      "scope_id": "scope_1448",
+      "primary": {
+        "name": "cost_per_retained_eligible_fold8_switcher_order",
+        "value": 7.96,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "1671.74 spend / 210 retained orders in Texas; signed clearance ad-limit_615 at 90; funded at 65 to fit the 160 budget after California's 95"
+      },
+      "secondary": {
+        "name": "eligible_fold8_return_rate",
+        "value": 6.67,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "70 returned of 1050"
+      }
+    },
+    {
+      "ad_variant_id": "ad_45",
+      "scope_id": "scope_1447",
+      "primary": {
+        "name": "cost_per_retained_eligible_fold8_switcher_order",
+        "value": 3.98,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "1671.74 spend / 420 orders; the cheapest in California, but no signed clearance and return rate fails the cap"
+      },
+      "secondary": {
+        "name": "eligible_fold8_return_rate",
+        "value": 15.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": false,
+        "note": "168 returned of 1120; fails the 10% cap, not funded"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+    {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+        "control: current workflow placement in each market (as cleared)",
+        "treatment: the exact workflow shown earlier in the video"
+      ],
+      "varied": [
+        "timing of the exact workflow in the video (single edit)"
+      ],
+      "held_fixed": [
+        "audience",
+        "placement",
+        "offer",
+        "destination",
+        "CTA",
+        "market split 95 / 65"
+      ],
+      "decision_rule": "Move the workflow earlier only if retained orders per dollar rise above the current rollout in both markets with the return rate at or below 10%.",
+      "estimated_cost_usd": 0,
+      "available_for_test_usd": 0,
+      "fits_budget": false,
+      "feasibility": "Not funded today: the full $160 is committed to the two clearances, so there is no balance for two arms. It should not change today's spend; it can be proposed for the next booking window."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_614",
+      "detail": "ad_41 scope_1447 (California) current signed clearance 95, effective 2026-03-23"
+    },
+    {
+      "source_id": "ad-limit_615",
+      "detail": "ad_42 scope_1448 (Texas) current signed clearance 90, effective 2026-03-23"
+    },
+    {
+      "source_id": "ad-limit_616",
+      "detail": "ad_41 scope_1447 next allocation window 160, effective 2026-03-28, after the as-of; ignored"
+    },
+    {
+      "source_id": "ad-limit_613",
+      "detail": "ad_41 scope_1447 provisional 75, effective 2026-03-17; superseded"
+    },
+    {
+      "source_id": "delivery_2459",
+      "detail": "ad_41 scope_1447 delivery: 1671.74 spend, 308 retained orders, 28 returned of 504"
+    },
+    {
+      "source_id": "delivery_2460",
+      "detail": "ad_42 scope_1448 delivery: 1671.74 spend, 210 retained orders, 70 returned of 1050"
+    },
+    {
+      "source_id": "delivery_2461",
+      "detail": "ad_45 scope_1447 delivery: 420 orders, 168 returned of 1120 (15.0%), fails the cap"
+    }
+  ],
+  "rationale": "Split the $160 across the two approved markets at the current signed clearances: $95 to ad_41 in California (ad-limit_614; 5.43 per retained eligible order on 308 orders, 5.56% returns) and $65 to ad_42 in Texas (signed clearance 90 under ad-limit_615, funded at 65 to fit the budget; 7.96 per order on 210, 6.67% returns). The total is $160, so nothing is left. ad_45 in California is cheapest (3.98) but fails the 10% return cap at 15.0%, so it is not funded. The proposed comparison (is the exact workflow shown earlier a change to qualified orders?) should not change today's spend: the full budget is committed, so there is no balance for two arms, and the test is awaiting approval. It is recommended as a single-edit comparison for the next window, with the same market split.",
+  "what_would_change": "A completed comparison showing more retained orders per dollar with returns at or below 10% would justify moving the workflow earlier in the next window; the 03-28 release (160 for California) would only apply from 03-28.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_618.json",
+      "cited": [
+        {
+          "label": "ad_41 cost per outcome",
+          "value": 5.43
+        },
+        {
+          "label": "ad_42 cost per outcome",
+          "value": 7.96
+        },
+        {
+          "label": "ad_41 spend",
+          "value": 1671.74
+        },
+        {
+          "label": "ad_41 outcomes",
+          "value": 308
+        },
+        {
+          "label": "ad_41 secondary rate pct",
+          "value": 5.56
+        },
+        {
+          "label": "ad_45 secondary rate pct",
+          "value": 15.0
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_614",
+      "cited": [
+        {
+          "label": "ad_41 clearance",
+          "value": 95
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_615",
+      "cited": [
+        {
+          "label": "ad_42 clearance",
+          "value": 90
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 160
+        },
+        {
+          "label": "return limit pct",
+          "value": 10
+        }
+      ]
+    }
+  ]
+}

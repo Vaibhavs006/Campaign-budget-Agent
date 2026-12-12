@@ -1,0 +1,146 @@
+{
+  "case_id": "case_617",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-24",
+  "budget_usd": 125,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_92",
+      "scope_id": "scope_1066",
+      "allocation_usd": 125
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_92",
+      "scope_id": "scope_1066",
+      "primary": {
+        "name": "cost_per_retained_eligible_air_monarch_iv_order",
+        "value": 3.96,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "642.24 spend / 162 retained orders in California; ops approval ad-limit_470 at 125 (09-23) for approved colorway and sizes; ad-limit_471 next release (09-28) after the as-of and ignored"
+      },
+      "secondary": {
+        "name": "eligible_air_monarch_iv_return_rate",
+        "value": 7.41,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "46 returned of 621"
+      }
+    },
+    {
+      "ad_variant_id": "ad_93",
+      "scope_id": "scope_1067",
+      "primary": {
+        "name": "cost_per_retained_eligible_air_monarch_iv_order",
+        "value": 5.95,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "642.24 spend / 108 retained orders in New York; backup approval ad-limit_472 at 62; costs more than ad_92 and the full budget fits on ad_92"
+      },
+      "secondary": {
+        "name": "eligible_air_monarch_iv_return_rate",
+        "value": 7.64,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "48 returned of 628"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_470",
+      "detail": "ad_92 scope_1066 updated operations approval 125, effective 2026-09-23; local, cannot be transferred"
+    },
+    {
+      "source_id": "ad-limit_469",
+      "detail": "ad_92 scope_1066 provisional 125, effective 2026-09-18; superseded"
+    },
+    {
+      "source_id": "ad-limit_471",
+      "detail": "ad_92 scope_1066 next release 125, effective 2026-09-28, after the as-of; ignored"
+    },
+    {
+      "source_id": "ad-limit_472",
+      "detail": "ad_93 scope_1067 approved local backup 62, effective 2026-09-23"
+    },
+    {
+      "source_id": "delivery_1940",
+      "detail": "ad_92 scope_1066 delivery: 642.24 spend, 162 retained orders, 46 returned of 621"
+    },
+    {
+      "source_id": "delivery_1941",
+      "detail": "ad_93 scope_1067 delivery: 642.24 spend, 108 retained orders, 48 returned of 628"
+    }
+  ],
+  "rationale": "Only $125 of additional spend can be used, all of it on ad_92 in scope_1066 (California). Its latest visible approval is 125 (ad-limit_470, effective 09-23), which covers the budget; the 09-28 release is after the cutoff and the provisional approval is superseded. ad_92 gives 3.96 per retained eligible order (162 on 642.24), with a 7.41% return rate (limit 10%). ad_93 in New York is capped at 62 and costs more (5.95), so it is not needed once the budget fits on ad_92. Flag for the team: ad_92's still is the white/navy colourway, and the approval names only the approved colorway and sizes available to ship; confirm that this colourway is the approved one for this booking, since a separate Air Monarch IV reservation elsewhere (case 588) allows only the black SKU.",
+  "what_would_change": "If the approved colourway for California were the black SKU, ad_92 would need to be swapped for the black still before running; if the approval were cut below 125, the remainder would go to ad_93's backup of 62.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_617.json",
+      "cited": [
+        {
+          "label": "ad_92 cost per outcome",
+          "value": 3.96
+        },
+        {
+          "label": "ad_93 cost per outcome",
+          "value": 5.95
+        },
+        {
+          "label": "ad_92 spend",
+          "value": 642.24
+        },
+        {
+          "label": "ad_92 outcomes",
+          "value": 162
+        },
+        {
+          "label": "ad_92 secondary rate pct",
+          "value": 7.41
+        },
+        {
+          "label": "ad_93 backup approval",
+          "value": 62
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_470",
+      "cited": [
+        {
+          "label": "ad_92 approval",
+          "value": 125
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 125
+        },
+        {
+          "label": "return limit pct",
+          "value": 10
+        }
+      ]
+    }
+  ]
+}

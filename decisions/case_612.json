@@ -1,0 +1,218 @@
+{
+  "case_id": "case_612",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-13",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_197",
+      "scope_id": "scope_1371",
+      "allocation_usd": 145
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_197",
+      "scope_id": "scope_1371",
+      "primary": {
+        "name": "cost_per_household_four_active_lines_ports_complete",
+        "value": 23.07,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "599.76 spend / 26 qualifying households in Dallas-Fort Worth; signed handoff ad-limit_802 at 145 applies because the starting price ($25 per line) and the four-line qualifier are legible in its played window (7.2-11.6 s)"
+      },
+      "secondary": {
+        "name": "number_transfer_failure_rate",
+        "value": 6.45,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "24 failed of 372"
+      }
+    },
+    {
+      "ad_variant_id": "ad_196",
+      "scope_id": "scope_1371",
+      "primary": {
+        "name": "cost_per_household_four_active_lines_ports_complete",
+        "value": 31.57,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "599.76 spend / 19 qualifying households; its played window (1.7-5.4 s) shows 'Same phones. New plan.' with no starting price or four-line qualifier on screen, so the price-led clearance does not cover it; not live"
+      },
+      "secondary": {
+        "name": "number_transfer_failure_rate",
+        "value": 7.35,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "25 failed of 340"
+      }
+    },
+    {
+      "ad_variant_id": "ad_151",
+      "scope_id": "scope_1372",
+      "primary": {
+        "name": "cost_per_household_four_active_lines_ports_complete",
+        "value": 7.28,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "scope_1372 is ineligible (X); excluded"
+      },
+      "secondary": {
+        "name": "number_transfer_failure_rate",
+        "value": 7.32,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "27 failed of 369"
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_197",
+      "element": "placement cut as served",
+      "proposed_change": "Go live with ad_197 as served: the 'Shop Now' CTA, the 'AT&T unlimited starting at $25 mo per line, for 4 lines' card visible from about 8.6 s, and the caption 'Check which of your household's unlocked phones qualify before transferring four lines.' Keep the played window from 7.2 s.",
+      "reference": "ad_197 played window 7200-11600 ms (delivery_2361); signed handoff ad-limit_802 effective 2026-03-12",
+      "reason": "The signed handoff clears the price-led slot only when the starting monthly price and the four-line qualifier are both legible; both appear in this window."
+    },
+    {
+      "ad_variant_id": "ad_196",
+      "element": "not live in this slot",
+      "proposed_change": "Do not run ad_196 ('Same phones. New plan.' cut, played 1700-5400 ms) in this placement, because its played footage has no price or four-line qualifier.",
+      "reference": "ad_196 played window 1700-5400 ms (delivery_2360)",
+      "reason": "Only the unpriced 'Same phones' proposition is visible in its played footage, which the signed price-led rule does not clear."
+    }
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_612",
+      "arms": [
+        "arm_01 ad_196: 'Same phones. New plan.' cut, played 1.7-5.4 s, CTA Learn More (delivery_2360)",
+        "arm_02 ad_197: price-led cut, played 7.2-11.6 s, CTA Shop Now (delivery_2361)"
+      ],
+      "varied": [
+        "played window of the same 12 s file (different segment) AND the CTA label (Learn More vs Shop Now); bundled, two elements"
+      ],
+      "held_fixed": [
+        "audience",
+        "placement",
+        "delivery dates",
+        "qualifying cohort",
+        "offer",
+        "destination",
+        "media file"
+      ],
+      "finding": "ad_197 (price-led, Shop Now): 26 households on 599.76 (23.07 each) vs ad_196 (same-phones, Learn More): 19 on 599.76 (31.57 each). The gain cannot be credited to the price card alone, since the played window and the CTA changed too; it is a bundled result. The ad_196 arm also lacks the price on screen, so it cannot be cleared under the signed rule regardless of its numbers.",
+      "estimated_cost_usd": 0,
+      "available_for_test_usd": 0,
+      "fits_budget": true,
+      "feasibility": "Completed comparison; no new spend."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_802",
+      "detail": "ad_197 signed trafficking handoff effective 2026-03-12: price-led slot cleared only if starting monthly price and four-line qualifier are legible"
+    },
+    {
+      "source_id": "ad-limit_801",
+      "detail": "ad_196 signed handoff effective 2026-03-12: same condition"
+    },
+    {
+      "source_id": "ad-limit_797",
+      "detail": "ad_196 preliminary 2026-03-10 (reserve unpriced 'Same phones' creative); superseded by the signed handoff"
+    },
+    {
+      "source_id": "ad-limit_798",
+      "detail": "ad_196 next booking proposal 2026-03-14, after the as-of; ignored"
+    },
+    {
+      "source_id": "delivery_2361",
+      "detail": "ad_197 scope_1371 delivery: 599.76 spend, 26 households, 24 failed of 372; played 7200-11600 ms"
+    },
+    {
+      "source_id": "delivery_2360",
+      "detail": "ad_196 scope_1371 delivery: 599.76 spend, 19 households, 25 failed of 340; played 1700-5400 ms"
+    },
+    {
+      "source_id": "delivery_2362",
+      "detail": "ad_151 scope_1372 delivery: ineligible (X), excluded"
+    }
+  ],
+  "rationale": "Reconciling the terms: the 03-10 preliminary and the 03-14 next-booking notes both say to reserve only the unpriced 'Same phones' creative, but the 03-10 note is superseded by the 03-12 signed handoff, and the 03-14 note is after the cutoff. The signed handoff clears the price-led slot only if the starting monthly price and the four-line qualifier are both legible on screen. Fund ad_197 in scope_1371 at the full $145. Its played window (7.2-11.6 s) shows '$25 mo per line, for 4 lines' from about 8.6 s, and its CTA is Shop Now. ad_196 looks like the better result on the numbers only if you ignore the window: its 1.7-5.4 s footage shows 'Same phones. New plan.' with no price or four-line qualifier, so it does not meet the signed rule. The completed comparison changed both the played window and the CTA, so it cannot be credited to one edit; it is reported as bundled.",
+  "what_would_change": "If ad_196's played footage carried the price and qualifier, its cheaper-than-ad_197 cost would not be enough alone; the signed rule would need to be reissued first. A follow-up test should be single-edit.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_612_ab.json",
+      "cited": [
+        {
+          "label": "ad_197 outcomes",
+          "value": 26
+        },
+        {
+          "label": "ad_196 outcomes",
+          "value": 19
+        },
+        {
+          "label": "ad_197 spend",
+          "value": 599.76
+        }
+      ]
+    },
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_612.json",
+      "cited": [
+        {
+          "label": "ad_197 cost per outcome",
+          "value": 23.07
+        },
+        {
+          "label": "ad_196 cost per outcome",
+          "value": 31.57
+        },
+        {
+          "label": "ad_197 secondary rate pct",
+          "value": 6.45
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_802",
+      "cited": [
+        {
+          "label": "ad_197 ceiling",
+          "value": 145
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 145
+        },
+        {
+          "label": "transfer failure limit pct",
+          "value": 10
+        }
+      ]
+    }
+  ]
+}

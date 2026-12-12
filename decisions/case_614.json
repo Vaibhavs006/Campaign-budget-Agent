@@ -1,0 +1,188 @@
+{
+  "case_id": "case_614",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-11",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_21",
+      "scope_id": "scope_1373",
+      "allocation_usd": 116
+    }
+  ],
+  "unallocated_budget_usd": 19,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_21",
+      "scope_id": "scope_1373",
+      "primary": {
+        "name": "cost_per_confirmed_eligible_gift_claim_confirmed_for_dispatch",
+        "value": 5.35,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "770.24 spend / 144 confirmed eligible gift claims; the live-talent cut is the one cleared (ad-limit_680 at 116, effective 2026-12-10)"
+      },
+      "secondary": {
+        "name": "rejected_eligible_area_claim_rate",
+        "value": 5.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true,
+        "note": "24 rejected of 480"
+      }
+    },
+    {
+      "ad_variant_id": "ad_23",
+      "scope_id": "scope_1373",
+      "primary": {
+        "name": "cost_per_confirmed_eligible_gift_claim_confirmed_for_dispatch",
+        "value": 5.35,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "770.24 spend / 144 claims; the 10-second cut plays an animated-only card for its footage (no presenter, no Postal Service sign), which the talent sign-off excludes, so not funded even though its approval is 135"
+      },
+      "secondary": {
+        "name": "rejected_eligible_area_claim_rate",
+        "value": 4.55,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true,
+        "note": "16 rejected of 352"
+      }
+    },
+    {
+      "ad_variant_id": "ad_18",
+      "scope_id": "scope_1374",
+      "primary": {
+        "name": "cost_per_confirmed_eligible_gift_claim_confirmed_for_dispatch",
+        "value": 4.43,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "scope_1374 is ineligible (X); excluded"
+      },
+      "secondary": {
+        "name": "rejected_eligible_area_claim_rate",
+        "value": 5.88,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true,
+        "note": "64 rejected of 1088"
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_21",
+      "element": "shorter live-talent version",
+      "proposed_change": "Cut ad_21 to its live-talent segment, about 1.5 to 4.5 s: the presenter holding the purple 'Send a free gift secretly' board in front of the Postal Service sign. Keep the Postal Service sign and the purple board visible throughout the cut; drop the dark opening frame and the closing logo card if the shorter cut is needed.",
+      "reference": "ad-limit_680 (signed talent sign-off, effective 2026-12-10); frames at 1.5, 2.5, 3.5, 4.5 s of media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4",
+      "reason": "The sign-off requires both the physical Postal Service sign and the presenter's purple gift board in the cut; those appear in the live-talent frames only."
+    },
+    {
+      "ad_variant_id": "ad_23",
+      "element": "not live in this booking",
+      "proposed_change": "Do not run ad_23 (the Shushing Santa cut) in this placement: its footage from 2 to 10 s is an animated card with no presenter and no Postal Service sign.",
+      "reference": "ad-limit_683 cross-check of ad-limit_680; frames at 2, 3, 5, 7, 9 s of media/cadbury/secret-santa-shushing-santa-10s-4489686971290814.mp4",
+      "reason": "The talent sign-off says the animated-only card is not in this booking."
+    }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_680",
+      "detail": "ad_21 scope_1373 talent sign-off effective 2026-12-10: keep the Postal Service sign and purple gift board visible; animated-only card not in booking; cap 116"
+    },
+    {
+      "source_id": "ad-limit_683",
+      "detail": "ad_23 scope_1373 same sign-off cross-check, cap 135; footage fails the on-screen requirement"
+    },
+    {
+      "source_id": "ad-limit_679",
+      "detail": "graphic-only initial order (2025-12-07), superseded"
+    },
+    {
+      "source_id": "ad-limit_681",
+      "detail": "graphic-only switch after next handoff, effective 2026-12-12, after the as-of; ignored"
+    },
+    {
+      "source_id": "delivery_2363",
+      "detail": "ad_21 scope_1373 delivery: 770.24 spend, 144 claims, 24 rejected of 480"
+    },
+    {
+      "source_id": "delivery_2364",
+      "detail": "ad_23 scope_1373 delivery: 770.24 spend, 144 claims; animated-only footage, not cleared"
+    }
+  ],
+  "rationale": "Run ad_21 only, the 6-second Jeff cut, capped at 116 by the 12-10 talent sign-off (ad-limit_680). Its played footage shows the presenter with the purple 'Send a free gift secretly' board in front of the Postal Service sign from about 1.5 to 4.5 s, which is what the sign-off requires. It has 144 confirmed eligible claims on 770.24 (5.35 each) and a 5.0% rejection rate (limit 8%). ad_23 has the same cost, and its approval is 135, but the 10-second cut plays an animated card with no presenter or Postal Service sign, which the sign-off excludes, so it cannot run here. The later 12-12 graphic-only switch is after the cutoff and does not change today's plan. The remaining $19 stays unallocated, since ad_21's approved amount is 116. A shorter version should keep the 1.5-4.5 s live segment with the sign and the purple board visible, and drop the animated-only tail.",
+  "what_would_change": "A new talent handoff covering the 10-second cut would let ad_23 run at up to 135; the 12-12 graphic-only switch would remove ad_21's live segment after the next handoff.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_614.json",
+      "cited": [
+        {
+          "label": "ad_21 cost per outcome",
+          "value": 5.35
+        },
+        {
+          "label": "ad_23 cost per outcome",
+          "value": 5.35
+        },
+        {
+          "label": "ad_21 spend",
+          "value": 770.24
+        },
+        {
+          "label": "ad_21 outcomes",
+          "value": 144
+        },
+        {
+          "label": "ad_21 secondary rate pct",
+          "value": 5.0
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_680",
+      "cited": [
+        {
+          "label": "ad_21 talent cap",
+          "value": 116
+        }
+      ]
+    },
+    {
+      "tool": "inspect_creative",
+      "cache": "cache/creative/ad_21.json",
+      "cited": [
+        {
+          "label": "ad_21 playbacks at start 0-1500 ms",
+          "value": 18648
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 135
+        },
+        {
+          "label": "rejection limit pct",
+          "value": 8
+        }
+      ]
+    }
+  ]
+}

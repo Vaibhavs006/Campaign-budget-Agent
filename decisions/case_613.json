@@ -1,0 +1,180 @@
+{
+  "case_id": "case_613",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-07",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_180",
+      "scope_id": "scope_225",
+      "allocation_usd": 145
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_180",
+      "scope_id": "scope_225",
+      "primary": {
+        "name": "cost_per_verified_first_published_working_project",
+        "value": 4.48,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "783.37 spend / 175 verified first publishes in the Northeast eligible market (treatment arm of ab-test_613); scope cap 145"
+      },
+      "secondary": {
+        "name": "post_publish_verification_failure_rate",
+        "value": 9.38,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "84 failed of 896; passes but close to the 10% limit"
+      }
+    },
+    {
+      "ad_variant_id": "ad_113",
+      "scope_id": "scope_225",
+      "primary": {
+        "name": "cost_per_verified_first_published_working_project",
+        "value": 10.17,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "783.37 spend / 77 verified publishes (control arm); not funded"
+      },
+      "secondary": {
+        "name": "post_publish_verification_failure_rate",
+        "value": 8.8,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "77 failed of 875"
+      }
+    },
+    {
+      "ad_variant_id": "ad_114",
+      "scope_id": "scope_226",
+      "primary": {
+        "name": "cost_per_verified_first_published_working_project",
+        "value": 3.17,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "scope_226 is ineligible (X); excluded"
+      },
+      "secondary": {
+        "name": "post_publish_verification_failure_rate",
+        "value": 8.62,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "70 failed of 812"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_613",
+      "arms": [
+        "arm_01 ad_113: caption 'Ready to share your first Lovable project? Verify that the required workflow works...', no CTA label (control)",
+        "arm_02 ad_180: caption 'Run the required workflow before publishing your first project.', CTA 'Learn More' (treatment)"
+      ],
+      "varied": [
+        "opening line AND CTA label (no label to 'Learn More'); bundled, two elements, not a single edit"
+      ],
+      "held_fixed": [
+        "audience eligibility",
+        "platform and placement (YouTube in-feed, Northeast)",
+        "delivery dates",
+        "media asset (same 15s video)",
+        "offer",
+        "original body copy",
+        "total arm spend (783.37)"
+      ],
+      "finding": "Treatment ad_180 (opener plus Learn More): 175 verified first publishes on 783.37 (4.48 each) vs control ad_113: 77 (10.17 each). The team can claim that the opener-and-CTA package improved verified publishes in the Northeast; it cannot claim the opener alone.",
+      "estimated_cost_usd": 0,
+      "available_for_test_usd": 0,
+      "fits_budget": true,
+      "feasibility": "Completed comparison; no new spend."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "ab-test_613",
+      "detail": "bundled opener and CTA comparison, equal total arm spend, same 15s media, Northeast"
+    },
+    {
+      "source_id": "delivery_673",
+      "detail": "ad_180 scope_225 treatment: 783.37 spend, 175 verified publishes, 84 failed of 896"
+    },
+    {
+      "source_id": "delivery_672",
+      "detail": "ad_113 scope_225 control: 783.37 spend, 77 verified publishes, 77 failed of 875"
+    },
+    {
+      "source_id": "delivery_674",
+      "detail": "ad_114 scope_226: ineligible (X), excluded"
+    }
+  ],
+  "rationale": "What we can claim: the package of a new opening line plus a 'Learn More' CTA label improved verified first published projects in the Northeast, from 77 on 783.37 (10.17 each) to 175 on the same spend (4.48 each). The claim cannot be narrowed to the opener, because the CTA label changed in the same edit, so the result is labelled bundled. Where to repeat: scope_225 is the only eligible market in this request (Northeast, new builders from the supplied brief), so the $145 goes there on ad_180. Its failure rate is 9.38% against the 10% limit, so the margin is narrow. ad_114 in scope_226 is cheaper (3.17) but ineligible and excluded.",
+  "what_would_change": "A single-edit follow-up that changes only the opener (CTA held at Learn More) would tell whether the opener alone carries the gain; until then the claim stays bundled.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_613_ab.json",
+      "cited": [
+        {
+          "label": "ad_180 outcomes",
+          "value": 175
+        },
+        {
+          "label": "ad_113 outcomes",
+          "value": 77
+        },
+        {
+          "label": "ad_180 spend",
+          "value": 783.37
+        }
+      ]
+    },
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_613.json",
+      "cited": [
+        {
+          "label": "ad_180 cost per outcome",
+          "value": 4.48
+        },
+        {
+          "label": "ad_113 cost per outcome",
+          "value": 10.17
+        },
+        {
+          "label": "ad_180 secondary rate pct",
+          "value": 9.38
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 145
+        },
+        {
+          "label": "failure limit pct",
+          "value": 10
+        }
+      ]
+    }
+  ]
+}
