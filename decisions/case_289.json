@@ -1,0 +1,147 @@
+{
+  "case_id": "case_289",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-09",
+  "budget_usd": 125,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_136",
+      "scope_id": "scope_822",
+      "allocation_usd": 125
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_136",
+      "scope_id": "scope_822",
+      "primary": {
+        "name": "cost_per_first_verified_agent_change_review",
+        "value": 3.11,
+        "unit": "USD per review",
+        "status": "confirmed",
+        "note": "298.44 spend / 96 reviews; scope cap 125 equals the budget (zero margin)"
+      },
+      "secondary": {
+        "name": "first_exercise_test_failure_rate",
+        "value": 9.41,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_135",
+      "scope_id": "scope_822",
+      "primary": {
+        "name": "cost_per_first_verified_agent_change_review",
+        "value": 6.78,
+        "unit": "USD per review",
+        "status": "confirmed",
+        "note": "298.44 spend / 44 reviews; costlier than ad_136; not funded"
+      },
+      "secondary": {
+        "name": "first_exercise_test_failure_rate",
+        "value": 9.84,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_136",
+      "scope_id": "scope_821",
+      "primary": {
+        "name": "cost_per_first_verified_agent_change_review",
+        "value": 6.22,
+        "unit": "USD per review",
+        "status": "confirmed",
+        "note": "scope_821 is eligible but its max_spend_usd is 0, so nothing can be funded there; not funded"
+      },
+      "secondary": {
+        "name": "first_exercise_test_failure_rate",
+        "value": 9.52,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_1579",
+      "detail": "ad_136 scope_822: 298.44 spend, 96 reviews at 3.11 each, 32 of 340 test failures (9.41%); cap 125"
+    },
+    {
+      "source_id": "delivery_1578",
+      "detail": "ad_135 scope_822: 298.44 spend, 44 reviews at 6.78 each, 24 of 244 failures (9.84%)"
+    },
+    {
+      "source_id": "scope_821",
+      "detail": "Eligible scope with max spend 0, so no funding"
+    }
+  ],
+  "rationale": "Fund ad_136 for the full 125 in scope_822. It has the lowest cost per first verified agent-change review (3.11 against 6.78 for ad_135), and its 9.41% test failure rate is within the 12% limit. The breakdown that matters is the scope split: scope_821 is eligible but has a zero cap, so the efficient delivery there cannot be funded, and scope_823 is not eligible. Within the fundable scope, ad_136 is the choice. The cap equals the budget (zero margin).",
+  "what_would_change": "If scope_821's cap were raised above zero, ad_136 there (6.22 per review) would be a second option but still more expensive than scope_822. If ad_136's failure rate rose above 12%, ad_135 would be the next option.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_289.json",
+      "cited": [
+        {
+          "label": "ad_136 scope_822 spend",
+          "value": 298.44
+        },
+        {
+          "label": "ad_136 reviews",
+          "value": 96
+        },
+        {
+          "label": "ad_136 cost per review",
+          "value": 3.11
+        },
+        {
+          "label": "ad_136 failure rate",
+          "value": 9.41
+        },
+        {
+          "label": "ad_135 cost per review",
+          "value": 6.78
+        },
+        {
+          "label": "ad_136 scope_821 cost per review",
+          "value": 6.22
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 125
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "source_id": "delivery_1579",
+      "cited": [
+        {
+          "label": "ad_136 spend",
+          "value": 298.44
+        }
+      ]
+    }
+  ]
+}

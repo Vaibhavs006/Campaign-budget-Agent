@@ -1,0 +1,142 @@
+{
+  "case_id": "case_293",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-02",
+  "budget_usd": 120,
+  "objective": "max_confirmed_outcomes",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_13",
+      "scope_id": "scope_291",
+      "allocation_usd": 60
+    },
+    {
+      "ad_variant_id": "ad_12",
+      "scope_id": "scope_292",
+      "allocation_usd": 60
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_13",
+      "scope_id": "scope_291",
+      "primary": {
+        "name": "projected_first_fulfilled_app_orders",
+        "value": 12,
+        "unit": "orders",
+        "status": "confirmed",
+        "note": "Seattle video option: $60 for 12 qualifying orders (20 installs, 3 uninstalls); within ad-limit_16 cap 62 (latest visible at 2026-06-02; ad-limit_17 takes effect 2026-06-03, not applied)",
+        "derived": true
+      },
+      "secondary": {
+        "name": "seven_day_uninstall_rate_rollout",
+        "value": 10.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "derived": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_12",
+      "scope_id": "scope_292",
+      "primary": {
+        "name": "projected_first_fulfilled_app_orders",
+        "value": 8,
+        "unit": "orders",
+        "status": "confirmed",
+        "note": "Boston text option: $60 for 8 qualifying orders (20 installs, 1 uninstall); scope_292 cap 64",
+        "derived": true
+      },
+      "secondary": {
+        "name": "seven_day_uninstall_rate_rollout",
+        "value": 10.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "derived": true
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_16",
+      "detail": "ad_13 scope_291 signed placement clearance 62, effective 2026-06-01"
+    },
+    {
+      "source_id": "ad-limit_17",
+      "detail": "ad_13 revised clearance 57, effective 2026-06-03, after the as-of date; ignored"
+    },
+    {
+      "source_id": "delivery_756",
+      "detail": "ad_13 scope_291 history: 105 spend, 23 outcomes, 4 of 50 uninstalls (8.0%)"
+    },
+    {
+      "source_id": "delivery_757",
+      "detail": "ad_12 scope_292 history: 105 spend, 18 outcomes, 4 of 48 uninstalls (8.33%)"
+    }
+  ],
+  "rationale": "Book the Seattle video option (ad_13, $60, 12 orders) and the Boston text option (ad_12, $60, 8 orders). Together they give 20 projected first fulfilled orders from 40 installs and 4 uninstalls, which is exactly 10.0%, within the 10% limit at zero margin. The two-market bundle overlaps both standalone buys and is not booked alongside them. The bundle alone (17 orders, $100) would give fewer orders. Ad_13's visible cap is 62, so the $60 Seattle buy is within it. The later 57 clearance is not yet effective and is ignored. The $120 budget is fully used.",
+  "what_would_change": "If the Seattle buy's uninstalls rose by one (from 3 to 4), the rollout would be above 10% and the plan would fail the limit. If ad-limit_17's 57 clearance applied at the booking date, the Seattle buy would be capped at 57 and would need to drop to $57.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_293.json",
+      "cited": [
+        {
+          "label": "ad_13 cost per outcome",
+          "value": 4.57
+        },
+        {
+          "label": "ad_12 scope_292 cost per outcome",
+          "value": 5.83
+        },
+        {
+          "label": "ad_13 uninstall rate",
+          "value": 8.0
+        },
+        {
+          "label": "ad_12 uninstall rate",
+          "value": 8.33
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 120
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "source_id": "ad-limit_16",
+      "cited": [
+        {
+          "label": "ad_13 clearance",
+          "value": 62.0
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "source_id": "ad-limit_17",
+      "cited": [
+        {
+          "label": "ad_13 revised clearance",
+          "value": 57.0
+        }
+      ]
+    }
+  ]
+}

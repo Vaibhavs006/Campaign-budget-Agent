@@ -1,0 +1,147 @@
+{
+  "case_id": "case_295",
+  "campaign_id": "campaign_01",
+  "as_of": "2026-01-30",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_01",
+      "scope_id": "scope_828",
+      "allocation_usd": 120
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_01",
+      "scope_id": "scope_828",
+      "primary": {
+        "name": "cost_per_verified_eligible_kit_request",
+        "value": 3.71,
+        "unit": "USD per request",
+        "status": "confirmed",
+        "note": "441.21 spend / 119 verified requests; scope cap 120 equals the budget (zero margin)"
+      },
+      "secondary": {
+        "name": "kit_eligibility_rejection_rate",
+        "value": 9.24,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_05",
+      "scope_id": "scope_828",
+      "primary": {
+        "name": "cost_per_verified_eligible_kit_request",
+        "value": 7.0,
+        "unit": "USD per request",
+        "status": "confirmed",
+        "note": "441.21 spend / 63 verified requests; costlier than ad_01; not funded"
+      },
+      "secondary": {
+        "name": "kit_eligibility_rejection_rate",
+        "value": 9.59,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_05",
+      "scope_id": "scope_829",
+      "primary": {
+        "name": "cost_per_verified_eligible_kit_request",
+        "value": 3.0,
+        "unit": "USD per request",
+        "status": "confirmed",
+        "note": "scope_829 is not eligible (eligible 0); cheaper than ad_01 in scope_828 but cannot be funded"
+      },
+      "secondary": {
+        "name": "kit_eligibility_rejection_rate",
+        "value": 10.47,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_1586",
+      "detail": "ad_01 scope_828: 441.21 spend, 119 verified requests at 3.71 each, 77 of 833 rejections (9.24%); cap 120"
+    },
+    {
+      "source_id": "delivery_1587",
+      "detail": "ad_05 scope_828: 441.21 spend, 63 verified requests at 7.00 each, 49 of 511 rejections (9.59%)"
+    },
+    {
+      "source_id": "delivery_1589",
+      "detail": "ad_05 scope_829 (not eligible): 441.21 spend, 147 requests at 3.00 each, excluded"
+    }
+  ],
+  "rationale": "Fund ad_01 for the full 120 in scope_828. It has the lowest cost per verified eligible kit request among the eligible placements (3.71, against 7.00 for ad_05 in the same scope), and its 9.24% rejection rate is within the 12% limit. The breakdown that matters is eligibility: the cheaper results in scope_829 (3.00) and scope_830 (4.11 for ad_05) sit in ineligible scopes and cannot be funded. The cap equals the budget (zero margin).",
+  "what_would_change": "If scope_829 or scope_830 became eligible with spend capacity, ad_05 there (3.00 and 4.11 per request) would be the better buy. If ad_01's rejection rate rose above 12%, ad_05 (9.59%) would be the next option.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_295.json",
+      "cited": [
+        {
+          "label": "ad_01 spend",
+          "value": 441.21
+        },
+        {
+          "label": "ad_01 verified requests",
+          "value": 119
+        },
+        {
+          "label": "ad_01 cost per request",
+          "value": 3.71
+        },
+        {
+          "label": "ad_01 rejection rate",
+          "value": 9.24
+        },
+        {
+          "label": "ad_05 cost per request",
+          "value": 7.0
+        },
+        {
+          "label": "ad_05 scope_829 cost per request",
+          "value": 3.0
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 120
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "source_id": "delivery_1586",
+      "cited": [
+        {
+          "label": "ad_01 spend",
+          "value": 441.21
+        }
+      ]
+    }
+  ]
+}

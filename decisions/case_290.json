@@ -1,0 +1,141 @@
+{
+  "case_id": "case_290",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-06",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_128",
+      "scope_id": "scope_825",
+      "allocation_usd": 80
+    }
+  ],
+  "unallocated_budget_usd": 80,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_128",
+      "scope_id": "scope_825",
+      "primary": {
+        "name": "cost_per_retained_order_with_featured_creme_bar",
+        "value": 7.21,
+        "unit": "USD per order",
+        "status": "confirmed",
+        "note": "1167.48 spend / 162 retained orders; ad-limit_255 approved local backup cap 80 applies (scope cap 160)"
+      },
+      "secondary": {
+        "name": "featured_bar_substitution_rate",
+        "value": 7.59,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_127",
+      "scope_id": "scope_824",
+      "primary": {
+        "name": "cost_per_retained_order_with_featured_creme_bar",
+        "value": 5.41,
+        "unit": "USD per order",
+        "status": "confirmed",
+        "note": "scope_824 is eligible, but ad-limit_253 (effective 2026-05-05) sets ad_127 to 0 for local retailer stock that cannot be transferred; the later 160 (ad-limit_254) takes effect 2026-05-11, after the as-of date; not funded"
+      },
+      "secondary": {
+        "name": "featured_bar_substitution_rate",
+        "value": 6.38,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_253",
+      "detail": "ad_127 scope_824 operations approval: 0, effective 2026-05-05 (latest visible limit at the as-of date)"
+    },
+    {
+      "source_id": "ad-limit_254",
+      "detail": "ad_127 scope_824 next release 160, effective 2026-05-11, after the as-of date; not applied"
+    },
+    {
+      "source_id": "ad-limit_255",
+      "detail": "ad_128 scope_825 approved local backup capacity: 80, effective 2026-05-05"
+    },
+    {
+      "source_id": "delivery_1583",
+      "detail": "ad_128 scope_825: 1167.48 spend, 162 outcomes at 7.21 each, 88 of 1160 substitutions (7.59%)"
+    }
+  ],
+  "rationale": "Fund ad_128 for 80, the approved local backup capacity in scope_825 (ad-limit_255). Ad_127 in scope_824 has a visible limit of 0 (ad-limit_253, operations approval; stock is local and cannot be transferred), so it cannot be funded now. The later 160 release takes effect after the as-of date and is not applied. Ad_128 passes the 10% substitution rate at 7.59%. The remaining 80 is left unallocated because no other eligible ad has usable capacity.",
+  "what_would_change": "If ad-limit_254's 160 release for ad_127 takes effect in scope_824 after the next operating cutoff, the 80 left unallocated could go to ad_127 at 5.41 per order, provided its substitution rate stays at or below 10%.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_290.json",
+      "cited": [
+        {
+          "label": "ad_128 spend",
+          "value": 1167.48
+        },
+        {
+          "label": "ad_128 outcomes",
+          "value": 162
+        },
+        {
+          "label": "ad_128 cost per order",
+          "value": 7.21
+        },
+        {
+          "label": "ad_128 substitution rate",
+          "value": 7.59
+        },
+        {
+          "label": "ad_127 cost per order",
+          "value": 5.41
+        },
+        {
+          "label": "ad_127 substitution rate",
+          "value": 6.38
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 160
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "source_id": "ad-limit_255",
+      "cited": [
+        {
+          "label": "ad_128 cap",
+          "value": 80.0
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "source_id": "ad-limit_253",
+      "cited": [
+        {
+          "label": "ad_127 cap",
+          "value": 0.0
+        }
+      ]
+    }
+  ]
+}
