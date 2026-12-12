@@ -1,0 +1,169 @@
+{
+  "case_id": "case_607",
+  "campaign_id": "campaign_08",
+  "as_of": "2026-11-08",
+  "budget_usd": 155,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_37",
+      "scope_id": "scope_1367",
+      "allocation_usd": 155
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_37",
+      "scope_id": "scope_1367",
+      "primary": {
+        "name": "cost_per_first_completed_eligible_trade_in_estimate",
+        "value": 5.47,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "903.21 spend / 165 completed estimates in the eligible California market; scope cap 155"
+      },
+      "secondary": {
+        "name": "invalid_estimate_rate",
+        "value": 5.41,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true,
+        "note": "22 invalid of 407"
+      }
+    },
+    {
+      "ad_variant_id": "ad_38",
+      "scope_id": "scope_1367",
+      "primary": {
+        "name": "cost_per_first_completed_eligible_trade_in_estimate",
+        "value": 7.46,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "903.21 spend / 121 completed estimates; costs more than ad_37 in the same market"
+      },
+      "secondary": {
+        "name": "invalid_estimate_rate",
+        "value": 5.88,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true,
+        "note": "33 invalid of 561"
+      }
+    },
+    {
+      "ad_variant_id": "ad_37",
+      "scope_id": "scope_1366",
+      "primary": {
+        "name": "cost_per_first_completed_eligible_trade_in_estimate",
+        "value": null,
+        "unit": "USD per outcome",
+        "status": "pending",
+        "note": "reference extract delivery_2356: 852.94 spend, 0 settled outcomes, pending; scope_1366 is ineligible (California, eligible=0); not a benchmark"
+      },
+      "secondary": {
+        "name": "invalid_estimate_rate",
+        "value": null,
+        "unit": "percent",
+        "status": "pending",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": null,
+        "note": "pending on delivery_2356"
+      }
+    },
+    {
+      "ad_variant_id": "ad_38",
+      "scope_id": "scope_1368",
+      "primary": {
+        "name": "cost_per_first_completed_eligible_trade_in_estimate",
+        "value": 3.87,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "scope_1368 is New York, ineligible (X); excluded"
+      },
+      "secondary": {
+        "name": "invalid_estimate_rate",
+        "value": 4.9,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true,
+        "note": "35 invalid of 715"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_2356",
+      "detail": "reference extract in scope_1366 (California, eligible=0): 852.94 spend, pending; not a usable benchmark"
+    },
+    {
+      "source_id": "delivery_2353",
+      "detail": "ad_37 scope_1367 delivery: 903.21 spend, 165 completed estimates, 22 invalid of 407"
+    },
+    {
+      "source_id": "delivery_2354",
+      "detail": "ad_38 scope_1367 delivery: 903.21 spend, 121 completed estimates, 33 invalid of 561"
+    },
+    {
+      "source_id": "delivery_2355",
+      "detail": "ad_38 scope_1368 delivery: New York, ineligible, excluded"
+    }
+  ],
+  "rationale": "The reference extract is not a usable benchmark: delivery_2356 sits in scope_1366 (California, eligible=0), with 852.94 spend, no settled outcomes and pending figures. Fund ad_37 in scope_1367, the eligible California market, at the full $155. It gives 5.47 per first completed eligible trade-in estimate (165 on 903.21) with a 5.41% invalid rate (limit 8%). ad_38 costs more in the same market (7.46). New York (scope_1368) shows ad_38 cheaper at 3.87, but it is ineligible and excluded.",
+  "what_would_change": "If scope_1366 became eligible and settled, its result would need re-reading; ad_38 would take share only if it beat 5.47 in the eligible market.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_607.json",
+      "cited": [
+        {
+          "label": "ad_37 cost per outcome",
+          "value": 5.47
+        },
+        {
+          "label": "ad_38 cost per outcome",
+          "value": 7.46
+        },
+        {
+          "label": "ad_37 spend",
+          "value": 903.21
+        },
+        {
+          "label": "ad_37 outcomes",
+          "value": 165
+        },
+        {
+          "label": "ad_37 invalid rate pct",
+          "value": 5.41
+        },
+        {
+          "label": "ad_38 scope_1368 cost per outcome",
+          "value": 3.87
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 155
+        },
+        {
+          "label": "invalid rate limit pct",
+          "value": 8
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "case_id": "case_610",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-19",
+  "budget_usd": 155,
+  "objective": "net_value",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_123",
+      "scope_id": "scope_1369",
+      "allocation_usd": 155
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_123",
+      "scope_id": "scope_1369",
+      "primary": {
+        "name": "net_value_per_dollar_retained_eligible_coastal_collection_order",
+        "value": 8.07,
+        "unit": "net value per USD spent",
+        "status": "confirmed",
+        "derived": true,
+        "note": "42 value x 112 retained orders / 518.72 spend, minus 1; the open-ear earbuds still, the only creative the placement approval allows; scope cap 155"
+      },
+      "secondary": {
+        "name": "coastal_collection_return_rate",
+        "value": 5.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true,
+        "note": "18 returned of 360"
+      }
+    },
+    {
+      "ad_variant_id": "ad_124",
+      "scope_id": "scope_1369",
+      "primary": {
+        "name": "net_value_per_dollar_retained_eligible_coastal_collection_order",
+        "value": 8.07,
+        "unit": "net value per USD spent",
+        "status": "confirmed",
+        "derived": true,
+        "note": "42 x 112 / 518.72 - 1; ties on the number, but its copy and media are the QuietComfort Headphones video, not the open-ear earbuds still the approval requires; not funded"
+      },
+      "secondary": {
+        "name": "coastal_collection_return_rate",
+        "value": 4.84,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true,
+        "note": "12 returned of 248"
+      }
+    },
+    {
+      "ad_variant_id": "ad_126",
+      "scope_id": "scope_1370",
+      "primary": {
+        "name": "net_value_per_dollar_retained_eligible_coastal_collection_order",
+        "value": null,
+        "unit": "net value per USD spent",
+        "status": "confirmed",
+        "derived": true,
+        "note": "scope_1370 is Massachusetts, ineligible (X); excluded"
+      },
+      "secondary": {
+        "name": "coastal_collection_return_rate",
+        "value": 5.65,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true,
+        "note": "28 returned of 496"
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_123",
+      "element": "copy and still as shipped",
+      "proposed_change": "Keep ad_123 as shipped: the open-ear earbuds still (media/bose/coastal-sport-open-earbuds) with 'Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.' and the Shop Now CTA.",
+      "reference": "ads record ad_123 (campaign_26)",
+      "reason": "The placement approval requires the open-ear earbuds still; ad_123 is the only shipped creative that carries it."
+    }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_2357",
+      "detail": "ad_123 scope_1369 delivery: 518.72 spend, 112 retained orders, 18 returned of 360"
+    },
+    {
+      "source_id": "delivery_2358",
+      "detail": "ad_124 scope_1369 delivery: 518.72 spend, 112 retained orders; QuietComfort video, not eligible under the approval"
+    },
+    {
+      "source_id": "delivery_2359",
+      "detail": "ad_126 scope_1370 delivery: Massachusetts, ineligible, excluded"
+    }
+  ],
+  "rationale": "Fund ad_123 in scope_1369 at the full $155. It is the only shipped creative that uses the Coastal Collection open-ear earbuds still that the placement approval requires. Its net value is 8.07 per dollar (42 x 112 retained orders / 518.72 spend, minus 1), with a 5.00% return rate (limit 8%). ad_124 ties on the same numbers, but its copy and media are for QuietComfort Headphones, not the open-ear earbuds still the approval requires, so it is not funded. ad_126 is in Massachusetts (ineligible). On the question of moving SKU availability before the collection message: do not. ad_123's copy already names the open-ear product and availability right after the opener, and no test shows that reordering helps; keep the shipped order and treat any reorder as a separate single-edit test.",
+  "what_would_change": "A placement approval that also covers the QuietComfort video would make ad_124 eligible for the same cost per dollar.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_610.json",
+      "cited": [
+        {
+          "label": "ad_123 outcomes",
+          "value": 112
+        },
+        {
+          "label": "ad_123 spend",
+          "value": 518.72
+        },
+        {
+          "label": "ad_123 secondary rate pct",
+          "value": 5.0
+        },
+        {
+          "label": "ad_124 secondary rate pct",
+          "value": 4.84
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 155
+        },
+        {
+          "label": "outcome value usd",
+          "value": 42
+        },
+        {
+          "label": "return limit pct",
+          "value": 8
+        }
+      ]
+    }
+  ]
+}

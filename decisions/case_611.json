@@ -1,0 +1,169 @@
+{
+  "case_id": "case_611",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-09",
+  "budget_usd": 125,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_135",
+      "scope_id": "scope_1058",
+      "allocation_usd": 125
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_135",
+      "scope_id": "scope_1058",
+      "primary": {
+        "name": "cost_per_first_submitted_review_of_passing_agent_change",
+        "value": 3.71,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "297.16 spend / 80 reviews in the Northeast eligible scope with room (cap 125)"
+      },
+      "secondary": {
+        "name": "first_exercise_test_failure_rate",
+        "value": 10.34,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true,
+        "note": "12 failed of 116"
+      }
+    },
+    {
+      "ad_variant_id": "ad_136",
+      "scope_id": "scope_1059",
+      "primary": {
+        "name": "cost_per_first_submitted_review_of_passing_agent_change",
+        "value": 3.1,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "297.16 spend / 96 reviews in an eligible scope whose cap is 0, so unfundable"
+      },
+      "secondary": {
+        "name": "first_exercise_test_failure_rate",
+        "value": 9.41,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true,
+        "note": "32 failed of 340"
+      }
+    },
+    {
+      "ad_variant_id": "ad_136",
+      "scope_id": "scope_1058",
+      "primary": {
+        "name": "cost_per_first_submitted_review_of_passing_agent_change",
+        "value": 6.19,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "297.16 spend / 48 reviews; costs more than ad_135 in the same market"
+      },
+      "secondary": {
+        "name": "first_exercise_test_failure_rate",
+        "value": 9.52,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true,
+        "note": "32 failed of 336"
+      }
+    },
+    {
+      "ad_variant_id": "ad_135",
+      "scope_id": "scope_1060",
+      "primary": {
+        "name": "cost_per_first_submitted_review_of_passing_agent_change",
+        "value": 8.61,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "scope_1060 is ineligible (X); excluded"
+      },
+      "secondary": {
+        "name": "first_exercise_test_failure_rate",
+        "value": 9.46,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true,
+        "note": "28 failed of 296"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_1926",
+      "detail": "ad_135 scope_1058 delivery: 297.16 spend, 80 reviews, 12 failed of 116"
+    },
+    {
+      "source_id": "delivery_1927",
+      "detail": "ad_136 scope_1058 delivery: 297.16 spend, 48 reviews, 32 failed of 336"
+    },
+    {
+      "source_id": "delivery_1929",
+      "detail": "ad_136 scope_1059 delivery: eligible, cap 0, unfundable"
+    },
+    {
+      "source_id": "delivery_1930",
+      "detail": "ad_135 scope_1060 delivery: ineligible (X), excluded"
+    }
+  ],
+  "rationale": "Fund ad_135 in scope_1058 (Northeast) at the full $125. The breakdown that matters is the cap split inside the eligible market: scope_1059 is also eligible, and ad_136 shows the cheapest result there (3.10 per review), but its cap is 0, so it cannot back spend. In the funded scope, ad_135 gives 3.71 per first submitted review of a passing change (80 reviews on 297.16), with a 10.34% failure rate (limit 12%), against 6.19 for ad_136. scope_1060 is ineligible.",
+  "what_would_change": "If scope_1059's cap rose above 0, ad_136 there (3.10) would be the candidate to take share.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_611.json",
+      "cited": [
+        {
+          "label": "ad_135 cost per outcome",
+          "value": 3.71
+        },
+        {
+          "label": "ad_136 cost per outcome",
+          "value": 6.19
+        },
+        {
+          "label": "ad_135 spend",
+          "value": 297.16
+        },
+        {
+          "label": "ad_135 outcomes",
+          "value": 80
+        },
+        {
+          "label": "ad_135 secondary rate pct",
+          "value": 10.34
+        },
+        {
+          "label": "ad_136 scope_1059 cost per outcome",
+          "value": 3.1
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 125
+        },
+        {
+          "label": "failure limit pct",
+          "value": 12
+        }
+      ]
+    }
+  ]
+}

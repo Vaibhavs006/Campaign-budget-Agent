@@ -1,0 +1,169 @@
+{
+  "case_id": "case_608",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-14",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_29",
+      "scope_id": "scope_1056",
+      "allocation_usd": 145
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_29",
+      "scope_id": "scope_1056",
+      "primary": {
+        "name": "cost_per_household_four_active_lines_ports_complete",
+        "value": 4.94,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "771.0 spend / 156 qualifying households in Dallas-Fort Worth (scope_1056, cap 145)"
+      },
+      "secondary": {
+        "name": "number_transfer_failure_rate",
+        "value": 7.47,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "52 failed of 696"
+      }
+    },
+    {
+      "ad_variant_id": "ad_28",
+      "scope_id": "scope_1056",
+      "primary": {
+        "name": "cost_per_household_four_active_lines_ports_complete",
+        "value": 9.88,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "771.0 spend / 78 households; costs twice as much as ad_29 in the same market"
+      },
+      "secondary": {
+        "name": "number_transfer_failure_rate",
+        "value": 6.67,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "12 failed of 180"
+      }
+    },
+    {
+      "ad_variant_id": "ad_28",
+      "scope_id": "scope_1055",
+      "primary": {
+        "name": "cost_per_household_four_active_lines_ports_complete",
+        "value": 5.84,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "771.0 spend / 132 households in the same Dallas-Fort Worth market under scope_1055, whose cap is 0, so unfundable"
+      },
+      "secondary": {
+        "name": "number_transfer_failure_rate",
+        "value": 5.71,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "12 failed of 210"
+      }
+    },
+    {
+      "ad_variant_id": "ad_29",
+      "scope_id": "scope_1057",
+      "primary": {
+        "name": "cost_per_household_four_active_lines_ports_complete",
+        "value": 7.14,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "Houston, ineligible (X); excluded"
+      },
+      "secondary": {
+        "name": "number_transfer_failure_rate",
+        "value": 7.41,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "72 failed of 972"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_1923",
+      "detail": "ad_29 scope_1056 delivery: 771.0 spend, 156 households, 52 failed of 696"
+    },
+    {
+      "source_id": "delivery_1922",
+      "detail": "ad_28 scope_1056 delivery: 771.0 spend, 78 households, 12 failed of 180"
+    },
+    {
+      "source_id": "delivery_1920",
+      "detail": "ad_28 scope_1055 delivery: eligible but scope cap 0, unfundable"
+    },
+    {
+      "source_id": "delivery_1925",
+      "detail": "ad_29 scope_1057 delivery: Houston, ineligible, excluded"
+    }
+  ],
+  "rationale": "Put the full $145 into ad_29 in scope_1056 (Dallas-Fort Worth), the eligible market with room. It is the most efficient qualified result there: 4.94 per household with four active lines and ports complete (156 on 771.0), with a 7.47% transfer-failure rate (limit 10%). ad_28 costs twice as much in the same market (9.88). The breakdown that matters is the cap split inside Dallas-Fort Worth: scope_1055 is the same market and ad_28 there looks cheap (5.84), but its cap is 0, so it cannot back spend. Houston (scope_1057) is ineligible.",
+  "what_would_change": "If scope_1055's cap rose above 0, ad_28 there (5.84) would be the candidate to take share from ad_29 (4.94) on a cost basis.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_608.json",
+      "cited": [
+        {
+          "label": "ad_29 cost per outcome",
+          "value": 4.94
+        },
+        {
+          "label": "ad_28 cost per outcome",
+          "value": 9.88
+        },
+        {
+          "label": "ad_29 spend",
+          "value": 771.0
+        },
+        {
+          "label": "ad_29 outcomes",
+          "value": 156
+        },
+        {
+          "label": "ad_29 secondary rate pct",
+          "value": 7.47
+        },
+        {
+          "label": "ad_28 scope_1055 cost per outcome",
+          "value": 5.84
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 145
+        },
+        {
+          "label": "transfer failure limit pct",
+          "value": 10
+        }
+      ]
+    }
+  ]
+}
