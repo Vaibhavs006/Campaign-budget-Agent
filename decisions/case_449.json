@@ -1,0 +1,174 @@
+{
+  "case_id": "case_449",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-26",
+  "budget_usd": 125,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_173",
+      "scope_id": "scope_206",
+      "allocation_usd": 125
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_173",
+      "scope_id": "scope_206",
+      "primary": {
+        "name": "cost_per_retained_eligible_air_monarch_iv_order",
+        "value": 5.32,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "638.85 spend / 120 retained eligible orders across deliveries 644 and 645; treatment arm of ab-test_449"
+      },
+      "secondary": {
+        "name": "eligible_air_monarch_iv_return_rate",
+        "value": 9.17,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "50 returns of 545 across deliveries 644 and 645 (9.17%); control 9.35%"
+      }
+    },
+    {
+      "ad_variant_id": "ad_92",
+      "scope_id": "scope_206",
+      "primary": {
+        "name": "cost_per_retained_eligible_air_monarch_iv_order",
+        "value": 9.83,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "638.85 spend / 65 retained eligible orders; control arm of ab-test_449, not funded"
+      },
+      "secondary": {
+        "name": "eligible_air_monarch_iv_return_rate",
+        "value": 9.35,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "50 returns of 535 (delivery_643)"
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_173",
+      "element": "caption",
+      "proposed_change": "Keep the caption line 'Check available Air Monarch IV sizes before ordering.' and add a size-chart link in the follow-up creative.",
+      "reference": "ab-test_449",
+      "reason": "The caption is the single changed element and it lifted retained orders to 120 from 65 with a return rate under the 10% limit. A size-chart link is a proposed follow-up to lower the return risk; it is not tested and is not claimed to lower returns."
+    }
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_449",
+      "arms": [
+        "control: ad_92 original first sentence (delivery_643)",
+        "treatment: ad_173 caption 'Check available Air Monarch IV sizes before ordering.' (deliveries 644 and 645)"
+      ],
+      "varied": [
+        "caption sentence only"
+      ],
+      "held_fixed": [
+        "offer and CTA",
+        "original body copy",
+        "market",
+        "channel",
+        "delivery dates",
+        "assignment roster"
+      ],
+      "finding": "Treatment: 120 retained eligible orders from 990 placed (12.1%), return rate 9.17%. Control: 65 retained orders from 1033 placed (6.3%), return rate 9.35%. The single caption edit lifted retained orders with no increase in returns; both arms are within the 10% return limit.",
+      "estimated_cost_usd": 0,
+      "available_for_test_usd": 0,
+      "fits_budget": true,
+      "feasibility": "Completed comparison; no new spend."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "ab-test_449",
+      "detail": "Completed single-edit comparison (caption only), reported 2026-09-26, same roster and audit window"
+    },
+    {
+      "source_id": "delivery_643",
+      "detail": "Control: 638.85 spend, 65 retained orders, 50 returns of 535"
+    },
+    {
+      "source_id": "delivery_644",
+      "detail": "Treatment: 30 retained orders, 30 returns of 330 (9.09%)"
+    },
+    {
+      "source_id": "delivery_645",
+      "detail": "Treatment: 90 retained orders, 20 returns of 215 (9.30%)"
+    },
+    {
+      "source_id": "scope_207",
+      "detail": "Scope ineligible (X), ad_93 at 3.81 not funded"
+    }
+  ],
+  "rationale": "Put the treatment live: ad_173 with the caption 'Check available Air Monarch IV sizes before ordering.' in scope_206, the only eligible scope. The completed comparison (ab-test_449) is a single-edit test: retained eligible Air Monarch IV orders rose to 120 from 65, and the cost per retained order is 5.32 against 9.83 for control. Returns did not rise (treatment 9.17%, control 9.35%), and both are under the 10% limit, so the latest returns review does not block the caption. The full $125 goes to ad_173. What the test supports: a caption that tells shoppers to check available sizes before ordering raises retained orders, without raising returns in this window. The returns evidence does not show the caption reduces returns, so it is not presented as a return fix. No blocker to shipping was found in the data; if the 'cannot ship' constraint in the request is a policy outside this data, keep control ad_92 live instead.",
+  "what_would_change": "If a policy outside the data stops the caption from shipping, ad_92 (9.83 per retained order, 9.35% returns) is the fallback at the same 125. A returns review above 10% for ad_173 would also rule out the caption.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_449_ab.json",
+      "cited": [
+        {
+          "label": "control delivery_643 outcomes",
+          "value": 65
+        },
+        {
+          "label": "treatment delivery_644 outcomes",
+          "value": 30
+        },
+        {
+          "label": "treatment delivery_645 outcomes",
+          "value": 90
+        }
+      ]
+    },
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_449.json",
+      "cited": [
+        {
+          "label": "ad_173 cost per outcome",
+          "value": 5.32
+        },
+        {
+          "label": "ad_173 secondary rate pct",
+          "value": 9.17
+        },
+        {
+          "label": "ad_92 cost per outcome",
+          "value": 9.83
+        },
+        {
+          "label": "ad_92 secondary rate pct",
+          "value": 9.35
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 125
+        },
+        {
+          "label": "return limit pct",
+          "value": 10
+        }
+      ]
+    }
+  ]
+}

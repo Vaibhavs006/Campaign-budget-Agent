@@ -1,0 +1,206 @@
+{
+  "case_id": "case_446",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-22",
+  "budget_usd": 176,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_102",
+      "scope_id": "scope_323",
+      "allocation_usd": 51
+    },
+    {
+      "ad_variant_id": "ad_101",
+      "scope_id": "scope_324",
+      "allocation_usd": 71
+    }
+  ],
+  "unallocated_budget_usd": 54,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_102",
+      "scope_id": "scope_323",
+      "primary": {
+        "name": "cost_per_fulfilled_paid_featured_tiramisu_drink_order",
+        "value": 5.05,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "106.00 spend / 21 orders (Los Angeles); ad-limit_64 signed placement clearance 51 applies"
+      },
+      "secondary": {
+        "name": "paid_pickup_cancellation_rate",
+        "value": 4.17,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_101",
+      "scope_id": "scope_324",
+      "primary": {
+        "name": "cost_per_fulfilled_paid_featured_tiramisu_drink_order",
+        "value": 7.07,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "106.00 spend / 15 orders (Orange County); second approved market, scope_324 cap 71 applies"
+      },
+      "secondary": {
+        "name": "paid_pickup_cancellation_rate",
+        "value": 6.67,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_101",
+      "scope_id": "scope_323",
+      "primary": {
+        "name": "cost_per_fulfilled_paid_featured_tiramisu_drink_order",
+        "value": 3.79,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "106.00 spend / 28 orders (Los Angeles); fails the 8% cancellation cap at 10.71%, not funded"
+      },
+      "secondary": {
+        "name": "paid_pickup_cancellation_rate",
+        "value": 10.71,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": false
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+    {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+        "current product crop (control)",
+        "larger product crop (treatment)"
+      ],
+      "varied": [
+        "product crop size only"
+      ],
+      "held_fixed": [
+        "audience",
+        "placement (Los Angeles)",
+        "offer",
+        "CTA",
+        "destination",
+        "spend per arm 27"
+      ],
+      "decision_rule": "Adopt the larger crop only if its cost per fulfilled paid featured tiramisu order is below 5.05 (the Los Angeles rollout) and paid pickup cancellation stays at or below 8% after both arms settle.",
+      "estimated_cost_usd": 54,
+      "available_for_test_usd": 54,
+      "fits_budget": true,
+      "feasibility": "The budget fits: 2 arms at the 27 minimum is 54, exactly the balance after the rollout (51 + 71 = 122 of 176). The request states no review date, so no settlement deadline is confirmed. No signed placement clearance for a test slot appears in the limits, so the slot is proposed and not booked until one is signed."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_64",
+      "detail": "ad_102 scope_323 (Los Angeles) signed placement clearance 51, effective 2026-07-21; binding"
+    },
+    {
+      "source_id": "ad-limit_65",
+      "detail": "ad_102 revised clearance 46, effective 2026-07-23; after as-of, ignored"
+    },
+    {
+      "source_id": "ad-limit_63",
+      "detail": "ad_102 provisional 78, effective 2026-07-17; superseded"
+    },
+    {
+      "source_id": "delivery_804",
+      "detail": "ad_102 Los Angeles delivery: 106.00 spend, 21 orders, 2 cancellations of 48"
+    },
+    {
+      "source_id": "delivery_805",
+      "detail": "ad_101 Orange County delivery: 106.00 spend, 15 orders, 3 cancellations of 45"
+    },
+    {
+      "source_id": "delivery_806",
+      "detail": "ad_101 Los Angeles delivery: 106.00 spend, 28 orders, 6 cancellations of 56; fails the 8% cap"
+    }
+  ],
+  "rationale": "Fund the two approved rollout placements up to their applicable caps: $51 for ad_102 in Los Angeles (its signed placement clearance, ad-limit_64; 5.05 per fulfilled featured tiramisu order, 4.17% pickup cancellation, limit 8%) and $71 for ad_101 in Orange County (its scope cap; 7.07 per order, 6.67% cancellation). That is $122 of $176, leaving $54. ad_101 in Los Angeles is cheaper (3.79) but its 10.71% cancellation rate fails the 8% cap, so it is not funded. The larger-crop test is proposed for the Los Angeles slot: 2 arms at $27 is exactly the $54 left, so the budget supports it, but no signed clearance for the slot appears, and no review date is stated, so it is not booked yet.",
+  "what_would_change": "If a clearance for the larger-crop test slot were signed and the 54 left were confirmed, the test could run. If the larger crop's cost fell below 5.05 with cancellation at or below 8%, it would justify switching.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_446.json",
+      "cited": [
+        {
+          "label": "ad_102 LA spend",
+          "value": 106.0
+        },
+        {
+          "label": "ad_102 LA outcomes",
+          "value": 21
+        },
+        {
+          "label": "ad_102 LA cost per outcome",
+          "value": 5.05
+        },
+        {
+          "label": "ad_102 LA secondary rate pct",
+          "value": 4.17
+        },
+        {
+          "label": "ad_101 OC outcomes",
+          "value": 15
+        },
+        {
+          "label": "ad_101 OC cost per outcome",
+          "value": 7.07
+        },
+        {
+          "label": "ad_101 OC secondary rate pct",
+          "value": 6.67
+        },
+        {
+          "label": "ad_101 LA secondary rate pct",
+          "value": 10.71
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_64",
+      "cited": [
+        {
+          "label": "ad_102 LA clearance",
+          "value": 51
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 176
+        },
+        {
+          "label": "media per arm",
+          "value": 27
+        },
+        {
+          "label": "cancellation cap pct",
+          "value": 8
+        }
+      ]
+    }
+  ]
+}

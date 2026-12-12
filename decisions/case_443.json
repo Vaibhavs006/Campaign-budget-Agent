@@ -1,0 +1,144 @@
+{
+  "case_id": "case_443",
+  "campaign_id": "campaign_14",
+  "as_of": "2026-09-16",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_63",
+      "scope_id": "scope_923",
+      "allocation_usd": 140
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_63",
+      "scope_id": "scope_923",
+      "primary": {
+        "name": "cost_per_eligible_attributed_first_app_open",
+        "value": 4.27,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "986.15 spend / 231 first app opens; ad-limit_347 approval 140 applies (the 140 release at 09-19 is after the as-of)"
+      },
+      "secondary": {
+        "name": "install_eligibility_rejection_rate",
+        "value": 2.54,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 5,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_64",
+      "scope_id": "scope_924",
+      "primary": {
+        "name": "cost_per_eligible_attributed_first_app_open",
+        "value": 5.98,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "986.15 spend / 165 first app opens; ranked second, no room after ad_63 takes 140"
+      },
+      "secondary": {
+        "name": "install_eligibility_rejection_rate",
+        "value": 1.92,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 5,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_347",
+      "detail": "ad_63 scope_923 updated operations approval 140, effective 2026-09-15; latest visible at as-of"
+    },
+    {
+      "source_id": "ad-limit_348",
+      "detail": "ad_63 next release 140, effective 2026-09-19; after as-of, ignored"
+    },
+    {
+      "source_id": "ad-limit_346",
+      "detail": "ad_63 scope_923 provisional 140, effective 2026-09-10; superseded"
+    },
+    {
+      "source_id": "ad-limit_349",
+      "detail": "ad_64 scope_924 approved local backup 70, effective 2026-09-15"
+    },
+    {
+      "source_id": "delivery_1725",
+      "detail": "ad_63 scope_923 delivery: 986.15 spend, 231 first app opens, 18 rejections of 708"
+    },
+    {
+      "source_id": "delivery_1726",
+      "detail": "ad_64 scope_924 delivery: 986.15 spend, 165 first app opens, 18 rejections of 936"
+    }
+  ],
+  "rationale": "Spend the full $140 on ad_63 in scope_923. Its latest visible approval is 140 (ad-limit_347, effective 2026-09-15), so the budget is the binding limit. It costs 4.27 per eligible attributed first app open on 231 opens, with a 2.54% install rejection rate (limit 5%). ad_64 in scope_924 costs more (5.98) and has no room once the budget is used.",
+  "what_would_change": "If ad_63's approval were lowered, ad_64 (up to its 70 backup) would take the remaining spend. The next release (ad-limit_348) is after the cutoff and does not change today's allocation.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_443.json",
+      "cited": [
+        {
+          "label": "ad_63 spend",
+          "value": 986.15
+        },
+        {
+          "label": "ad_63 outcomes",
+          "value": 231
+        },
+        {
+          "label": "ad_63 cost per outcome",
+          "value": 4.27
+        },
+        {
+          "label": "ad_63 secondary rate pct",
+          "value": 2.54
+        },
+        {
+          "label": "ad_64 outcomes",
+          "value": 165
+        },
+        {
+          "label": "ad_64 cost per outcome",
+          "value": 5.98
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_347",
+      "cited": [
+        {
+          "label": "ad_63 approval",
+          "value": 140
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 140
+        },
+        {
+          "label": "install rejection limit pct",
+          "value": 5
+        }
+      ]
+    }
+  ]
+}

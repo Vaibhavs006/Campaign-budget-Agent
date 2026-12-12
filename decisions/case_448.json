@@ -1,0 +1,111 @@
+{
+  "case_id": "case_448",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-18",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_97",
+      "scope_id": "scope_1292",
+      "allocation_usd": 130
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_97",
+      "scope_id": "scope_1292",
+      "primary": {
+        "name": "cost_per_fulfilled_first_app_order_from_new_install",
+        "value": 5.88,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "822.9 spend / 140 fulfilled first app orders in an eligible scope; scope_1292 cap 130 applies"
+      },
+      "secondary": {
+        "name": "seven_day_uninstall_rate",
+        "value": 8.51,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_2252",
+      "detail": "ad_97 scope_1292 delivery: 822.9 spend, 140 fulfilled first app orders, 40 uninstalls of 470 (8.51%), reported 2026-10-15"
+    },
+    {
+      "source_id": "delivery_2255",
+      "detail": "ad_97 scope_1291 reference extract: 777.2 spend, 0 confirmed outcomes, primary and secondary both pending; not a usable benchmark"
+    },
+    {
+      "source_id": "delivery_2254",
+      "detail": "ad_98 scope_1293 delivery: 4.04 raw cost, scope ineligible (X), not funded"
+    }
+  ],
+  "rationale": "The past report does not give a usable benchmark. delivery_2255, the reference extract, is in scope_1291, which is ineligible (X), and it has no confirmed outcomes yet: its primary and seven-day uninstall numbers are both pending. Pending counts are not zero, and an ineligible scope cannot back spend. The only eligible scope with confirmed results is scope_1292. There ad_97 costs 5.88 per fulfilled first app order (140 orders) with an 8.51% seven-day uninstall rate (limit 10%). The full $130 goes to ad_97 in scope_1292; ad_98 there costs more (8.23). The cheaper raw row for ad_98 in scope_1293 (4.04) is ineligible, so it is not a funding source.",
+  "what_would_change": "If delivery_2255 settled with confirmed outcomes inside scope_1291 and the scope became eligible, its ad_97 row could be reconsidered. The 130 would move only if that row beat 5.88 with an uninstall rate at or below 10%.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_448.json",
+      "cited": [
+        {
+          "label": "ad_97 scope_1292 spend",
+          "value": 822.9
+        },
+        {
+          "label": "ad_97 scope_1292 outcomes",
+          "value": 140
+        },
+        {
+          "label": "ad_97 scope_1292 cost per outcome",
+          "value": 5.88
+        },
+        {
+          "label": "ad_97 scope_1292 secondary rate pct",
+          "value": 8.51
+        },
+        {
+          "label": "ad_98 scope_1292 cost per outcome",
+          "value": 8.23
+        }
+      ]
+    },
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_448_ab.json",
+      "cited": [
+        {
+          "label": "ad_97 scope_1291 confirmed outcomes",
+          "value": 0
+        },
+        {
+          "label": "ad_97 scope_1291 spend",
+          "value": 777.2
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 130
+        },
+        {
+          "label": "uninstall limit pct",
+          "value": 10
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "case_id": "case_444",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-18",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_85",
+      "scope_id": "scope_925",
+      "allocation_usd": 60
+    },
+    {
+      "ad_variant_id": "ad_86",
+      "scope_id": "scope_926",
+      "allocation_usd": 35
+    }
+  ],
+  "unallocated_budget_usd": 25,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_85",
+      "scope_id": "scope_925",
+      "primary": {
+        "name": "cost_per_first_paid_delivered_eligible_app_order",
+        "value": 3.83,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "562.73 spend / 147 orders; ad-limit_351 placement approval 60 applies (scope_925 shared cap)"
+      },
+      "secondary": {
+        "name": "first_order_delivery_failure_rate",
+        "value": 7.65,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_86",
+      "scope_id": "scope_925",
+      "primary": {
+        "name": "cost_per_first_paid_delivered_eligible_app_order",
+        "value": 5.36,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "562.73 spend / 105 orders; ranked second, scope_925 cap used by ad_85"
+      },
+      "secondary": {
+        "name": "first_order_delivery_failure_rate",
+        "value": 7.14,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_86",
+      "scope_id": "scope_926",
+      "primary": {
+        "name": "cost_per_first_paid_delivered_eligible_app_order",
+        "value": 7.12,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "597.94 spend / 84 orders; second approved market, scope_926 cap 35 applies"
+      },
+      "secondary": {
+        "name": "first_order_delivery_failure_rate",
+        "value": 7.41,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_351",
+      "detail": "ad_85 scope_925 placement approval 60, effective 2026-11-17; binding"
+    },
+    {
+      "source_id": "ad-limit_350",
+      "detail": "ad_86 scope_925 placement approval 60, effective 2026-11-17; scope cap used by ad_85"
+    },
+    {
+      "source_id": "delivery_1728",
+      "detail": "ad_85 scope_925 delivery: 562.73 spend, 147 orders, 91 failures of 1190"
+    },
+    {
+      "source_id": "delivery_1729",
+      "detail": "ad_86 scope_926 delivery: 597.94 spend, 84 orders, 42 failures of 567; passes the 10% limit"
+    }
+  ],
+  "rationale": "Fund ad_85 in scope_925 (the first approved market) at its $60 cap: 3.83 per first paid delivered eligible order on 147 orders, with a 7.65% failure rate (limit 10%). Under the account note, the second approved market gets its room where delivery-level results pass: ad_86 in scope_926 (West coast market in the scope set) is funded at its $35 cap, at 7.12 per order with a 7.41% failure rate. That totals $95, leaving $25 unallocated. ad_86 in scope_925 costs more (5.36) and has no room once ad_85 takes the cap.",
+  "what_would_change": "A higher cap in scope_925 would let ad_86 there (5.36) take more spend. The $25 would go to any further eligible, confirmed placement if one qualified.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_444.json",
+      "cited": [
+        {
+          "label": "ad_85 spend",
+          "value": 562.73
+        },
+        {
+          "label": "ad_85 outcomes",
+          "value": 147
+        },
+        {
+          "label": "ad_85 cost per outcome",
+          "value": 3.83
+        },
+        {
+          "label": "ad_85 secondary rate pct",
+          "value": 7.65
+        },
+        {
+          "label": "ad_86 scope_926 outcomes",
+          "value": 84
+        },
+        {
+          "label": "ad_86 scope_926 cost per outcome",
+          "value": 7.12
+        },
+        {
+          "label": "ad_86 scope_926 secondary rate pct",
+          "value": 7.41
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_351",
+      "cited": [
+        {
+          "label": "ad_85 approval",
+          "value": 60
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 120
+        },
+        {
+          "label": "delivery failure limit pct",
+          "value": 10
+        }
+      ]
+    }
+  ]
+}
