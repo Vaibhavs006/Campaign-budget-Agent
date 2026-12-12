@@ -1,0 +1,200 @@
+{
+  "case_id": "case_632",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-25",
+  "budget_usd": 155,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_168",
+      "scope_id": "scope_194",
+      "allocation_usd": 155
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_168",
+      "scope_id": "scope_194",
+      "primary": {
+        "name": "cost_per_attended_eligible_kangoo_e_tech_test_drive",
+        "value": 4.44,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "461.32 spend / 104 attended in Greater London Instagram feed; the opening-line edit is the only change from the control (ab-test_632 arm_02)"
+      },
+      "secondary": {
+        "name": "dealer_no_show_rate",
+        "value": 17.14,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 18,
+        "meets_limit": true,
+        "note": "72 no-shows of 420"
+      }
+    },
+    {
+      "ad_variant_id": "ad_75",
+      "scope_id": "scope_194",
+      "primary": {
+        "name": "cost_per_attended_eligible_kangoo_e_tech_test_drive",
+        "value": 9.61,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "461.32 spend / 48 attended; this is the control arm of ab-test_632"
+      },
+      "secondary": {
+        "name": "dealer_no_show_rate",
+        "value": 16.67,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 18,
+        "meets_limit": true,
+        "note": "63 no-shows of 378"
+      }
+    },
+    {
+      "ad_variant_id": "ad_76",
+      "scope_id": "scope_195",
+      "primary": {
+        "name": "cost_per_attended_eligible_kangoo_e_tech_test_drive",
+        "value": 3.16,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "West Midlands scope is ineligible (X); excluded"
+      },
+      "secondary": {
+        "name": "dealer_no_show_rate",
+        "value": 17.19,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 18,
+        "meets_limit": true,
+        "note": "55 no-shows of 320; excluded"
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_168",
+      "element": "caption opening line",
+      "proposed_change": "Keep the opening line 'Ask a participating dealer to book a Kangoo E-Tech electric test drive.' ahead of the original body copy",
+      "reference": "ab-test_632",
+      "reason": "This single added line is the only element that differed between the arms, and the treatment reached 104 attended versus 48 for the control at equal spend"
+    },
+    {
+      "ad_variant_id": "ad_75",
+      "element": "caption opening line",
+      "proposed_change": "Do not reuse the control's opening line 'Could the Kangoo E-Tech electric work for your next route?' as the lead line where the treatment is available",
+      "reference": "ab-test_632",
+      "reason": "The control arm returned 9.61 per attended test drive against 4.44 for the treatment"
+    }
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_632",
+      "arms": [
+        "arm_01: ad_75, control caption (opens 'Could the Kangoo E-Tech electric work for your next route?'), Learn More",
+        "arm_02: ad_168, treatment caption (opens 'Ask a participating dealer to book a Kangoo E-Tech electric test drive.'), Learn More"
+      ],
+      "varied": [
+        "caption opening line only (single edit)"
+      ],
+      "held_fixed": [
+        "audience",
+        "placement",
+        "delivery dates",
+        "media asset",
+        "offer",
+        "original body copy",
+        "CTA label",
+        "total arm spend 461.32"
+      ],
+      "finding": "The treatment reached 104 attended test drives against 48 for the control at equal spend (461.32 each); the claim is limited to Greater London, Instagram feed, and the 2025-08-01 cohort",
+      "estimated_cost_usd": 0,
+      "available_for_test_usd": 0,
+      "fits_budget": true,
+      "feasibility": "Completed before the as-of date; no further spend needed to read it"
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "ab-test_632",
+      "detail": "arm_01 ad_75 48 attended on 461.32; arm_02 ad_168 104 attended on 461.32; caption opening line is the only changed element"
+    },
+    {
+      "source_id": "delivery_626",
+      "detail": "ad_168 scope_194 delivery: 461.32 spend, 104 attended, 72 no-shows of 420"
+    },
+    {
+      "source_id": "delivery_625",
+      "detail": "ad_75 scope_194 delivery: 461.32 spend, 48 attended, 63 no-shows of 378"
+    }
+  ],
+  "rationale": "The claim is the opening line 'Ask a participating dealer to book a Kangoo E-Tech electric test drive.' added to the Greater London caption. It is the only element that differed between the arms, and at equal spend (461.32 each) it reached 104 attended test drives against 48, so cost per attended test drive fell from 9.61 to 4.44. The claim holds for Greater London on Instagram feed (scope_194, the eligible scope); the West Midlands scope (scope_195) is ineligible and is not a place to repeat it. Scope_194 has no per-ad approval row and its cap is 155, so the full $155 goes to ad_168 there. The no-show rate of 17.14% passes the 18% cap.",
+  "what_would_change": "A repeat in another market with a different audience or placement would need its own comparison; a signed per-ad approval below 155 in scope_194 would cap the spend lower.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_632.json",
+      "cited": [
+        {
+          "label": "ad_168 cost per outcome",
+          "value": 4.44
+        },
+        {
+          "label": "ad_168 outcomes",
+          "value": 104
+        },
+        {
+          "label": "ad_168 spend",
+          "value": 461.32
+        },
+        {
+          "label": "ad_75 cost per outcome",
+          "value": 9.61
+        },
+        {
+          "label": "ad_75 outcomes",
+          "value": 48
+        },
+        {
+          "label": "ad_168 no-show rate pct",
+          "value": 17.14
+        }
+      ]
+    },
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_632_ab.json",
+      "cited": [
+        {
+          "label": "ab-test_632 arm_01 outcomes",
+          "value": 48
+        },
+        {
+          "label": "ab-test_632 arm_02 outcomes",
+          "value": 104
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 155
+        },
+        {
+          "label": "no-show limit pct",
+          "value": 18
+        }
+      ]
+    }
+  ]
+}

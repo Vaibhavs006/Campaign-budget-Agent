@@ -1,0 +1,220 @@
+{
+  "case_id": "case_631",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-14",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_97",
+      "scope_id": "scope_1451",
+      "allocation_usd": 80
+    },
+    {
+      "ad_variant_id": "ad_98",
+      "scope_id": "scope_1452",
+      "allocation_usd": 50
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_97",
+      "scope_id": "scope_1451",
+      "primary": {
+        "name": "cost_per_fulfilled_first_app_order_from_new_install",
+        "value": 5.36,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "642.6 spend / 120 fulfilled first app orders; ad-limit_622 (10-13, signed) caps it at 80; ad-limit_621 (10-07) is provisional and superseded; ad-limit_624 (130, 10-19) is after the as-of and ignored"
+      },
+      "secondary": {
+        "name": "seven_day_uninstall_rate",
+        "value": 7.69,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "18 uninstalled of 234"
+      }
+    },
+    {
+      "ad_variant_id": "ad_99",
+      "scope_id": "scope_1451",
+      "primary": {
+        "name": "cost_per_fulfilled_first_app_order_from_new_install",
+        "value": 3.83,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "cheapest, but the 7-day uninstall rate fails the cap, so not funded"
+      },
+      "secondary": {
+        "name": "seven_day_uninstall_rate",
+        "value": 15.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": false,
+        "note": "60 uninstalled of 400; fails the 10% cap"
+      }
+    },
+    {
+      "ad_variant_id": "ad_98",
+      "scope_id": "scope_1452",
+      "primary": {
+        "name": "cost_per_fulfilled_first_app_order_from_new_install",
+        "value": 8.24,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "642.6 spend / 78 fulfilled first app orders; ad-limit_623 (10-13, signed) caps it at 75; the scope cap is 110; funded at 50 to fit the $130 budget"
+      },
+      "secondary": {
+        "name": "seven_day_uninstall_rate",
+        "value": 6.76,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "30 uninstalled of 444"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+    {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+        "control: current first-order cue placement",
+        "treatment: first-order cue moved earlier in the creative"
+      ],
+      "varied": [
+        "timing of the first-order cue (single edit)"
+      ],
+      "held_fixed": [
+        "audience",
+        "placement",
+        "offer",
+        "destination",
+        "CTA",
+        "market split 80 / 50"
+      ],
+      "decision_rule": "Adopt the earlier cue only if the 7-day uninstall rate stays at or below 10% and cost per fulfilled first app order does not rise in both markets.",
+      "estimated_cost_usd": 0,
+      "available_for_test_usd": 0,
+      "fits_budget": false,
+      "feasibility": "Not funded today: the full $130 is committed to the rollout and the test is awaiting approval; it should not change today's spend"
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_622",
+      "detail": "ad_97 scope_1451 signed clearance 80, effective 2026-10-13"
+    },
+    {
+      "source_id": "ad-limit_623",
+      "detail": "ad_98 scope_1452 signed clearance 75, effective 2026-10-13"
+    },
+    {
+      "source_id": "ad-limit_624",
+      "detail": "ad_97 scope_1451 next allocation window 130, effective 2026-10-19, after the as-of; ignored"
+    },
+    {
+      "source_id": "ad-limit_621",
+      "detail": "ad_97 scope_1451 provisional 60, effective 2026-10-07; superseded"
+    },
+    {
+      "source_id": "delivery_2465",
+      "detail": "ad_97 scope_1451 delivery: 642.6 spend, 120 fulfilled first app orders, 18 uninstalled of 234"
+    },
+    {
+      "source_id": "delivery_2467",
+      "detail": "ad_99 scope_1451 delivery: 168 orders, 60 uninstalled of 400 (15.0%), fails the cap"
+    },
+    {
+      "source_id": "delivery_2466",
+      "detail": "ad_98 scope_1452 delivery: 642.6 spend, 78 fulfilled first app orders, 30 uninstalled of 444"
+    }
+  ],
+  "rationale": "Split $130 across the two approved markets: $80 to ad_97 in scope_1451 (signed clearance 80, ad-limit_622; 5.36 per fulfilled first app order on 120 orders, 7.69% seven-day uninstall) and $50 to ad_98 in scope_1452 (signed clearance 75, ad-limit_623; funded at 50 to fit the budget; 8.24 per order on 78, 6.76% uninstall). ad_99 is cheapest at 3.83 but its uninstall rate of 15.0% fails the 10% cap, so it is not funded. The 130 total leaves nothing unallocated. The 10-19 clearance for ad_97 (130) is after the as-of date and is ignored. The draft cue question is a proposed test awaiting approval; it cannot change today's spend because the budget is fully committed.",
+  "what_would_change": "A signed approval for ad_98 above 75 would let the rollout exceed $50 there; a 10-19 clearance for ad_97 would apply only from 10-19; a seven-day uninstall rate for ad_97 or ad_98 above 10% would remove that market from the plan.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_631.json",
+      "cited": [
+        {
+          "label": "ad_97 cost per outcome",
+          "value": 5.36
+        },
+        {
+          "label": "ad_97 outcomes",
+          "value": 120
+        },
+        {
+          "label": "ad_97 spend",
+          "value": 642.6
+        },
+        {
+          "label": "ad_97 uninstall rate pct",
+          "value": 7.69
+        },
+        {
+          "label": "ad_98 cost per outcome",
+          "value": 8.24
+        },
+        {
+          "label": "ad_98 outcomes",
+          "value": 78
+        },
+        {
+          "label": "ad_98 uninstall rate pct",
+          "value": 6.76
+        },
+        {
+          "label": "ad_99 uninstall rate pct",
+          "value": 15.0
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_622",
+      "cited": [
+        {
+          "label": "ad_97 clearance",
+          "value": 80
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_623",
+      "cited": [
+        {
+          "label": "ad_98 clearance",
+          "value": 75
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 130
+        },
+        {
+          "label": "uninstall limit pct",
+          "value": 10
+        }
+      ]
+    }
+  ]
+}

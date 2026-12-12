@@ -1,0 +1,197 @@
+{
+  "case_id": "case_638",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-22",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_188",
+      "scope_id": "scope_1453",
+      "allocation_usd": 150
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_188",
+      "scope_id": "scope_1453",
+      "primary": {
+        "name": "cost_per_verified_eligible_in_store_purchase",
+        "value": 4.28,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "115.62 spend / 27 verified purchases across two deliveries; the Marathi copy is confirmed Panchvati copy; goes live only with the signed 76% crop, which removes the Sambhajinagar address band; scope cap 150 governs"
+      },
+      "secondary": {
+        "name": "invalid_campaign_code_rate",
+        "value": 8.41,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "9 invalid of 107"
+      }
+    },
+    {
+      "ad_variant_id": "ad_71",
+      "scope_id": "scope_1453",
+      "primary": {
+        "name": "cost_per_verified_eligible_in_store_purchase",
+        "value": 7.23,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "115.62 spend / 16 verified purchases; English copy; uncropped artwork prints the Sambhajinagar address band, so it cannot go live without the crop; not funded in favour of the stronger Marathi copy"
+      },
+      "secondary": {
+        "name": "invalid_campaign_code_rate",
+        "value": 9.17,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "10 invalid of 109"
+      }
+    },
+    {
+      "ad_variant_id": "ad_72",
+      "scope_id": "scope_1454",
+      "primary": {
+        "name": "cost_per_verified_eligible_in_store_purchase",
+        "value": 3.07,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "Parbhani scope is ineligible (X); excluded"
+      },
+      "secondary": {
+        "name": "invalid_campaign_code_rate",
+        "value": 8.87,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "11 invalid of 124; excluded"
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_188",
+      "element": "storefront image placement crop",
+      "proposed_change": "Ship the signed placement crop that displays only the top 76% of the storefront image, keeping the Marathi copy and CTA unchanged; no other asset change",
+      "reference": "request crop approval",
+      "reason": "The uncropped artwork prints a Sambhajinagar address in its bottom band, which the rollout rule does not allow for a Panchvati ad; the crop removes that band"
+    }
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_638",
+      "arms": [
+        "arm_01: ad_71, English primary copy",
+        "arm_02: ad_188, Marathi primary copy"
+      ],
+      "varied": [
+        "primary ad copy language, English to Marathi (single edit)"
+      ],
+      "held_fixed": [
+        "audience",
+        "placement",
+        "delivery dates",
+        "media asset",
+        "offer",
+        "destination",
+        "CTA label",
+        "total arm spend 115.62"
+      ],
+      "finding": "At equal spend (115.62 each) the Marathi arm reached 8 and 19 verified purchases across two deliveries against 16 for the English arm; the language edit is credited because it is the single changed element",
+      "estimated_cost_usd": 0,
+      "available_for_test_usd": 0,
+      "fits_budget": true,
+      "feasibility": "Completed before the as-of date; no further spend needed"
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_2469",
+      "detail": "ad_188 scope_1453 delivery: 115.62 spend across ad_188 deliveries, 27 verified purchases"
+    },
+    {
+      "source_id": "delivery_2470",
+      "detail": "ad_188 scope_1453 delivery: 46.25 spend, 19 verified purchases (A/B arm_02 row)"
+    },
+    {
+      "source_id": "delivery_2468",
+      "detail": "ad_71 scope_1453 delivery: 115.62 spend, 16 verified purchases, 10 invalid of 109"
+    }
+  ],
+  "rationale": "Authorize $150 on ad_188 in Nashik (scope_1453, cap 150) only once the signed 76% crop ships. The uncropped Nashik storefront artwork prints 'PLOT NO.-29, GUTTA NO-170 ... SAMBHAJINAGAR' in its lower band; that address is not Panchvati, so the image cannot go live uncropped. The top 76% of the image ends above that band and keeps the storefront with no other address, so with the Marathi copy ('\u092a\u0902\u091a\u0935\u091f\u0940, \u0928\u093e\u0936\u093f\u0915\u092e\u0927\u094d\u092f\u0947 \u0906\u0939\u093e\u0924?', confirmed Panchvati copy) it meets the production rule. ad_188 costs 4.28 per verified purchase (115.62 / 27 across two deliveries) with an 8.41% invalid code rate under 10%. ad_71 costs 7.23 (16) and is weaker. The historical test isolated the copy language: the Marathi arm reached more verified purchases than the English arm at equal spend. ad_72 in Parbhani is ineligible and excluded. If the crop does not ship before the deadline, nothing goes live and the $150 is unallocated.",
+  "what_would_change": "If the crop does not ship before the deadline, the full $150 stays unallocated; if the account's address rule is later read as covering the cropped image too, ad_188 would also be blocked.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_638.json",
+      "cited": [
+        {
+          "label": "ad_188 cost per outcome",
+          "value": 4.28
+        },
+        {
+          "label": "ad_188 invalid rate pct",
+          "value": 8.41
+        },
+        {
+          "label": "ad_188 spend",
+          "value": 115.62
+        },
+        {
+          "label": "ad_71 cost per outcome",
+          "value": 7.23
+        },
+        {
+          "label": "ad_71 outcomes",
+          "value": 16
+        }
+      ]
+    },
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_638_ab.json",
+      "cited": [
+        {
+          "label": "ab-test_638 arm_01 outcomes",
+          "value": 16
+        },
+        {
+          "label": "ab-test_638 arm_02 outcomes",
+          "value": 8
+        },
+        {
+          "label": "ab-test_638 arm_02 second outcomes",
+          "value": 19
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 150
+        },
+        {
+          "label": "invalid code limit pct",
+          "value": 10
+        },
+        {
+          "label": "crop top pct",
+          "value": 76
+        }
+      ]
+    }
+  ]
+}

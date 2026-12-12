@@ -1,0 +1,138 @@
+{
+  "case_id": "case_634",
+  "campaign_id": "campaign_08",
+  "as_of": "2026-11-04",
+  "budget_usd": 155,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_38",
+      "scope_id": "scope_653",
+      "allocation_usd": 77
+    }
+  ],
+  "unallocated_budget_usd": 78,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_38",
+      "scope_id": "scope_653",
+      "primary": {
+        "name": "cost_per_first_completed_eligible_trade_in_estimate",
+        "value": 9.44,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "94.36 spend / 10 completed estimates; 10 confirmed meets the 8-outcome proven threshold; ad-limit_129 (11-03, approved ceiling) caps it at 77"
+      },
+      "secondary": {
+        "name": "invalid_estimate_rate",
+        "value": 5.49,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true,
+        "note": "5 invalid of 91"
+      }
+    },
+    {
+      "ad_variant_id": "ad_37",
+      "scope_id": "scope_653",
+      "primary": {
+        "name": "cost_per_first_completed_eligible_trade_in_estimate",
+        "value": 4.97,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "cheapest on 19 completed estimates, but there is no visible per-ad approval row and the scope has no cap, so nothing bounds the spend; not funded"
+      },
+      "secondary": {
+        "name": "invalid_estimate_rate",
+        "value": 6.19,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true,
+        "note": "6 invalid of 97"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_129",
+      "detail": "ad_38 scope_653 approved ceiling 77, effective 2026-11-03"
+    },
+    {
+      "source_id": "delivery_1310",
+      "detail": "ad_37 scope_653 delivery: 94.36 spend, 19 completed estimates, 6 invalid of 97"
+    },
+    {
+      "source_id": "delivery_1311",
+      "detail": "ad_38 scope_653 delivery: 94.36 spend, 10 completed estimates, 5 invalid of 91"
+    }
+  ],
+  "rationale": "Commit $77, not the full $155. ad_38 is the only option with a visible approval (ad-limit_129, 77, effective 11-03) and it has 10 confirmed completed estimates, which clears the 8-outcome threshold for an option that is no longer unproven. It costs 9.44 per completed estimate (94.36 / 10) with a 5.49% invalid rate under the 8% cap. ad_37 is cheaper at 4.97 on 19 estimates, but no per-ad approval exists and the scope has no cap, so nothing bounds its spend and it cannot be funded. The other $78 stays unallocated until ad_37 has a signed approval.",
+  "what_would_change": "A signed per-ad approval for ad_37 would make the cheaper option fundable and could take part of the $78; a raised ceiling for ad_38 above 77 would allow more on that option.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_634.json",
+      "cited": [
+        {
+          "label": "ad_38 cost per outcome",
+          "value": 9.44
+        },
+        {
+          "label": "ad_38 outcomes",
+          "value": 10
+        },
+        {
+          "label": "ad_38 spend",
+          "value": 94.36
+        },
+        {
+          "label": "ad_38 invalid rate pct",
+          "value": 5.49
+        },
+        {
+          "label": "ad_37 cost per outcome",
+          "value": 4.97
+        },
+        {
+          "label": "ad_37 outcomes",
+          "value": 19
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_129",
+      "cited": [
+        {
+          "label": "ad_38 ceiling",
+          "value": 77
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 155
+        },
+        {
+          "label": "invalid rate limit pct",
+          "value": 8
+        },
+        {
+          "label": "proven threshold outcomes",
+          "value": 8
+        }
+      ]
+    }
+  ]
+}
