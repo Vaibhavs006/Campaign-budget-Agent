@@ -1,0 +1,64 @@
+{
+  "case_id": "case_184",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-25",
+  "budget_usd": 155,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_169", "scope_id": "scope_196", "allocation_usd": 155}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_169", "scope_id": "scope_196",
+      "primary": {"name": "cost_per_attended_eligible_test_drive", "value": 4.71, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "dealer_no_show_rate", "value": 17.36, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 18, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_75", "scope_id": "scope_196",
+      "primary": {"name": "cost_per_attended_eligible_test_drive", "value": 10.2, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "dealer_no_show_rate", "value": 16.67, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 18, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_76", "scope_id": "scope_197",
+      "primary": {"name": "cost_per_attended_eligible_test_drive", "value": 3.36, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "dealer_no_show_rate", "value": 17.19, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 18, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_169", "element": "caption opening line: 'Ask a participating dealer to book a Kangoo E-Tech electric test drive.'",
+     "proposed_change": "Claim and keep the dealer-booking opener in Greater London.",
+     "reference": "“Ask a participating dealer to book a Kangoo E-Tech electric test drive.” (ab-test_184 treatment)",
+     "reason": "In the completed London test it produced 156 attended eligible drives against 72 for the control, on equal spend (734.34), at 4.71 against 10.20 per drive, with no-shows of 17.36% and 16.67%, both within 18%.",
+     "source_id": "ab-test_184"}
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_184",
+      "arms": ["arm_01 (ad_75, Renault control)", "arm_02 (ad_169, treatment)"],
+      "varied": ["caption opening: 'Could the Kangoo E-Tech electric work for your...' (control) versus 'Ask a participating dealer to book a Kangoo E-Tech electric test drive.' (treatment)"],
+      "held_fixed": ["audience eligibility", "platform and placement", "delivery dates", "media asset", "offer", "original body copy", "arm spend 734.34"],
+      "finding": "Treatment ad_169 produced 156 attended eligible drives at 4.71 each; control ad_75 produced 72 at 10.20 each. No-show rates were 17.36% and 16.67%, both within 18%. The treatment's no-show rate is 0.7 points higher, which is worth watching."
+    }
+  ],
+  "evidence_refs": [
+    {"source_id": "ab-test_184", "detail": "Completed London comparison, both arms confirmed, reported 2025-07-28"},
+    {"source_id": "delivery_628", "detail": "control ad_75 London: 734.34 spend, 72 attended drives, 10.20 each; 80 of 480 no-shows (16.67%)"},
+    {"source_id": "delivery_629", "detail": "treatment ad_169 London: 734.34 spend, 156 attended drives, 4.71 each; 105 of 605 no-shows (17.36%)"},
+    {"source_id": "delivery_630", "detail": "ad_76 West Midlands (scope_197, eligible 0): 3.36 each, not eligible"},
+    {"source_id": "scope_196", "detail": "Greater London eligible, max spend 155"}
+  ],
+  "rationale": "Claim: the opener that asks a participating dealer to book the test drive more than doubled attended eligible drives at equal spend in Greater London (156 against 72; 4.71 against 10.20 each), with both no-show rates under the 18% limit. Repeat it in Greater London, the only eligible repeat market. Fund ad_169 with the full $155. West Midlands (ad_76 at 3.36) is not eligible.",
+  "what_would_change": "If ad_169's no-show rate settles above 18%, revert to the control opener. A West Midlands eligibility change would make ad_76 (3.36) a candidate to test.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_184_ab.json",
+     "cited": [{"label": "arm spend", "value": 734.34}, {"label": "ad_169 drives", "value": 156}, {"label": "ad_169 cost", "value": 4.71},
+               {"label": "ad_169 no-show rate", "value": 17.36}, {"label": "ad_75 drives", "value": 72}, {"label": "ad_75 cost", "value": 10.2},
+               {"label": "ad_75 no-show rate", "value": 16.67}, {"label": "ad_76 West Midlands cost", "value": 3.36}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 155}, {"label": "no-show cap", "value": 18}]}
+  ]
+}

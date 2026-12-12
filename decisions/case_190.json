@@ -1,0 +1,60 @@
+{
+  "case_id": "case_190",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-26",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_102", "scope_id": "scope_1159", "allocation_usd": 135}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_102", "scope_id": "scope_1159",
+      "primary": {"name": "cost_per_fulfilled_featured_drink_order", "value": 4.33, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "paid_pickup_cancellation_rate", "value": 4.35, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_101", "scope_id": "scope_1159",
+      "primary": {"name": "cost_per_fulfilled_featured_drink_order", "value": 5.48, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "paid_pickup_cancellation_rate", "value": 5.56, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_102", "scope_id": "scope_1158",
+      "primary": {"name": "cost_per_fulfilled_featured_drink_order", "value": null, "unit": "USD", "status": "pending"},
+      "secondary": {"name": "paid_pickup_cancellation_rate", "value": null, "unit": "percent", "status": "pending",
+                    "operator": "<=", "limit": 8, "meets_limit": null}
+    },
+    {
+      "ad_variant_id": "ad_101", "scope_id": "scope_1160",
+      "primary": {"name": "cost_per_fulfilled_featured_drink_order", "value": 3.34, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "paid_pickup_cancellation_rate", "value": 5.05, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_102", "element": "peer idea: a trio or bundle framing (proposed test)",
+     "proposed_change": "Test a bundle line in the opener, borrowed from the peer's three-item framing, against the current oolong-or-matcha question. Keep the client's media, CTA and offer.",
+     "reference": "Peer ad_105 (Gong cha Vietnam): 'TRIPLE MINT JOY... nằm ngay trong bộ ba Mint Series' (the mint trio is in the Mint Series set)",
+     "reason": "The peer leads with a trio offer. It is only a test candidate: its goal and market are not comparable to the client's, and the peer is not a benchmark.",
+     "source_id": "delivery_2071"}
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_2068", "detail": "ad_102 Facebook feed LA (scope_1159, eligible): 657.76 spend, 152 fulfilled orders, 4.33 each; 10 of 230 cancellations (4.35%)"},
+    {"source_id": "delivery_2069", "detail": "ad_101 Facebook feed LA (scope_1159): 5.48 each on 120 orders; 24 of 432 cancellations (5.56%)"},
+    {"source_id": "delivery_2071", "detail": "Reference extract: ad_102 in scope_1158 (mixed retail placements, eligible 0); outcomes pending at 2026-07-26; not usable as a benchmark"},
+    {"source_id": "delivery_2070", "detail": "ad_101 Orange County (scope_1160, eligible 0): 3.34 each; not eligible"},
+    {"source_id": "scope_1159", "detail": "LA Facebook feed eligible, max spend 135"}
+  ],
+  "rationale": "Gong cha Vietnam cannot set an engagement target here. The peer is a different brand with a different goal (a seasonal drink trio), and the client's primary metric is cost per fulfilled featured-drink order. The reference extract delivery_2071 is in a mixed-retail scope that is not eligible and has no settled outcomes. The client spend that still makes sense is the Facebook-feed Los Angeles scope (scope_1159): ad_102 has the lowest eligible cost (4.33) and passes the 8% cancellation limit (4.35%), so the full $135 goes there. Orange County is not eligible even though ad_101 is cheaper there (3.34).",
+  "what_would_change": "If ad_102's cancellation rate settles above 8%, move the budget to ad_101 in Los Angeles (5.56%, 5.48 each). If the mixed-retail scope becomes eligible and settles, it would be compared to scope_1159.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_190_ab.json",
+     "cited": [{"label": "ad_102 LA cost", "value": 4.33}, {"label": "ad_102 LA cancellation", "value": 4.35}, {"label": "ad_101 LA cost", "value": 5.48},
+               {"label": "ad_101 LA cancellation", "value": 5.56}, {"label": "ad_101 Orange County cost", "value": 3.34}, {"label": "ad_102 LA spend", "value": 657.76}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 135}, {"label": "cancellation cap", "value": 8}]}
+  ]
+}

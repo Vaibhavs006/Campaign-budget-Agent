@@ -1,0 +1,64 @@
+{
+  "case_id": "case_188",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-15",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_34", "scope_id": "scope_1156", "allocation_usd": 118}
+  ],
+  "unallocated_budget_usd": 32,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_34", "scope_id": "scope_1156",
+      "primary": {"name": "cost_per_retained_eligible_case_order", "value": 4.21, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "eligible_case_return_rate", "value": 7.55, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_33", "scope_id": "scope_1156",
+      "primary": {"name": "cost_per_retained_eligible_case_order", "value": 4.21, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "eligible_case_return_rate", "value": 8.0, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_153", "scope_id": "scope_1157",
+      "primary": {"name": "cost_per_retained_eligible_case_order", "value": 3.73, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "eligible_case_return_rate", "value": 7.19, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_34", "element": "still: one image, real hand holding the dark-red case with the camera cutout visible",
+     "proposed_change": "Keep ad_34's single still: a real hand holding the dark-red case with the camera cutout visible, with the caption 'Find the Stack Leatherette case for your phone model and pick the colour that suits you.' If design creates a new still, keep the real hand, the dark-red case and the visible camera cutout, and use exactly one image.",
+     "reference": "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg: woman's hand holding the dark-red case, camera cutout visible",
+     "reason": "The signed render rule (ad-limit_662) accepts exactly one image, with a real hand holding the dark-red case and the camera cutout visible. The still matches it.",
+     "source_id": "ad-limit_662"},
+    {"ad_variant_id": "ad_33", "element": "eight-image gallery",
+     "proposed_change": "Do not run ad_33 in this placement as delivered: it is a multi-image gallery, and the paid unit accepts exactly one image.",
+     "reference": "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-01.jpg to -08.jpg",
+     "reason": "The signed render rule (ad-limit_665) excludes the multiple-colourway cover and accepts one image only. The gallery does not match, even though its cost and return rate are fine.",
+     "source_id": "ad-limit_665"}
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "ad-limit_662", "detail": "Signed render for ad_34 (effective 2026-05-14): exactly one image; real hand holding the dark-red case; camera cutout kept; multi-colourway cover not accepted; cap 118"},
+    {"source_id": "ad-limit_665", "detail": "Same render rule for ad_33; cap 150"},
+    {"source_id": "ad-limit_661", "detail": "Earlier swipe-gallery mock-up for ad_34 (superseded)"},
+    {"source_id": "ad-limit_664", "detail": "Earlier swipe-gallery mock-up for ad_33 (superseded)"},
+    {"source_id": "delivery_2066", "detail": "ad_34 Mumbai: 539.52 spend, 128 retained orders, 4.21 each; 32 of 424 returns (7.55%)"},
+    {"source_id": "delivery_2065", "detail": "ad_33 Mumbai: 539.52 spend, 128 retained orders, 4.21 each; 32 of 400 returns (8.0%); gallery fails the render rule"},
+    {"source_id": "delivery_2067", "detail": "ad_153 Delhi NCR (scope_1157, eligible 0): 3.73 each, not eligible"},
+    {"source_id": "cache/frames/", "detail": "Still checked by viewing media/dailyobjects/...-03.jpg: real hand holding dark-red case with camera cutout"},
+    {"source_id": "scope_1156", "detail": "Mumbai eligible, max spend 150; ad_34 ceiling 118 from the 05-14 render rule"}
+  ],
+  "rationale": "Ship ad_34. Its delivered still is a single image of a real hand holding the dark-red case with the camera cutout visible, which the signed render rule (ad-limit_662) accepts. It has the same retained cost as ad_33 (4.21) with a 7.55% return rate under the 10% limit. ad_33 has the same cost but is an eight-image gallery, which the rule does not accept, so it is excluded despite a passing return rate. The ad_34 ceiling is $118 under the 14 May rule, so $118 is booked and $32 stays unallocated. Delhi NCR is not eligible.",
+  "what_would_change": "If design creates a new still, it must keep a single image, a real hand, the dark-red case and the visible camera cutout, or the placement must be re-approved. If ad_34's return rate settles above 10%, re-check.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_188_ab.json",
+     "cited": [{"label": "ad_34 cost", "value": 4.21}, {"label": "ad_34 return rate", "value": 7.55}, {"label": "ad_33 return rate", "value": 8.0},
+               {"label": "ad_153 Delhi cost", "value": 3.73}, {"label": "ad_34 spend", "value": 539.52}]},
+    {"tool": "record", "source_id": "ad-limit_662", "cited": [{"label": "ad_34 render-rule cap", "value": 118}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 150}, {"label": "return cap", "value": 10}]}
+  ]
+}

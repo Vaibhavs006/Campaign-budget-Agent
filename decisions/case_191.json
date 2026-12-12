@@ -1,0 +1,50 @@
+{
+  "case_id": "case_191",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-15",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_118", "scope_id": "scope_757", "allocation_usd": 75}
+  ],
+  "unallocated_budget_usd": 75,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_118", "scope_id": "scope_757",
+      "primary": {"name": "cost_per_retained_soundgear_clips_order", "value": 5.89, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "eligible_soundgear_clips_return_rate", "value": 4.76, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_117", "scope_id": "scope_756",
+      "primary": {"name": "cost_per_retained_soundgear_clips_order", "value": 4.2, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "eligible_soundgear_clips_return_rate", "value": 7.41, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_118", "element": "creative version",
+     "proposed_change": "Fund ad_118 in the Florida scope (scope_757) up to its $75 approved backup capacity.",
+     "reference": null,
+     "reason": "The only placement with capacity left: 165 retained orders at 5.89 each, with a 4.76% return rate under the 10% limit.",
+     "source_id": "delivery_1473"}
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_1473", "detail": "ad_118 Florida (scope_757): 971.3 spend, 165 retained orders, 5.89 each; 21 of 441 returns (4.76%)"},
+    {"source_id": "ad-limit_203", "detail": "ad_118 approved local backup capacity of 75 (effective 2026-07-14)"},
+    {"source_id": "ad-limit_201", "detail": "ad_117 California updated operations approval of 0 capacity (2026-07-14), not transferable; supersedes the $150 provisional"},
+    {"source_id": "ad-limit_200", "detail": "Provisional $150 for ad_117 (superseded by the 07-14 approval)"},
+    {"source_id": "delivery_1472", "detail": "ad_117 California (scope_756): 4.20 each on 231 orders, but its capacity is zero"},
+    {"source_id": "scope_757", "detail": "Florida eligible; no scope cap listed"}
+  ],
+  "rationale": "Only $75 of the $150 can be used. The California option ad_117 is the cheapest (4.20 per order), but its updated approval of 14 July sets the capacity to zero and is not transferable, which supersedes the $150 provisional. Florida ad_118 has approved local backup capacity of $75 and passes the 10% return limit (4.76%), so $75 goes there. The remaining $75 stays unallocated.",
+  "what_would_change": "A restored California capacity approval would let ad_117 (4.20) take part of the remaining $75. A higher Florida backup capacity would let ad_118 take more.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_191_ab.json",
+     "cited": [{"label": "ad_117 California cost", "value": 4.2}, {"label": "ad_117 orders", "value": 231}, {"label": "ad_118 Florida cost", "value": 5.89},
+               {"label": "ad_118 return rate", "value": 4.76}, {"label": "ad_118 backup capacity", "value": 75.0}]},
+    {"tool": "record", "source_id": "ad-limit_201", "cited": [{"label": "ad_117 updated capacity", "value": 0}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 150}, {"label": "return cap", "value": 10}]}
+  ]
+}
