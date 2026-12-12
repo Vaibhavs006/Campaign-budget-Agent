@@ -1,0 +1,142 @@
+{
+  "case_id": "case_488",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-23",
+  "budget_usd": 155,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_75",
+      "scope_id": "scope_961",
+      "allocation_usd": 155
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_75",
+      "scope_id": "scope_961",
+      "primary": {
+        "name": "cost_per_attended_eligible_kangoo_e_tech_test_drive",
+        "value": 3.23,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "283.92 spend / 88 attended test drives; updated operations approval 155 (ad-limit_383) is the latest visible limit; the 04-28 release is after the as-of"
+      },
+      "secondary": {
+        "name": "dealer_no_show_rate",
+        "value": 15.62,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 18,
+        "meets_limit": true,
+        "note": "55 no-shows of 352"
+      }
+    },
+    {
+      "ad_variant_id": "ad_76",
+      "scope_id": "scope_962",
+      "primary": {
+        "name": "cost_per_attended_eligible_kangoo_e_tech_test_drive",
+        "value": 4.44,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "283.92 spend / 64 attended; approved local backup 77 (ad-limit_385), costs more than ad_75, not funded because the budget is used"
+      },
+      "secondary": {
+        "name": "dealer_no_show_rate",
+        "value": 15.07,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 18,
+        "meets_limit": true,
+        "note": "44 no-shows of 292"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_383",
+      "detail": "ad_75 scope_961 updated operations approval 155, effective 2026-04-22; latest visible; availability local and not transferable"
+    },
+    {
+      "source_id": "ad-limit_384",
+      "detail": "ad_75 next release 155, effective 2026-04-28, after as-of; ignored"
+    },
+    {
+      "source_id": "ad-limit_382",
+      "detail": "ad_75 provisional 155, effective 2026-04-17; superseded"
+    },
+    {
+      "source_id": "ad-limit_385",
+      "detail": "ad_76 scope_962 approved local backup 77, effective 2026-04-22"
+    },
+    {
+      "source_id": "delivery_1779",
+      "detail": "ad_75 scope_961 delivery: 283.92 spend, 88 attended test drives, 55 no-shows of 352"
+    },
+    {
+      "source_id": "delivery_1780",
+      "detail": "ad_76 scope_962 delivery: 283.92 spend, 64 attended, 44 no-shows of 292"
+    }
+  ],
+  "rationale": "The full $155 can be used on ad_75 in scope_961. Its latest visible approval is 155 (ad-limit_383, effective 04-22), and the 155 release (ad-limit_384) takes effect 04-28, after the 04-23 as-of date. It costs 3.23 per attended eligible Kangoo E-Tech test drive on 88 drives, with a 15.62% dealer no-show rate (limit 18%). ad_76 in scope_962 has approved backup capacity of 77 but costs more (4.44), and the budget is used by ad_75, so it is not funded. Availability at ad_75's dealer appointments is local and cannot be moved.",
+  "what_would_change": "If ad_75's approval fell below 155, ad_76 (up to 77, 4.44 per drive, 15.07% no-shows) would take the remainder.",
+  "evidence_used": [
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_383",
+      "cited": [
+        {
+          "label": "ad_75 approval",
+          "value": 155
+        }
+      ]
+    },
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_488.json",
+      "cited": [
+        {
+          "label": "ad_75 spend",
+          "value": 283.92
+        },
+        {
+          "label": "ad_75 outcomes",
+          "value": 88
+        },
+        {
+          "label": "ad_75 cost per outcome",
+          "value": 3.23
+        },
+        {
+          "label": "ad_75 no-show rate pct",
+          "value": 15.62
+        },
+        {
+          "label": "ad_76 cost per outcome",
+          "value": 4.44
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 155
+        },
+        {
+          "label": "no-show limit pct",
+          "value": 18
+        }
+      ]
+    }
+  ]
+}

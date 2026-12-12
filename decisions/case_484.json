@@ -1,0 +1,127 @@
+{
+  "case_id": "case_484",
+  "campaign_id": "campaign_14",
+  "as_of": "2026-09-18",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_63",
+      "scope_id": "scope_957",
+      "allocation_usd": 140
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_63",
+      "scope_id": "scope_957",
+      "primary": {
+        "name": "cost_per_eligible_attributed_first_app_open",
+        "value": 5.21,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "796.86 spend / 153 eligible first app opens in an eligible scope; scope cap 140"
+      },
+      "secondary": {
+        "name": "install_eligibility_rejection_rate",
+        "value": 2.67,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 5,
+        "meets_limit": true,
+        "note": "36 rejections of 1350"
+      }
+    },
+    {
+      "ad_variant_id": "ad_64",
+      "scope_id": "scope_959",
+      "primary": {
+        "name": "cost_per_eligible_attributed_first_app_open",
+        "value": 7.38,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "796.86 spend / 108 opens; second eligible market, costs more than ad_63"
+      },
+      "secondary": {
+        "name": "install_eligibility_rejection_rate",
+        "value": 3.07,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 5,
+        "meets_limit": true,
+        "note": "35 rejections of 1141"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_1775",
+      "detail": "ad_63 scope_957 delivery: 796.86 spend, 153 first app opens, 36 rejections of 1350"
+    },
+    {
+      "source_id": "delivery_1777",
+      "detail": "ad_64 scope_959 delivery: 796.86 spend, 108 opens, 35 rejections of 1141"
+    },
+    {
+      "source_id": "delivery_1776",
+      "detail": "ad_63 scope_958 delivery: ineligible (X), 9.84 raw, not funded"
+    },
+    {
+      "source_id": "delivery_1778",
+      "detail": "ad_64 scope_960 delivery: ineligible (X), 5.90 raw, not funded"
+    }
+  ],
+  "rationale": "Put the full $140 into ad_63 in scope_957, the most efficient eligible delivery: 5.21 per eligible attributed first app open on 153 opens, with a 2.67% rejection rate (limit 5%). The breakdown that matters is scope eligibility. scope_958 has ad_63 at 9.84 and scope_960 has ad_64 at 5.90, but both are ineligible (X), so they cannot back spend. The eligible second market, scope_959, costs more for ad_64 (7.38), so it gets no spend once the budget goes to ad_63.",
+  "what_would_change": "If ad_63's rejection rate rose above 5%, ad_64 in scope_959 (7.38, 3.07%) would be the fallback.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_484.json",
+      "cited": [
+        {
+          "label": "ad_63 scope_957 spend",
+          "value": 796.86
+        },
+        {
+          "label": "ad_63 scope_957 outcomes",
+          "value": 153
+        },
+        {
+          "label": "ad_63 scope_957 cost per outcome",
+          "value": 5.21
+        },
+        {
+          "label": "ad_63 scope_957 rejection rate pct",
+          "value": 2.67
+        },
+        {
+          "label": "ad_64 scope_959 cost per outcome",
+          "value": 7.38
+        },
+        {
+          "label": "ad_63 scope_958 cost per outcome",
+          "value": 9.84
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 140
+        },
+        {
+          "label": "rejection limit pct",
+          "value": 5
+        }
+      ]
+    }
+  ]
+}

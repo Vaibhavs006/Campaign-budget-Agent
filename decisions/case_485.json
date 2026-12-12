@@ -1,0 +1,123 @@
+{
+  "case_id": "case_485",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-23",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_46",
+      "scope_id": "scope_1315",
+      "allocation_usd": 120
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_46",
+      "scope_id": "scope_1315",
+      "primary": {
+        "name": "cost_per_unique_confirmed_ai_factory_guide_download",
+        "value": 4.8,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "383.76 spend / 80 unique confirmed downloads in an eligible scope; scope cap 120"
+      },
+      "secondary": {
+        "name": "failed_guide_delivery_rate",
+        "value": 4.08,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true,
+        "note": "6 failed of 147"
+      }
+    },
+    {
+      "ad_variant_id": "ad_47",
+      "scope_id": "scope_1315",
+      "primary": {
+        "name": "cost_per_unique_confirmed_ai_factory_guide_download",
+        "value": 6.0,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "383.76 spend / 64 downloads; costs more than ad_46, not funded"
+      },
+      "secondary": {
+        "name": "failed_guide_delivery_rate",
+        "value": 6.12,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true,
+        "note": "12 failed of 196"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_2283",
+      "detail": "ad_46 scope_1315 delivery: 383.76 spend, 80 confirmed downloads, 6 failed of 147"
+    },
+    {
+      "source_id": "delivery_2284",
+      "detail": "ad_47 scope_1315 delivery: 383.76 spend, 64 downloads, 12 failed of 196"
+    },
+    {
+      "source_id": "delivery_2286",
+      "detail": "Reference extract in scope_1314 (X): 362.44 spend, 0 confirmed downloads, pending; not a usable benchmark"
+    },
+    {
+      "source_id": "delivery_2285",
+      "detail": "ad_47 scope_1316 delivery: ineligible (X), 3.77 raw, not funded"
+    }
+  ],
+  "rationale": "The past report is not a usable benchmark. delivery_2286, the reference extract, is in scope_1314 (X, ineligible), with no confirmed downloads: its primary and failure figures are pending, and pending is not zero. Fund ad_46 in scope_1315 at the full $120. It is the eligible scope with confirmed results: 4.80 per unique confirmed AI factory guide download on 80 downloads, with a 4.08% failed-delivery rate (limit 8%). ad_47 in the same scope costs more (6.00). The cheaper row for ad_47 in scope_1316 (3.77) is ineligible and cannot back spend.",
+  "what_would_change": "If scope_1314 settled with confirmed downloads and became eligible, its ad_46 row would need to beat 4.80 to take spend.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_485.json",
+      "cited": [
+        {
+          "label": "ad_46 scope_1315 spend",
+          "value": 383.76
+        },
+        {
+          "label": "ad_46 scope_1315 outcomes",
+          "value": 80
+        },
+        {
+          "label": "ad_46 scope_1315 cost per outcome",
+          "value": 4.8
+        },
+        {
+          "label": "ad_46 scope_1315 failure rate pct",
+          "value": 4.08
+        },
+        {
+          "label": "ad_47 scope_1315 cost per outcome",
+          "value": 6.0
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 120
+        },
+        {
+          "label": "failure limit pct",
+          "value": 8
+        }
+      ]
+    }
+  ]
+}

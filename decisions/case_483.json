@@ -1,0 +1,123 @@
+{
+  "case_id": "case_483",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-20",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_67",
+      "scope_id": "scope_1312",
+      "allocation_usd": 145
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_67",
+      "scope_id": "scope_1312",
+      "primary": {
+        "name": "cost_per_fulfilled_featured_multipack_order",
+        "value": 5.55,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "999.8 spend / 180 fulfilled featured multipack orders in the eligible scope; scope cap 145"
+      },
+      "secondary": {
+        "name": "stock_related_cancellation_rate",
+        "value": 4.44,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true,
+        "note": "20 cancellations of 450"
+      }
+    },
+    {
+      "ad_variant_id": "ad_68",
+      "scope_id": "scope_1312",
+      "primary": {
+        "name": "cost_per_fulfilled_featured_multipack_order",
+        "value": 7.14,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "999.8 spend / 140 orders; costs more than ad_67, not funded"
+      },
+      "secondary": {
+        "name": "stock_related_cancellation_rate",
+        "value": 6.38,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true,
+        "note": "30 cancellations of 470"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_2279",
+      "detail": "ad_67 scope_1312 delivery: 999.8 spend, 180 fulfilled orders, 20 cancellations of 450"
+    },
+    {
+      "source_id": "delivery_2280",
+      "detail": "ad_68 scope_1312 delivery: 999.8 spend, 140 orders, 30 cancellations of 470"
+    },
+    {
+      "source_id": "delivery_2282",
+      "detail": "Reference extract in scope_1311 (X): 944.2 spend, 0 confirmed outcomes, pending; not a usable benchmark"
+    },
+    {
+      "source_id": "delivery_2281",
+      "detail": "ad_68 scope_1313 delivery: ineligible (X), 4.21 raw, not funded"
+    }
+  ],
+  "rationale": "The past report is not a usable benchmark. delivery_2282, the reference extract, is in scope_1311 (X, ineligible), with no confirmed outcomes: its primary and cancellation figures are both pending, and pending is not zero. Fund ad_67 in scope_1312 at the full $145. It is the eligible scope with confirmed results: 5.55 per fulfilled featured multipack order on 180 orders, with a 4.44% stock-related cancellation rate (limit 8%). ad_68 in the same scope costs more (7.14). The cheaper row for ad_68 in scope_1313 (4.21) is ineligible and cannot back spend.",
+  "what_would_change": "If scope_1311 settled with confirmed orders and became eligible, its ad_67 row would need to beat 5.55 to take spend.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_483.json",
+      "cited": [
+        {
+          "label": "ad_67 scope_1312 spend",
+          "value": 999.8
+        },
+        {
+          "label": "ad_67 scope_1312 outcomes",
+          "value": 180
+        },
+        {
+          "label": "ad_67 scope_1312 cost per outcome",
+          "value": 5.55
+        },
+        {
+          "label": "ad_67 scope_1312 cancellation rate pct",
+          "value": 4.44
+        },
+        {
+          "label": "ad_68 scope_1312 cost per outcome",
+          "value": 7.14
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 145
+        },
+        {
+          "label": "cancellation limit pct",
+          "value": 8
+        }
+      ]
+    }
+  ]
+}

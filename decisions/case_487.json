@@ -1,0 +1,130 @@
+{
+  "case_id": "case_487",
+  "campaign_id": "campaign_01",
+  "as_of": "2026-01-27",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_05",
+      "scope_id": "scope_576",
+      "allocation_usd": 60
+    }
+  ],
+  "unallocated_budget_usd": 60,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_05",
+      "scope_id": "scope_576",
+      "primary": {
+        "name": "confirmed_eligible_kit_request_cost",
+        "value": 8.12,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "89.35 spend / 11 confirmed eligible kit requests; approved ceiling 60 (ad-limit_114) applies; proven option (11 >= 9)"
+      },
+      "secondary": {
+        "name": "kit_eligibility_rejection_rate",
+        "value": 9.88,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true,
+        "note": "8 rejections of 81"
+      }
+    },
+    {
+      "ad_variant_id": "ad_01",
+      "scope_id": "scope_576",
+      "primary": {
+        "name": "confirmed_eligible_kit_request_cost",
+        "value": null,
+        "unit": "USD per outcome",
+        "status": "pending",
+        "note": "0 confirmed outcomes; delivery_1190 pending; unproven option, below the 9-outcome threshold, not funded"
+      },
+      "secondary": {
+        "name": "kit_eligibility_rejection_rate",
+        "value": 9.52,
+        "unit": "percent",
+        "status": "pending",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true,
+        "note": "10 rejections of 105; not settled"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_114",
+      "detail": "ad_05 scope_576 current approved ceiling 60, effective 2026-01-26"
+    },
+    {
+      "source_id": "delivery_1191",
+      "detail": "ad_05 scope_576 delivery: 89.35 spend, 11 confirmed kit requests, 8 rejections of 81"
+    },
+    {
+      "source_id": "delivery_1190",
+      "detail": "ad_01 scope_576 delivery: pending, 0 confirmed outcomes; not an unproven option that can be funded"
+    }
+  ],
+  "rationale": "Commit $60 today to ad_05 in scope_576. It has 11 confirmed eligible kit requests, which clears the 9-outcome threshold, at 8.12 per request, and its rejection rate is 9.88% (limit 12%). Its approved ceiling is 60 (ad-limit_114). ad_01 is unproven: it has 0 confirmed outcomes, its delivery is still pending, and it falls below the 9-outcome threshold, so it cannot be funded. The remaining $60 is not committed today. It stays unallocated until ad_01 either produces 9 confirmed outcomes or another proven option is approved.",
+  "what_would_change": "If ad_01 reached 9 confirmed eligible requests with a rejection rate at or below 12%, the remaining $60 could be committed to it. A higher ceiling for ad_05 would let more of the budget run on the proven option.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_487.json",
+      "cited": [
+        {
+          "label": "ad_05 spend",
+          "value": 89.35
+        },
+        {
+          "label": "ad_05 outcomes",
+          "value": 11
+        },
+        {
+          "label": "ad_05 cost per outcome",
+          "value": 8.12
+        },
+        {
+          "label": "ad_05 rejection rate pct",
+          "value": 9.88
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_114",
+      "cited": [
+        {
+          "label": "ad_05 approved ceiling",
+          "value": 60
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 120
+        },
+        {
+          "label": "outcome threshold",
+          "value": 9
+        },
+        {
+          "label": "rejection limit pct",
+          "value": 12
+        }
+      ]
+    }
+  ]
+}

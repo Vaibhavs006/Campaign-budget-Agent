@@ -1,0 +1,167 @@
+{
+  "case_id": "case_486",
+  "campaign_id": "campaign_14",
+  "as_of": "2026-09-18",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_165",
+      "scope_id": "scope_183",
+      "allocation_usd": 140
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_165",
+      "scope_id": "scope_183",
+      "primary": {
+        "name": "cost_per_eligible_attributed_first_app_open",
+        "value": 3.25,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "614.18 spend / 189 eligible first app opens in the eligible scope; treatment arm of ab-test_486 (bundled edit); scope cap 140"
+      },
+      "secondary": {
+        "name": "install_eligibility_rejection_rate",
+        "value": 4.35,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 5,
+        "meets_limit": true,
+        "note": "24 rejections of 552"
+      }
+    },
+    {
+      "ad_variant_id": "ad_63",
+      "scope_id": "scope_183",
+      "primary": {
+        "name": "cost_per_eligible_attributed_first_app_open",
+        "value": 6.75,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "614.18 spend / 91 opens; control arm of ab-test_486, not funded"
+      },
+      "secondary": {
+        "name": "install_eligibility_rejection_rate",
+        "value": 3.66,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 5,
+        "meets_limit": true,
+        "note": "15 rejections of 410"
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_165",
+      "element": "opening line and CTA (bundled)",
+      "proposed_change": "Run the bundle as served: opener 'Eligible adults can open the fantasy app to see the Battle Royale format.' with CTA 'Learn More'. Label it bundled; do not credit either change alone.",
+      "reference": "ab-test_486, delivery_609",
+      "reason": "The treatment changed the opener and the CTA label together, so the arms differ in two elements. The claim covers the bundle only."
+    }
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_486",
+      "arms": [
+        "arm_01 control ad_63: caption 'Want to see how Battle Royale works?...' with CTA 'Install Now' (delivery_608)",
+        "arm_02 treatment ad_165: caption 'Eligible adults can open the fantasy app to see the Battle Royale format.' with CTA 'Learn More' (delivery_609)"
+      ],
+      "varied": [
+        "opening line AND CTA label (bundled, two elements)"
+      ],
+      "held_fixed": [
+        "audience eligibility",
+        "platform and placement (designated area A)",
+        "delivery dates",
+        "media",
+        "offer",
+        "body copy",
+        "total arm spend 614.18"
+      ],
+      "finding": "Treatment bundle: 189 eligible first app opens on 614.18 (3.25 each). Control: 91 on 614.18 (6.75 each). Same spend; the gain cannot be credited to the opener alone or to the CTA alone, because both changed together.",
+      "estimated_cost_usd": 0,
+      "available_for_test_usd": 0,
+      "fits_budget": true,
+      "feasibility": "Completed comparison; no new spend."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "ab-test_486",
+      "detail": "Bundled comparison: opener and CTA change together; both arms on designated area A"
+    },
+    {
+      "source_id": "delivery_609",
+      "detail": "Treatment: 614.18 spend, 189 opens, 24 rejections of 552"
+    },
+    {
+      "source_id": "delivery_608",
+      "detail": "Control: 614.18 spend, 91 opens, 15 rejections of 410"
+    },
+    {
+      "source_id": "scope_184",
+      "detail": "Second market ineligible (X), ad_64 at 2.33 raw not funded; the repeat has no second eligible market"
+    }
+  ],
+  "rationale": "The claim we can make is for the bundle, not for either part. The completed comparison (ab-test_486) changed the opener and the CTA label together (Install Now to Learn More), so the arms differ in two elements. The bundle produced 189 eligible first app opens on $614.18 (3.25 each) against 91 for the control (6.75 each), with rejection rates of 4.35% and 3.66% (limit 5%). It is labelled bundled, and the improvement cannot be credited to the opening line alone. Fund ad_165 in scope_183 at the full $140, the bundle as served. The only other scope in the data (scope_184) is ineligible, so the repeat is limited to scope_183. A single-edit test (opener alone, CTA held at Install Now) would be needed to credit the opener.",
+  "what_would_change": "A single-edit test isolating the opener would show whether the lift comes from the wording or from the CTA. If the opener alone fails to match the bundle, the CTA is the driver.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_486_ab.json",
+      "cited": [
+        {
+          "label": "ad_165 eligible opens",
+          "value": 189
+        },
+        {
+          "label": "ad_63 eligible opens",
+          "value": 91
+        },
+        {
+          "label": "ad_165 spend",
+          "value": 614.18
+        }
+      ]
+    },
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_486.json",
+      "cited": [
+        {
+          "label": "ad_165 cost per outcome",
+          "value": 3.25
+        },
+        {
+          "label": "ad_63 cost per outcome",
+          "value": 6.75
+        },
+        {
+          "label": "ad_165 rejection rate pct",
+          "value": 4.35
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 140
+        },
+        {
+          "label": "rejection limit pct",
+          "value": 5
+        }
+      ]
+    }
+  ]
+}
