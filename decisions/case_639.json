@@ -1,0 +1,175 @@
+{
+  "case_id": "case_639",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-22",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "allocations": [],
+  "unallocated_budget_usd": 150,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_188",
+      "scope_id": "scope_1455",
+      "primary": {
+        "name": "cost_per_verified_eligible_in_store_purchase",
+        "value": 4.28,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "115.62 spend / 27 verified purchases; the Marathi copy is confirmed Panchvati copy, but the full storefront image prints the Sambhajinagar address band, and the full image must run, so it cannot go live"
+      },
+      "secondary": {
+        "name": "invalid_campaign_code_rate",
+        "value": 8.41,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "9 invalid of 107; the secondary passes but the address rule blocks the creative"
+      }
+    },
+    {
+      "ad_variant_id": "ad_71",
+      "scope_id": "scope_1455",
+      "primary": {
+        "name": "cost_per_verified_eligible_in_store_purchase",
+        "value": 7.23,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "115.62 spend / 16 verified purchases; English copy with the same full image, which prints the wrong address; blocked"
+      },
+      "secondary": {
+        "name": "invalid_campaign_code_rate",
+        "value": 9.17,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "10 invalid of 109; blocked by the address rule"
+      }
+    },
+    {
+      "ad_variant_id": "ad_72",
+      "scope_id": "scope_1456",
+      "primary": {
+        "name": "cost_per_verified_eligible_in_store_purchase",
+        "value": 3.07,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "Parbhani scope is ineligible (X); excluded"
+      },
+      "secondary": {
+        "name": "invalid_campaign_code_rate",
+        "value": 8.87,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "11 invalid of 124; excluded"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_638",
+      "arms": [
+        "arm_01: ad_71, English primary copy",
+        "arm_02: ad_188, Marathi primary copy"
+      ],
+      "varied": [
+        "primary ad copy language, English to Marathi (single edit)"
+      ],
+      "held_fixed": [
+        "audience",
+        "placement",
+        "delivery dates",
+        "media asset",
+        "offer",
+        "destination",
+        "CTA label",
+        "total arm spend 115.62"
+      ],
+      "finding": "At equal spend (115.62 each) the Marathi arm reached more verified purchases (8 and 19 across two deliveries) than the English arm (16); the copy-language edit is the isolated effect",
+      "estimated_cost_usd": 0,
+      "available_for_test_usd": 0,
+      "fits_budget": true,
+      "feasibility": "Completed before the as-of date; reads the historical result only"
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_2473",
+      "detail": "ad_188 scope_1455 delivery: 115.62 spend across two deliveries (2473, 2475), 27 verified purchases"
+    },
+    {
+      "source_id": "delivery_2472",
+      "detail": "ad_71 scope_1455 delivery: 115.62 spend, 16 verified purchases, 10 invalid of 109"
+    },
+    {
+      "source_id": "delivery_2474",
+      "detail": "ad_72 scope_1456 delivery in an ineligible scope (Parbhani); excluded"
+    }
+  ],
+  "rationale": "Nothing can go live today. The rollout rule allows the Panchvati copy only with a creative that shows the correct location or no other store address, and the storefront image must run in full with no crop, alternate artwork or text-only version approved. The full Nashik storefront artwork prints 'PLOT NO.-29, GUTTA NO-170 ... SAMBHAJINAGAR' in its lower band, which is a different store address, so both ad_188 (Marathi, 4.28 per verified purchase on 27) and ad_71 (English, 7.23 on 16) are blocked. ad_72 in Parbhani is in an ineligible scope and is excluded. The historical test (ab-test_638) isolated the copy language: the Marathi arm beat the English arm at equal spend. That result can be used later, but it does not authorize spend while the address band is visible. The full $150 stays unallocated.",
+  "what_would_change": "A production change that removes the Sambhajinagar band from the full image, or a signed correction of the account's address rule, would allow ad_188 to run; the crop option is excluded by this request.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_639.json",
+      "cited": [
+        {
+          "label": "ad_188 cost per outcome",
+          "value": 4.28
+        },
+        {
+          "label": "ad_71 cost per outcome",
+          "value": 7.23
+        },
+        {
+          "label": "ad_71 outcomes",
+          "value": 16
+        },
+        {
+          "label": "ad_188 spend",
+          "value": 115.62
+        }
+      ]
+    },
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_638_ab.json",
+      "cited": [
+        {
+          "label": "ab-test_638 arm_01 outcomes",
+          "value": 16
+        },
+        {
+          "label": "ab-test_638 arm_02 outcomes",
+          "value": 8
+        },
+        {
+          "label": "ab-test_638 arm_02 second outcomes",
+          "value": 19
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 150
+        },
+        {
+          "label": "invalid code limit pct",
+          "value": 10
+        }
+      ]
+    }
+  ]
+}

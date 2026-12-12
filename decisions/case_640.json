@@ -1,0 +1,184 @@
+{
+  "case_id": "case_640",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-20",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_189",
+      "scope_id": "scope_1458",
+      "allocation_usd": 120
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_189",
+      "scope_id": "scope_1458",
+      "primary": {
+        "name": "cost_per_first_paid_delivered_eligible_app_order",
+        "value": 3.61,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "706.79 spend / 196 first paid delivered orders in Hyderabad; Telugu copy; no per-ad limit row, so the scope cap of 120 governs"
+      },
+      "secondary": {
+        "name": "first_order_delivery_failure_rate",
+        "value": 9.09,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "77 failed of 847"
+      }
+    },
+    {
+      "ad_variant_id": "ad_85",
+      "scope_id": "scope_1458",
+      "primary": {
+        "name": "cost_per_first_paid_delivered_eligible_app_order",
+        "value": 7.21,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "706.79 spend / 98 orders; English control, not funded"
+      },
+      "secondary": {
+        "name": "first_order_delivery_failure_rate",
+        "value": 9.09,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "60 failed of 660"
+      }
+    },
+    {
+      "ad_variant_id": "ad_86",
+      "scope_id": "scope_1459",
+      "primary": {
+        "name": "cost_per_first_paid_delivered_eligible_app_order",
+        "value": 2.6,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "Scope_1459 is ineligible (X); excluded"
+      },
+      "secondary": {
+        "name": "first_order_delivery_failure_rate",
+        "value": 9.28,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "63 failed of 679; excluded"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_640",
+      "arms": [
+        "arm_01: ad_85, English caption, Shop Now",
+        "arm_02: ad_189, Telugu caption, Shop Now"
+      ],
+      "varied": [
+        "primary ad copy language, English to Telugu (single edit; CTA label held at Shop Now)"
+      ],
+      "held_fixed": [
+        "audience",
+        "placement",
+        "offer",
+        "destination",
+        "CTA label",
+        "media asset",
+        "total arm spend 706.79"
+      ],
+      "finding": "At equal spend (706.79 each) the Telugu arm reached 196 first orders against 98 for the English arm, so the translation can be credited in Hyderabad",
+      "estimated_cost_usd": 0,
+      "available_for_test_usd": 0,
+      "fits_budget": true,
+      "feasibility": "Completed before the as-of date"
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "ab-test_640",
+      "detail": "arm_01 ad_85 98 orders on 706.79; arm_02 ad_189 196 orders on 706.79; only the copy language changed, CTA held at Shop Now"
+    },
+    {
+      "source_id": "delivery_2477",
+      "detail": "ad_189 scope_1458 delivery: 706.79 spend, 196 orders, 77 failed of 847"
+    },
+    {
+      "source_id": "delivery_2476",
+      "detail": "ad_85 scope_1458 delivery: 706.79 spend, 98 orders, 60 failed of 660"
+    }
+  ],
+  "rationale": "Put the full $120 on ad_189, the Telugu version, in Hyderabad (scope_1458, cap 120). It costs 3.61 per first paid delivered app order (196 on 706.79) with a 9.09% first-order delivery failure rate under the 10% cap (77 of 847). The English control ad_85 costs 7.21 on 98. ad_86 is cheaper at 2.60 but sits in an ineligible scope and is excluded. The translation can be credited on its own: the arms differ only in the caption language (the CTA stays Shop Now), and the Telugu arm reached 196 orders against 98 at equal spend.",
+  "what_would_change": "A failure rate above 10% for ad_189, or a signed per-ad approval below 120, would change the allocation.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_640.json",
+      "cited": [
+        {
+          "label": "ad_189 cost per outcome",
+          "value": 3.61
+        },
+        {
+          "label": "ad_189 outcomes",
+          "value": 196
+        },
+        {
+          "label": "ad_189 spend",
+          "value": 706.79
+        },
+        {
+          "label": "ad_189 failure rate pct",
+          "value": 9.09
+        },
+        {
+          "label": "ad_85 cost per outcome",
+          "value": 7.21
+        },
+        {
+          "label": "ad_85 outcomes",
+          "value": 98
+        }
+      ]
+    },
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_640_ab.json",
+      "cited": [
+        {
+          "label": "ab-test_640 arm_01 outcomes",
+          "value": 98
+        },
+        {
+          "label": "ab-test_640 arm_02 outcomes",
+          "value": 196
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 120
+        },
+        {
+          "label": "failure limit pct",
+          "value": 10
+        }
+      ]
+    }
+  ]
+}

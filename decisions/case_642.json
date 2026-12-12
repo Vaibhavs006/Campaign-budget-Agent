@@ -1,0 +1,188 @@
+{
+  "case_id": "case_642",
+  "campaign_id": "campaign_23",
+  "as_of": "2026-10-24",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_191",
+      "scope_id": "scope_1462",
+      "allocation_usd": 140
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_191",
+      "scope_id": "scope_1462",
+      "primary": {
+        "name": "cost_per_first_completed_assigned_test_mode_checkout",
+        "value": 4.03,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "112.7 spend / 28 completed test-mode checkouts; Spanish variant; scope cap 140 governs"
+      },
+      "secondary": {
+        "name": "live_mode_misrouting_rate",
+        "value": null,
+        "unit": "percent",
+        "status": "pending",
+        "operator": "<=",
+        "limit": 2,
+        "meets_limit": null,
+        "note": "the delivery report is pending (numerator null, denominator 100, settles 2026-10-26); the audit handoff gives 0 misroutes among 98 adjudicated, 2 unresolved: best case 0/100 = 0%, worst case (0+2)/100 = 2.0%, which passes at equality (zero margin); pending is not treated as zero, and the worst case is what authorizes spend"
+      }
+    },
+    {
+      "ad_variant_id": "ad_107",
+      "scope_id": "scope_1462",
+      "primary": {
+        "name": "cost_per_first_completed_assigned_test_mode_checkout",
+        "value": 8.05,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "112.7 spend / 14 completed; English control; not funded in favour of the Spanish variant"
+      },
+      "secondary": {
+        "name": "live_mode_misrouting_rate",
+        "value": 0.99,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 2,
+        "meets_limit": true,
+        "note": "1 misroute of 101"
+      }
+    },
+    {
+      "ad_variant_id": "ad_108",
+      "scope_id": "scope_1463",
+      "primary": {
+        "name": "cost_per_first_completed_assigned_test_mode_checkout",
+        "value": 2.9,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "Scope_1463 is ineligible (X); excluded"
+      },
+      "secondary": {
+        "name": "live_mode_misrouting_rate",
+        "value": 1.12,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 2,
+        "meets_limit": true,
+        "note": "1 misroute of 89; excluded"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_642",
+      "arms": [
+        "arm_01: ad_107, English control",
+        "arm_02: ad_191, Spanish treatment"
+      ],
+      "varied": [
+        "primary copy language, English to Spanish"
+      ],
+      "held_fixed": [
+        "audience",
+        "placement",
+        "offer",
+        "destination",
+        "CTA label",
+        "video",
+        "total arm spend 112.7"
+      ],
+      "finding": "At equal spend (112.7 each) the Spanish arm completed 28 test-mode checkouts against 14 for the English arm",
+      "estimated_cost_usd": 0,
+      "available_for_test_usd": 0,
+      "fits_budget": true,
+      "feasibility": "Completed before the as-of date"
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_2483",
+      "detail": "ad_191 scope_1462 delivery: 112.7 spend, 28 completed test-mode checkouts; live-mode misrouting report pending, numerator null, denominator 100, settles 2026-10-26"
+    },
+    {
+      "source_id": "delivery_2482",
+      "detail": "ad_107 scope_1462 delivery: 112.7 spend, 14 completed; live-mode misrouting 1 of 101"
+    },
+    {
+      "source_id": "request",
+      "detail": "audit handoff in the request: 0 misroutes among 98 adjudicated checkouts, 2 unresolved, denominator 100"
+    }
+  ],
+  "rationale": "Commit the full $140 to the Spanish variant ad_191 in US Eastern (scope_1462, cap 140). The audit handoff records 0 misroutes among 98 adjudicated checkouts, with 2 unresolved and the denominator fixed at 100. The best case is 0/100 = 0%, and the worst case, counting both unresolved checkouts as misroutes, is 2/100 = 2.0%. That passes the 2% limit at equality, so it is allowed with zero margin. The delivery report itself is still pending (its numerator is null and it settles 10-26), and that pending value is not treated as zero; the decision rests on the handoff's worst case. ad_191 is also the stronger option at 4.03 per completed test-mode checkout on 28, against 8.05 on 14 for the English control ad_107, whose misrouting is 1 of 101 (0.99%). ad_108 is excluded because its scope is ineligible.",
+  "what_would_change": "Any further adjudicated misroute would push the worst case above 2% (3/100), so the Spanish option should be dropped and the budget moved to the English variant; a settled report on the 100-checkout cohort with a lower misroute count would show the actual rate.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_642.json",
+      "cited": [
+        {
+          "label": "ad_191 cost per outcome",
+          "value": 4.03
+        },
+        {
+          "label": "ad_191 outcomes",
+          "value": 28
+        },
+        {
+          "label": "ad_191 spend",
+          "value": 112.7
+        },
+        {
+          "label": "ad_107 cost per outcome",
+          "value": 8.05
+        },
+        {
+          "label": "ad_107 outcomes",
+          "value": 14
+        },
+        {
+          "label": "ad_107 misrouting rate pct",
+          "value": 0.99
+        }
+      ]
+    },
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_642_ab.json",
+      "cited": [
+        {
+          "label": "ab-test_642 arm_01 outcomes",
+          "value": 14
+        },
+        {
+          "label": "ab-test_642 arm_02 outcomes",
+          "value": 28
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 140
+        },
+        {
+          "label": "misrouting limit pct",
+          "value": 2
+        },
+        {
+          "label": "denominator",
+          "value": 100
+        }
+      ]
+    }
+  ]
+}

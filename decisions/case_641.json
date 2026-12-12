@@ -1,0 +1,183 @@
+{
+  "case_id": "case_641",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-20",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_190",
+      "scope_id": "scope_1460",
+      "allocation_usd": 120
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_190",
+      "scope_id": "scope_1460",
+      "primary": {
+        "name": "cost_per_first_paid_delivered_eligible_app_order",
+        "value": 3.23,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "723.84 spend / 224 first paid delivered orders in Hyderabad; Telugu copy with Learn More; no per-ad limit row, so the scope cap of 120 governs"
+      },
+      "secondary": {
+        "name": "first_order_delivery_failure_rate",
+        "value": 8.85,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "80 failed of 904"
+      }
+    },
+    {
+      "ad_variant_id": "ad_85",
+      "scope_id": "scope_1460",
+      "primary": {
+        "name": "cost_per_first_paid_delivered_eligible_app_order",
+        "value": 6.46,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "723.84 spend / 112 orders; English Shop Now control, not funded"
+      },
+      "secondary": {
+        "name": "first_order_delivery_failure_rate",
+        "value": 9.09,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "72 failed of 792"
+      }
+    },
+    {
+      "ad_variant_id": "ad_86",
+      "scope_id": "scope_1461",
+      "primary": {
+        "name": "cost_per_first_paid_delivered_eligible_app_order",
+        "value": 2.33,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "scope_1461 is ineligible (X); excluded"
+      },
+      "secondary": {
+        "name": "first_order_delivery_failure_rate",
+        "value": 9.28,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "72 failed of 776; excluded"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_641",
+      "arms": [
+        "arm_01: ad_85, English caption, Shop Now",
+        "arm_02: ad_190, Telugu caption, Learn More"
+      ],
+      "varied": [
+        "bundled edit: copy language English to Telugu plus CTA Shop Now to Learn More"
+      ],
+      "held_fixed": [
+        "audience",
+        "placement",
+        "offer",
+        "destination",
+        "media asset",
+        "total arm spend 723.84"
+      ],
+      "finding": "At equal spend (723.84 each) the Telugu, Learn More arm reached 224 first orders against 112 for the English, Shop Now arm; the two edits are bundled, so the lift cannot be credited to the translation alone",
+      "estimated_cost_usd": 0,
+      "available_for_test_usd": 0,
+      "fits_budget": true,
+      "feasibility": "Completed before the as-of date"
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "ab-test_641",
+      "detail": "arm_01 ad_85 112 orders on 723.84 (Shop Now, English); arm_02 ad_190 224 orders on 723.84 (Learn More, Telugu); two edits changed together"
+    },
+    {
+      "source_id": "delivery_2480",
+      "detail": "ad_190 scope_1460 delivery: 723.84 spend, 224 orders, 80 failed of 904"
+    },
+    {
+      "source_id": "delivery_2479",
+      "detail": "ad_85 scope_1460 delivery: 723.84 spend, 112 orders, 72 failed of 792"
+    }
+  ],
+  "rationale": "Put the full $120 on ad_190 (Telugu copy with Learn More) in Hyderabad (scope_1460, cap 120). It costs 3.23 per first paid delivered app order (224 on 723.84) with an 8.85% failure rate under the 10% cap (80 of 904). The English control ad_85 costs 6.46 on 112. ad_86 is excluded because its scope is ineligible. The comparison ab-test_641 changed the copy language and the CTA together (Shop Now to Learn More), so it is labelled bundled: the team can credit the Telugu-with-Learn-More package in Hyderabad, but not the translation alone. The 2026-11-20 result is a bundle claim only.",
+  "what_would_change": "A separate test that holds the CTA at Shop Now while changing only the language would isolate the translation; a failure rate above 10% for ad_190 would change the allocation.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_641.json",
+      "cited": [
+        {
+          "label": "ad_190 cost per outcome",
+          "value": 3.23
+        },
+        {
+          "label": "ad_190 outcomes",
+          "value": 224
+        },
+        {
+          "label": "ad_190 spend",
+          "value": 723.84
+        },
+        {
+          "label": "ad_190 failure rate pct",
+          "value": 8.85
+        },
+        {
+          "label": "ad_85 cost per outcome",
+          "value": 6.46
+        },
+        {
+          "label": "ad_85 outcomes",
+          "value": 112
+        }
+      ]
+    },
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_641_ab.json",
+      "cited": [
+        {
+          "label": "ab-test_641 arm_01 outcomes",
+          "value": 112
+        },
+        {
+          "label": "ab-test_641 arm_02 outcomes",
+          "value": 224
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 120
+        },
+        {
+          "label": "failure limit pct",
+          "value": 10
+        }
+      ]
+    }
+  ]
+}
