@@ -1,0 +1,145 @@
+{
+  "case_id": "case_431",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-20",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_24",
+      "scope_id": "scope_550",
+      "allocation_usd": 140
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_24",
+      "scope_id": "scope_550",
+      "primary": {
+        "name": "cost_per_unique_confirmed_intended_guide_download",
+        "value": 9.44,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "518.95 spend / 55 downloads; passes the 84% audited floor; scope_550 cap 140 applies"
+      },
+      "secondary": {
+        "name": "intended_audience_share_of_delivered_guides",
+        "value": 85.71,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": ">=",
+        "limit": 84,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_25",
+      "scope_id": "scope_550",
+      "primary": {
+        "name": "cost_per_unique_confirmed_intended_guide_download",
+        "value": 6.92,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "518.95 spend / 75 downloads; cheaper, but audited audience share fails the 84% floor, not funded"
+      },
+      "secondary": {
+        "name": "intended_audience_share_of_delivered_guides",
+        "value": 78.69,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": ">=",
+        "limit": 84,
+        "meets_limit": false
+      }
+    },
+    {
+      "ad_variant_id": "ad_24",
+      "scope_id": "scope_551",
+      "primary": {
+        "name": "cost_per_unique_confirmed_intended_guide_download",
+        "value": 3.99,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "518.95 spend / 130 downloads; scope_551 is ineligible (X), not a funding source"
+      },
+      "secondary": {
+        "name": "intended_audience_share_of_delivered_guides",
+        "value": null,
+        "unit": "percent",
+        "status": "pending",
+        "operator": ">=",
+        "limit": 84,
+        "meets_limit": null
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_1151",
+      "detail": "ad_24 scope_550 delivery: 518.95 spend, 55 downloads, 108 of 126 audited deliveries to matching roles (85.71%)"
+    },
+    {
+      "source_id": "delivery_1152",
+      "detail": "ad_25 scope_550 delivery: 518.95 spend, 75 downloads, 96 of 122 audited deliveries (78.69%), below the 84% floor"
+    },
+    {
+      "source_id": "delivery_1153",
+      "detail": "ad_24 scope_551 delivery; scope_551 is ineligible (X), not funded"
+    }
+  ],
+  "rationale": "Reserve ad_24 in scope_550 at the full $140. It is the only eligible ad that clears the signed audience-audit floor: 108 of 126 audited successful deliveries (85.71%) went to people whose role fits the guide, against the 84% minimum. It costs 9.44 per confirmed intended-guide download on 55 downloads. ad_25 is cheaper (6.92) but its audited share is 78.69% (96 of 122), so it does not pass. ad_24 in scope_551 is cheaper (3.99) but that scope is ineligible.",
+  "what_would_change": "If ad_25's audited share rose to 84% or higher, it would be ranked against ad_24 by cost. A new audit showing ad_24 below 84% would leave the budget open.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_431.json",
+      "cited": [
+        {
+          "label": "ad_24 spend",
+          "value": 518.95
+        },
+        {
+          "label": "ad_24 outcomes",
+          "value": 55
+        },
+        {
+          "label": "ad_24 cost per outcome",
+          "value": 9.44
+        },
+        {
+          "label": "ad_24 audited share pct",
+          "value": 85.71
+        },
+        {
+          "label": "ad_25 outcomes",
+          "value": 75
+        },
+        {
+          "label": "ad_25 cost per outcome",
+          "value": 6.92
+        },
+        {
+          "label": "ad_25 audited share pct",
+          "value": 78.69
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 140
+        },
+        {
+          "label": "audited floor pct",
+          "value": 84
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "case_id": "case_430",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-17",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_67",
+      "scope_id": "scope_913",
+      "allocation_usd": 72
+    },
+    {
+      "ad_variant_id": "ad_68",
+      "scope_id": "scope_914",
+      "allocation_usd": 35
+    }
+  ],
+  "unallocated_budget_usd": 38,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_67",
+      "scope_id": "scope_913",
+      "primary": {
+        "name": "cost_per_fulfilled_featured_multipack_order",
+        "value": 4.8,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "1076.18 spend / 224 orders; ad-limit_338 placement approval 72 applies, equal to the scope cap"
+      },
+      "secondary": {
+        "name": "stock_related_cancellation_rate",
+        "value": 4.65,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_68",
+      "scope_id": "scope_914",
+      "primary": {
+        "name": "cost_per_fulfilled_featured_multipack_order",
+        "value": 11.67,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "1143.38 spend / 98 orders; second approved market, scope_914 cap 35 applies"
+      },
+      "secondary": {
+        "name": "stock_related_cancellation_rate",
+        "value": 5.88,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_68",
+      "scope_id": "scope_913",
+      "primary": {
+        "name": "cost_per_fulfilled_featured_multipack_order",
+        "value": 7.69,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "1076.18 spend / 140 orders; ranked second in scope_913, the shared 72 cap is used by ad_67"
+      },
+      "secondary": {
+        "name": "stock_related_cancellation_rate",
+        "value": 5.45,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_338",
+      "detail": "ad_67 scope_913 placement approval 72, effective 2026-12-16; binding"
+    },
+    {
+      "source_id": "ad-limit_339",
+      "detail": "ad_68 scope_913 placement approval 72, effective 2026-12-16; scope_913 cap already used by ad_67"
+    },
+    {
+      "source_id": "delivery_1713",
+      "detail": "ad_67 scope_913 delivery: 1076.18 spend, 224 orders, 28 cancellations of 602"
+    },
+    {
+      "source_id": "delivery_1714",
+      "detail": "ad_68 scope_913 delivery: 1076.18 spend, 140 orders, 30 cancellations of 550"
+    },
+    {
+      "source_id": "delivery_1715",
+      "detail": "ad_68 scope_914 delivery: 1143.38 spend, 98 orders, 39 cancellations of 663"
+    }
+  ],
+  "rationale": "Use the room in both approved markets where the delivery-level results support it. In scope_913, ad_67 is the cheaper version (4.80 per fulfilled multipack order) and takes the scope's $72 cap, with a 4.65% stock cancellation rate (limit 8%). ad_68 is the second market's version: scope_914 has no approval row, so its $35 cap applies, and its delivery-level result passes (11.67 per order, 5.88% cancellation). That totals $107, leaving $38 unallocated. ad_68 in scope_913 (7.69) gets no room because the shared cap is used.",
+  "what_would_change": "If scope_913's cap rose, ad_68 there (7.69 per order) could take the remaining room. A higher scope_914 cap would let ad_68 use more of the $38.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_430.json",
+      "cited": [
+        {
+          "label": "ad_67 spend",
+          "value": 1076.18
+        },
+        {
+          "label": "ad_67 outcomes",
+          "value": 224
+        },
+        {
+          "label": "ad_67 cost per outcome",
+          "value": 4.8
+        },
+        {
+          "label": "ad_67 secondary rate pct",
+          "value": 4.65
+        },
+        {
+          "label": "ad_68 scope_914 outcomes",
+          "value": 98
+        },
+        {
+          "label": "ad_68 scope_914 cost per outcome",
+          "value": 11.67
+        },
+        {
+          "label": "ad_68 scope_914 secondary rate pct",
+          "value": 5.88
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_338",
+      "cited": [
+        {
+          "label": "ad_67 approval",
+          "value": 72
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 145
+        }
+      ]
+    }
+  ]
+}

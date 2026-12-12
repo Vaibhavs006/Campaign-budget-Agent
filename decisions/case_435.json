@@ -1,0 +1,208 @@
+{
+  "case_id": "case_435",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-03",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_220",
+      "scope_id": "scope_1289",
+      "allocation_usd": 160
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_220",
+      "scope_id": "scope_1289",
+      "primary": {
+        "name": "cost_per_fulfilled_eligible_first_grocery_order",
+        "value": 6.04,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "664.08 spend / 110 orders; ad-limit_946 signed clearance 160 applies; the played footage shows the solo kitchen-counter sequence"
+      },
+      "secondary": {
+        "name": "substitution_rate",
+        "value": 7.41,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_221",
+      "scope_id": "scope_1289",
+      "primary": {
+        "name": "cost_per_fulfilled_eligible_first_grocery_order",
+        "value": 8.1,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "664.08 spend / 82 orders; not funded: its played footage shows the family table, which cannot substitute for the solo kitchen-counter sequence (ad-limit_945)"
+      },
+      "secondary": {
+        "name": "substitution_rate",
+        "value": 6.38,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_221",
+      "element": "playback scene (family table)",
+      "proposed_change": "Do not run the family-table version in the pantry-restock placement; the booked family table version cannot substitute",
+      "reference": "ad-limit_945",
+      "reason": "Played footage 4900-10500 ms shows a family table with several people, not the solo kitchen-counter sequence the placement requires",
+      "source_id": "ad-limit_945"
+    }
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_435",
+      "arms": [
+        "ad_221 (arm_01, delivery_2249): family table scene",
+        "ad_220 (arm_02, delivery_2250): solo kitchen-counter scene"
+      ],
+      "varied": [
+        "on-screen scene (family table vs solo kitchen counter); the arms are different footage, so this is not a single edit"
+      ],
+      "held_fixed": [
+        "audience",
+        "placement",
+        "delivery dates",
+        "qualifying cohort",
+        "offer",
+        "destination"
+      ],
+      "finding": "The solo kitchen-counter scene (ad_220) costs 6.04 per first fulfilled order (110) vs 8.10 for the family table (82) on equal spend (664.08). Only the kitchen-counter scene meets the pantry-restock sequence requirement, so only it can go live."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_945",
+      "detail": "ad_221 scope_1289 signed pantry-restock handoff 160, effective 2026-07-02; requires the solo kitchen-counter sequence; family table cannot substitute"
+    },
+    {
+      "source_id": "ad-limit_946",
+      "detail": "ad_220 scope_1289 signed pantry-restock handoff 160, effective 2026-07-02; same requirement, met by the played footage"
+    },
+    {
+      "source_id": "ad-limit_942",
+      "detail": "ad_221 next booking proposal, effective 2026-07-04; after as-of, ignored"
+    },
+    {
+      "source_id": "delivery_2249",
+      "detail": "ad_221 played footage 4900-10500 ms: family table with several people"
+    },
+    {
+      "source_id": "delivery_2250",
+      "detail": "ad_220 played footage 4900-10500 ms: solo kitchen-counter scene"
+    },
+    {
+      "source_id": "delivery_2251",
+      "detail": "ad_83 scope_1290 delivery; scope_1290 is ineligible (X), not funded"
+    }
+  ],
+  "rationale": "Run ad_220 at the full $160 of scope_1289. Its played footage (4900-10500 ms) shows the solo kitchen-counter sequence the pantry-restock handoff requires (ad-limit_946), including the woman at the counter at 5.5 s and the man at the counter with a green drink at 7.5 s and 9.5 s. It costs 6.04 per first fulfilled order on 110 orders, with a 7.41% substitution rate (limit 10%). ad_221 is more expensive (8.10) and its played footage shows the family table, which the placement excludes (ad-limit_945), so it is not funded. A clean next test keeps the solo counter sequence and changes one caption line within it.",
+  "what_would_change": "If the placement accepted the family table, ad_221 (8.10 per order) would be eligible but still more expensive; the cheaper solo scene would stay ahead. If ad_220's substitution rate rose above 10%, the placement would need a new decision.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_435.json",
+      "cited": [
+        {
+          "label": "ad_220 spend",
+          "value": 664.08
+        },
+        {
+          "label": "ad_220 outcomes",
+          "value": 110
+        },
+        {
+          "label": "ad_220 cost per outcome",
+          "value": 6.04
+        },
+        {
+          "label": "ad_220 secondary rate pct",
+          "value": 7.41
+        },
+        {
+          "label": "ad_221 outcomes",
+          "value": 82
+        },
+        {
+          "label": "ad_221 cost per outcome",
+          "value": 8.1
+        }
+      ]
+    },
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_435_ab.json",
+      "cited": [
+        {
+          "label": "ab-test_435 ad_221 outcomes",
+          "value": 82
+        },
+        {
+          "label": "ab-test_435 ad_220 outcomes",
+          "value": 110
+        }
+      ]
+    },
+    {
+      "tool": "inspect_creative",
+      "cache": "cache/creative/ad_220.json",
+      "cited": [
+        {
+          "label": "ad_220 delivery_2250 4900-6700 ms playbacks at start",
+          "value": 10902
+        },
+        {
+          "label": "ad_220 delivery_2250 8895-10500 ms playbacks at end",
+          "value": 5996
+        }
+      ]
+    },
+    {
+      "tool": "inspect_creative",
+      "cache": "cache/creative/ad_221.json",
+      "cited": [
+        {
+          "label": "ad_221 delivery_2249 4900-6700 ms playbacks at start",
+          "value": 11128
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_946",
+      "cited": [
+        {
+          "label": "ad_220 clearance",
+          "value": 160
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 160
+        }
+      ]
+    }
+  ]
+}

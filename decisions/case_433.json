@@ -1,0 +1,186 @@
+{
+  "case_id": "case_433",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-22",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_24",
+      "scope_id": "scope_253",
+      "allocation_usd": 88
+    }
+  ],
+  "unallocated_budget_usd": 52,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_24",
+      "scope_id": "scope_253",
+      "primary": {
+        "name": "cost_per_unique_confirmed_intended_guide_download",
+        "value": 5.29,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "90.00 spend / 17 downloads (US general guide); ad-limit_698 ceiling 110 shared by rollout and test: 88 rollout + 22 accelerated test"
+      },
+      "secondary": {
+        "name": "failed_guide_delivery_rate",
+        "value": 5.56,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_25",
+      "scope_id": "scope_254",
+      "primary": {
+        "name": "cost_per_unique_confirmed_intended_guide_download",
+        "value": 6.92,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "90.00 spend / 13 downloads; scope_254 is ineligible (X), not a funding source"
+      },
+      "secondary": {
+        "name": "failed_guide_delivery_rate",
+        "value": 7.14,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_24",
+      "scope_id": "scope_256",
+      "primary": {
+        "name": "cost_per_unique_confirmed_intended_guide_download",
+        "value": 2.5,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "75.00 spend / 30 downloads; scope_256 is ineligible (X), not a funding source"
+      },
+      "secondary": {
+        "name": "failed_guide_delivery_rate",
+        "value": 3.23,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+    {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+        "general PDF with current first line (control)",
+        "general PDF with first line aimed at platform engineering leads"
+      ],
+      "varied": [
+        "first line of copy, aimed at platform engineering leads"
+      ],
+      "held_fixed": [
+        "general PDF",
+        "current CTA",
+        "US audience rules",
+        "platform",
+        "placement (scope_253)",
+        "offer",
+        "spend per arm at the accelerated minimum"
+      ],
+      "decision_rule": "Adopt the platform-engineering first line only if its cost per confirmed first download is below 5.29 and failed delivery stays at or below 8% after both arms settle.",
+      "estimated_cost_usd": 22,
+      "available_for_test_usd": 52,
+      "fits_budget": true,
+      "feasibility": "Accelerated slot, the largest that settles by 2026-02-25: start 2026-02-22 (day 0); needs 16 per arm and delivers 16 per arm per day, so 1 full delivery day; 2 full review days, so the result is 2026-02-25. Costs 22 total, within the 110 ceiling after the 88 rollout. The standard slot (28, 24 per arm at 12 per day) takes 2 delivery days, so its result is 2026-02-26, after the deadline; not chosen. The 2026-02-19 accelerated quote (19 per arm) is provisional and superseded; 2026-02-23 roster addition is after the cutoff."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_698",
+      "detail": "ad_24 scope_253 signed slot terms, effective 2026-02-21: accelerated costs 22 total, needs 16 per arm, delivers 16 per arm per day, 17 unique users per arm; standard costs 28, needs 24 per arm, delivers 12 per arm per day; start 2026-02-22; 2 review days; ceiling 110"
+    },
+    {
+      "source_id": "ad-limit_697",
+      "detail": "provisional accelerated quote 19 per arm, effective 2026-02-19; superseded, not applied"
+    },
+    {
+      "source_id": "ad-limit_699",
+      "detail": "next roster refresh, effective 2026-02-23; after as-of, ignored"
+    },
+    {
+      "source_id": "delivery_715",
+      "detail": "ad_24 scope_253 rollout delivery: 90 spend, 17 downloads, 1 failure of 18"
+    },
+    {
+      "source_id": "delivery_718",
+      "detail": "ad_24 scope_256 delivery; scope_256 is ineligible (X), not funded"
+    }
+  ],
+  "rationale": "Roll out the general PDF (ad_24, scope_253) at $88 and run the accelerated A/B slot for $22 on the same version, which keeps total spend within the $110 ceiling in ad-limit_698. The standard slot costs more and settles on 2026-02-26, after the 2026-02-25 deadline, so the accelerated slot is the largest feasible option. Its arms test a first line aimed at platform engineering leads, with the general PDF and CTA held fixed. The rollout's delivery-level result is 5.29 per confirmed download with a 5.56% failure rate (limit 8%). The $52 left is unallocated: $22 is reserved for the test and $30 is unused because the ceiling binds. The other scopes are ineligible.",
+  "what_would_change": "If the standard slot's delivery rate rose to 24 per arm in one day, it would settle on time and could replace the accelerated slot. An accelerated slot with more than 17 approved unique users would allow a larger test.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_433.json",
+      "cited": [
+        {
+          "label": "ad_24 spend",
+          "value": 90.0
+        },
+        {
+          "label": "ad_24 outcomes",
+          "value": 17
+        },
+        {
+          "label": "ad_24 cost per outcome",
+          "value": 5.29
+        },
+        {
+          "label": "ad_24 secondary rate pct",
+          "value": 5.56
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_698",
+      "cited": [
+        {
+          "label": "ad_24 ceiling",
+          "value": 110
+        },
+        {
+          "label": "accelerated cost",
+          "value": 22
+        },
+        {
+          "label": "accelerated users per arm",
+          "value": 16
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 140
+        },
+        {
+          "label": "failed delivery cap pct",
+          "value": 8
+        }
+      ]
+    }
+  ]
+}

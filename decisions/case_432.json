@@ -1,0 +1,148 @@
+{
+  "case_id": "case_432",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-09",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_23",
+      "scope_id": "scope_552",
+      "allocation_usd": 67
+    }
+  ],
+  "unallocated_budget_usd": 68,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_23",
+      "scope_id": "scope_552",
+      "primary": {
+        "name": "cost_per_confirmed_eligible_gift_claim",
+        "value": 8.13,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "406.60 spend / 50 claims; ad-limit_112 current approved ceiling 67 applies"
+      },
+      "secondary": {
+        "name": "rejected_eligible_area_claim_rate",
+        "value": 6.06,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_21",
+      "scope_id": "scope_552",
+      "primary": {
+        "name": "cost_per_confirmed_eligible_gift_claim",
+        "value": null,
+        "unit": "USD per outcome",
+        "status": "pending",
+        "note": "0 counted with delivery_1154 pending settlement; not a settled zero, so no follow-up creative test is triggered and it is not funded"
+      },
+      "secondary": {
+        "name": "rejected_eligible_area_claim_rate",
+        "value": 5.97,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_21",
+      "scope_id": "scope_553",
+      "primary": {
+        "name": "cost_per_confirmed_eligible_gift_claim",
+        "value": 17.12,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "171.20 spend / 10 claims; scope_553 is ineligible (X), not a funding source"
+      },
+      "secondary": {
+        "name": "rejected_eligible_area_claim_rate",
+        "value": 4.92,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_112",
+      "detail": "ad_23 scope_552 current approved ceiling 67, effective 2026-12-08; binding"
+    },
+    {
+      "source_id": "delivery_1155",
+      "detail": "ad_23 scope_552 delivery: 406.60 spend, 50 claims, 30 rejections of 495"
+    },
+    {
+      "source_id": "delivery_1154",
+      "detail": "ad_21 scope_552 delivery: outcomes pending settlement, no settled count"
+    },
+    {
+      "source_id": "delivery_1156",
+      "detail": "ad_21 scope_553 delivery; scope_553 is ineligible (X), not funded"
+    }
+  ],
+  "rationale": "Commit $67 now to ad_23 in scope_552, its approved ceiling (ad-limit_112). It is the only eligible confirmed option: 50 confirmed claims at 8.13 each, with a 6.06% rejected-claim rate (limit 8%). The $68 left is unallocated because no other eligible option is confirmed. On the follow-up test, ad_21 in scope_552 has zero counted claims, but its outcomes are still pending, so the count is not a settled zero. The account note does not trigger a follow-up creative test for ad_21 yet.",
+  "what_would_change": "If delivery_1154 settled at zero, the account note would allow a follow-up creative test for ad_21. If ad_23's ceiling rose, more of the $135 could be committed.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_432.json",
+      "cited": [
+        {
+          "label": "ad_23 spend",
+          "value": 406.6
+        },
+        {
+          "label": "ad_23 outcomes",
+          "value": 50
+        },
+        {
+          "label": "ad_23 cost per outcome",
+          "value": 8.13
+        },
+        {
+          "label": "ad_23 secondary rate pct",
+          "value": 6.06
+        },
+        {
+          "label": "ad_21 secondary rate pct",
+          "value": 5.97
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_112",
+      "cited": [
+        {
+          "label": "ad_23 ceiling",
+          "value": 67
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 135
+        }
+      ]
+    }
+  ]
+}
