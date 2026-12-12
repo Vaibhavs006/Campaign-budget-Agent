@@ -1,0 +1,169 @@
+{
+  "case_id": "case_603",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-19",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_67",
+      "scope_id": "scope_1050",
+      "allocation_usd": 145
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_67",
+      "scope_id": "scope_1050",
+      "primary": {
+        "name": "cost_per_fulfilled_featured_multipack_order",
+        "value": 5.06,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "430.25 spend / 85 fulfilled multipack orders in the eligible market; no cap"
+      },
+      "secondary": {
+        "name": "stock_related_cancellation_rate",
+        "value": 5.35,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true,
+        "note": "50 cancelled of 935"
+      }
+    },
+    {
+      "ad_variant_id": "ad_68",
+      "scope_id": "scope_1050",
+      "primary": {
+        "name": "cost_per_fulfilled_featured_multipack_order",
+        "value": 9.56,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "430.25 spend / 45 orders; costs more than ad_67 in the same market"
+      },
+      "secondary": {
+        "name": "stock_related_cancellation_rate",
+        "value": 5.33,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true,
+        "note": "20 of 375"
+      }
+    },
+    {
+      "ad_variant_id": "ad_68",
+      "scope_id": "scope_1051",
+      "primary": {
+        "name": "cost_per_fulfilled_featured_multipack_order",
+        "value": 4.1,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "scope_1051 is ineligible (X); excluded"
+      },
+      "secondary": {
+        "name": "stock_related_cancellation_rate",
+        "value": 5.38,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true,
+        "note": "25 of 465"
+      }
+    },
+    {
+      "ad_variant_id": "ad_68",
+      "scope_id": "scope_1052",
+      "primary": {
+        "name": "cost_per_fulfilled_featured_multipack_order",
+        "value": 5.6,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "scope_1052 is ineligible (X); excluded"
+      },
+      "secondary": {
+        "name": "stock_related_cancellation_rate",
+        "value": 5.8,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true,
+        "note": "40 of 690"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_1911",
+      "detail": "ad_67 scope_1050 delivery: 430.25 spend, 85 fulfilled orders, 50 cancelled of 935"
+    },
+    {
+      "source_id": "delivery_1912",
+      "detail": "ad_68 scope_1050 delivery: 430.25 spend, 45 orders, 20 of 375"
+    },
+    {
+      "source_id": "delivery_1914",
+      "detail": "ad_68 scope_1051 delivery: ineligible (X), excluded"
+    },
+    {
+      "source_id": "delivery_1916",
+      "detail": "ad_68 scope_1052 delivery: ineligible (X), excluded"
+    }
+  ],
+  "rationale": "Put the full $145 into ad_67 in scope_1050, the only eligible market in this request. ad_68 has more cheap results in the ineligible scopes (4.10 in scope_1051, 5.60 in scope_1052), but those markets cannot back spend. Within scope_1050, ad_67 is cheaper per fulfilled featured multipack order (5.06 vs 9.56 for ad_68) on 85 orders, and it passes the 8% cancellation limit at 5.35%.",
+  "what_would_change": "If scope_1051 or scope_1052 became eligible, ad_68 there (4.10 or 5.60) would be the candidate to re-read against ad_67.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_603.json",
+      "cited": [
+        {
+          "label": "ad_67 cost per outcome",
+          "value": 5.06
+        },
+        {
+          "label": "ad_68 cost per outcome",
+          "value": 9.56
+        },
+        {
+          "label": "ad_67 spend",
+          "value": 430.25
+        },
+        {
+          "label": "ad_67 outcomes",
+          "value": 85
+        },
+        {
+          "label": "ad_67 secondary rate pct",
+          "value": 5.35
+        },
+        {
+          "label": "ad_68 scope_1051 cost per outcome",
+          "value": 4.1
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 145
+        },
+        {
+          "label": "cancellation limit pct",
+          "value": 8
+        }
+      ]
+    }
+  ]
+}

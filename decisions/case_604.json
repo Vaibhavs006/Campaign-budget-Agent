@@ -1,0 +1,144 @@
+{
+  "case_id": "case_604",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-21",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_72",
+      "scope_id": "scope_643",
+      "allocation_usd": 150
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_72",
+      "scope_id": "scope_643",
+      "primary": {
+        "name": "cost_per_receipt_verified_eligible_parlour_purchase",
+        "value": 5.51,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "165.21 spend / 30 receipt-verified purchases in Parbhani (scope_643, eligible); Parbhani creative and storefront match this market; scope cap 150"
+      },
+      "secondary": {
+        "name": "invalid_campaign_code_rate",
+        "value": 8.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "16 invalid of 200"
+      }
+    },
+    {
+      "ad_variant_id": "ad_71",
+      "scope_id": "scope_644",
+      "primary": {
+        "name": "cost_per_receipt_verified_eligible_parlour_purchase",
+        "value": 3.93,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "165.21 spend / 42 purchases in Nashik (scope_644, eligible, no cap); not funded: its artwork prints a Sambhajinagar address band over a Nashik parlour, a location-error risk for this client"
+      },
+      "secondary": {
+        "name": "invalid_campaign_code_rate",
+        "value": 6.67,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "15 invalid of 225"
+      }
+    },
+    {
+      "ad_variant_id": "ad_72",
+      "scope_id": "scope_645",
+      "primary": {
+        "name": "cost_per_receipt_verified_eligible_parlour_purchase",
+        "value": 2.2,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "scope_645 is a nonparticipating parlour catchment (ineligible); excluded"
+      },
+      "secondary": {
+        "name": "invalid_campaign_code_rate",
+        "value": 7.07,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "21 invalid of 297"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_1295",
+      "detail": "ad_72 scope_643 Parbhani delivery: 165.21 spend, 30 verified purchases, 16 invalid of 200"
+    },
+    {
+      "source_id": "delivery_1296",
+      "detail": "ad_71 scope_644 Nashik delivery: 165.21 spend, 42 verified purchases, 15 invalid of 225"
+    },
+    {
+      "source_id": "delivery_1297",
+      "detail": "ad_72 scope_645: nonparticipating catchment, ineligible, excluded"
+    }
+  ],
+  "rationale": "Put the full $150 into ad_72 in scope_643 (Parbhani), at 5.51 per receipt-verified parlour purchase on 30 purchases, with an 8.0% invalid campaign code rate (limit 10%). On the client's question: directions taps and the final result disagree because the two count different things. Directions taps are a funnel step and are not counted; only store-receipt-verified paid purchases count toward the cost per outcome, so the taps overstate the result. ad_71 in Nashik is cheaper (3.93) and eligible, but its storefront artwork prints a Sambhajinagar address band (the same finding as case 595), which is a location-error risk for a Nashik parlour, so it is not funded until the artwork is re-cut. scope_645 is a nonparticipating catchment and cannot back spend.",
+  "what_would_change": "A re-cut of ad_71 without the Sambhajinagar band would make the Nashik market (3.93 per purchase) the better home for part of the budget.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_604.json",
+      "cited": [
+        {
+          "label": "ad_72 cost per outcome",
+          "value": 5.51
+        },
+        {
+          "label": "ad_71 cost per outcome",
+          "value": 3.93
+        },
+        {
+          "label": "ad_72 spend",
+          "value": 165.21
+        },
+        {
+          "label": "ad_72 outcomes",
+          "value": 30
+        },
+        {
+          "label": "ad_72 invalid code rate pct",
+          "value": 8.0
+        },
+        {
+          "label": "ad_71 invalid code rate pct",
+          "value": 6.67
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 150
+        },
+        {
+          "label": "invalid code limit pct",
+          "value": 10
+        }
+      ]
+    }
+  ]
+}

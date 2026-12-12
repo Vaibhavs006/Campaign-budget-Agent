@@ -1,0 +1,169 @@
+{
+  "case_id": "case_602",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-28",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_131",
+      "scope_id": "scope_1047",
+      "allocation_usd": 120
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_131",
+      "scope_id": "scope_1047",
+      "primary": {
+        "name": "cost_per_verified_first_sandbox_campaign_published",
+        "value": 3.49,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "384.1 spend / 110 verified first publishes in the eligible market; no cap"
+      },
+      "secondary": {
+        "name": "first_sandbox_publish_failure_rate",
+        "value": 4.88,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "10 failed of 205"
+      }
+    },
+    {
+      "ad_variant_id": "ad_132",
+      "scope_id": "scope_1047",
+      "primary": {
+        "name": "cost_per_verified_first_sandbox_campaign_published",
+        "value": 5.49,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "384.1 spend / 70 verified publishes; costs more than ad_131 in the same market"
+      },
+      "secondary": {
+        "name": "first_sandbox_publish_failure_rate",
+        "value": 7.53,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "44 failed of 584"
+      }
+    },
+    {
+      "ad_variant_id": "ad_132",
+      "scope_id": "scope_1048",
+      "primary": {
+        "name": "cost_per_verified_first_sandbox_campaign_published",
+        "value": 2.95,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "scope_1048 is ineligible (X); excluded"
+      },
+      "secondary": {
+        "name": "first_sandbox_publish_failure_rate",
+        "value": 7.14,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "10 failed of 140"
+      }
+    },
+    {
+      "ad_variant_id": "ad_132",
+      "scope_id": "scope_1049",
+      "primary": {
+        "name": "cost_per_verified_first_sandbox_campaign_published",
+        "value": 4.27,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "scope_1049 is ineligible (X); excluded"
+      },
+      "secondary": {
+        "name": "first_sandbox_publish_failure_rate",
+        "value": 7.05,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "55 failed of 780"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_1905",
+      "detail": "ad_131 scope_1047 delivery: 384.1 spend, 110 verified publishes, 10 failed of 205"
+    },
+    {
+      "source_id": "delivery_1906",
+      "detail": "ad_132 scope_1047 delivery: 384.1 spend, 70 verified publishes, 44 failed of 584"
+    },
+    {
+      "source_id": "delivery_1908",
+      "detail": "ad_132 scope_1048 delivery: ineligible (X), excluded"
+    },
+    {
+      "source_id": "delivery_1910",
+      "detail": "ad_132 scope_1049 delivery: ineligible (X), excluded"
+    }
+  ],
+  "rationale": "Put the full $120 into ad_131 in scope_1047, the only eligible market. The breakdown that matters is eligibility: ad_132 looks cheapest in scope_1048 (2.95) and ad_132 is also cheaper than ad_131 in scope_1049 (4.27 vs 8.19), but both of those scopes are ineligible (X), so their results cannot back spend. Within the eligible market, ad_131 gives 3.49 per verified first sandbox campaign (110 organizations on 384.1) with a 4.88% failure rate (limit 10%), against 5.49 for ad_132.",
+  "what_would_change": "If scope_1048 or scope_1049 became eligible, their results would need to be re-read against ad_131's 3.49.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_602.json",
+      "cited": [
+        {
+          "label": "ad_131 cost per outcome",
+          "value": 3.49
+        },
+        {
+          "label": "ad_132 cost per outcome",
+          "value": 5.49
+        },
+        {
+          "label": "ad_131 spend",
+          "value": 384.1
+        },
+        {
+          "label": "ad_131 outcomes",
+          "value": 110
+        },
+        {
+          "label": "ad_131 secondary rate pct",
+          "value": 4.88
+        },
+        {
+          "label": "ad_132 scope_1048 cost per outcome",
+          "value": 2.95
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 120
+        },
+        {
+          "label": "failure limit pct",
+          "value": 10
+        }
+      ]
+    }
+  ]
+}
