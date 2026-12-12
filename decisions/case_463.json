@@ -1,0 +1,168 @@
+{
+  "case_id": "case_463",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-24",
+  "budget_usd": 125,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_92",
+      "scope_id": "scope_940",
+      "allocation_usd": 62
+    },
+    {
+      "ad_variant_id": "ad_93",
+      "scope_id": "scope_941",
+      "allocation_usd": 35
+    }
+  ],
+  "unallocated_budget_usd": 28,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_92",
+      "scope_id": "scope_940",
+      "primary": {
+        "name": "cost_per_retained_eligible_air_monarch_iv_order",
+        "value": 3.31,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "662.3 spend / 200 retained orders; placement approval ad-limit_358 (62) applies; scope_940 cap 62 is shared with ad_93"
+      },
+      "secondary": {
+        "name": "eligible_air_monarch_iv_return_rate",
+        "value": 6.67,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "16 returns of 240"
+      }
+    },
+    {
+      "ad_variant_id": "ad_93",
+      "scope_id": "scope_940",
+      "primary": {
+        "name": "cost_per_retained_eligible_air_monarch_iv_order",
+        "value": 4.73,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "662.3 spend / 140 retained orders; scope_940 room is used by ad_92 (shared cap 62)"
+      },
+      "secondary": {
+        "name": "eligible_air_monarch_iv_return_rate",
+        "value": 7.5,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "33 returns of 440"
+      }
+    },
+    {
+      "ad_variant_id": "ad_93",
+      "scope_id": "scope_941",
+      "primary": {
+        "name": "cost_per_retained_eligible_air_monarch_iv_order",
+        "value": 6.4,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "703.7 spend / 110 retained orders; second approved market, scope_941 cap 35 applies"
+      },
+      "secondary": {
+        "name": "eligible_air_monarch_iv_return_rate",
+        "value": 4.76,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "9 returns of 189"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_358",
+      "detail": "ad_92 scope_940 placement approval 62, effective 2026-09-23"
+    },
+    {
+      "source_id": "ad-limit_359",
+      "detail": "ad_93 scope_940 placement approval 62, effective 2026-09-23; same shared scope cap, so ad_92 takes it"
+    },
+    {
+      "source_id": "delivery_1753",
+      "detail": "ad_92 scope_940 delivery: 662.3 spend, 200 retained orders, 16 returns of 240"
+    },
+    {
+      "source_id": "delivery_1754",
+      "detail": "ad_93 scope_940 delivery: 662.3 spend, 140 retained orders, 33 returns of 440"
+    },
+    {
+      "source_id": "delivery_1755",
+      "detail": "ad_93 scope_941 delivery: 703.7 spend, 110 retained orders, 9 returns of 189; supports room in the second market"
+    }
+  ],
+  "rationale": "The request does not name the creative the deck credits, so the choice rests on the delivery-level data. ad_92 in scope_940 is the most efficient eligible placement: 3.31 per retained eligible Air Monarch IV order on 200 orders, with a 6.67% return rate (limit 10%). Its approval is 62 (ad-limit_358), and scope_940's cap of 62 is shared with ad_93, so ad_92 uses all of it. The account note says to use the room in each approved market where the delivery-level results support it. ad_93 in scope_941 is that second market: 6.4 per retained order on 110 orders, with a 4.76% return rate, within the scope cap of 35. Fund ad_92 at $62 in scope_940 and ad_93 at $35 in scope_941, $97 in total. The remaining $28 stays unallocated: ad_93 in scope_940 would cost more (4.73) but has no room left under the shared cap.",
+  "what_would_change": "A higher cap in scope_940 would let ad_93 there (4.73, cheaper than its 6.4 in scope_941) take the room; the $28 would go to the next eligible placement if one were approved.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_463.json",
+      "cited": [
+        {
+          "label": "ad_92 spend",
+          "value": 662.3
+        },
+        {
+          "label": "ad_92 outcomes",
+          "value": 200
+        },
+        {
+          "label": "ad_92 cost per outcome",
+          "value": 3.31
+        },
+        {
+          "label": "ad_92 secondary rate pct",
+          "value": 6.67
+        },
+        {
+          "label": "ad_93 scope_941 cost per outcome",
+          "value": 6.4
+        },
+        {
+          "label": "ad_93 scope_941 secondary rate pct",
+          "value": 4.76
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_358",
+      "cited": [
+        {
+          "label": "ad_92 approval",
+          "value": 62
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 125
+        },
+        {
+          "label": "return limit pct",
+          "value": 10
+        }
+      ]
+    }
+  ]
+}

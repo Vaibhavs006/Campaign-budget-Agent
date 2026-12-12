@@ -1,0 +1,142 @@
+{
+  "case_id": "case_467",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-03",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_13",
+      "scope_id": "scope_945",
+      "allocation_usd": 130
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_13",
+      "scope_id": "scope_945",
+      "primary": {
+        "name": "cost_per_first_fulfilled_attributed_app_order",
+        "value": 6.32,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "1320.44 spend / 209 first fulfilled orders; updated operations approval 130 (ad-limit_361) is the latest visible limit, the 06-06 release is after the as-of"
+      },
+      "secondary": {
+        "name": "seven_day_uninstall_rate",
+        "value": 7.41,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "54 uninstalls of 729"
+      }
+    },
+    {
+      "ad_variant_id": "ad_12",
+      "scope_id": "scope_946",
+      "primary": {
+        "name": "cost_per_first_fulfilled_attributed_app_order",
+        "value": 9.23,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "1320.44 spend / 143 orders; approved backup 65 (ad-limit_363) applies but the budget is used by ad_13, not funded"
+      },
+      "secondary": {
+        "name": "seven_day_uninstall_rate",
+        "value": 6.45,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "22 uninstalls of 341"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_361",
+      "detail": "ad_13 scope_945 updated operations approval 130, effective 2026-06-02; latest visible at as-of; availability local and not transferable"
+    },
+    {
+      "source_id": "ad-limit_362",
+      "detail": "ad_13 next release 130, effective 2026-06-06, reported 2026-06-03; after as-of, ignored"
+    },
+    {
+      "source_id": "ad-limit_360",
+      "detail": "ad_13 provisional 130, effective 2026-05-28; superseded"
+    },
+    {
+      "source_id": "ad-limit_363",
+      "detail": "ad_12 scope_946 approved local backup 65, effective 2026-06-02"
+    },
+    {
+      "source_id": "delivery_1762",
+      "detail": "ad_13 scope_945 delivery: 1320.44 spend, 209 first fulfilled orders, 54 uninstalls of 729"
+    },
+    {
+      "source_id": "delivery_1763",
+      "detail": "ad_12 scope_946 delivery: 1320.44 spend, 143 orders, 22 uninstalls of 341"
+    }
+  ],
+  "rationale": "The full $130 can be used on ad_13 in scope_945. Its latest visible approval is 130 (ad-limit_361, effective 06-02), and the next release (ad-limit_362) is effective 06-06, after the 06-03 as-of date, so it is ignored. ad_13 costs 6.32 per first fulfilled attributed app order on 209 orders, with a 7.41% seven-day uninstall rate (limit 10%). ad_12 in scope_946 has approved backup capacity of 65 but costs more (9.23), and the budget is already used by ad_13, so it is not funded. The availability at the pickup slots is local and cannot be moved to another market.",
+  "what_would_change": "If ad_13's approval fell below 130 in a later release, the remainder would move to ad_12 (9.23, up to 65), since its uninstall rate (6.45%) passes the cap.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_467.json",
+      "cited": [
+        {
+          "label": "ad_13 spend",
+          "value": 1320.44
+        },
+        {
+          "label": "ad_13 outcomes",
+          "value": 209
+        },
+        {
+          "label": "ad_13 cost per outcome",
+          "value": 6.32
+        },
+        {
+          "label": "ad_13 secondary rate pct",
+          "value": 7.41
+        },
+        {
+          "label": "ad_12 cost per outcome",
+          "value": 9.23
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_361",
+      "cited": [
+        {
+          "label": "ad_13 approval",
+          "value": 130
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 130
+        },
+        {
+          "label": "uninstall limit pct",
+          "value": 10
+        }
+      ]
+    }
+  ]
+}

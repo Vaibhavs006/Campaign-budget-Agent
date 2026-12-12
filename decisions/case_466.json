@@ -1,0 +1,123 @@
+{
+  "case_id": "case_466",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-20",
+  "budget_usd": 125,
+  "objective": "max_confirmed_outcomes",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_11",
+      "scope_id": "scope_562",
+      "allocation_usd": 125
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_11",
+      "scope_id": "scope_562",
+      "primary": {
+        "name": "cost_per_net_fulfilled_featured_apple_unit",
+        "value": 5.29,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "809.28 spend / 153 net fulfilled featured Apple units in an eligible scope; budget governs (cap not printed)"
+      },
+      "secondary": {
+        "name": "late_gift_fulfillment_rate",
+        "value": 4.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 6,
+        "meets_limit": true,
+        "note": "30 late of 750"
+      }
+    },
+    {
+      "ad_variant_id": "ad_09",
+      "scope_id": "scope_562",
+      "primary": {
+        "name": "cost_per_net_fulfilled_featured_apple_unit",
+        "value": 4.09,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "809.28 spend / 198 units; cheaper, but its late-gift rate fails the 6% cap"
+      },
+      "secondary": {
+        "name": "late_gift_fulfillment_rate",
+        "value": 7.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 6,
+        "meets_limit": false,
+        "note": "49 late of 700"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_1170",
+      "detail": "ad_11 scope_562 delivery: 809.28 spend, 153 units, 30 late of 750"
+    },
+    {
+      "source_id": "delivery_1169",
+      "detail": "ad_09 scope_562 delivery: 809.28 spend, 198 units, 49 late of 700 (7.0%), fails the 6% cap"
+    },
+    {
+      "source_id": "delivery_1171",
+      "detail": "ad_09 scope_563 delivery: ineligible (X), not funded"
+    }
+  ],
+  "rationale": "Fund ad_11 in scope_562 at the full $125. It is the cheapest creative that meets the late-gift fulfillment cap: 5.29 per net fulfilled featured Apple unit on 153 units, with a 4.0% late rate (limit 6%). ad_09 in the same scope is cheaper (4.09) but its late rate is 7.0%, above the 6% cap, so it cannot be funded. The scope_563 row for ad_09 is ineligible.",
+  "what_would_change": "If ad_09's late-gift rate fell to 6% or below in a settled report, it would be the more efficient choice at 4.09 per unit.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_466.json",
+      "cited": [
+        {
+          "label": "ad_11 scope_562 spend",
+          "value": 809.28
+        },
+        {
+          "label": "ad_11 scope_562 outcomes",
+          "value": 153
+        },
+        {
+          "label": "ad_11 scope_562 cost per outcome",
+          "value": 5.29
+        },
+        {
+          "label": "ad_11 late rate pct",
+          "value": 4.0
+        },
+        {
+          "label": "ad_09 scope_562 cost per outcome",
+          "value": 4.09
+        },
+        {
+          "label": "ad_09 late rate pct",
+          "value": 7.0
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 125
+        },
+        {
+          "label": "late gift cap pct",
+          "value": 6
+        }
+      ]
+    }
+  ]
+}

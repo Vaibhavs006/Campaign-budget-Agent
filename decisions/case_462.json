@@ -1,0 +1,145 @@
+{
+  "case_id": "case_462",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-17",
+  "budget_usd": 125,
+  "objective": "max_confirmed_outcomes",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_11",
+      "scope_id": "scope_939",
+      "allocation_usd": 62
+    }
+  ],
+  "unallocated_budget_usd": 63,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_11",
+      "scope_id": "scope_939",
+      "primary": {
+        "name": "cost_per_net_fulfilled_featured_apple_unit",
+        "value": 9.04,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "994.18 spend / 110 net fulfilled featured Apple units; approved local backup capacity 62 (ad-limit_357) applies"
+      },
+      "secondary": {
+        "name": "late_gift_fulfillment_rate",
+        "value": 2.53,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 6,
+        "meets_limit": true,
+        "note": "18 late of 711"
+      }
+    },
+    {
+      "ad_variant_id": "ad_09",
+      "scope_id": "scope_938",
+      "primary": {
+        "name": "cost_per_net_fulfilled_featured_apple_unit",
+        "value": 5.65,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "994.18 spend / 176 units; not fundable: latest visible limit ad-limit_355 is 0 (updated operations approval, effective 12-16); ad-limit_356 (12-21) is after the as-of date"
+      },
+      "secondary": {
+        "name": "late_gift_fulfillment_rate",
+        "value": 1.96,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 6,
+        "meets_limit": true,
+        "note": "11 late of 561"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_357",
+      "detail": "ad_11 scope_939 approved local backup capacity 62, effective 2026-12-16; the only usable limit"
+    },
+    {
+      "source_id": "ad-limit_355",
+      "detail": "ad_09 scope_938 updated operations approval 0, effective 2026-12-16; latest visible limit; availability local and not transferable"
+    },
+    {
+      "source_id": "ad-limit_356",
+      "detail": "ad_09 next release 125, effective 2026-12-21, after as-of; ignored"
+    },
+    {
+      "source_id": "ad-limit_354",
+      "detail": "ad_09 provisional 125, effective 2026-12-11; superseded"
+    },
+    {
+      "source_id": "delivery_1751",
+      "detail": "ad_09 scope_938 delivery: 994.18 spend, 176 units, 11 late of 561"
+    },
+    {
+      "source_id": "delivery_1752",
+      "detail": "ad_11 scope_939 delivery: 994.18 spend, 110 units, 18 late of 711"
+    }
+  ],
+  "rationale": "Only $62 of the $125 can be used. ad_09 in scope_938 has the lowest cost per unit (5.65 on 176), but its latest visible limit is 0 (ad-limit_355, effective 12-16), and the 125 release (ad-limit_356) takes effect 12-21, after the 12-17 cutoff. The scope cap of 10 in the case scopes is overridden by that 0 limit. ad_11 in scope_939 has an approved local backup capacity of 62, and it meets the late-gift fulfillment cap (2.53% vs 6%). Its cost is 9.04 per net fulfilled featured unit on 110 units. Fund ad_11 at $62 and leave $63 unallocated, because no other approved capacity exists before the cutoff.",
+  "what_would_change": "If the 125 release for ad_09 (ad-limit_356) were effective on or before the cutoff, ad_09 (5.65 per unit) would take the spend, with the rest of the 125 going to the best other row.",
+  "evidence_used": [
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_357",
+      "cited": [
+        {
+          "label": "ad_11 approved backup capacity",
+          "value": 62
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_355",
+      "cited": [
+        {
+          "label": "ad_09 latest visible limit",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_462.json",
+      "cited": [
+        {
+          "label": "ad_11 cost per outcome",
+          "value": 9.04
+        },
+        {
+          "label": "ad_11 late rate pct",
+          "value": 2.53
+        },
+        {
+          "label": "ad_09 cost per outcome",
+          "value": 5.65
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 125
+        },
+        {
+          "label": "late gift limit pct",
+          "value": 6
+        }
+      ]
+    }
+  ]
+}

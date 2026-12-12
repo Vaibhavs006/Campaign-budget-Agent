@@ -1,0 +1,127 @@
+{
+  "case_id": "case_464",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-19",
+  "budget_usd": 125,
+  "objective": "max_confirmed_outcomes",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_11",
+      "scope_id": "scope_943",
+      "allocation_usd": 125
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_11",
+      "scope_id": "scope_943",
+      "primary": {
+        "name": "cost_per_net_fulfilled_featured_apple_unit",
+        "value": 4.22,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "388.4 spend / 92 net fulfilled featured units in the one eligible scope; scope cap 125"
+      },
+      "secondary": {
+        "name": "late_gift_fulfillment_rate",
+        "value": 3.33,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 6,
+        "meets_limit": true,
+        "note": "12 late of 360"
+      }
+    },
+    {
+      "ad_variant_id": "ad_09",
+      "scope_id": "scope_943",
+      "primary": {
+        "name": "cost_per_net_fulfilled_featured_apple_unit",
+        "value": 9.71,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "388.4 spend / 40 units; costs more than ad_11 in the same scope, not funded"
+      },
+      "secondary": {
+        "name": "late_gift_fulfillment_rate",
+        "value": 3.47,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 6,
+        "meets_limit": true,
+        "note": "15 late of 432"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_1759",
+      "detail": "ad_11 scope_943 delivery: 388.4 spend, 92 net fulfilled featured units, 12 late of 360"
+    },
+    {
+      "source_id": "delivery_1758",
+      "detail": "ad_09 scope_943 delivery: 388.4 spend, 40 units, 15 late of 432"
+    },
+    {
+      "source_id": "delivery_1756",
+      "detail": "ad_09 scope_942 delivery: ineligible (X), 5.11 raw, not funded"
+    },
+    {
+      "source_id": "delivery_1761",
+      "detail": "ad_11 scope_944 delivery: ineligible (X), 5.92 raw, not funded"
+    }
+  ],
+  "rationale": "Put the full $125 into ad_11 in scope_943, the one eligible scope with results for these units. The breakdown that matters is scope eligibility, not the raw cost. Within scope_943 ad_11 costs 4.22 per net fulfilled featured Apple unit on 92 units, with a 3.33% late-gift rate (limit 6%); ad_09 costs 9.71 there. The cheaper-looking rows in scope_942 (5.11 for ad_09) and scope_944 (5.92 for ad_11) are ineligible (X) and cannot back spend. The outcome counts are the cached net-fulfilled figures from query_perf; I did not separately verify the cancellation deduction.",
+  "what_would_change": "If scope_942 or scope_944 became eligible, their rows would need to beat 4.22 per unit to take spend, and none does on current data for ad_11 in scope_944 (5.92).",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_464.json",
+      "cited": [
+        {
+          "label": "ad_11 scope_943 spend",
+          "value": 388.4
+        },
+        {
+          "label": "ad_11 scope_943 outcomes",
+          "value": 92
+        },
+        {
+          "label": "ad_11 scope_943 cost per outcome",
+          "value": 4.22
+        },
+        {
+          "label": "ad_11 scope_943 secondary rate pct",
+          "value": 3.33
+        },
+        {
+          "label": "ad_09 scope_943 cost per outcome",
+          "value": 9.71
+        },
+        {
+          "label": "ad_11 scope_944 cost per outcome",
+          "value": 5.92
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 125
+        },
+        {
+          "label": "late gift limit pct",
+          "value": 6
+        }
+      ]
+    }
+  ]
+}
