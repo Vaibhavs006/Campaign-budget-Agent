@@ -1,0 +1,49 @@
+{
+  "case_id": "case_245",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-15",
+  "budget_usd": 150,
+  "objective": "net_value",
+  "allocations": [
+    {"ad_variant_id": "ad_33", "scope_id": "scope_449", "allocation_usd": 150}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_33", "scope_id": "scope_449",
+      "primary": {"name": "projected_net_value_after_reservation", "value": 45.0, "unit": "USD", "status": "confirmed", "derived": true,
+                  "note": "floor(150 x 90 / 661.25) = 20 projected orders; 20 x (10.50 - 0.75) = 195.00; minus 150 reservation = 45.00"},
+      "secondary": {"name": "eligible_case_return_rate", "value": 7.63, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_34", "scope_id": "scope_449",
+      "primary": {"name": "projected_net_value_after_reservation", "value": 9.6, "unit": "USD", "status": "confirmed", "derived": true,
+                  "note": "floor(150 x 110 / 661.25) = 24 projected orders; 24 x (7.40 - 0.75) = 159.60; minus 150 reservation = 9.60"},
+      "secondary": {"name": "eligible_case_return_rate", "value": 7.25, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_33", "scope_id": "scope_450",
+      "primary": {"name": "cost_per_retained_eligible_case_order", "value": 4.01, "unit": "USD per order", "status": "confirmed",
+                  "note": "Dubai scope is not eligible (eligible 0); not funded"},
+      "secondary": {"name": "eligible_case_return_rate", "value": 7.09, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_997", "detail": "ad_33 Mumbai: 661.25 spend, 90 retained eligible orders at 7.35 each, 7.63% returns (36 of 472); full $150 reservation at signed contribution 10.50 per order (ad-limit_743)"},
+    {"source_id": "delivery_998", "detail": "ad_34 Mumbai: 661.25 spend, 110 retained orders at 6.01 each, 7.25% returns (25 of 345); full $150 reservation at signed contribution 7.40 per order (ad-limit_745)"},
+    {"source_id": "scope_449", "detail": "Mumbai eligible, max spend 150"}
+  ],
+  "rationale": "Reserve ad_33's full $150 Mumbai booking. Projecting from history, $150 at its 90 orders on $661.25 gives 20 orders (rounded down). At the signed contribution of $10.50 per order less the $0.75 incentive, that is $195.00, so the reservation nets $45.00 after its $150 price. The alternative, ad_34, projects 24 orders at $7.40 less the incentive, $159.60, which nets only $9.60 after the $150 price. Both pass the 10% return cap (7.63% and 7.25%). ad_33 wins on net value, and the full budget goes to it. The next-cycle revision of ad_33 (ad-limit_744, $12.75) is not approved for this booking and is ignored. The Dubai scope is not eligible.",
+  "what_would_change": "If ad_34's signed contribution rose above about $8.90 per order, it would net more than ad_33 at the current incentive. If ad_33's return rate settled above 10%, it would fail the cap and the booking would not be made.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_245_ab.json",
+     "cited": [{"label": "ad_33 retained orders", "value": 90}, {"label": "ad_33 spend", "value": 661.25}, {"label": "ad_33 return rate", "value": 7.63},
+               {"label": "ad_34 retained orders", "value": 110}, {"label": "ad_34 return rate", "value": 7.25}, {"label": "ad_33 Dubai cost per order", "value": 4.01}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 150}, {"label": "per-order incentive", "value": 0.75}]}
+  ]
+}

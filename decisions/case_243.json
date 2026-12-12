@@ -1,0 +1,51 @@
+{
+  "case_id": "case_243",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-21",
+  "budget_usd": 155,
+  "objective": "net_value",
+  "allocations": [
+    {"ad_variant_id": "ad_123", "scope_id": "scope_447", "allocation_usd": 155}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_123", "scope_id": "scope_447",
+      "primary": {"name": "net_contribution_per_usd_spent", "value": 7.32, "unit": "USD per USD", "status": "confirmed", "derived": true,
+                  "note": "42 x 192 / 969.72 = 8.32 gross per $; minus 1 = 7.32 net per $ (returns already excluded from the 192 retained orders)"},
+      "secondary": {"name": "coastal_collection_return_rate", "value": 8.0, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true,
+                    "note": "46 of 575 returns is exactly 8.0%; passes at the boundary with zero margin"}
+    },
+    {
+      "ad_variant_id": "ad_124", "scope_id": "scope_447",
+      "primary": {"name": "net_contribution_per_usd_spent", "value": 4.72, "unit": "USD per USD", "status": "confirmed", "derived": true,
+                  "note": "42 x 132 / 969.72 = 5.72 gross per $; minus 1 = 4.72 net per $"},
+      "secondary": {"name": "coastal_collection_return_rate", "value": 6.0, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_123", "scope_id": "scope_448",
+      "primary": {"name": "net_contribution_per_usd_spent", "value": 8.15, "unit": "USD per USD", "status": "confirmed", "derived": true,
+                  "note": "Massachusetts is not eligible (eligible 0); not funded"},
+      "secondary": {"name": "coastal_collection_return_rate", "value": 7.0, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_994", "detail": "ad_123 New York: 969.72 spend, 192 retained eligible orders, 46 of 575 returns (8.0%, at the cap); no gross value per order given beyond the request's 42"},
+    {"source_id": "delivery_995", "detail": "ad_124 New York: 969.72 spend, 132 retained eligible orders, 27 of 450 returns (6.0%)"},
+    {"source_id": "scope_447", "detail": "New York eligible, max spend 155"}
+  ],
+  "rationale": "Fund ad_123 at $155, the New York cap. It has 192 retained eligible Coastal Collection orders on $969.72 of spend. At $42 per order that is 8.32 gross per dollar, so 7.32 net per dollar after ad spend. Its return rate is 8.0% (46 of 575), which meets the 8% cap exactly with no margin. ad_124 returns 6.0% but earns only 4.72 net per dollar on 132 orders. The Massachusetts scope is not eligible, even though ad_123 there would earn more per dollar. Because ad_123 sits exactly at the return cap, the decision carries zero margin and should be watched.",
+  "what_would_change": "If ad_123's return rate settles above 8%, its allocation would fall out of compliance and ad_124 (6.0% returns, 4.72 net per dollar) would be the fallback. If returns on ad_123 settle below 8%, its position strengthens.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_243_ab.json",
+     "cited": [{"label": "ad_123 retained orders", "value": 192}, {"label": "ad_123 spend", "value": 969.72}, {"label": "ad_123 return rate", "value": 8.0},
+               {"label": "ad_124 retained orders", "value": 132}, {"label": "ad_124 return rate", "value": 6.0}, {"label": "ad_123 Massachusetts return rate", "value": 7.0},
+               {"label": "New York cap", "value": 155.0}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 155}, {"label": "outcome value", "value": 42}]}
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "case_id": "case_244",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-21",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_150", "scope_id": "scope_146", "allocation_usd": 140}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_150", "scope_id": "scope_146",
+      "primary": {"name": "cost_per_unique_confirmed_guide_download", "value": 3.1, "unit": "USD per download", "status": "confirmed",
+                  "note": "484.32 spend / 156 confirmed downloads; treatment arm of ab-test_244"},
+      "secondary": {"name": "failed_guide_delivery_rate", "value": 6.84, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_24", "scope_id": "scope_146",
+      "primary": {"name": "cost_per_unique_confirmed_guide_download", "value": 6.73, "unit": "USD per download", "status": "confirmed",
+                  "note": "484.32 spend / 72 confirmed downloads; control arm of ab-test_244"},
+      "secondary": {"name": "failed_guide_delivery_rate", "value": 7.45, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_25", "scope_id": "scope_147",
+      "primary": {"name": "cost_per_unique_confirmed_guide_download", "value": 2.21, "unit": "USD per download", "status": "confirmed",
+                  "note": "Canada scope is not eligible (eligible 0); not funded"},
+      "secondary": {"name": "failed_guide_delivery_rate", "value": 7.29, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_150", "element": "opening line and CTA (bundled edit)",
+     "proposed_change": "Keep ad_150 as delivered. Before repeating it, split the two changes it bundles (the opening line and the CTA from 'Download' to 'Learn More') into separate arms.",
+     "reference": "ab-test_244 arm_02 (delivery_553): caption opens 'Find out who owns each API before your next platform review.', button 'Learn More'; arm_01 control (delivery_552) opens 'Teams building the same API twice?', button 'Download'",
+     "reason": "The treatment changed two things at once, so the 156-vs-72 result cannot be credited to one creative edit. Repeating the bundle without splitting it would not show which change drove it.",
+     "source_id": "delivery_553"}
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_244",
+      "arms": ["arm_01 control ad_24 (delivery_552): 72 confirmed downloads at 6.73", "arm_02 treatment ad_150 (delivery_553): 156 confirmed downloads at 3.10"],
+      "varied": "Added opening line to the caption, and CTA changed from 'Download' to 'Learn More' (two changes in one treatment)",
+      "held_fixed": "Audience eligibility, LinkedIn feed placement, delivery dates (both 2026-01-16), media asset, offer, original body copy and total arm spend (484.32 each)",
+      "finding": "The treatment doubled confirmed downloads at equal spend (156 vs 72), and both arms stayed under the 8% failure cap (6.84% vs 7.45%). Because the opening line and CTA changed together, the gain is credited to the bundled edit, not to either change alone. It applies to the US scope only; Canada (scope_147) is not eligible."
+    },
+    {
+      "status": "proposed",
+      "comparison_id": "proposed-244-split",
+      "arms": ["ad_150 treatment (opening line + Learn More)", "ad_150 with only the opening line (Download CTA kept)"],
+      "varied": "CTA label only (Learn More vs Download)",
+      "held_fixed": "Opening line, media, offer, destination, audience, placement, dates and total arm spend",
+      "decision_rule": "Keep 'Learn More' only if its cost per confirmed download is at or below 3.10 with failures at or below 8%, after at least 32 USD of media per arm.",
+      "estimated_cost_usd": 64,
+      "available_for_test_usd": 0,
+      "fits_budget": false,
+      "feasibility": "Not fundable under the request budget of 140, which the US rollout uses in full. The brief's testing allowance is on a 560 total that the request row does not carry, so it needs approval first."
+    }
+  ],
+  "evidence_refs": [
+    {"source_id": "delivery_553", "detail": "ad_150 US treatment: 484.32 spend, 156 confirmed downloads at 3.10 each, 6.84% failures (40 of 585); no active limit"},
+    {"source_id": "delivery_552", "detail": "ad_24 US control: 484.32 spend, 72 confirmed downloads at 6.73 each, 7.45% failures (28 of 376)"},
+    {"source_id": "scope_146", "detail": "US eligible, max spend 140"}
+  ],
+  "rationale": "Fund ad_150 at $140, the US cap. Its treatment earned 156 confirmed downloads on $484.32 of spend, which is $3.10 each, with a 6.84% failure rate under the 8% cap. The control (ad_24) earned 72 at $6.73 each. Both arms ran on the same feed, dates, media and offer, so the gap is real for the bundled edit. But the treatment changed the opening line and the CTA together, so the team cannot claim that one creative edit caused the gain or that the same edit will repeat. The only repeat location in this case is the US scope (scope_146); the Canadian scope is not eligible, so the edit cannot be repeated there under this case. A split test is proposed but not funded because the $140 request budget goes to the US rollout.",
+  "what_would_change": "If the split test shows the opening line alone produces most of the gain, the team can reuse that single edit on other eligible US placements. If the CTA alone produces the gain, the line can be dropped without losing downloads. Canada would need its own eligible scope before any repeat.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_244_ab.json",
+     "cited": [{"label": "ad_150 cost per download", "value": 3.1}, {"label": "ad_150 downloads", "value": 156}, {"label": "ad_150 spend", "value": 484.32},
+               {"label": "ad_150 failed rate", "value": 6.84}, {"label": "ad_24 cost per download", "value": 6.73}, {"label": "ad_24 downloads", "value": 72},
+               {"label": "ad_24 failed rate", "value": 7.45}, {"label": "ad_25 Canada cost per download", "value": 2.21}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 140}]}
+  ]
+}

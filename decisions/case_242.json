@@ -1,0 +1,56 @@
+{
+  "case_id": "case_242",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-16",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_97", "scope_id": "scope_1188", "allocation_usd": 130}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_97", "scope_id": "scope_1188",
+      "primary": {"name": "cost_per_fulfilled_first_app_order", "value": 4.27, "unit": "USD per order", "status": "confirmed",
+                  "note": "567.63 spend / 133 fulfilled first app orders; the only compliant option for early-access wording"},
+      "secondary": {"name": "seven_day_uninstall_rate", "value": 7.41, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_98", "scope_id": "scope_1188",
+      "primary": {"name": "cost_per_fulfilled_first_app_order", "value": 4.27, "unit": "USD per order", "status": "confirmed",
+                  "note": "Same cost and order count as ad_97, but its copy and visual are not the early-access drop wording, so not placement-approved"},
+      "secondary": {"name": "seven_day_uninstall_rate", "value": 7.02, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_99", "scope_id": "scope_1189",
+      "primary": {"name": "cost_per_fulfilled_first_app_order", "value": 3.95, "unit": "USD per order", "status": "confirmed",
+                  "note": "Texas scope is not eligible (eligible 0); not funded"},
+      "secondary": {"name": "seven_day_uninstall_rate", "value": 7.25, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_98", "element": "copy and visual (not placement-approved)",
+     "proposed_change": "Do not run ad_98 in the placement until its copy and visual use early-access drop wording and imagery. Current copy is 'Shopping PUMA on your phone? Open the app to browse what's available and place your first app order.'",
+     "reference": "ads.ad_98 copy has no early-access wording; media/puma/app-exclusive-drops-1080446293931056.jpg is an exclusive-drops image",
+     "reason": "The placement review requires early-access drop wording and visual, and ad_98 has neither.",
+     "source_id": "delivery_2111"}
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_2110", "detail": "ad_97 Colorado: 567.63 spend, 133 fulfilled first app orders at 4.27 each, 7.41% uninstall rate (28 of 378); copy 'Looking for early-access drops?', visual media/puma/app-early-access"},
+    {"source_id": "delivery_2111", "detail": "ad_98 Colorado: 567.63 spend, 133 fulfilled first app orders at 4.27 each, 7.02% uninstall rate (24 of 342); copy 'Shopping PUMA on your phone?'; no early-access wording"},
+    {"source_id": "scope_1188", "detail": "Colorado eligible, max spend 130"}
+  ],
+  "rationale": "Fund ad_97 at $130, the Colorado scope cap, because it is the only eligible ad that meets the placement review. Its copy opens 'Looking for early-access drops?' and its visual is the early-access image. It has 133 fulfilled first app orders on $567.63, which is $4.27 each, and a 7.41% seven-day uninstall rate under the 10% cap. ad_98 has the same cost and order count and a lower uninstall rate (7.02%), but its copy and visual lack the early-access wording, so it cannot be placed. ad_99 in Texas is not eligible. On the cue question, the data does not show that moving the first-order cue earlier reduces low-intent installs: the two Colorado ads share the same cost and order count, neither copy is a clean early-versus-late cue comparison, and the uninstall gap (7.41% vs 7.02%) is small and runs against ad_97, the placement-approved ad.",
+  "what_would_change": "If ad_98 gets early-access wording and a matching visual approved, it could share the cap at the same $4.27 per order. A clean cue test would need arms that differ only in where the first-order cue appears, with equal spend.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_242_ab.json",
+     "cited": [{"label": "ad_97 cost per order", "value": 4.27}, {"label": "ad_97 orders", "value": 133}, {"label": "ad_97 spend", "value": 567.63},
+               {"label": "ad_97 uninstall rate", "value": 7.41}, {"label": "ad_98 uninstall rate", "value": 7.02}, {"label": "ad_99 Texas cost per order", "value": 3.95},
+               {"label": "Colorado scope cap", "value": 130.0}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 130}]}
+  ]
+}

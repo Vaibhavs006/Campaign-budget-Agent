@@ -1,0 +1,50 @@
+{
+  "case_id": "case_247",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-27",
+  "budget_usd": 120,
+  "objective": "max_confirmed_outcomes",
+  "allocations": [
+    {"ad_variant_id": "ad_132", "scope_id": "scope_451", "allocation_usd": 107}
+  ],
+  "unallocated_budget_usd": 13,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_132", "scope_id": "scope_451",
+      "primary": {"name": "projected_verified_first_campaigns", "value": 17, "unit": "projected outcomes", "status": "confirmed", "derived": true,
+                  "note": "floor(107 / 590.10 x 98) = floor(17.77) = 17; signed block ad-limit_733"},
+      "secondary": {"name": "first_sandbox_publish_failure_rate", "value": 7.04, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_131", "scope_id": "scope_451",
+      "primary": {"name": "projected_verified_first_campaigns", "value": 12, "unit": "projected outcomes", "status": "confirmed", "derived": true,
+                  "note": "floor(53 / 590.10 x 140) = floor(12.57) = 12; signed block ad-limit_731; not chosen because fewer projected outcomes"},
+      "secondary": {"name": "first_sandbox_publish_failure_rate", "value": 7.92, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_131", "scope_id": "scope_452",
+      "primary": {"name": "projected_verified_first_campaigns", "value": null, "unit": "projected outcomes", "status": "confirmed",
+                  "note": "Sydney scope is not eligible (eligible 0); not bookable"},
+      "secondary": {"name": "first_sandbox_publish_failure_rate", "value": 7.14, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_1001", "detail": "ad_132 Texas: 590.10 spend, 98 verified first campaigns, 7.04% failures (30 of 426); signed indivisible block 107 (ad-limit_733, effective 2026-08-26)"},
+    {"source_id": "delivery_1000", "detail": "ad_131 Texas: 590.10 spend, 140 verified first campaigns, 7.92% failures (16 of 202); signed indivisible block 53 (ad-limit_731); provisional 59 (ad-limit_732) superseded"},
+    {"source_id": "scope_451", "detail": "Texas eligible, max spend 120"}
+  ],
+  "rationale": "Reserve ad_132's signed block of $107 in Texas. Projecting from its own delivery, $107 over its $590.10 of historical spend times its 98 verified first campaigns gives 17.77, rounded down to 17. The other signed block, ad_131 at $53, projects 12 from its 140 campaigns, so it is the lower projection. Only one complete block can be booked, and ad_132 has the higher count. Both pass the 10% failure cap (7.04% and 7.92%). The $59 quote for ad_131 is an earlier provisional quote and is superseded by the $53 signed block. The Sydney scope is not eligible, so ad_131's 175 outcomes there are not used. The request budget of $120 leaves $13 unallocated.",
+  "what_would_change": "At its current signed $53, ad_131 projects 12, so ad_132 stays the choice. If ad_131's signed block rose to about $107 at its current history, it would project about 25 and would win. A change to the Texas scope cap would not change the choice, because only one complete block is booked.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_247_ab.json",
+     "cited": [{"label": "ad_132 spend", "value": 590.1}, {"label": "ad_132 verified campaigns", "value": 98}, {"label": "ad_132 failure rate", "value": 7.04},
+               {"label": "ad_131 spend", "value": 590.1}, {"label": "ad_131 verified campaigns", "value": 140}, {"label": "ad_131 failure rate", "value": 7.92},
+               {"label": "Texas scope cap", "value": 120.0}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 120}]}
+  ]
+}

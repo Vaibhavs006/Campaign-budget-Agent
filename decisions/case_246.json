@@ -1,0 +1,81 @@
+{
+  "case_id": "case_246",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-08",
+  "budget_usd": 125,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_206", "scope_id": "scope_1190", "allocation_usd": 125}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_206", "scope_id": "scope_1190",
+      "primary": {"name": "cost_per_first_verified_agent_change_review", "value": 15.26, "unit": "USD per review", "status": "confirmed",
+                  "note": "473.16 spend / 31 confirmed reviews; played window 0-2.9 s shows the green-sweater discussion shot with no laptop, which ad-limit_855 requires"},
+      "secondary": {"name": "first_exercise_test_failure_rate", "value": 8.96, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 12, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_207", "scope_id": "scope_1190",
+      "primary": {"name": "cost_per_first_verified_agent_change_review", "value": 11.27, "unit": "USD per review", "status": "confirmed",
+                  "note": "Not bookable as delivered: played window 0-3.0 s shows the laptop in frame, which ad-limit_856 excludes"},
+      "secondary": {"name": "first_exercise_test_failure_rate", "value": 8.7, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 12, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_137", "scope_id": "scope_1191",
+      "primary": {"name": "cost_per_first_verified_agent_change_review", "value": 5.51, "unit": "USD per review", "status": "confirmed",
+                  "note": "West Coast scope is not eligible (eligible 0); not funded"},
+      "secondary": {"name": "first_exercise_test_failure_rate", "value": 10.31, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 12, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_206", "element": "call-to-action label (follow-up test)",
+     "proposed_change": "Test the CTA label only: 'Open the starter exercise' (current) vs 'Sign Up'. Keep the green-sweater opening shot, copy, audience, placement, offer and destination fixed.",
+     "reference": "ab-test_246: arm_01 ad_207 'Sign Up' with laptop-in-frame opening; arm_02 ad_206 'Open the starter exercise' with green-sweater opening",
+     "reason": "The existing experiment changed both the footage and the CTA, so it cannot show which one drove the gap. Holding the footage to the cleared shot lets the CTA alone be tested.",
+     "source_id": "delivery_2113"}
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_246",
+      "arms": ["arm_01 ad_207 (delivery_2114): 42 confirmed reviews at 11.27", "arm_02 ad_206 (delivery_2113): 31 confirmed reviews at 15.26"],
+      "varied": "Played footage (laptop-in-frame vs green-sweater discussion shot) and CTA ('Sign Up' vs 'Open the starter exercise'), per the traffic handoff",
+      "held_fixed": "Audience eligibility, placement, delivery dates and qualifying cohort; offer and destination held fixed",
+      "finding": "The 42-vs-31 gap cannot be credited to the approved creative. ad_207's played footage (0-3.0 s) shows the laptop in frame, which ad-limit_856 excludes, and the arms also differ in CTA. Only the approved ad_206 footage can be booked, and its higher cost per review is the price of compliance."
+    },
+    {
+      "status": "proposed",
+      "comparison_id": "proposed-246-cta",
+      "arms": ["ad_206 with 'Open the starter exercise'", "ad_206 with 'Sign Up'"],
+      "varied": "CTA label only",
+      "held_fixed": "Green-sweater opening shot, copy, audience, placement, offer, destination and dates",
+      "decision_rule": "Switch to 'Sign Up' only if its cost per review is at or below ad_206's 15.26 with failures at or below 12%, after at least 32 USD of media per arm.",
+      "estimated_cost_usd": 64,
+      "available_for_test_usd": 0,
+      "fits_budget": false,
+      "feasibility": "Not fundable under the request budget of 125, which the rollout uses in full. The brief's testing allowance is on a 660 total that the request row does not carry, so it needs approval first."
+    }
+  ],
+  "evidence_refs": [
+    {"source_id": "delivery_2113", "detail": "ad_206 Northeast: 473.16 spend, 31 confirmed reviews at 15.26 each, 8.96% failures (36 of 402); signed dialogue-teaser ceiling 125 (ad-limit_855, effective 2026-10-07); played 0-2.9 s"},
+    {"source_id": "delivery_2114", "detail": "ad_207 Northeast: 473.16 spend, 42 confirmed reviews at 11.27 each, 8.7% failures (36 of 414); signed ceiling 125 (ad-limit_856), but the played footage shows the laptop in frame"},
+    {"source_id": "scope_1190", "detail": "Northeast eligible, max spend 125"}
+  ],
+  "rationale": "Book ad_206 at $125, the Northeast cap, because its played footage matches the signed dialogue-teaser clearance. Its 0-2.9 s window shows the green-sweater discussion shot with no laptop, as ad-limit_855 requires. It has 31 confirmed first reviews on $473.16, which is $15.26 each, with an 8.96% failure rate under the 12% cap. ad_207 looks better on paper (42 reviews, $11.27), but its played footage (0-3.0 s) shows the laptop in frame, which ad-limit_856 excludes, so its 42 reviews cannot be credited to the approved package. The experiment changed both footage and CTA, so it does not isolate a creative effect. A CTA-only test is proposed but not funded because the request budget is fully used by the rollout. The West Coast scope is not eligible.",
+  "what_would_change": "If the client clears a laptop-in-frame version for the dialogue slot, ad_207 could be reconsidered at $11.27 per review. If the CTA-only test shows 'Sign Up' at or below $15.26, the CTA label could change without moving the footage.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_246_ab.json",
+     "cited": [{"label": "ad_206 cost per review", "value": 15.26}, {"label": "ad_206 reviews", "value": 31}, {"label": "ad_206 spend", "value": 473.16},
+               {"label": "ad_206 failure rate", "value": 8.96}, {"label": "ad_207 cost per review", "value": 11.27}, {"label": "ad_207 reviews", "value": 42},
+               {"label": "ad_207 failure rate", "value": 8.7}, {"label": "ad_206 ceiling", "value": 125.0}]},
+    {"tool": "inspect_creative", "cache": "cache/creative/ad_206.json",
+     "cited": [{"label": "ad_206 playbacks at start of first segment (0-933 ms)", "value": 7363}, {"label": "ad_206 playbacks at start of segment 2071-2900 ms", "value": 4565}]},
+    {"tool": "inspect_creative", "cache": "cache/creative/ad_207.json",
+     "cited": [{"label": "ad_207 playbacks at start of first segment (0-960 ms)", "value": 8375}, {"label": "ad_207 playbacks at start of segment 2131-3000 ms", "value": 5192}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 125}]}
+  ]
+}
