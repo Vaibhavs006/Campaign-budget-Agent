@@ -1,0 +1,163 @@
+{
+  "case_id": "case_307",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-26",
+  "budget_usd": 160,
+  "objective": "max_confirmed_outcomes",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_42",
+      "scope_id": "scope_480",
+      "allocation_usd": 151
+    }
+  ],
+  "unallocated_budget_usd": 9,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_42",
+      "scope_id": "scope_480",
+      "primary": {
+        "name": "projected_retained_switcher_orders",
+        "value": 18,
+        "unit": "orders",
+        "status": "confirmed",
+        "note": "signed block 151 (ad-limit_718) x 130 outcomes / 1041.50 spend = 18.85, rounded down to 18; block is indivisible, so 9 is left unallocated",
+        "derived": true
+      },
+      "secondary": {
+        "name": "eligible_fold8_return_rate",
+        "value": 7.41,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_41",
+      "scope_id": "scope_480",
+      "primary": {
+        "name": "projected_retained_switcher_orders",
+        "value": 13,
+        "unit": "orders",
+        "status": "confirmed",
+        "note": "signed block 75 (ad-limit_716) x 190 outcomes / 1041.50 spend = 13.68, rounded down to 13; fewer than ad_42",
+        "derived": true
+      },
+      "secondary": {
+        "name": "eligible_fold8_return_rate",
+        "value": 7.63,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_41",
+      "scope_id": "scope_481",
+      "primary": {
+        "name": "projected_retained_switcher_orders",
+        "value": null,
+        "unit": "orders",
+        "status": "confirmed",
+        "note": "scope_481 is not eligible (eligible 0); not usable"
+      },
+      "secondary": {
+        "name": "eligible_fold8_return_rate",
+        "value": 7.02,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_718",
+      "detail": "ad_42 scope_480 signed indivisible block 151, effective 2026-03-25"
+    },
+    {
+      "source_id": "ad-limit_716",
+      "detail": "ad_41 scope_480 signed indivisible block 75, effective 2026-03-25"
+    },
+    {
+      "source_id": "ad-limit_717",
+      "detail": "ad_41 provisional quote 81, superseded by the signed quote; ignored"
+    },
+    {
+      "source_id": "delivery_1046",
+      "detail": "ad_42 scope_480: 1041.50 spend, 130 outcomes, 60 of 810 returns (7.41%)"
+    },
+    {
+      "source_id": "delivery_1045",
+      "detail": "ad_41 scope_480: 1041.50 spend, 190 outcomes, 81 of 1062 returns (7.63%)"
+    }
+  ],
+  "rationale": "Book the ad_42 block at its signed amount of 151 in scope_480. It projects 18 kept switcher orders (151 x 130 / 1041.50, rounded down), against 13 for the ad_41 block at 75. Both pass the 10% return limit (7.41% for ad_42). The $75 ad_41 block is superseded only where a provisional quote exists; the signed 75 is the one that applies. Ad_41 in scope_481 is not eligible. Blocks are indivisible, so 9 of the 160 budget stays unallocated.",
+  "what_would_change": "If the ad_41 block were re-signed at a higher amount, its projection could pass 18; at 75 it cannot. If ad_42's return rate rose above 10%, the block would fail the limit.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_307.json",
+      "cited": [
+        {
+          "label": "ad_42 spend",
+          "value": 1041.5
+        },
+        {
+          "label": "ad_42 outcomes",
+          "value": 130
+        },
+        {
+          "label": "ad_42 return rate",
+          "value": 7.41
+        },
+        {
+          "label": "ad_41 outcomes",
+          "value": 190
+        },
+        {
+          "label": "ad_41 return rate",
+          "value": 7.63
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 160
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "source_id": "ad-limit_718",
+      "cited": [
+        {
+          "label": "ad_42 block",
+          "value": 151.0
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "source_id": "ad-limit_716",
+      "cited": [
+        {
+          "label": "ad_41 block",
+          "value": 75.0
+        }
+      ]
+    }
+  ]
+}

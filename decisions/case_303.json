@@ -1,0 +1,136 @@
+{
+  "case_id": "case_303",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-15",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_34",
+      "scope_id": "scope_1225",
+      "allocation_usd": 150
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_34",
+      "scope_id": "scope_1225",
+      "primary": {
+        "name": "cost_per_retained_eligible_stack_case_order",
+        "value": 4.42,
+        "unit": "USD per order",
+        "status": "confirmed",
+        "note": "495.46 spend / 112 retained orders; the gallery (swipe) booking is signed under ad-limit_671 at 150; scope cap 150 equals the budget (zero margin)"
+      },
+      "secondary": {
+        "name": "eligible_case_return_rate",
+        "value": 7.55,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_33",
+      "scope_id": "scope_1225",
+      "primary": {
+        "name": "cost_per_retained_eligible_stack_case_order",
+        "value": 4.42,
+        "unit": "USD per order",
+        "status": "confirmed",
+        "note": "Same cost as ad_34; signed gallery under ad-limit_668 at 150. Not funded because its return rate is higher (8.0%)"
+      },
+      "secondary": {
+        "name": "eligible_case_return_rate",
+        "value": 8.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_34",
+      "element": "card sequence in the gallery",
+      "proposed_change": "Use the signed gallery now, starting with the card showing several case colors (the cover slot) and ending on a later dark-red in-hand frame. After 2026-05-16 keep only the dark-red in-hand single tile; the cover slot is withdrawn.",
+      "reference": "ad-limit_671 (signed gallery, 2026-05-14) and ad-limit_672 (cover slot withdrawn, 2026-05-16)",
+      "reason": "Product wants color choices shown before fit detail. The cover slot that carries the colors does not survive the 2026-05-16 refresh, so the color-first sequence cannot be planned beyond that date. The in-hand dark-red tile is the card that survives.",
+      "source_id": "delivery_2161"
+    }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_671",
+      "detail": "ad_34 scope_1225 signed swipe gallery, cap 150, effective 2026-05-14"
+    },
+    {
+      "source_id": "ad-limit_672",
+      "detail": "ad_34 cover slot withdrawn after 2026-05-16; only the in-hand single tile remains; not applied at the as-of date"
+    },
+    {
+      "source_id": "ad-limit_668",
+      "detail": "ad_33 signed gallery, cap 150, effective 2026-05-14 (ad_33 alternative)"
+    },
+    {
+      "source_id": "delivery_2161",
+      "detail": "ad_34 scope_1225: 495.46 spend, 112 retained orders at 4.42 each, 28 of 371 returns (7.55%); cap 150"
+    }
+  ],
+  "rationale": "Yes, the existing gallery can be used. The signed swipe inventory (ad-limit_671, cap 150) covers the full Stack Leatherette gallery, so commit the full 150 to ad_34, which has the same cost per retained order as ad_33 (4.42) and a lower return rate (7.55% against 8.0%). The color-first card is the cover slot. From 2026-05-16 only the in-hand dark-red single tile is allowed, so on a refresh only that frame survives, and the color card should not be part of the plan after that date. The cap equals the budget (zero margin).",
+  "what_would_change": "If the account moves to the single in-hand tile on 2026-05-16 as scheduled, the booking stays at 150 but the color-first sequence is lost. If ad_34's return rate rose above 10%, ad_33 (8.0%) would take the money.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_303.json",
+      "cited": [
+        {
+          "label": "ad_34 spend",
+          "value": 495.46
+        },
+        {
+          "label": "ad_34 outcomes",
+          "value": 112
+        },
+        {
+          "label": "ad_34 cost per order",
+          "value": 4.42
+        },
+        {
+          "label": "ad_34 return rate",
+          "value": 7.55
+        },
+        {
+          "label": "ad_33 return rate",
+          "value": 8.0
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 150
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "source_id": "ad-limit_671",
+      "cited": [
+        {
+          "label": "ad_34 cap",
+          "value": 150.0
+        }
+      ]
+    }
+  ]
+}

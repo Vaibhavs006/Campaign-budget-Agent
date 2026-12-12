@@ -1,0 +1,190 @@
+{
+  "case_id": "case_305",
+  "campaign_id": "campaign_01",
+  "as_of": "2026-01-29",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_213",
+      "scope_id": "scope_1229",
+      "allocation_usd": 120
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_213",
+      "scope_id": "scope_1229",
+      "primary": {
+        "name": "cost_per_eligible_wall_anchoring_kit_request",
+        "value": 14.07,
+        "unit": "USD per request",
+        "status": "confirmed",
+        "note": "689.43 spend / 49 confirmed requests; ad-limit_891 signed handoff clears it (written anchoring safety headline and model-check caption present); cap 120 equals the budget (zero margin)"
+      },
+      "secondary": {
+        "name": "kit_eligibility_rejection_rate",
+        "value": 8.82,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_212",
+      "scope_id": "scope_1229",
+      "primary": {
+        "name": "cost_per_eligible_wall_anchoring_kit_request",
+        "value": 19.15,
+        "unit": "USD per request",
+        "status": "confirmed",
+        "note": "689.43 spend / 36 requests; the demonstration tilt visual is barred by the signed handoff in this slot (ad-limit_892); not funded"
+      },
+      "secondary": {
+        "name": "kit_eligibility_rejection_rate",
+        "value": 9.8,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_02",
+      "scope_id": "scope_1230",
+      "primary": {
+        "name": "cost_per_eligible_wall_anchoring_kit_request",
+        "value": 5.08,
+        "unit": "USD per request",
+        "status": "confirmed",
+        "note": "scope_1230 is not eligible (eligible 0); not usable"
+      },
+      "secondary": {
+        "name": "kit_eligibility_rejection_rate",
+        "value": 10.1,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_213",
+      "element": "caption (next edit inside the clearance)",
+      "proposed_change": "Keep the written headline 'Anchoring furniture keeps homes safer' and the model-check line 'Check your dresser model before you request IKEA's free wall-anchoring kit.' Test one caption change only, a clearer model-check instruction, on the same image; do not add a tilted or demonstration-only visual.",
+      "reference": "ad_212 (wall-anchoring-general preview: tilted dresser with open drawers, no written headline) vs ad_213 (free-kit-family-context: written headline 'Anchoring furniture keeps homes safer')",
+      "reason": "The signed handoff allows the written safety headline and model-check caption only. The existing comparison favours ad_213 (14.07 against 19.15), but that comparison includes the tilt visual, which cannot ship here, so it supports choosing ad_213 and does not support the tilt visual.",
+      "source_id": "delivery_2166"
+    }
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_305",
+      "arms": [
+        "arm_01 ad_213 (written headline, model-check caption)",
+        "arm_02 ad_212 (demonstration tilt visual)"
+      ],
+      "varied": [
+        "creative presentation (image and headline)"
+      ],
+      "held_fixed": [
+        "audience",
+        "placement",
+        "delivery dates",
+        "offer and destination",
+        "qualifying cohort"
+      ],
+      "finding": "ad_213 produced 49 qualifying requests against 36 for ad_212 on equal 689.43 spend (14.07 vs 19.15 each). Because the tilt visual is barred by the signed handoff, the comparison supports ad_213 only."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_891",
+      "detail": "ad_213 signed trafficking handoff, cap 120, effective 2026-01-28"
+    },
+    {
+      "source_id": "ad-limit_892",
+      "detail": "ad_212 signed trafficking handoff, cap 120, effective 2026-01-28: no tilt visual in this slot"
+    },
+    {
+      "source_id": "delivery_2166",
+      "detail": "ad_213 scope_1229: 689.43 spend, 49 requests at 14.07 each, 42 of 476 rejections (8.82%); cap 120"
+    },
+    {
+      "source_id": "delivery_2167",
+      "detail": "ad_212 scope_1229: 689.43 spend, 36 requests at 19.15 each, 35 of 357 rejections (9.8%)"
+    }
+  ],
+  "rationale": "Ship ad_213 for the full 120 in scope_1229. The signed handoff (ad-limit_891 and 892, both effective 2026-01-28) requires the written anchoring safety headline and model-check caption, and bars the demonstration-only tilt visual. Ad_213 has the written headline and the model-check caption; ad_212 has the tilted dresser with open drawers and no written headline, so it cannot go live here. Ad_213 is cheaper per confirmed request (14.07 against 19.15) and its rejection rate is 8.82%, within the 12% limit. The existing comparison supports ad_213 only, not the tilt visual. The next edit is a caption-only test on ad_213 inside the clearance. The cap equals the budget (zero margin).",
+  "what_would_change": "If the signed handoff were revised to allow the demonstration visual, ad_212 would need a new test, because its current result compares the visual with a different image. If ad_213's rejection rate rose above 12%, the placement would be reviewed.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_305_ab.json",
+      "cited": [
+        {
+          "label": "ad_213 outcomes",
+          "value": 49
+        },
+        {
+          "label": "ad_212 outcomes",
+          "value": 36
+        },
+        {
+          "label": "ad_213 spend",
+          "value": 689.43
+        }
+      ]
+    },
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_305.json",
+      "cited": [
+        {
+          "label": "ad_213 cost per request",
+          "value": 14.07
+        },
+        {
+          "label": "ad_213 rejection rate",
+          "value": 8.82
+        },
+        {
+          "label": "ad_212 cost per request",
+          "value": 19.15
+        },
+        {
+          "label": "ad_212 rejection rate",
+          "value": 9.8
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 120
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "source_id": "ad-limit_891",
+      "cited": [
+        {
+          "label": "ad_213 cap",
+          "value": 120.0
+        }
+      ]
+    }
+  ]
+}

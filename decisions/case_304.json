@@ -1,0 +1,156 @@
+{
+  "case_id": "case_304",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-19",
+  "budget_usd": 155,
+  "objective": "net_value",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_124",
+      "scope_id": "scope_1227",
+      "allocation_usd": 155
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_124",
+      "scope_id": "scope_1227",
+      "primary": {
+        "name": "net_contribution_per_ad_dollar",
+        "value": 7.93,
+        "unit": "USD net per USD",
+        "status": "confirmed",
+        "note": "42.00 value x 84 retained orders / 395.22 spend = 8.93 gross, minus 1 = 7.93 net; ad_123 ties on this figure. ad_124 is the only one with the QuietComfort Coastal Collection headphones creative that the placement approval requires; scope cap 155 equals the budget (zero margin)",
+        "derived": true
+      },
+      "secondary": {
+        "name": "coastal_collection_return_rate",
+        "value": 4.84,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_123",
+      "scope_id": "scope_1227",
+      "primary": {
+        "name": "net_contribution_per_ad_dollar",
+        "value": 7.93,
+        "unit": "USD net per USD",
+        "status": "confirmed",
+        "note": "Ties ad_124 on net per dollar, but its creative is Bose Sport Open Earbuds (not QuietComfort headphones), so it does not meet placement approval; not funded",
+        "derived": true
+      },
+      "secondary": {
+        "name": "coastal_collection_return_rate",
+        "value": 5.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_126",
+      "scope_id": "scope_1228",
+      "primary": {
+        "name": "net_contribution_per_ad_dollar",
+        "value": null,
+        "unit": "USD net per USD",
+        "status": "confirmed",
+        "note": "scope_1228 is not eligible (eligible 0); not usable"
+      },
+      "secondary": {
+        "name": "coastal_collection_return_rate",
+        "value": 5.65,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_124",
+      "element": "headline and product line (keep visible)",
+      "proposed_change": "Keep 'QuietComfort Headphones (2nd Gen). Limited-edition Coastal Collection' visible in the copy and the creative so that the placement's required creative is shipped.",
+      "reference": "ad_123 (Bose Sport Open Earbuds creative) vs ad_124 (QuietComfort Headphones creative)",
+      "reason": "Placement approval requires QuietComfort Coastal Collection headphones creative. Ad_124 is that creative; ad_123 is not.",
+      "source_id": "delivery_2164"
+    },
+    {
+      "ad_variant_id": "ad_124",
+      "element": "SKU availability versus collection message (order of lines)",
+      "proposed_change": "No change now. Do not move SKU availability ahead of the collection message until a test is run.",
+      "reference": "no completed A/B test for this question in the cache for case_304",
+      "reason": "The data has no test of the order, so the question of whether availability first helps cannot be answered from the evidence. Any change must keep the collection message in the shipped creative.",
+      "source_id": "delivery_2164"
+    }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_2164",
+      "detail": "ad_124 scope_1227: 395.22 spend, 84 retained orders at 4.71 each, 15 of 310 returns (4.84%); cap 155"
+    },
+    {
+      "source_id": "delivery_2163",
+      "detail": "ad_123 scope_1227: 395.22 spend, 84 retained orders at 4.71 each, 18 of 360 returns (5.0%)"
+    },
+    {
+      "source_id": "delivery_2165",
+      "detail": "ad_126 scope_1228 (not eligible): 426.72 spend, excluded"
+    }
+  ],
+  "rationale": "Fund ad_124 for the full 155 in scope_1227. The two eligible options tie on net contribution per dollar (7.93 each, from 42.00 value, 84 orders and the spend). Placement approval requires QuietComfort Coastal Collection headphones creative, and ad_124 is that creative; ad_123 is a Bose earbuds creative and fails the requirement. Both return rates are within 8%, with ad_124 at 4.84%. Keep the collection headline visible. There is no completed test showing that SKU availability first helps, so that order should not change yet. The cap equals the budget (zero margin).",
+  "what_would_change": "If a completed test showed SKU availability before the collection line lifts net per dollar above 7.93 with returns under 8%, the copy order could change while keeping the collection message. Without that test, keep the current copy.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_304.json",
+      "cited": [
+        {
+          "label": "ad_124 spend",
+          "value": 395.22
+        },
+        {
+          "label": "ad_124 orders",
+          "value": 84
+        },
+        {
+          "label": "ad_124 return rate",
+          "value": 4.84
+        },
+        {
+          "label": "ad_123 return rate",
+          "value": 5.0
+        },
+        {
+          "label": "ad_126 spend",
+          "value": 426.72
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 155
+        },
+        {
+          "label": "value per order",
+          "value": 42.0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "case_id": "case_306",
+  "campaign_id": "campaign_14",
+  "as_of": "2026-09-19",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_63",
+      "scope_id": "scope_1232",
+      "allocation_usd": 140
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_63",
+      "scope_id": "scope_1232",
+      "primary": {
+        "name": "cost_per_eligible_attributed_first_app_open",
+        "value": 4.86,
+        "unit": "USD per app open",
+        "status": "confirmed",
+        "note": "1292.20 spend / 266 first app opens; scope cap 140 equals the budget (zero margin)"
+      },
+      "secondary": {
+        "name": "install_eligibility_rejection_rate",
+        "value": 2.56,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 5,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_64",
+      "scope_id": "scope_1232",
+      "primary": {
+        "name": "cost_per_eligible_attributed_first_app_open",
+        "value": 6.15,
+        "unit": "USD per app open",
+        "status": "confirmed",
+        "note": "1292.20 spend / 210 first app opens; costlier than ad_63; not funded"
+      },
+      "secondary": {
+        "name": "install_eligibility_rejection_rate",
+        "value": 2.08,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 5,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_64",
+      "scope_id": "scope_1233",
+      "primary": {
+        "name": "cost_per_eligible_attributed_first_app_open",
+        "value": 3.75,
+        "unit": "USD per app open",
+        "status": "confirmed",
+        "note": "scope_1233 is not eligible (eligible 0); not usable"
+      },
+      "secondary": {
+        "name": "install_eligibility_rejection_rate",
+        "value": 2.88,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 5,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_63",
+      "scope_id": "scope_1231",
+      "primary": {
+        "name": "cost_per_eligible_attributed_first_app_open",
+        "value": null,
+        "unit": "USD per app open",
+        "status": "pending",
+        "note": "scope_1231 is not eligible (eligible 0); delivery_2172 is pending, so it is not usable as the reference extract"
+      },
+      "secondary": {
+        "name": "install_eligibility_rejection_rate",
+        "value": null,
+        "unit": "percent",
+        "status": "pending",
+        "operator": "<=",
+        "limit": 5,
+        "meets_limit": null
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_2169",
+      "detail": "ad_63 scope_1232: 1292.20 spend, 266 first app opens at 4.86 each, 14 of 546 rejections (2.56%); cap 140"
+    },
+    {
+      "source_id": "delivery_2170",
+      "detail": "ad_64 scope_1232: 1292.20 spend, 210 first app opens at 6.15 each"
+    },
+    {
+      "source_id": "delivery_2172",
+      "detail": "Reference extract, scope_1231 (not eligible): 1220.52 spend, outcomes pending, not used"
+    }
+  ],
+  "rationale": "Fund ad_63 for the full 140 in scope_1232. It has the lower cost per eligible first app open (4.86 against 6.15 for ad_64) and an install rejection rate of 2.56%, within the 5% limit. The reference extract delivery_2172 is in scope_1231, which is not eligible and still pending, so it is not a usable benchmark. Scope_1233 is not eligible. The cap equals the budget (zero margin).",
+  "what_would_change": "If delivery_2172 verified in an eligible scope with settled outcomes, it could be compared with ad_63. If ad_63's rejection rate rose above 5%, ad_64 (2.08%) would be the next option.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_306.json",
+      "cited": [
+        {
+          "label": "ad_63 spend",
+          "value": 1292.2
+        },
+        {
+          "label": "ad_63 first app opens",
+          "value": 266
+        },
+        {
+          "label": "ad_63 cost per open",
+          "value": 4.86
+        },
+        {
+          "label": "ad_63 rejection rate",
+          "value": 2.56
+        },
+        {
+          "label": "ad_64 cost per open",
+          "value": 6.15
+        },
+        {
+          "label": "ad_64 scope_1233 cost per open",
+          "value": 3.75
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 140
+        }
+      ]
+    }
+  ]
+}
