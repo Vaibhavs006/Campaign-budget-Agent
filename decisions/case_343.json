@@ -1,0 +1,167 @@
+{
+  "case_id": "case_343",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-03",
+  "budget_usd": 160,
+  "objective": "net_value",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_82",
+      "scope_id": "scope_500",
+      "allocation_usd": 160
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_82",
+      "scope_id": "scope_500",
+      "primary": {
+        "name": "projected_net_value_after_reservation",
+        "value": 89.4,
+        "unit": "USD",
+        "status": "confirmed",
+        "note": "signed contribution 9.40 - offer credit 0.80 = 8.60 per order; projected orders floor(160 x 128 / 683.04) = 29; 8.60 x 29 - 160 = 89.40. Signed terms, ad-limit_757",
+        "derived": true
+      },
+      "secondary": {
+        "name": "substitution_rate",
+        "value": 7.23,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_81",
+      "scope_id": "scope_500",
+      "primary": {
+        "name": "projected_net_value_after_reservation",
+        "value": 57.3,
+        "unit": "USD",
+        "status": "confirmed",
+        "note": "signed contribution 6.10 - 0.80 = 5.30 per order; projected orders floor(160 x 176 / 683.04) = 41; 5.30 x 41 - 160 = 57.30. Signed terms, ad-limit_755. Positive but lower than ad_82; the 8.35 next-cycle revision (ad-limit_756) is not approved and not applied",
+        "derived": true
+      },
+      "secondary": {
+        "name": "substitution_rate",
+        "value": 8.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_81",
+      "scope_id": "scope_501",
+      "primary": {
+        "name": "projected_net_value_after_reservation",
+        "value": null,
+        "unit": "USD",
+        "status": "confirmed",
+        "note": "scope_501 is not eligible (eligible 0); not usable"
+      },
+      "secondary": {
+        "name": "substitution_rate",
+        "value": 7.29,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_757",
+      "detail": "ad_82 scope_500 signed full-booking terms 160, contribution 9.40 per order before incentive, effective 2026-07-02"
+    },
+    {
+      "source_id": "ad-limit_755",
+      "detail": "ad_81 scope_500 signed full-booking terms 160, contribution 6.10 per order before incentive, effective 2026-07-02"
+    },
+    {
+      "source_id": "ad-limit_756",
+      "detail": "ad_81 next-cycle revision 8.35, not approved and effective 2026-07-04, after the as-of date; ignored"
+    },
+    {
+      "source_id": "delivery_1076",
+      "detail": "ad_82 scope_500: 683.04 spend, 128 first orders, 48 of 664 substitutions (7.23%)"
+    },
+    {
+      "source_id": "delivery_1075",
+      "detail": "ad_81 scope_500: 683.04 spend, 176 first orders, 52 of 650 substitutions (8.0%)"
+    }
+  ],
+  "rationale": "Reserve ad_82 for the full 160. Both reservations are positive after the 0.80 offer credit, and both pass the 10% substitution limit. Ad_82 projects 29 orders at 8.60 each, net 89.40 after the 160 reservation price. Ad_81 projects 41 orders at 5.30 each, net 57.30. The ad_81 next-cycle revision (8.35) is not approved and effective after the as-of date, so the signed 6.10 is used. Scope_501 is not eligible. The cap equals the budget (zero margin).",
+  "what_would_change": "If the ad_81 next-cycle revision (8.35) were approved for this booking, ad_81 would project 41 orders at 7.55 each (8.35 - 0.80), net 41 x 7.55 - 160 = 149.55, which would beat ad_82's 89.40 and reverse the choice.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_343.json",
+      "cited": [
+        {
+          "label": "ad_82 spend",
+          "value": 683.04
+        },
+        {
+          "label": "ad_82 orders",
+          "value": 128
+        },
+        {
+          "label": "ad_82 substitution rate",
+          "value": 7.23
+        },
+        {
+          "label": "ad_81 orders",
+          "value": 176
+        },
+        {
+          "label": "ad_81 substitution rate",
+          "value": 8.0
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 160
+        },
+        {
+          "label": "offer credit per order",
+          "value": 0.8
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "source_id": "ad-limit_757",
+      "cited": [
+        {
+          "label": "ad_82 signed contribution",
+          "value": 9.4
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "source_id": "ad-limit_755",
+      "cited": [
+        {
+          "label": "ad_81 signed contribution",
+          "value": 6.1
+        }
+      ]
+    }
+  ]
+}

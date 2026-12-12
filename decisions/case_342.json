@@ -1,0 +1,157 @@
+{
+  "case_id": "case_342",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-25",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_101",
+      "scope_id": "scope_860",
+      "allocation_usd": 135
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_101",
+      "scope_id": "scope_860",
+      "primary": {
+        "name": "cost_per_fulfilled_paid_featured_tiramisu_drink_order",
+        "value": 6.62,
+        "unit": "USD per order",
+        "status": "confirmed",
+        "note": "1006.48 spend / 152 fulfilled orders; scope cap 135 equals the budget (zero margin)"
+      },
+      "secondary": {
+        "name": "paid_pickup_cancellation_rate",
+        "value": 5.58,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_102",
+      "scope_id": "scope_860",
+      "primary": {
+        "name": "cost_per_fulfilled_paid_featured_tiramisu_drink_order",
+        "value": 20.97,
+        "unit": "USD per order",
+        "status": "confirmed",
+        "note": "1006.48 spend / 48 orders; costly in this scope; not funded"
+      },
+      "secondary": {
+        "name": "paid_pickup_cancellation_rate",
+        "value": 5.17,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_101",
+      "scope_id": "scope_859",
+      "primary": {
+        "name": "cost_per_fulfilled_paid_featured_tiramisu_drink_order",
+        "value": 17.97,
+        "unit": "USD per order",
+        "status": "confirmed",
+        "note": "scope_859 is eligible but max_spend_usd is 0, so nothing can be funded there; not funded"
+      },
+      "secondary": {
+        "name": "paid_pickup_cancellation_rate",
+        "value": 5.5,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_101",
+      "scope_id": "scope_861",
+      "primary": {
+        "name": "cost_per_fulfilled_paid_featured_tiramisu_drink_order",
+        "value": 8.8,
+        "unit": "USD per order",
+        "status": "confirmed",
+        "note": "scope_861 is not eligible (eligible 0); not usable"
+      },
+      "secondary": {
+        "name": "paid_pickup_cancellation_rate",
+        "value": 3.92,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_1633",
+      "detail": "ad_101 scope_860: 1006.48 spend, 152 fulfilled orders at 6.62 each, 65 of 1165 cancellations (5.58%); cap 135"
+    },
+    {
+      "source_id": "delivery_1632",
+      "detail": "ad_102 scope_860: 1006.48 spend, 48 orders at 20.97 each"
+    },
+    {
+      "source_id": "delivery_1631",
+      "detail": "ad_101 scope_859 (zero cap): 1006.48 spend, 56 orders at 17.97 each, not fundable"
+    }
+  ],
+  "rationale": "Fund ad_101 for the full 135 in scope_860. It has the lowest cost per fulfilled paid featured tiramisu order among the places that can take money (6.62), with a 5.58% pickup cancellation rate within the 8% limit. The breakdown that matters is the scope: scope_859 shows ad_102 at 8.39 but has a zero cap, and scope_861 is not eligible. The cap equals the budget (zero margin).",
+  "what_would_change": "If scope_859's cap were raised above zero, ad_102 there (8.39 per order) would be the better buy. If ad_101's cancellation rate rose above 8%, ad_102 in scope_860 would be reviewed, though it costs 20.97.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_342.json",
+      "cited": [
+        {
+          "label": "ad_101 scope_860 spend",
+          "value": 1006.48
+        },
+        {
+          "label": "ad_101 orders",
+          "value": 152
+        },
+        {
+          "label": "ad_101 cost per order",
+          "value": 6.62
+        },
+        {
+          "label": "ad_101 cancellation rate",
+          "value": 5.58
+        },
+        {
+          "label": "ad_102 scope_860 cost per order",
+          "value": 20.97
+        },
+        {
+          "label": "ad_102 scope_859 cost per order",
+          "value": 8.39
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 135
+        }
+      ]
+    }
+  ]
+}

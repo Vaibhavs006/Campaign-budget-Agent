@@ -1,0 +1,157 @@
+{
+  "case_id": "case_340",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-07",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_113",
+      "scope_id": "scope_854",
+      "allocation_usd": 145
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_113",
+      "scope_id": "scope_854",
+      "primary": {
+        "name": "cost_per_verified_first_published_working_project",
+        "value": 5.94,
+        "unit": "USD per project",
+        "status": "confirmed",
+        "note": "902.96 spend / 152 verified projects; scope cap 145 equals the budget (zero margin)"
+      },
+      "secondary": {
+        "name": "post_publish_verification_failure_rate",
+        "value": 6.45,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_114",
+      "scope_id": "scope_854",
+      "primary": {
+        "name": "cost_per_verified_first_published_working_project",
+        "value": 10.26,
+        "unit": "USD per project",
+        "status": "confirmed",
+        "note": "902.96 spend / 88 projects; costlier in this scope; not funded"
+      },
+      "secondary": {
+        "name": "post_publish_verification_failure_rate",
+        "value": 7.62,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_114",
+      "scope_id": "scope_855",
+      "primary": {
+        "name": "cost_per_verified_first_published_working_project",
+        "value": 4.91,
+        "unit": "USD per project",
+        "status": "confirmed",
+        "note": "scope_855 is eligible but max_spend_usd is 0, so nothing can be funded there; not funded"
+      },
+      "secondary": {
+        "name": "post_publish_verification_failure_rate",
+        "value": 6.67,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_113",
+      "scope_id": "scope_856",
+      "primary": {
+        "name": "cost_per_verified_first_published_working_project",
+        "value": 13.68,
+        "unit": "USD per project",
+        "status": "confirmed",
+        "note": "scope_856 is not eligible (eligible 0); not usable"
+      },
+      "secondary": {
+        "name": "post_publish_verification_failure_rate",
+        "value": 8.22,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_1621",
+      "detail": "ad_113 scope_854: 902.96 spend, 152 verified projects at 5.94 each, 32 of 496 failures (6.45%); cap 145"
+    },
+    {
+      "source_id": "delivery_1622",
+      "detail": "ad_114 scope_854: 902.96 spend, 88 projects at 10.26 each"
+    },
+    {
+      "source_id": "delivery_1624",
+      "detail": "ad_114 scope_855 (zero cap): 902.96 spend, 184 projects at 4.91 each, not fundable"
+    }
+  ],
+  "rationale": "Fund ad_113 for the full 145 in scope_854. It has the lowest cost per verified first published project among the places that can take money (5.94, against 10.26 for ad_114 in the same scope), with a 6.45% failure rate within the 10% limit. The breakdown that matters is the scope: scope_855 looks cheapest (4.91 for ad_114) but its max spend is 0, and scope_856 is not eligible. The cap equals the budget (zero margin).",
+  "what_would_change": "If scope_855's cap were raised above zero, ad_114 there (4.91 per project) would be the better buy. If ad_113's failure rate rose above 10%, ad_114 (7.62%) would be the next option in scope_854.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_340.json",
+      "cited": [
+        {
+          "label": "ad_113 scope_854 spend",
+          "value": 902.96
+        },
+        {
+          "label": "ad_113 projects",
+          "value": 152
+        },
+        {
+          "label": "ad_113 cost per project",
+          "value": 5.94
+        },
+        {
+          "label": "ad_113 failure rate",
+          "value": 6.45
+        },
+        {
+          "label": "ad_114 scope_854 cost per project",
+          "value": 10.26
+        },
+        {
+          "label": "ad_114 scope_855 cost per project",
+          "value": 4.91
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 145
+        }
+      ]
+    }
+  ]
+}
