@@ -1,0 +1,68 @@
+{
+  "case_id": "case_157",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-16",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_98", "scope_id": "scope_1141", "allocation_usd": 130}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_98", "scope_id": "scope_1141",
+      "primary": {"name": "cost_per_fulfilled_first_app_order", "value": 4.50, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "seven_day_uninstall_rate", "value": 7.02, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_97", "scope_id": "scope_1141",
+      "primary": {"name": "cost_per_fulfilled_first_app_order", "value": 4.50, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "seven_day_uninstall_rate", "value": 7.41, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_99", "scope_id": "scope_1142",
+      "primary": {"name": "cost_per_fulfilled_first_app_order", "value": 4.17, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "seven_day_uninstall_rate", "value": 7.25, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_98", "element": "copy and still: first app order browsing wording and phone visual",
+     "proposed_change": "Keep visible: 'Shopping PUMA on your phone? Open the app to browse what's available and place your first app order.' and the still of a person holding a phone to browse the app.",
+     "reference": "media/puma/app-exclusive-drops-1080446293931056.jpg: woman holding a phone to browse the app; copy 'open the app to browse ... place your first app order'",
+     "reason": "The placement review requires first app order browsing wording and visual. ad_98's copy and still both show it. ad_97's still is a lifestyle shot with no phone, so it does not match the visual.",
+     "source_id": "delivery_2045"},
+    {"ad_variant_id": "ad_97", "element": "creative version",
+     "proposed_change": "Do not place ad_97 under this review: its still does not show app browsing.",
+     "reference": "media/puma/app-early-access-1829335934289583.jpg: two people in a room, no phone",
+     "reason": "The placement review requires app browsing visuals, and ad_97's still lacks them.",
+     "source_id": "delivery_2044"}
+  ],
+  "comparisons": [
+    {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": ["current ad_98 (first app order cue at the end of the copy)", "ad_98 with the first app order cue moved to the opening line"],
+      "varied": ["position of the first-app-order cue in the copy: opening line versus end of the copy"],
+      "held_fixed": ["first-time PUMA app shoppers (scope_1141)", "Instagram feed", "iOS mobile", "browsing still", "CTA Install Now", "offer", "spend per arm"],
+      "decision_rule": "Move the cue to the opening line only if it lowers cost per fulfilled first app order below 4.50 and the seven-day uninstall rate stays at or below 7.02% after both arms settle.",
+      "feasibility": "No test prices are given; the test would require re-approval because the shipped copy is part of the approved package. Current evidence does not show whether an earlier cue reduces low-intent installs."
+    }
+  ],
+  "evidence_refs": [
+    {"source_id": "delivery_2045", "detail": "ad_98 Colorado (scope_1141): 513.18 spend, 114 confirmed first app orders, 4.50 each; 24 of 342 seven-day uninstalls (7.02%)"},
+    {"source_id": "delivery_2044", "detail": "ad_97 Colorado: 513.18 spend, 114 orders, 4.50 each; 24 of 324 uninstalls (7.41%)"},
+    {"source_id": "delivery_2046", "detail": "ad_99 Texas (scope_1142, eligible 0): 4.17 each, not eligible"},
+    {"source_id": "scope_1141", "detail": "Colorado eligible, max spend 130"}
+  ],
+  "rationale": "Fund ad_98 in Colorado with the full $130. It is the one supplied Colorado creative whose copy and still both show first-app-order browsing (copy: 'open the app to browse ... place your first app order'; still: a person holding a phone), which the placement review requires. ad_97 costs the same (4.50) with a similar uninstall rate, but its still has no app browsing. ad_99 is cheaper (4.17) but Texas is not eligible. On the question of moving the cue earlier: the data cannot show it. The two Colorado ads differ in both still and copy, and no completed test isolates the cue's position, so the uninstall rates (7.02% and 7.41%) are not evidence that an earlier cue reduces low-intent installs.",
+  "what_would_change": "A completed test that moves the cue to the opening line and lowers uninstalls below 7.02% at a cost at or below 4.50 would support moving it earlier. If ad_98's uninstall rate settles above 10%, the placement would need review.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_157_ab.json",
+     "cited": [{"label": "ad_98 cost", "value": 4.5}, {"label": "ad_98 uninstall rate", "value": 7.02}, {"label": "ad_97 uninstall rate", "value": 7.41},
+               {"label": "ad_97 cost", "value": 4.5}, {"label": "ad_99 Texas cost", "value": 4.17}, {"label": "ad_98 orders", "value": 114}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 130}, {"label": "uninstall cap", "value": 10}]}
+  ]
+}

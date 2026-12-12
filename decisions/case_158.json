@@ -1,0 +1,49 @@
+{
+  "case_id": "case_158",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-17",
+  "budget_usd": 155,
+  "objective": "net_value",
+  "allocations": [
+    {"ad_variant_id": "ad_123", "scope_id": "scope_1387", "allocation_usd": 155}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_123", "scope_id": "scope_1387",
+      "primary": {"name": "contribution_per_usd_spent", "value": 4.85, "unit": "USD per USD", "status": "confirmed", "derived": true,
+                  "note": "22 signed contribution x 220 retained units / 996.93 spend = 4.85 per $"},
+      "secondary": {"name": "coastal_collection_return_rate", "value": 5.13, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_124", "scope_id": "scope_1387",
+      "primary": {"name": "contribution_per_usd_spent", "value": 4.41, "unit": "USD per USD", "status": "confirmed", "derived": true,
+                  "note": "25 signed contribution x 176 retained units / 996.93 spend = 4.41 per $"},
+      "secondary": {"name": "coastal_collection_return_rate", "value": 4.17, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_123", "element": "creative version (lead product)",
+     "proposed_change": "Lead with ad_123 in New York, the product that contributes more per dollar.",
+     "reference": null,
+     "reason": "At the signed $22 per unit, ad_123 contributes 4.85 per dollar against 4.41 for ad_124 at $25, with the lower return rate (5.13%).",
+     "source_id": "delivery_2383"}
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_2383", "detail": "ad_123 New York: 996.93 spend, 220 retained units, 4.53 each; 44 of 858 returns (5.13%)"},
+    {"source_id": "delivery_2384", "detail": "ad_124 New York: 996.93 spend, 176 retained units, 5.66 each; 30 of 720 returns (4.17%)"},
+    {"source_id": "request case_158", "detail": "Signed contribution terms effective 2026-06-16: $22 per qualifying unit for ad_123, $25 for ad_124; these amounts already reflect returns and offer credits"},
+    {"source_id": "scope_1387", "detail": "New York eligible, max spend 155"}
+  ],
+  "rationale": "ad_123 should lead. Per dollar of spend, the signed contribution gives 4.85 for ad_123 (22 x 220 / 996.93) against 4.41 for ad_124 (25 x 176 / 996.93). Both pass the 8% return limit (5.13% and 4.17%). The full $155 block goes to ad_123 in New York, the only eligible scope, which has a $155 cap. The $25 contribution does not make ad_124 the better product on this data because it sells fewer units at the same spend.",
+  "what_would_change": "ad_124 would lead if its signed contribution rose above about $27.50 per unit (22 x 220 / 176 is the break-even on the same spend), or if ad_123's return rate rose above 8%.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_158_ab.json",
+     "cited": [{"label": "ad_123 spend", "value": 996.93}, {"label": "ad_123 retained units", "value": 220}, {"label": "ad_123 return rate", "value": 5.13},
+               {"label": "ad_124 retained units", "value": 176}, {"label": "ad_124 return rate", "value": 4.17}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "ad_123 signed contribution", "value": 22}, {"label": "ad_124 signed contribution", "value": 25}, {"label": "budget", "value": 155}]}
+  ]
+}

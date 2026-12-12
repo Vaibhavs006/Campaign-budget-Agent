@@ -1,0 +1,165 @@
+{
+  "case_id": "case_155",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-19",
+  "budget_usd": 155,
+  "objective": "net_value",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_123",
+      "scope_id": "scope_398",
+      "allocation_usd": 155
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_123",
+      "scope_id": "scope_398",
+      "primary": {
+        "name": "net_contribution_per_usd_spent",
+        "value": 6.84,
+        "unit": "USD per USD",
+        "status": "confirmed",
+        "derived": true,
+        "note": "42 x 160 / 856.88 = 7.84 gross per $; minus 1 = 6.84 net per $"
+      },
+      "secondary": {
+        "name": "coastal_collection_return_rate",
+        "value": 5.74,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_124",
+      "scope_id": "scope_398",
+      "primary": {
+        "name": "net_contribution_per_usd_spent",
+        "value": 4.49,
+        "unit": "USD per USD",
+        "status": "confirmed",
+        "derived": true,
+        "note": "42 x 112 / 856.88 = 5.49 gross per $; minus 1 = 4.49 net per $"
+      },
+      "secondary": {
+        "name": "coastal_collection_return_rate",
+        "value": 6.32,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_123",
+      "scope_id": "scope_399",
+      "primary": {
+        "name": "net_contribution_per_usd_spent",
+        "value": 8.8,
+        "unit": "USD per USD",
+        "status": "confirmed",
+        "derived": true,
+        "note": "42 x 200 / 856.88 = 9.80 gross per $ in Osaka; minus 1 = 8.80; not eligible"
+      },
+      "secondary": {
+        "name": "coastal_collection_return_rate",
+        "value": 5.47,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_123",
+      "element": "creative version",
+      "proposed_change": "Keep ad_123 as the funded creative in New York.",
+      "reference": null,
+      "reason": "Highest net contribution per dollar in the eligible scope (6.84) with 160 retained orders and a 5.74% return rate.",
+      "source_id": "delivery_920"
+    }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_920",
+      "detail": "ad_123 New York: 856.88 spend, 160 retained orders, 5.36 each; 28 of 488 returns (5.74%)"
+    },
+    {
+      "source_id": "delivery_921",
+      "detail": "ad_124 New York: 856.88 spend, 112 retained orders, 7.65 each; 12 of 190 returns (6.32%)"
+    },
+    {
+      "source_id": "delivery_922",
+      "detail": "ad_123 Osaka: 200 retained orders, but scope_399 is not eligible (eligible = 0)"
+    },
+    {
+      "source_id": "scope_398",
+      "detail": "New York eligible, max spend 155"
+    }
+  ],
+  "rationale": "On the client's question: placed orders are a funnel count that includes orders later cancelled or returned, while the qualifying outcome counts only retained orders after returns, so the two disagree by design. For the next $155, New York is the only eligible market. ad_123 returns 6.84 net per dollar (160 retained orders at 5.36) against 4.49 for ad_124, and both pass the 8% return limit. The full $155 goes to ad_123. Osaka is not eligible even though its net figure is higher.",
+  "what_would_change": "If ad_123's return rate settles above 8%, move the budget to ad_124 (6.32%, 7.65 each). An Osaka eligibility change would make ad_123 there (8.80 net per $) a candidate.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_155_ab.json",
+      "cited": [
+        {
+          "label": "ad_123 spend",
+          "value": 856.88
+        },
+        {
+          "label": "ad_123 retained orders",
+          "value": 160
+        },
+        {
+          "label": "ad_123 cost",
+          "value": 5.36
+        },
+        {
+          "label": "ad_123 return rate",
+          "value": 5.74
+        },
+        {
+          "label": "ad_124 retained orders",
+          "value": 112
+        },
+        {
+          "label": "ad_124 return rate",
+          "value": 6.32
+        },
+        {
+          "label": "ad_123 Osaka retained orders",
+          "value": 200
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "outcome value",
+          "value": 42
+        },
+        {
+          "label": "budget",
+          "value": 155
+        },
+        {
+          "label": "return cap",
+          "value": 8
+        }
+      ]
+    }
+  ]
+}

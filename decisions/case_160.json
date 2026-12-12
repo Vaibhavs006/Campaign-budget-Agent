@@ -1,0 +1,165 @@
+{
+  "case_id": "case_160",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-13",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_21",
+      "scope_id": "scope_1144",
+      "allocation_usd": 135
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_21",
+      "scope_id": "scope_1144",
+      "primary": {
+        "name": "cost_per_confirmed_free_gift_claim",
+        "value": 8.11,
+        "unit": "USD",
+        "status": "confirmed"
+      },
+      "secondary": {
+        "name": "rejected_eligible_area_claim_rate",
+        "value": 4.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_23",
+      "scope_id": "scope_1144",
+      "primary": {
+        "name": "cost_per_confirmed_free_gift_claim",
+        "value": 11.35,
+        "unit": "USD",
+        "status": "confirmed"
+      },
+      "secondary": {
+        "name": "rejected_eligible_area_claim_rate",
+        "value": 5.77,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_23",
+      "scope_id": "scope_1145",
+      "primary": {
+        "name": "cost_per_confirmed_free_gift_claim",
+        "value": 5.57,
+        "unit": "USD",
+        "status": "confirmed"
+      },
+      "secondary": {
+        "name": "rejected_eligible_area_claim_rate",
+        "value": 5.26,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_21",
+      "element": "peer idea: the gift is delivered and wrapped (proposed test)",
+      "proposed_change": "Test a line stating that the gift is wrapped and delivered to the recipient's door, borrowed from the peer's delivery framing, against the current London copy.",
+      "reference": "Peer ad_20 (Lindt): 'Wrapped, ready and delivered straight to their door.'",
+      "reason": "The peer's delivered-and-wrapped framing could make the offer clearer to a gift buyer. The peer is a different brand and goal, so this is only a test candidate.",
+      "source_id": "delivery_2050"
+    }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_2050",
+      "detail": "Reference extract: Lindt peer ad_20 (campaign_04) in a peer scope; a different brand and goal (gift delivery), so it cannot set a Cadbury engagement target"
+    },
+    {
+      "source_id": "delivery_2047",
+      "detail": "ad_21 London: 1135.4 spend, 140 confirmed claims, 8.11 each; 19 of 475 rejected (4.0%)"
+    },
+    {
+      "source_id": "delivery_2048",
+      "detail": "ad_23 London: 1135.4 spend, 100 confirmed claims, 11.35 each; 30 of 520 rejected (5.77%)"
+    },
+    {
+      "source_id": "delivery_2049",
+      "detail": "ad_23 West Midlands (scope_1145, eligible 0): 5.57 each, not eligible"
+    },
+    {
+      "source_id": "scope_1144",
+      "detail": "Greater London eligible, max spend 135"
+    }
+  ],
+  "rationale": "Lindt cannot set an engagement target for Cadbury. Its reference extract (delivery_2050) is a peer delivery in a non-client scope, for a different brand and goal (gifts delivered), and the client's primary metric is confirmed claims per dollar, not engagement. The client spend that still makes sense is Greater London: ad_21 has the lower cost per confirmed claim (8.11 against 11.35 for ad_23) and passes the 8% rejection limit (4.0%), so the full $135 goes there. West Midlands is not eligible even though ad_23 is cheaper there (5.57).",
+  "what_would_change": "If ad_21's rejection rate settles above 8%, move to ad_23 in London (5.77%, 11.35 each). A West Midlands eligibility change would make ad_23 (5.57) there a candidate.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_160_ab.json",
+      "cited": [
+        {
+          "label": "ad_21 London cost",
+          "value": 8.11
+        },
+        {
+          "label": "ad_21 London rejection",
+          "value": 4.0
+        },
+        {
+          "label": "ad_21 London claims",
+          "value": 140
+        },
+        {
+          "label": "ad_23 London cost",
+          "value": 11.35
+        },
+        {
+          "label": "ad_23 London rejection",
+          "value": 5.77
+        },
+        {
+          "label": "ad_23 West Midlands cost",
+          "value": 5.57
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "source_id": "delivery_2050",
+      "cited": [
+        {
+          "label": "peer spend",
+          "value": 735.84
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 135
+        },
+        {
+          "label": "rejection cap",
+          "value": 8
+        }
+      ]
+    }
+  ]
+}

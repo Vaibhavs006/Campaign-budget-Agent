@@ -1,0 +1,64 @@
+{
+  "case_id": "case_156",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-17",
+  "budget_usd": 125,
+  "objective": "max_confirmed_outcomes",
+  "allocations": [
+    {"ad_variant_id": "ad_09", "scope_id": "scope_725", "allocation_usd": 62},
+    {"ad_variant_id": "ad_11", "scope_id": "scope_726", "allocation_usd": 35}
+  ],
+  "unallocated_budget_usd": 28,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_09", "scope_id": "scope_725",
+      "primary": {"name": "projected_net_featured_apple_units", "value": 10, "unit": "units", "status": "projected", "derived": true,
+                  "note": "floor(62 x 187 / 1090.65) = floor(10.63); cost per unit 5.83"},
+      "secondary": {"name": "late_gift_fulfillment_rate", "value": 2.41, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 6, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_11", "scope_id": "scope_725",
+      "primary": {"name": "projected_net_featured_apple_units", "value": 6, "unit": "units", "status": "projected", "derived": true,
+                  "note": "floor(62 x 121 / 1090.65) = floor(6.88); cost per unit 9.01; not funded because the scope cap is used by ad_09"},
+      "secondary": {"name": "late_gift_fulfillment_rate", "value": 3.7, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 6, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_11", "scope_id": "scope_726",
+      "primary": {"name": "projected_net_featured_apple_units", "value": 2, "unit": "units", "status": "projected", "derived": true,
+                  "note": "floor(35 x 88 / 1158.85) = floor(2.66); cost per unit 13.17"},
+      "secondary": {"name": "late_gift_fulfillment_rate", "value": 3.45, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 6, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_09", "element": "creative version (Twin Cities)",
+     "proposed_change": "Fund ad_09 in the Twin Cities placement, up to its $62 approval.",
+     "reference": null,
+     "reason": "The most units per dollar in the approved markets (187 units at 5.83), with 2.41% late deliveries. This is the best option where the delivery results support it.",
+     "source_id": "delivery_1417"},
+    {"ad_variant_id": "ad_11", "element": "creative version (Chicago)",
+     "proposed_change": "Fund ad_11 in the Chicago placement, up to the $35 scope cap.",
+     "reference": null,
+     "reason": "Still supported (88 units at 13.17, 3.45% late), so the room in Chicago is used.",
+     "source_id": "delivery_1419"}
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_1417", "detail": "ad_09 Twin Cities (scope_725): 1090.65 spend, 187 confirmed net units, 5.83 each; 22 of 913 late (2.41%); approval 62 (ad-limit_186)"},
+    {"source_id": "delivery_1418", "detail": "ad_11 Twin Cities: 9.01 each on 121 units; 52 of 1404 late (3.70%); approval 62 (ad-limit_187)"},
+    {"source_id": "delivery_1419", "detail": "ad_11 Chicago (scope_726): 13.17 each on 88 units; 22 of 638 late (3.45%); scope cap 35"},
+    {"source_id": "scope_725", "detail": "Twin Cities eligible, max spend 62 shared by the ads in it"},
+    {"source_id": "scope_726", "detail": "Chicago eligible, max spend 35"}
+  ],
+  "rationale": "Use the room in both approved markets where the results support it. Twin Cities ad_09 gives the most net units per dollar (187 at 5.83) and takes the $62 cap, which is the scope limit shared with ad_11. Chicago ad_11 is supported (88 units at 13.17, 3.45% late) and takes its $35 cap. Both pass the 6% late-fulfilment limit. The deck's credit is not used as evidence. Total allocation is $97 and $28 stays unallocated, because the scope caps bind and ad_11 has no further room in Twin Cities.",
+  "what_would_change": "A higher Twin Cities cap would let ad_11 take room there (9.01 per unit, 3.70% late). If ad_09's late-fulfilment rate rises above 6%, move its share to ad_11 in Twin Cities.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_156_ab.json",
+     "cited": [{"label": "ad_09 Twin Cities units", "value": 187}, {"label": "ad_09 Twin Cities cost", "value": 5.83}, {"label": "ad_09 late fulfilment", "value": 2.41},
+               {"label": "ad_11 Twin Cities units", "value": 121}, {"label": "ad_11 Chicago units", "value": 88}, {"label": "ad_11 Chicago cost", "value": 13.17},
+               {"label": "ad_11 Chicago late fulfilment", "value": 3.45}, {"label": "Chicago cap", "value": 35.0}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 125}, {"label": "late-fulfilment cap", "value": 6}]}
+  ]
+}
