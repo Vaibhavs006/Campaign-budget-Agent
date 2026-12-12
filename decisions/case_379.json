@@ -1,0 +1,242 @@
+{
+  "case_id": "case_379",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-08",
+  "budget_usd": 125,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_207",
+      "scope_id": "scope_1268",
+      "allocation_usd": 125
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_207",
+      "scope_id": "scope_1268",
+      "primary": {
+        "name": "cost_per_first_submitted_review_of_passing_agent_change",
+        "value": 11.27,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "473.16 spend / 42 outcomes; ad-limit_862 signed clearance 125 applies"
+      },
+      "secondary": {
+        "name": "first_exercise_test_failure_rate",
+        "value": 8.7,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_206",
+      "scope_id": "scope_1268",
+      "primary": {
+        "name": "cost_per_first_submitted_review_of_passing_agent_change",
+        "value": 15.26,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "473.16 spend / 31 outcomes; not funded: played opening (0-2900 ms) has no open laptop, which ad-limit_861 requires"
+      },
+      "secondary": {
+        "name": "first_exercise_test_failure_rate",
+        "value": 8.96,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_207",
+      "element": "opening shot (work-session slot)",
+      "proposed_change": "Keep the open-laptop opening (0-3000 ms) for this slot; do not swap in the discussion opening",
+      "reference": "ad-limit_862",
+      "reason": "The signed work-session clearance needs the presenter visibly at an open laptop; the discussion-only framing is outside clearance. ad_207's played opening (0-960, 960-2131, 2131-3000 ms) is the qualifying shot",
+      "source_id": "ad-limit_862"
+    }
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_379",
+      "arms": [
+        "ad_206 (arm_01, delivery_2219): discussion opening",
+        "ad_207 (arm_02, delivery_2220): open-laptop opening"
+      ],
+      "varied": [
+        "opening presentation (discussion vs open laptop)",
+        "CTA difference (the traffic handoff reports one)"
+      ],
+      "held_fixed": [
+        "audience",
+        "placement",
+        "delivery dates",
+        "qualifying cohort",
+        "offer",
+        "destination"
+      ],
+      "finding": "ad_207 cost per outcome is 11.27 (42 outcomes) vs 15.26 for ad_206 (31 outcomes) on equal spend (473.16 each). The arms differ in presentation and CTA together, so the gap is bundled and cannot be credited to the opening shot alone."
+    },
+    {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+        "ad_207 as approved",
+        "ad_207 with one caption line at the start of the laptop opening changed"
+      ],
+      "varied": [
+        "one caption line in the first 3 s, inside the laptop opening"
+      ],
+      "held_fixed": [
+        "open-laptop opening shot",
+        "audience",
+        "placement",
+        "offer",
+        "destination",
+        "CTA",
+        "spend per arm"
+      ],
+      "decision_rule": "Switch the caption only if cost per first submitted review is below 11.27 and the first exercise test failure rate stays at or below 12% after both arms settle.",
+      "estimated_cost_usd": null,
+      "available_for_test_usd": 0,
+      "fits_budget": false,
+      "feasibility": "Not funded. All $125 goes to ad_207, leaving no balance, and the request states no test cost."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_862",
+      "detail": "scope_1268 ad_207 signed work-session clearance 125, effective 2026-10-07; requires the open-laptop opening"
+    },
+    {
+      "source_id": "ad-limit_861",
+      "detail": "scope_1268 ad_206 signed clearance 125, effective 2026-10-07; same opening requirement, which ad_206 does not meet"
+    },
+    {
+      "source_id": "ad-limit_860",
+      "detail": "ad_207 next booking proposal 125, effective 2026-10-09; after as-of, ignored"
+    },
+    {
+      "source_id": "delivery_2219",
+      "detail": "ad_206 played window 0-2900 ms, 473.16 spend, 31 outcomes"
+    },
+    {
+      "source_id": "delivery_2220",
+      "detail": "ad_207 played window 0-3000 ms, 473.16 spend, 42 outcomes"
+    }
+  ],
+  "rationale": "Go live today with ad_207 at the full $125 under scope_1268's signed work-session clearance (ad-limit_862). Its played opening (0-3000 ms) shows the presenter at an open laptop, which is the requirement; its cost per submitted review is 11.27 vs 15.26 for ad_206, and its first exercise test failure rate is 8.7% (limit 12%). ad_206's played opening (0-2900 ms) is the green-sweater discussion shot with no laptop, so it is not funded. The A/B result is bundled, so the proposed follow-up tests one caption line inside the laptop opening.",
+  "what_would_change": "If ad_206's opening were re-cut with the laptop visible, and its cost fell below 11.27, it could compete for this slot. A larger cap would let the proposed follow-up run.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_379.json",
+      "cited": [
+        {
+          "label": "ad_207 spend",
+          "value": 473.16
+        },
+        {
+          "label": "ad_207 outcomes",
+          "value": 42
+        },
+        {
+          "label": "ad_207 cost per outcome",
+          "value": 11.27
+        },
+        {
+          "label": "ad_207 secondary rate pct",
+          "value": 8.7
+        },
+        {
+          "label": "ad_206 outcomes",
+          "value": 31
+        },
+        {
+          "label": "ad_206 cost per outcome",
+          "value": 15.26
+        },
+        {
+          "label": "ad_206 secondary rate pct",
+          "value": 8.96
+        }
+      ]
+    },
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_379_ab.json",
+      "cited": [
+        {
+          "label": "ab-test_379 ad_206 outcomes",
+          "value": 31
+        },
+        {
+          "label": "ab-test_379 ad_207 outcomes",
+          "value": 42
+        }
+      ]
+    },
+    {
+      "tool": "inspect_creative",
+      "cache": "cache/creative/ad_207.json",
+      "cited": [
+        {
+          "label": "ad_207 delivery_2220 0-960 ms playbacks at start",
+          "value": 8375
+        },
+        {
+          "label": "ad_207 delivery_2220 2131-3000 ms CTA clicks",
+          "value": 38
+        },
+        {
+          "label": "ad_207 delivery_2220 2131-3000 ms playbacks at end",
+          "value": 4606
+        }
+      ]
+    },
+    {
+      "tool": "inspect_creative",
+      "cache": "cache/creative/ad_206.json",
+      "cited": [
+        {
+          "label": "ad_206 delivery_2219 0-933 ms playbacks at start",
+          "value": 7363
+        },
+        {
+          "label": "ad_206 delivery_2219 2071-2900 ms playbacks at end",
+          "value": 4049
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_862",
+      "cited": [
+        {
+          "label": "ad_207 clearance",
+          "value": 125
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 125
+        }
+      ]
+    }
+  ]
+}

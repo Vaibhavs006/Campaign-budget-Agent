@@ -1,0 +1,125 @@
+{
+  "case_id": "case_380",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-11",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_21",
+      "scope_id": "scope_521",
+      "allocation_usd": 135
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_21",
+      "scope_id": "scope_521",
+      "primary": {
+        "name": "cost_per_confirmed_eligible_gift_claim",
+        "value": 9.62,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "538.79 spend / 56 confirmed claims; scope_521 cap 135 applies"
+      },
+      "secondary": {
+        "name": "approved_poster_share_of_qr_entries",
+        "value": 88.33,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": ">=",
+        "limit": 85,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_23",
+      "scope_id": "scope_521",
+      "primary": {
+        "name": "cost_per_confirmed_eligible_gift_claim",
+        "value": 6.41,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "538.79 spend / 84 confirmed claims; cheaper but fails the audited poster-share floor, not funded"
+      },
+      "secondary": {
+        "name": "approved_poster_share_of_qr_entries",
+        "value": 81.67,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": ">=",
+        "limit": 85,
+        "meets_limit": false
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_1107",
+      "detail": "ad_21 scope_521 delivery: 538.79 spend, 56 claims, 106 of 120 audited QR sessions at approved posters"
+    },
+    {
+      "source_id": "delivery_1108",
+      "detail": "ad_23 scope_521 delivery: 538.79 spend, 84 claims, 98 of 120 audited QR sessions at approved posters"
+    },
+    {
+      "source_id": "delivery_1109",
+      "detail": "ad_21 scope_522 delivery; scope_522 is ineligible (X), not funded"
+    }
+  ],
+  "rationale": "Fund ad_21 at the full $135 of scope_521's cap. ad_23 is the cheaper cut at 6.41 per claim, but its audited approved-poster share is 81.67% (98 of 120), below the 85% floor, so it does not qualify. ad_21 meets the floor at 88.33% (106 of 120) and is the lowest-cost cut that does, at 9.62 per confirmed claim. Scope_522 is ineligible, so ad_21's cheaper 3.35 there is not used.",
+  "what_would_change": "If ad_23's audited poster share reached 85% or more, it would be the lower-cost qualifying cut and would take the budget instead. If ad_21's share fell below 85%, neither cut would qualify and the budget would stay open.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_380.json",
+      "cited": [
+        {
+          "label": "ad_21 spend",
+          "value": 538.79
+        },
+        {
+          "label": "ad_21 outcomes",
+          "value": 56
+        },
+        {
+          "label": "ad_21 cost per outcome",
+          "value": 9.62
+        },
+        {
+          "label": "ad_21 secondary rate pct",
+          "value": 88.33
+        },
+        {
+          "label": "ad_23 outcomes",
+          "value": 84
+        },
+        {
+          "label": "ad_23 cost per outcome",
+          "value": 6.41
+        },
+        {
+          "label": "ad_23 secondary rate pct",
+          "value": 81.67
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 135
+        },
+        {
+          "label": "audited rate floor",
+          "value": 85
+        }
+      ]
+    }
+  ]
+}

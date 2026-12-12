@@ -1,0 +1,176 @@
+{
+  "case_id": "case_378",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-25",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_175",
+      "scope_id": "scope_215",
+      "allocation_usd": 135
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_175",
+      "scope_id": "scope_215",
+      "primary": {
+        "name": "cost_per_fulfilled_paid_featured_tiramisu_drink_order",
+        "value": 3.93,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "637.14 spend / 162 orders; treatment arm of ab-test_378"
+      },
+      "secondary": {
+        "name": "paid_pickup_cancellation_rate",
+        "value": 7.41,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_102",
+      "scope_id": "scope_215",
+      "primary": {
+        "name": "cost_per_fulfilled_paid_featured_tiramisu_drink_order",
+        "value": 8.17,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "637.14 spend / 78 orders; control arm of ab-test_378, not funded"
+      },
+      "secondary": {
+        "name": "paid_pickup_cancellation_rate",
+        "value": 6.6,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_175",
+      "element": "caption opening line",
+      "proposed_change": "Keep the added opening line ('Picking up one tiramisu tea? Check which drinks your shop has available.') and repeat it only in scope_215",
+      "reference": "ab-test_378",
+      "reason": "The arms differ only in that opening line; both have no CTA label and the same spend. scope_216 is ineligible (X), so the line is not repeated there",
+      "source_id": "ab-test_378"
+    }
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_378",
+      "arms": [
+        "ad_102 control (original caption)",
+        "ad_175 treatment (opening line added)"
+      ],
+      "varied": [
+        "added opening line to the existing caption"
+      ],
+      "held_fixed": [
+        "audience",
+        "platform",
+        "placement",
+        "delivery dates",
+        "media asset",
+        "offer",
+        "original body copy",
+        "CTA label",
+        "arm spend 637.14"
+      ],
+      "finding": "The single edit (opening line only) moved cost per fulfilled paid featured tiramisu order from 8.17 (78 orders) to 3.93 (162 orders) on equal spend. Pickup cancellation moved from 6.6% to 7.41%, within the 8% limit. The claim is credited to the opening line alone because it is the only varied element."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_657",
+      "detail": "ad_102 control, 637.14 spend, 78 orders, 35 cancellations of 530"
+    },
+    {
+      "source_id": "delivery_658",
+      "detail": "ad_175 treatment, 637.14 spend, 162 orders, 40 cancellations of 540"
+    },
+    {
+      "source_id": "ab-test_378",
+      "detail": "single edit: opening line added to the caption; both arms no CTA label"
+    },
+    {
+      "source_id": "delivery_659",
+      "detail": "ad_101 in scope_216, ineligible (X); repeat not funded there"
+    }
+  ],
+  "rationale": "Fund ad_175 at the full $135 of scope_215's cap. The single-edit test credits the opening line: cost per fulfilled paid featured tiramisu order fell from 8.17 (ad_102 control) to 3.93 (ad_175), on identical arm spend of 637.14, and pickup cancellation stayed under 8% (7.41%). The claim can be repeated in scope_215 only, since scope_216 is ineligible.",
+  "what_would_change": "If the cancellation rate rose above 8%, or the opening line's effect did not hold in a repeat, the allocation would not be renewed. Repeating the line in scope_216 needs that scope to become eligible.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_378.json",
+      "cited": [
+        {
+          "label": "ad_175 spend",
+          "value": 637.14
+        },
+        {
+          "label": "ad_175 outcomes",
+          "value": 162
+        },
+        {
+          "label": "ad_175 cost per outcome",
+          "value": 3.93
+        },
+        {
+          "label": "ad_175 secondary rate pct",
+          "value": 7.41
+        },
+        {
+          "label": "ad_102 outcomes",
+          "value": 78
+        },
+        {
+          "label": "ad_102 cost per outcome",
+          "value": 8.17
+        },
+        {
+          "label": "ad_102 secondary rate pct",
+          "value": 6.6
+        }
+      ]
+    },
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_378_ab.json",
+      "cited": [
+        {
+          "label": "ab-test_378 ad_102 outcomes",
+          "value": 78
+        },
+        {
+          "label": "ab-test_378 ad_175 outcomes",
+          "value": 162
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 135
+        },
+        {
+          "label": "secondary limit pct",
+          "value": 8
+        }
+      ]
+    }
+  ]
+}

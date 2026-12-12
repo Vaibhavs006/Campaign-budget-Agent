@@ -1,0 +1,238 @@
+{
+  "case_id": "case_376",
+  "campaign_id": "campaign_23",
+  "as_of": "2026-10-23",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_205",
+      "scope_id": "scope_1263",
+      "allocation_usd": 140
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_205",
+      "scope_id": "scope_1263",
+      "primary": {
+        "name": "cost_per_first_completed_test_mode_checkout",
+        "value": 7.87,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "362.2 spend / 46 completed checkouts; ad-limit_843 signed clearance 140 applies"
+      },
+      "secondary": {
+        "name": "live_mode_misrouting_rate",
+        "value": 0.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 2,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_204",
+      "scope_id": "scope_1263",
+      "primary": {
+        "name": "cost_per_first_completed_test_mode_checkout",
+        "value": 10.65,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "362.2 spend / 34 completed checkouts; not funded: its played explainer is a title card with no checkout (fails ad-limit_844)"
+      },
+      "secondary": {
+        "name": "live_mode_misrouting_rate",
+        "value": 0.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 2,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_204",
+      "element": "test-flow explainer slot",
+      "proposed_change": "Replace the title-card-only explainer with a readable example checkout and a visible payment-method list before this slot reruns",
+      "reference": "ad-limit_844",
+      "reason": "The played window 20700-24500 ms shows only the title card ('Start selling in minutes with payment links'), which fails the signed slot spec",
+      "source_id": "ad-limit_844"
+    }
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_376",
+      "arms": [
+        "ad_204 (arm_01, delivery_2213): title card",
+        "ad_205 (arm_02, delivery_2212): checkout explainer"
+      ],
+      "varied": [
+        "on-screen presentation (title card vs checkout explainer)",
+        "CTA label (the traffic handoff reports a CTA difference)"
+      ],
+      "held_fixed": [
+        "audience",
+        "placement",
+        "delivery dates",
+        "qualifying cohort",
+        "offer",
+        "destination"
+      ],
+      "finding": "ad_205 cost per completed checkout is 7.87 vs 10.65 for ad_204 on equal spend (362.2 each). The arms differ in presentation and CTA together, so the gap cannot be credited to either element alone. Only ad_205 is funded because it is the creative that meets the signed slot spec."
+    },
+    {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+        "ad_205 as approved",
+        "ad_205 with one on-screen payment-method callout changed"
+      ],
+      "varied": [
+        "one on-screen payment-method callout"
+      ],
+      "held_fixed": [
+        "checkout explainer and visible payment-method list",
+        "audience",
+        "placement",
+        "offer",
+        "destination",
+        "CTA",
+        "spend per arm"
+      ],
+      "decision_rule": "Switch the callout only if cost per first completed test-mode checkout is below 7.87 and live-mode misrouting stays at or below 2% after both arms settle.",
+      "estimated_cost_usd": null,
+      "available_for_test_usd": 0,
+      "fits_budget": false,
+      "feasibility": "Not funded. All $140 goes to ad_205, leaving no balance, and the request states no test cost."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_843",
+      "detail": "scope_1263 ad_205 signed handoff 140, effective 2026-10-22; requires a readable example checkout and a visible payment-method list"
+    },
+    {
+      "source_id": "ad-limit_844",
+      "detail": "scope_1263 ad_204 signed handoff 140, effective 2026-10-22; same slot spec"
+    },
+    {
+      "source_id": "ad-limit_840",
+      "detail": "ad_205 next booking proposal 140, effective 2026-10-24; after as-of, ignored"
+    },
+    {
+      "source_id": "delivery_2212",
+      "detail": "ad_205 played window 21000-25800 ms; 46 completed checkouts on 362.2 spend"
+    },
+    {
+      "source_id": "delivery_2213",
+      "detail": "ad_204 played window 20700-24500 ms; 34 completed checkouts on 362.2 spend"
+    }
+  ],
+  "rationale": "Go live today with ad_205 at the full $140 under scope_1263's signed clearance (ad-limit_843). Its played window (21000-25800 ms) shows a readable checkout and a visible payment-method list at 22.0 s and 24.0 s, which meets the signed explainer spec. Its cost per completed test-mode checkout is 7.87 vs 10.65 for ad_204, and live-mode misrouting is 0.0% (limit 2%). ad_204's played window (20700-24500 ms) shows only the purple title card, so it is not funded. The A/B result is bundled (presentation and CTA change together), so the follow-up tests one on-screen element only.",
+  "what_would_change": "If ad_204's explainer were changed to a checkout with a payment-method list, its 10.65 cost would need to fall below 7.87 to lead. A cap above $140 would let the proposed follow-up run.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_376.json",
+      "cited": [
+        {
+          "label": "ad_205 spend",
+          "value": 362.2
+        },
+        {
+          "label": "ad_205 outcomes",
+          "value": 46
+        },
+        {
+          "label": "ad_205 cost per outcome",
+          "value": 7.87
+        },
+        {
+          "label": "ad_205 secondary rate pct",
+          "value": 0.0
+        },
+        {
+          "label": "ad_204 outcomes",
+          "value": 34
+        },
+        {
+          "label": "ad_204 cost per outcome",
+          "value": 10.65
+        }
+      ]
+    },
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_376_ab.json",
+      "cited": [
+        {
+          "label": "ab-test_376 ad_205 outcomes",
+          "value": 46
+        },
+        {
+          "label": "ab-test_376 ad_204 outcomes",
+          "value": 34
+        }
+      ]
+    },
+    {
+      "tool": "inspect_creative",
+      "cache": "cache/creative/ad_205.json",
+      "cited": [
+        {
+          "label": "ad_205 delivery_2212 21000-22547 ms playbacks at start",
+          "value": 6520
+        },
+        {
+          "label": "ad_205 delivery_2212 22547-24433 ms CTA clicks",
+          "value": 26
+        },
+        {
+          "label": "ad_205 delivery_2212 24433-25800 ms playbacks at end",
+          "value": 3586
+        }
+      ]
+    },
+    {
+      "tool": "inspect_creative",
+      "cache": "cache/creative/ad_204.json",
+      "cited": [
+        {
+          "label": "ad_204 delivery_2213 20700-21915 ms playbacks at start",
+          "value": 5434
+        },
+        {
+          "label": "ad_204 delivery_2213 23397-24500 ms playbacks at end",
+          "value": 2988
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_843",
+      "cited": [
+        {
+          "label": "ad_205 clearance",
+          "value": 140
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 140
+        }
+      ]
+    }
+  ]
+}

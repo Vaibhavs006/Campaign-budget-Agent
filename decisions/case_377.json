@@ -1,0 +1,148 @@
+{
+  "case_id": "case_377",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-06",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_13",
+      "scope_id": "scope_1266",
+      "allocation_usd": 130
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_13",
+      "scope_id": "scope_1266",
+      "primary": {
+        "name": "cost_per_first_fulfilled_attributed_app_order",
+        "value": 4.42,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "1414.72 spend / 320 outcomes; scope_1266 cap 130 applies"
+      },
+      "secondary": {
+        "name": "seven_day_uninstall_rate",
+        "value": 6.52,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_12",
+      "scope_id": "scope_1266",
+      "primary": {
+        "name": "cost_per_first_fulfilled_attributed_app_order",
+        "value": 5.53,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "1414.72 spend / 256 outcomes; ranked second, no room after ad_13 takes the 130 cap"
+      },
+      "secondary": {
+        "name": "seven_day_uninstall_rate",
+        "value": 7.69,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_13",
+      "element": "offer line",
+      "proposed_change": "Test one explicit price-anchored offer line, as the peer creative does",
+      "reference": "delivery_2218",
+      "reason": "The peer copy states the bundle price '$6'. Its cost per outcome of 6.20 is a benchmark only; it is in a different scope (scope_1265) and is not an engagement target for this account",
+      "source_id": "delivery_2218"
+    }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_2215",
+      "detail": "ad_13 scope_1266 delivery, 1414.72 spend, 320 outcomes, 39 uninstalls of 598"
+    },
+    {
+      "source_id": "delivery_2216",
+      "detail": "ad_12 scope_1266 delivery, 1414.72 spend, 256 outcomes, 60 uninstalls of 780"
+    },
+    {
+      "source_id": "delivery_2217",
+      "detail": "ad_12 scope_1267 delivery; scope_1267 is ineligible (X), not funded"
+    },
+    {
+      "source_id": "delivery_2218",
+      "detail": "reference extract: Dunkin peer ad_17 in scope_1265, copy names a $6 breakfast deal, peer cost per outcome 6.20"
+    }
+  ],
+  "rationale": "Fund ad_13 at the full $130 of scope_1266's cap. It has the lower cost per first fulfilled attributed app order (4.42 vs 5.53 for ad_12) and a 6.52% seven-day uninstall rate (limit 10%). The engagement target should come from this account's own 4.42, not from the Dunkin peer (6.20 in scope_1265), because the peer is in another scope and its goal and window are not confirmed to match. The peer's explicit '$6' offer line is the creative idea to test. The ads table lists campaign_03 creatives under the Starbucks brand while the request names Dunkin, so the brand match is an open issue.",
+  "what_would_change": "If scope_1266's cap rose above $130, or ad_12's cost fell below 4.42, the allocation would change. If the peer's window and goal were confirmed to match, its 6.20 could be used as a secondary benchmark.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_377.json",
+      "cited": [
+        {
+          "label": "ad_13 spend",
+          "value": 1414.72
+        },
+        {
+          "label": "ad_13 outcomes",
+          "value": 320
+        },
+        {
+          "label": "ad_13 cost per outcome",
+          "value": 4.42
+        },
+        {
+          "label": "ad_13 secondary rate pct",
+          "value": 6.52
+        },
+        {
+          "label": "ad_12 outcomes",
+          "value": 256
+        },
+        {
+          "label": "ad_12 cost per outcome",
+          "value": 5.53
+        },
+        {
+          "label": "ad_12 secondary rate pct",
+          "value": 7.69
+        }
+      ]
+    },
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf_peers/case_377.json",
+      "cited": [
+        {
+          "label": "peer ad_17 cost per outcome",
+          "value": 6.2
+        },
+        {
+          "label": "peer ad_17 outcomes",
+          "value": 474
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 130
+        }
+      ]
+    }
+  ]
+}
