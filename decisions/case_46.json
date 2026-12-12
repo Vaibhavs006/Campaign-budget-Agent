@@ -1,0 +1,49 @@
+{
+  "case_id": "case_46",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-11",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_58", "scope_id": "scope_1082", "allocation_usd": 135}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_58", "scope_id": "scope_1082",
+      "primary": {"name": "cost_per_first_confirmed_cross_post", "value": 4.14, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "two_channel_publication_failure_rate", "value": 10.42, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 12, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_61", "scope_id": "scope_1082",
+      "primary": {"name": "cost_per_first_confirmed_cross_post", "value": 5.64, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "two_channel_publication_failure_rate", "value": 9.8, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 12, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_58", "scope_id": "scope_1081",
+      "primary": {"name": "cost_per_first_confirmed_cross_post", "value": null, "unit": "USD", "status": "pending"},
+      "secondary": {"name": "two_channel_publication_failure_rate", "value": null, "unit": "percent", "status": "pending",
+                    "operator": "<=", "limit": 12, "meets_limit": null}
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_1960", "detail": "ad_58 US Eastern (scope_1082): 310.15 spend, 75 confirmed cross-posts, 4.14 per post, 10.42% publication failures"},
+    {"source_id": "delivery_1961", "detail": "ad_61 US Eastern (scope_1082): 310.15 spend, 55 confirmed cross-posts, 5.64 per post, 9.8% failures"},
+    {"source_id": "delivery_1963", "detail": "Reference extract: ad_58 in scope_1081, still pending at 2026-04-11 and in a scope that is not eligible (eligible = 0), so it cannot be a benchmark for this client"},
+    {"source_id": "scope_1082", "detail": "US Eastern scope eligible, max spend 135"},
+    {"source_id": "scope_1081", "detail": "US Eastern scope eligible = 0"}
+  ],
+  "rationale": "The past campaign report does not qualify as a benchmark: the reference extract delivery_1963 is pending and sits in scope_1081, which is not eligible for this client. Fund ad_58 in US Eastern (scope_1082) with the full $135. It has the lowest confirmed cost per first cross-post among eligible options (4.14) and a 10.42% publication failure rate, under the 12% limit. ad_61 in the same scope is a passing alternative at 5.64 but cannot take the same cap.",
+  "what_would_change": "If ad_58's publication failure rate settles above 12%, move the budget to ad_61 (9.8%, 5.64 per post). ad_61 in US Pacific (2.92 per post) would be a candidate only if that scope becomes eligible.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_46_ab.json",
+     "cited": [{"label": "ad_58 spend", "value": 310.15}, {"label": "ad_58 outcomes", "value": 75}, {"label": "ad_58 cost", "value": 4.14},
+               {"label": "ad_58 failure rate", "value": 10.42}, {"label": "ad_61 outcomes", "value": 55}, {"label": "ad_61 cost", "value": 5.64},
+               {"label": "ad_61 failure rate", "value": 9.8}, {"label": "ad_61 US Pacific cost", "value": 2.92}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 135}, {"label": "failure cap", "value": 12}]}
+  ]
+}

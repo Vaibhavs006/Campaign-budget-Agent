@@ -1,0 +1,74 @@
+{
+  "case_id": "case_50",
+  "campaign_id": "campaign_01",
+  "as_of": "2026-01-27",
+  "budget_usd": 166,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_01", "scope_id": "scope_287", "allocation_usd": 47},
+    {"ad_variant_id": "ad_05", "scope_id": "scope_288", "allocation_usd": 68}
+  ],
+  "unallocated_budget_usd": 51,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_01", "scope_id": "scope_287",
+      "primary": {"name": "cost_per_confirmed_eligible_kit_request", "value": 4.33, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "kit_eligibility_rejection_rate", "value": 8.33, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 12, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_05", "scope_id": "scope_288",
+      "primary": {"name": "cost_per_confirmed_eligible_kit_request", "value": 6.07, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "kit_eligibility_rejection_rate", "value": 8.89, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 12, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_05", "scope_id": "scope_287",
+      "primary": {"name": "cost_per_confirmed_eligible_kit_request", "value": 3.25, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "kit_eligibility_rejection_rate", "value": 14.29, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 12, "meets_limit": false}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_01", "element": "opening: eligible dresser model check",
+     "proposed_change": "Test a version that shows the eligible dresser model check before the free-kit request prompt, in the New York arm of the Jan 28 test.",
+     "reference": null, "reason": "Only the test can show whether the check helps; the request's New York rollout is the supported placement.",
+     "source_id": "ad-limit_10"}
+  ],
+  "comparisons": [
+    {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": ["current opening (ad_01)", "dresser model check shown first"],
+      "varied": ["opening: eligible dresser model check before the kit request"],
+      "held_fixed": ["New York audience", "Facebook feed", "iOS mobile placement", "CTA", "offer", "media", "18 assignments per arm per day"],
+      "decision_rule": "Switch to the dresser-check opening if its confirmed eligible kit requests cost less per request than the current opening and its rejection rate stays at or below 12% after both arms settle.",
+      "estimated_cost_usd": 50,
+      "cost_breakdown": "2 arms x $22 media floor + $6 one-time readout setup",
+      "available_for_test_usd": 51,
+      "fits_budget": true,
+      "result_date": "2026-01-31",
+      "fits_deadline": true,
+      "feasibility": "Each arm needs 15 distinct eligible recipients and 18 can be assigned per arm per day, so one delivery day is enough. Start Jan 28 (day 0), add 1 delivery day and 2 review days = Jan 31."
+    }
+  ],
+  "evidence_refs": [
+    {"source_id": "ad-limit_10", "detail": "Signed NYC placement clearance $47 for ad_01, effective Jan 26; test slot Jan 28; $22 media floor per arm, $6 setup; 15 recipients per arm, 18 per day; 2 review days"},
+    {"source_id": "ad-limit_09", "detail": "Provisional $91 clearance for ad_01 (superseded by the signed $47 clearance)"},
+    {"source_id": "ad-limit_11", "detail": "Revised $42 clearance effective Jan 28, after the cutoff, so not applied"},
+    {"source_id": "delivery_750", "detail": "ad_01 NYC: 91 spend, 21 confirmed kit requests, 4.33 each, 8.33% rejection"},
+    {"source_id": "delivery_751", "detail": "ad_05 Chicago: 91 spend, 15 confirmed requests, 6.07 each, 8.89% rejection"},
+    {"source_id": "delivery_752", "detail": "ad_05 NYC: 3.25 each, but 14.29% rejection fails the 12% limit"},
+    {"source_id": "scope_288", "detail": "Chicago eligible, max spend 68"}
+  ],
+  "rationale": "Fund the supported rollout: ad_01 in New York City at the signed $47 cap (the $91 provisional clearance is superseded), and ad_05 in Chicago at its $68 scope cap. Both pass the 12% rejection limit. ad_05 in New York is cheaper (3.25) but fails the limit at 14.29%, so it is excluded. The $51 that remains is unallocated. The proposed NYC test costs $50 and fits in the $51 left, and both arms can report by Jan 31.",
+  "what_would_change": "A revised NYC clearance of $42 effective Jan 28 would cut ad_01 to $42. If the NYC test's dresser-check arm meets the rule above, shift the next budget to that opening. If ad_05 in NYC clears the limit on a settled window, it becomes a candidate.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_50_ab.json",
+     "cited": [{"label": "ad_01 NYC cost", "value": 4.33}, {"label": "ad_01 NYC rejection", "value": 8.33}, {"label": "ad_01 NYC clearance (signed)", "value": 47.0},
+               {"label": "ad_01 provisional clearance", "value": 91.0}, {"label": "ad_05 Chicago cost", "value": 6.07}, {"label": "ad_05 Chicago rejection", "value": 8.89},
+               {"label": "ad_05 NYC cost", "value": 3.25}, {"label": "ad_05 NYC rejection", "value": 14.29}, {"label": "Chicago cap", "value": 68.0}]},
+    {"tool": "record", "source_id": "ad-limit_10", "cited": [{"label": "media floor per arm", "value": 22}, {"label": "readout setup", "value": 6}, {"label": "recipients per arm", "value": 15}, {"label": "review days", "value": 2}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 166}, {"label": "rejection cap", "value": 12}]}
+  ]
+}

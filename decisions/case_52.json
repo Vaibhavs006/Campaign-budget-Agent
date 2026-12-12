@@ -1,0 +1,72 @@
+{
+  "case_id": "case_52",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-22",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_71", "scope_id": "scope_191", "allocation_usd": 150}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_71", "scope_id": "scope_191",
+      "primary": {"name": "cost_per_verified_in_store_purchase", "value": 7.34, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "invalid_campaign_code_rate", "value": 9.17, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_167", "scope_id": "scope_191",
+      "primary": {"name": "cost_per_verified_in_store_purchase", "value": 8.80, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "invalid_campaign_code_rate", "value": 8.33, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_167", "scope_id": "scope_193",
+      "primary": {"name": "cost_per_verified_in_store_purchase", "value": 2.47, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "invalid_campaign_code_rate", "value": 8.51, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_71", "element": "storefront artwork",
+     "proposed_change": "Run the incumbent with only the top 76% of the storefront photo, with the Nashik caption and CTA unchanged. Exclude any artwork that shows another store address.",
+     "reference": "ad-limit_703: the only cleared render of the common storefront photo is the top 76% of its height",
+     "reason": "The clearance is a condition for any funded Nashik placement. Both historical arms used the full uncropped image, so the cropped render is not yet measured.",
+     "source_id": "ad-limit_703"},
+    {"ad_variant_id": "ad_167", "element": "caption: 'Visit the Panchvati parlour in Nashik for this campaign.'",
+     "proposed_change": "Do not fund this caption for the next Nashik slot.",
+     "reference": null,
+     "reason": "In the clean eligible-cohort comparison it cost 8.80 per purchase against 7.34 for the incumbent. Its only advantage was a lower invalid-code rate (8.33% against 9.17%).",
+     "source_id": "ab-test_52"}
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_52",
+      "arms": ["arm_01 (ad_71, incumbent) delivery_621", "arm_02 (ad_167, supplied caption) delivery_622"],
+      "varied": ["caption: adds 'Visit the Panchvati parlour in Nashik for this campaign.' before the original first sentence"],
+      "held_fixed": ["Nashik eligible cohort (scope_191)", "Facebook feed", "offer and CTA", "original body copy", "media", "delivery dates"],
+      "finding": "Clean comparison in the eligible cohort: incumbent 48 verified purchases at 7.34 each; treatment 24 at 8.80 each. Invalid-code rates 9.17% and 8.33%, both within the 10% limit. delivery_623 (scope_193, open prospecting outside the eligible cohort) was excluded from pooling because its audience differs. The treatment does not win on the primary metric, so the new opening line cannot be credited."
+    }
+  ],
+  "evidence_refs": [
+    {"source_id": "ab-test_52", "detail": "Completed Nashik comparison; arm_02 spans delivery_622 (eligible) and delivery_623 (ineligible), so only delivery_622 is used"},
+    {"source_id": "delivery_621", "detail": "incumbent ad_71 eligible Nashik: 352.23 spend, 48 purchases, 7.34 each, 9.17% invalid"},
+    {"source_id": "delivery_622", "detail": "treatment ad_167 eligible Nashik: 211.32 spend, 24 purchases, 8.80 each, 8.33% invalid"},
+    {"source_id": "delivery_623", "detail": "ad_167 open prospecting (scope_193, eligible 0): 2.47 each; this is the dashboard figure and cannot be credited"},
+    {"source_id": "ad-limit_703", "detail": "Nashik clearance $150 for ad_71: only the top 76% crop, caption and CTA unchanged, no other store address"},
+    {"source_id": "ad-limit_704", "detail": "Nashik clearance $150 for ad_167 with the same crop condition"},
+    {"source_id": "scope_191", "detail": "Nashik eligible cohort, max spend 150"}
+  ],
+  "rationale": "The dashboard result for the treatment comes from scope_193, open prospecting outside the eligible cohort (eligible = 0), so it cannot be credited. In the clean eligible comparison (scope_191) the treatment cost more per verified purchase (8.80 against 7.34) and does not win on the primary metric. Fund the incumbent ad_71 in scope_191 with the full $150 cap, but only with the top-76% crop that the clearance requires. The crop has not been tested, so the historical result is a risk. The supplied caption is not funded.",
+  "what_would_change": "If a cropped incumbent test shows a cost per purchase above 8.80, or the caption arm wins on a settled eligible-cohort rerun, revisit. The dashboard figure would count only if scope_193 becomes eligible for this request.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_52_ab.json",
+     "cited": [{"label": "ad_71 cost", "value": 7.34}, {"label": "ad_71 invalid rate", "value": 9.17}, {"label": "ad_71 purchases", "value": 48},
+               {"label": "ad_167 eligible cost", "value": 8.8}, {"label": "ad_167 invalid rate", "value": 8.33}, {"label": "ad_167 eligible purchases", "value": 24},
+               {"label": "ad_167 open-prospecting cost", "value": 2.47}, {"label": "ad_167 open-prospecting invalid rate", "value": 8.51}]},
+    {"tool": "record", "source_id": "ad-limit_703", "cited": [{"label": "Nashik clearance", "value": 150}, {"label": "crop percent", "value": 76}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 150}, {"label": "invalid-code cap", "value": 10}]}
+  ]
+}

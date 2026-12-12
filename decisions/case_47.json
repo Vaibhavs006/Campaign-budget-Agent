@@ -1,0 +1,64 @@
+{
+  "case_id": "case_47",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-10",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_162", "scope_id": "scope_177", "allocation_usd": 135}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_162", "scope_id": "scope_177",
+      "primary": {"name": "cost_per_first_confirmed_cross_post", "value": 4.36, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "two_channel_publication_failure_rate", "value": 10.75, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 12, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_58", "scope_id": "scope_177",
+      "primary": {"name": "cost_per_first_confirmed_cross_post", "value": 9.44, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "two_channel_publication_failure_rate", "value": 11.24, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 12, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_61", "scope_id": "scope_178",
+      "primary": {"name": "cost_per_first_confirmed_cross_post", "value": 3.11, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "two_channel_publication_failure_rate", "value": 11.11, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 12, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_162", "element": "caption opening line",
+     "proposed_change": "Keep the opening that asks the poster to check both publishing destinations before sending; use it as the base for the next US Eastern ad.",
+     "reference": "The caption opens with “Open the preview and check both publishing destin...”",
+     "reason": "In the completed US Eastern test this treatment produced 104 confirmed cross-posts on the same 453.12 spend, against 48 for the control's 'Schedule a test post' opening.",
+     "source_id": "ab-test_47"}
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_47",
+      "arms": ["arm_01 (ad_58, control)", "arm_02 (ad_162, treatment)"],
+      "varied": ["caption opening: 'Schedule a test post' (control) versus 'Open the preview and check both publishing destinations' (treatment)"],
+      "held_fixed": ["audience eligibility", "platform and placement", "delivery dates", "media asset", "offer", "original body copy", "arm spend 453.12"],
+      "finding": "Treatment ad_162 had 104 confirmed cross-posts at 4.36 per post; control ad_58 had 48 at 9.44. Failure rates were 10.75% and 11.24%, both within the 12% limit. The result supports the treatment opening in US Eastern only."
+    }
+  ],
+  "evidence_refs": [
+    {"source_id": "ab-test_47", "detail": "Completed US Eastern comparison, both arms confirmed"},
+    {"source_id": "delivery_599", "detail": "control ad_58 US Eastern: 453.12 spend, 48 confirmed cross-posts, 9.44 per post, 11.24% failures"},
+    {"source_id": "delivery_600", "detail": "treatment ad_162 US Eastern: 453.12 spend, 104 confirmed cross-posts, 4.36 per post, 10.75% failures"},
+    {"source_id": "delivery_601", "detail": "ad_61 US Pacific: 3.11 per post, but scope_178 is not eligible (eligible = 0)"},
+    {"source_id": "scope_177", "detail": "US Eastern scope eligible, max spend 135"}
+  ],
+  "rationale": "The edit that opens the caption with the publishing-destination check is supported in US Eastern: it cut the cost per first confirmed cross-post by more than half (4.36 against 9.44) at equal spend, and both arms pass the 12% failure limit. The only eligible repeat market in this request is US Eastern (scope_177), so the full $135 goes to ad_162 there. US Pacific's lower cost (3.11 for ad_61) is not fundable because the scope is ineligible.",
+  "what_would_change": "If ad_162's failure rate settles above 12% on the next window, or the gap to ad_58 narrows, re-test the two openings in US Eastern before any wider rollout. A US Pacific eligibility change would make ad_61 (3.11 per post) a candidate to test.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_47_ab.json",
+     "cited": [{"label": "arm spend", "value": 453.12}, {"label": "ad_162 outcomes", "value": 104}, {"label": "ad_162 cost", "value": 4.36},
+               {"label": "ad_162 failure rate", "value": 10.75}, {"label": "ad_58 outcomes", "value": 48}, {"label": "ad_58 cost", "value": 9.44},
+               {"label": "ad_58 failure rate", "value": 11.24}, {"label": "ad_61 US Pacific cost", "value": 3.11}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 135}, {"label": "failure cap", "value": 12}]}
+  ]
+}

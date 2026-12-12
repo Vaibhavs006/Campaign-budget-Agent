@@ -1,0 +1,55 @@
+{
+  "case_id": "case_49",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-22",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_72", "scope_id": "scope_666", "allocation_usd": 150}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_72", "scope_id": "scope_666",
+      "primary": {"name": "cost_per_verified_in_store_purchase", "value": 5.98, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "invalid_campaign_code_rate", "value": 7.59, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_71", "scope_id": "scope_668",
+      "primary": {"name": "cost_per_verified_in_store_purchase", "value": 8.70, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "invalid_campaign_code_rate", "value": 6.76, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_71", "scope_id": "scope_669",
+      "primary": {"name": "cost_per_verified_in_store_purchase", "value": 6.84, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "invalid_campaign_code_rate", "value": 7.84, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_72", "scope_id": "scope_667",
+      "primary": {"name": "cost_per_verified_in_store_purchase", "value": 11.96, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "invalid_campaign_code_rate", "value": 8.14, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_1335", "detail": "ad_72 Parbhani mobile (scope_666): 382.88 spend, 64 verified purchases, 5.98 per purchase, 7.59% invalid codes"},
+    {"source_id": "delivery_1337", "detail": "ad_71 Nashik mobile (scope_668): 382.88 spend, 44 verified purchases, 8.70 per purchase, 6.76% invalid codes"},
+    {"source_id": "delivery_1338", "detail": "ad_71 Nashik desktop (scope_669): 6.84 per purchase, but scope_669 is not eligible"},
+    {"source_id": "delivery_1336", "detail": "ad_72 Parbhani desktop (scope_667): 11.96 per purchase, but scope_667 is not eligible"},
+    {"source_id": "scope_666", "detail": "Parbhani mobile scope eligible, max spend 150"}
+  ],
+  "rationale": "The breakdown that matters is eligibility by device and OS, not city. Parbhani on mobile (scope_666) and Nashik on mobile (scope_668) are the eligible placements. ad_72 in Parbhani mobile has the lowest eligible cost per verified purchase (5.98) and a 7.59% invalid-code rate under the 10% limit, so the full $150 goes there. The cheapest raw figure, ad_71 in Nashik desktop (6.84), is excluded because the desktop scope is not eligible.",
+  "what_would_change": "If ad_72 in Parbhani mobile's invalid-code rate settles above 10%, move the budget to ad_71 in Nashik mobile (8.70 per purchase, 6.76% invalid codes). Eligibility for a desktop scope would make the Nashik desktop placement (6.84) a candidate.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_49_ab.json",
+     "cited": [{"label": "ad_72 Parbhani spend", "value": 382.88}, {"label": "ad_72 Parbhani purchases", "value": 64}, {"label": "ad_72 Parbhani cost", "value": 5.98},
+               {"label": "ad_72 invalid-code rate", "value": 7.59}, {"label": "ad_71 Nashik mobile cost", "value": 8.7}, {"label": "ad_71 Nashik mobile invalid-code rate", "value": 6.76},
+               {"label": "ad_71 Nashik desktop cost", "value": 6.84}, {"label": "ad_72 Parbhani desktop cost", "value": 11.96}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 150}, {"label": "invalid-code cap", "value": 10}]}
+  ]
+}
