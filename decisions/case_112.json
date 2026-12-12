@@ -1,0 +1,64 @@
+{
+  "case_id": "case_112",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-20",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_172", "scope_id": "scope_204", "allocation_usd": 120}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_172", "scope_id": "scope_204",
+      "primary": {"name": "cost_per_completed_first_app_order", "value": 3.85, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "first_order_delivery_failure_rate", "value": 8.85, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_85", "scope_id": "scope_204",
+      "primary": {"name": "cost_per_completed_first_app_order", "value": 7.71, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "first_order_delivery_failure_rate", "value": 9.09, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_86", "scope_id": "scope_205",
+      "primary": {"name": "cost_per_completed_first_app_order", "value": 2.78, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "first_order_delivery_failure_rate", "value": 9.28, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_172", "element": "caption opening line",
+     "proposed_change": "Claim and keep the opening 'Check delivery for your PIN code before browsing...' in Hyderabad.",
+     "reference": "“Check delivery for your PIN code before browsing...”",
+     "reason": "In the completed Hyderabad test it produced 224 first paid delivered orders against 112 for the control, on equal spend (863.12), with delivery failures of 8.85% and 9.09%.",
+     "source_id": "ab-test_112"}
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_112",
+      "arms": ["arm_01 (ad_85, Flipkart control)", "arm_02 (ad_172, treatment)"],
+      "varied": ["caption opening: 'New to Flipkart? Check the first-order offer in the app...' (control) versus 'Check delivery for your PIN code before browsing...' (treatment)"],
+      "held_fixed": ["audience eligibility", "platform and placement", "delivery dates", "media asset", "offer", "original body copy", "arm spend 863.12"],
+      "finding": "Treatment ad_172 produced 224 confirmed first paid delivered orders at 3.85 each; control ad_85 produced 112 at 7.71 each. Failure rates were 8.85% and 9.09%, both within 10%. The result supports the PIN-code opener in Hyderabad only."
+    }
+  ],
+  "evidence_refs": [
+    {"source_id": "ab-test_112", "detail": "Completed Hyderabad comparison, both arms confirmed"},
+    {"source_id": "delivery_640", "detail": "control ad_85 Hyderabad: 863.12 spend, 112 orders, 7.71 each; 55 of 605 failures (9.09%)"},
+    {"source_id": "delivery_641", "detail": "treatment ad_172 Hyderabad: 863.12 spend, 224 orders, 3.85 each; 80 of 904 failures (8.85%)"},
+    {"source_id": "delivery_642", "detail": "ad_86 Pune: 2.78 each, but scope_205 is not eligible (eligible = 0)"},
+    {"source_id": "scope_204", "detail": "Hyderabad eligible, max spend 120"}
+  ],
+  "rationale": "Claim: the PIN-code opener roughly doubled first paid delivered orders at equal spend (224 against 112) and cut the cost per order from 7.71 to 3.85, with both arms inside the 10% failure limit. Repeat it in Hyderabad, the only eligible repeat market. Fund ad_172 in Hyderabad with the full $120 cap. Pune's ad_86 is cheaper (2.78) but that scope is not eligible.",
+  "what_would_change": "If ad_172's delivery-failure rate settles above 10%, pause and re-test. A Pune eligibility change would make ad_86 (2.78) a candidate to test.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_112_ab.json",
+     "cited": [{"label": "arm spend", "value": 863.12}, {"label": "ad_172 orders", "value": 224}, {"label": "ad_172 cost", "value": 3.85},
+               {"label": "ad_172 failure rate", "value": 8.85}, {"label": "ad_85 orders", "value": 112}, {"label": "ad_85 cost", "value": 7.71},
+               {"label": "ad_85 failure rate", "value": 9.09}, {"label": "ad_86 Pune cost", "value": 2.78}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 120}, {"label": "failure cap", "value": 10}]}
+  ]
+}

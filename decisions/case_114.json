@@ -1,0 +1,47 @@
+{
+  "case_id": "case_114",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-01",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_81", "scope_id": "scope_372", "allocation_usd": 160}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_81", "scope_id": "scope_372",
+      "primary": {"name": "cost_per_fulfilled_first_grocery_order", "value": 5.43, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "substitution_rate", "value": 7.89, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_82", "scope_id": "scope_372",
+      "primary": {"name": "cost_per_fulfilled_first_grocery_order", "value": 9.51, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "substitution_rate", "value": 7.53, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_81", "element": "creative version",
+     "proposed_change": "Fund ad_81 as the creative for the last $160 in Atlanta.",
+     "reference": null,
+     "reason": "The lower cost per fulfilled first grocery order (5.43 on 21 confirmed orders) with a 7.89% substitution rate under the 10% limit.",
+     "source_id": "delivery_880"}
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_880", "detail": "ad_81 Atlanta: 114.08 spend, 21 confirmed first grocery orders, 5.43 each; 6 of 76 substitutions (7.89%)"},
+    {"source_id": "delivery_881", "detail": "ad_82 Atlanta: 114.08 spend, 12 confirmed orders, 9.51 each; 7 of 93 substitutions (7.53%); approved ceiling 80 (ad-limit_80)"},
+    {"source_id": "scope_372", "detail": "Atlanta eligible, max spend 160"}
+  ],
+  "rationale": "Commit the last $160 to ad_81 in Atlanta. Both ads clear the 10-order minimum (21 and 12 confirmed), so neither is unproven. ad_81 is cheaper (5.43 against 9.51) and passes the 10% substitution limit (7.89%). It has no ad-specific ceiling, so the scope cap of $160 is the binding limit. The plan extrapolates from about $114 of historical spend, which is a caveat.",
+  "what_would_change": "If ad_81's substitution rate settles above 10%, or its cost rises above 9.51 at the larger spend, move the budget to ad_82, capped at its $80 ceiling.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_114_ab.json",
+     "cited": [{"label": "ad_81 cost", "value": 5.43}, {"label": "ad_81 orders", "value": 21}, {"label": "ad_81 substitution rate", "value": 7.89},
+               {"label": "ad_82 cost", "value": 9.51}, {"label": "ad_82 orders", "value": 12}, {"label": "ad_82 substitution rate", "value": 7.53},
+               {"label": "ad_82 ceiling", "value": 80.0}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 160}, {"label": "substitution cap", "value": 10}, {"label": "minimum confirmed outcomes", "value": 10}]}
+  ]
+}

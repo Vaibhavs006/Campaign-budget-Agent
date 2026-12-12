@@ -1,0 +1,76 @@
+{
+  "case_id": "case_113",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-07",
+  "budget_usd": 174,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_58", "scope_id": "scope_311", "allocation_usd": 45},
+    {"ad_variant_id": "ad_61", "scope_id": "scope_312", "allocation_usd": 64}
+  ],
+  "unallocated_budget_usd": 65,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_58", "scope_id": "scope_311",
+      "primary": {"name": "cost_per_first_confirmed_cross_post", "value": 4.19, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "two_channel_publication_failure_rate", "value": 9.43, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 12, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_61", "scope_id": "scope_311",
+      "primary": {"name": "cost_per_first_confirmed_cross_post", "value": 3.30, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "two_channel_publication_failure_rate", "value": 14.75, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 12, "meets_limit": false}
+    },
+    {
+      "ad_variant_id": "ad_61", "scope_id": "scope_312",
+      "primary": {"name": "cost_per_first_confirmed_cross_post", "value": 5.45, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "two_channel_publication_failure_rate", "value": 10.0, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 12, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_58", "element": "workspace prompt: text-only (proposed test)",
+     "proposed_change": "Test a text-only workspace prompt against the current prompt in US Eastern. Keep the rollout creative as is.",
+     "reference": null,
+     "reason": "The request asks for a text-only comparison. No completed text-only result exists in the data, so this is a proposed test.",
+     "source_id": "ad_58"}
+  ],
+  "comparisons": [
+    {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": ["current workspace prompt (ad_58 media-led prompt)", "text-only workspace prompt"],
+      "varied": ["prompt format: text-only versus the current media-led prompt"],
+      "held_fixed": ["US Eastern eligible small marketing workspaces (scope_311)", "Fanout workspace prompt", "two-channel publication", "offer", "CTA", "audience and placement"],
+      "decision_rule": "Switch to the text-only prompt only if its cost per first confirmed cross-post is below 4.19 and its two-channel publication failure rate stays at or below 12% after both arms settle.",
+      "estimated_cost_usd": 48,
+      "cost_breakdown": "2 arms x $24 minimum media per arm",
+      "available_for_test_usd": 65,
+      "fits_budget": true,
+      "remaining_after_test_usd": 17,
+      "fits_deadline": null,
+      "feasibility": "The request states no review date for the test result, so no deadline check is applied. The $65 balance covers both $24 arms with $17 left."
+    }
+  ],
+  "evidence_refs": [
+    {"source_id": "ad-limit_46", "detail": "Signed placement clearance for ad_58 in US Eastern: $45 (effective 2026-04-06)"},
+    {"source_id": "ad-limit_45", "detail": "Provisional $93 clearance superseded by the signed $45"},
+    {"source_id": "ad-limit_47", "detail": "Revised clearance not yet effective at the cutoff; not applied"},
+    {"source_id": "delivery_786", "detail": "ad_58 US Eastern: 109 spend, 26 confirmed cross-posts, 4.19 each, 9.43% failures"},
+    {"source_id": "delivery_788", "detail": "ad_61 US Eastern: 3.30 each, but 14.75% failures fails the 12% limit"},
+    {"source_id": "delivery_787", "detail": "ad_61 US Pacific: 109 spend, 20 confirmed cross-posts, 5.45 each, 10.0% failures"},
+    {"source_id": "scope_311", "detail": "US Eastern eligible, max spend 101"},
+    {"source_id": "scope_312", "detail": "US Pacific eligible, max spend 64"}
+  ],
+  "rationale": "Fund the approved rollouts first. US Eastern ad_58 takes its signed $45 clearance (4.19, 9.43% failures); the $93 provisional clearance is superseded. US Pacific ad_61 takes its $64 scope cap (5.45, 10.0% failures). ad_61 in US Eastern is cheaper but fails the 12% cap, so it is excluded. Rollout is $109, which leaves $65. A text-only test needs two arms at $24 each ($48), so the $65 balance funds it with $17 left over. Because the request gives no review date, the timing is not checked. The test is proposed for the client to approve.",
+  "what_would_change": "Switch the prompt only if the text-only arm costs less than 4.19 per confirmed cross-post with failures at or below 12%. If the revised US Eastern clearance takes effect at a lower cap, the rollout and the balance both change.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_113_ab.json",
+     "cited": [{"label": "ad_58 US Eastern cost", "value": 4.19}, {"label": "ad_58 failure rate", "value": 9.43}, {"label": "ad_61 US Eastern failure rate", "value": 14.75},
+               {"label": "ad_61 US Pacific cost", "value": 5.45}, {"label": "ad_61 US Pacific failure rate", "value": 10.0}, {"label": "US Eastern cap", "value": 101.0},
+               {"label": "US Pacific cap", "value": 64.0}]},
+    {"tool": "record", "source_id": "ad-limit_46", "cited": [{"label": "ad_58 signed clearance", "value": 45}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 174}, {"label": "failure cap", "value": 12}, {"label": "minimum media per arm", "value": 24}]}
+  ]
+}

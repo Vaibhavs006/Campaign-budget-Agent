@@ -1,0 +1,53 @@
+{
+  "case_id": "case_111",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-15",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_140", "scope_id": "scope_370", "allocation_usd": 130}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_140", "scope_id": "scope_370",
+      "primary": {"name": "cost_per_first_verified_workflow", "value": 5.50, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "workflow_verification_failure_rate", "value": 10.0, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 12, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_139", "scope_id": "scope_370",
+      "primary": {"name": "cost_per_first_verified_workflow", "value": 4.19, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "workflow_verification_failure_rate", "value": 13.0, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 12, "meets_limit": false}
+    },
+    {
+      "ad_variant_id": "ad_139", "scope_id": "scope_371",
+      "primary": {"name": "cost_per_first_verified_workflow", "value": 4.07, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "workflow_verification_failure_rate", "value": 11.0, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 12, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_140", "element": "creative version",
+     "proposed_change": "Fund ad_140 as the creative for the next $130 in the Northeast.",
+     "reference": null,
+     "reason": "The cheaper ad_139 (4.19) fails the 12% verification-failure cap at 13.0%. ad_140 passes at 10.0% with 80 confirmed workflows at 5.50 each.",
+     "source_id": "delivery_878"}
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_878", "detail": "ad_140 Northeast: 440.05 spend, 80 verified first workflows, 5.50 each; 42 of 420 verification failures (10.0%)"},
+    {"source_id": "delivery_877", "detail": "ad_139 Northeast: 4.19 each on 105 verified workflows, but 39 of 300 failures (13.0%) fails the 12% cap"},
+    {"source_id": "delivery_879", "detail": "ad_139 West Coast: 4.07 each, but scope_371 is not eligible"},
+    {"source_id": "scope_370", "detail": "Northeast eligible, max spend 130"}
+  ],
+  "rationale": "Fund ad_140 in the Northeast with the full $130. ad_139 is cheaper per verified workflow (4.19) but breaks the 12% verification-failure cap at 13.0%, so it is excluded. ad_140 passes at 10.0% and has confirmed workflows at 5.50 each. The West Coast placement is not eligible.",
+  "what_would_change": "If ad_140's verification-failure rate settles above 12%, the placement has no compliant option in the Northeast. If ad_139's failure rate settles at or below 12% on a later settled window, it would become the cheaper choice.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_111_ab.json",
+     "cited": [{"label": "ad_140 cost", "value": 5.5}, {"label": "ad_140 failure rate", "value": 10.0}, {"label": "ad_139 cost", "value": 4.19},
+               {"label": "ad_139 failure rate", "value": 13.0}, {"label": "ad_139 West Coast cost", "value": 4.07}, {"label": "ad_140 spend", "value": 440.05}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 130}, {"label": "failure cap", "value": 12}]}
+  ]
+}

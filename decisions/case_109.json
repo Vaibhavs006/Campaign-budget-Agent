@@ -1,0 +1,187 @@
+{
+  "case_id": "case_109",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-07",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_61",
+      "scope_id": "scope_366",
+      "allocation_usd": 67
+    }
+  ],
+  "unallocated_budget_usd": 68,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_61",
+      "scope_id": "scope_366",
+      "primary": {
+        "name": "cost_per_first_confirmed_cross_post",
+        "value": 7.33,
+        "unit": "USD",
+        "status": "confirmed"
+      },
+      "secondary": {
+        "name": "two_channel_publication_failure_rate",
+        "value": 10.11,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_58",
+      "scope_id": "scope_366",
+      "primary": {
+        "name": "cost_per_first_confirmed_cross_post",
+        "value": 0,
+        "unit": "confirmed cross-posts",
+        "status": "confirmed",
+        "note": "settled count of zero from 271.52 spend; cost ratio left blank"
+      },
+      "secondary": {
+        "name": "two_channel_publication_failure_rate",
+        "value": 10.32,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_58",
+      "scope_id": "scope_367",
+      "primary": {
+        "name": "cost_per_first_confirmed_cross_post",
+        "value": 16.97,
+        "unit": "USD",
+        "status": "confirmed"
+      },
+      "secondary": {
+        "name": "two_channel_publication_failure_rate",
+        "value": 8.77,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_58",
+      "element": "caption opening line: 'Schedule a test post'",
+      "proposed_change": "Recommend a follow-up creative test for ad_58 in US Eastern, since the account note's condition is met. Start with the opener that asks the user to check both publishing destinations before scheduling, which won the completed ab-test_47 comparison (a different US Eastern scope). Hold everything else fixed.",
+      "reference": "Current opener 'Schedule a test post' (ab-test_47 control); candidate opener 'Open the preview and check both publishing destinations...' (ab-test_47 treatment)",
+      "reason": "ad_58 has a settled count of zero confirmed cross-posts on 271.52 spend here. The completed ab-test_47 showed the candidate opener at 4.36 per post against 9.44 for the control.",
+      "source_id": "ab-test_47"
+    }
+  ],
+  "comparisons": [
+    {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+        "current ad_58 opener ('Schedule a test post')",
+        "ad_58 with the check-both-destinations opener"
+      ],
+      "varied": [
+        "caption opening line"
+      ],
+      "held_fixed": [
+        "US Eastern eligible teams with a launch post saved (scope_366)",
+        "Fanout publishing checklist",
+        "two-channel publication",
+        "offer",
+        "CTA",
+        "media",
+        "spend per arm"
+      ],
+      "decision_rule": "Switch ad_58 to the check-both-destinations opener only if its cost per first confirmed cross-post is below 7.33 (ad_61's current cost) and its publication failure rate stays at or below 12% after both arms settle.",
+      "feasibility": "No test prices are given in the request, so the spend for the arms is not priced. Do not commit test money from the $68 unallocated until the arms are priced."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_871",
+      "detail": "ad_58 US Eastern: 271.52 spend, 0 confirmed cross-posts (settled), 39 of 378 publication failures (10.32%)"
+    },
+    {
+      "source_id": "delivery_872",
+      "detail": "ad_61 US Eastern: 322.44 spend, 44 confirmed cross-posts, 7.33 each; 36 of 356 failures (10.11%); approved ceiling 67 (ad-limit_79)"
+    },
+    {
+      "source_id": "delivery_873",
+      "detail": "ad_58 US Pacific: 16.97 each, but scope_367 is not eligible"
+    },
+    {
+      "source_id": "ab-test_47",
+      "detail": "Earlier completed comparison in another US Eastern scope: candidate opener 4.36 per post vs control 9.44"
+    },
+    {
+      "source_id": "ad-limit_79",
+      "detail": "ad_61 approved ceiling of 67, effective 2026-04-06"
+    },
+    {
+      "source_id": "scope_366",
+      "detail": "US Eastern eligible; no scope cap listed"
+    }
+  ],
+  "rationale": "The client's question has a clear answer on the numbers. ad_58 has a settled count of zero confirmed cross-posts on $271.52 in US Eastern, so the account note's condition is met and a follow-up creative test for ad_58 is recommended. For today's money, commit $67 to ad_61 in US Eastern, its approved ceiling. It has 44 confirmed cross-posts at 7.33 and a 10.11% failure rate, under the 12% limit. The other $68 stays unallocated: ad_58 has no confirmed support here, and the US Pacific placement is not eligible. The follow-up test is proposed, not funded, because its arms are not priced.",
+  "what_would_change": "If ad_58's zero count is reversed by a later settled report, the test trigger falls away. If ad_61's ceiling rises, more of the $68 can go to it. Price the test arms before using the unallocated balance.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_109_ab.json",
+      "cited": [
+        {
+          "label": "ad_58 spend",
+          "value": 271.52
+        },
+        {
+          "label": "ad_58 failure rate",
+          "value": 10.32
+        },
+        {
+          "label": "ad_61 cost",
+          "value": 7.33
+        },
+        {
+          "label": "ad_61 failure rate",
+          "value": 10.11
+        },
+        {
+          "label": "ad_61 confirmed outcomes",
+          "value": 44
+        },
+        {
+          "label": "ad_61 ceiling",
+          "value": 67.0
+        },
+        {
+          "label": "ad_58 US Pacific cost",
+          "value": 16.97
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 135
+        },
+        {
+          "label": "failure cap",
+          "value": 12
+        }
+      ]
+    }
+  ]
+}

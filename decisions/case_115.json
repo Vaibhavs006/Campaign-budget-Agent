@@ -1,0 +1,47 @@
+{
+  "case_id": "case_115",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-17",
+  "budget_usd": 125,
+  "objective": "max_confirmed_outcomes",
+  "allocations": [
+    {"ad_variant_id": "ad_09", "scope_id": "scope_704", "allocation_usd": 125}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_09", "scope_id": "scope_704",
+      "primary": {"name": "projected_net_featured_apple_units", "value": 19, "unit": "units", "status": "projected", "derived": true,
+                  "note": "floor(125 x 128 / 801.44) = floor(19.96); cost per unit 6.26"},
+      "secondary": {"name": "late_gift_fulfillment_rate", "value": 1.96, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 6, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_11", "scope_id": "scope_705",
+      "primary": {"name": "projected_net_featured_apple_units", "value": 6, "unit": "units", "status": "projected", "derived": true,
+                  "note": "floor(62 x 80 / 801.44) = floor(6.19); cost per unit 10.02; not funded because the budget is used by ad_09"},
+      "secondary": {"name": "late_gift_fulfillment_rate", "value": 2.53, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 6, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_1391", "detail": "ad_09 Twin Cities iPadOS tablet (scope_704): 801.44 spend, 128 confirmed net fulfilled units, 6.26 each; 8 of 408 late fulfilments (1.96%)"},
+    {"source_id": "delivery_1392", "detail": "ad_11 Chicago Android mobile (scope_705): 801.44 spend, 80 units, 10.02 each; 14 of 553 late (2.53%)"},
+    {"source_id": "ad-limit_155", "detail": "Current operations approval for ad_09 in scope_704: capacity 125, effective 2026-12-16; availability local and not transferable"},
+    {"source_id": "ad-limit_154", "detail": "Provisional 125 for ad_09, superseded by the 12-16 approval"},
+    {"source_id": "ad-limit_157", "detail": "ad_11 Chicago approved local backup capacity of 62, effective 2026-12-16"},
+    {"source_id": "ad-limit_156", "detail": "Not yet effective at the cutoff; not applied"}
+  ],
+  "rationale": "Put the full $125 into ad_09 in Twin Cities (scope_704). The objective is the most confirmed units, and ad_09 projects 19 (floor of 125 x 128 / 801.44) against 6 for ad_11 in Chicago (62 backup capacity, floor of 62 x 80 / 801.44). ad_09's current approval of 125 covers the full budget, and both pass the 6% late-fulfilment limit (1.96% and 2.53%). The Chicago backup capacity stays unused because the budget is spent on ad_09.",
+  "what_would_change": "If ad_09's capacity approval is revised below 125 (the 12-16 approval is local and not transferable), the remainder would move to ad_11 within its 62 backup capacity. If a late-fulfilment rate rises above 6%, re-check both placements.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_115_ab.json",
+     "cited": [{"label": "ad_09 Twin Cities spend", "value": 801.44}, {"label": "ad_09 units", "value": 128}, {"label": "ad_09 cost", "value": 6.26},
+               {"label": "ad_09 late fulfilment", "value": 1.96}, {"label": "ad_11 Chicago units", "value": 80}, {"label": "ad_11 late fulfilment", "value": 2.53},
+               {"label": "ad_11 backup capacity", "value": 62.0}]},
+    {"tool": "record", "source_id": "ad-limit_155", "cited": [{"label": "ad_09 approved capacity", "value": 125}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 125}, {"label": "late-fulfilment cap", "value": 6}]}
+  ]
+}
