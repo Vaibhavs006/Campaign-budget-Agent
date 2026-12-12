@@ -1,0 +1,62 @@
+{
+  "case_id": "case_143",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-04",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_113", "scope_id": "scope_1385", "allocation_usd": 82},
+    {"ad_variant_id": "ad_114", "scope_id": "scope_1386", "allocation_usd": 63}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_113", "scope_id": "scope_1385",
+      "primary": {"name": "cost_per_verified_first_published_project", "value": 6.08, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "post_publish_verification_failure_rate", "value": 7.69, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_114", "scope_id": "scope_1386",
+      "primary": {"name": "cost_per_verified_first_published_project", "value": 9.40, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "post_publish_verification_failure_rate", "value": 7.45, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": null, "element": "workflow check timing (proposed test)",
+     "proposed_change": "Test an early workflow check (shown before the call to action) against the current late check. Hold the creative family, audience, placement, offer and CTA fixed.",
+     "reference": null,
+     "reason": "The draft question asks when the workflow check should appear. No completed comparison exists, so this is a proposed test awaiting approval.",
+     "source_id": "ad_113"}
+  ],
+  "comparisons": [
+    {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": ["current workflow check (late in the ad)", "early workflow check (before the call to action)"],
+      "varied": ["timing of the workflow check in the ad"],
+      "held_fixed": ["new Lovable users with an unpublished draft", "YouTube in-feed", "creative family", "audience", "placement", "offer", "CTA", "spend per arm"],
+      "decision_rule": "Move the workflow check earlier only if its cost per verified first published project is below the current arm's and its post-publish failure rate stays at or below 10% after both arms settle.",
+      "feasibility": "The test is awaiting approval, so it does not change today's spend. No test prices are given."
+    }
+  ],
+  "evidence_refs": [
+    {"source_id": "ad-limit_498", "detail": "Shared cap signed 2026-02-03 ($145 in the request) and the Northeast signed ceiling for ad_113: $82"},
+    {"source_id": "ad-limit_497", "detail": "Earlier provisional $94 for ad_113 (superseded)"},
+    {"source_id": "ad-limit_499", "detail": "Signed clearance $63 for ad_114 in the West Coast (effective 2026-02-03)"},
+    {"source_id": "ad-limit_500", "detail": "Not yet effective at the cutoff; not applied"},
+    {"source_id": "delivery_2381", "detail": "ad_113 Northeast: 516.95 spend, 85 verified projects, 6.08 each; 34 of 442 failures (7.69%)"},
+    {"source_id": "delivery_2382", "detail": "ad_114 West Coast: 516.95 spend, 55 verified projects, 9.40 each; 35 of 470 failures (7.45%)"},
+    {"source_id": "scope_1385", "detail": "Northeast eligible, max spend 110"},
+    {"source_id": "scope_1386", "detail": "West Coast eligible, max spend 90"}
+  ],
+  "rationale": "Next week's budget can take $145, which is the signed shared cap for ad_113 and ad_114 together. Fund ad_113 in the Northeast at its signed $82 clearance (6.08 per project, 7.69% failures) and ad_114 in the West Coast at its signed $63 clearance (9.40 per project, 7.45% failures). Both pass the 10% failure limit. The $153 shared cap from 28 January is superseded. The workflow-check question is a proposed test that waits for approval, so it does not change today's split.",
+  "what_would_change": "If the shared cap is revised, the split changes with it. If a settled result shows the early workflow check beats the current arm with failures at or below 10%, the check moves earlier in the next flight.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_143_ab.json",
+     "cited": [{"label": "ad_113 Northeast cost", "value": 6.08}, {"label": "ad_113 failure rate", "value": 7.69}, {"label": "ad_113 signed ceiling", "value": 82.0},
+               {"label": "ad_114 West Coast cost", "value": 9.4}, {"label": "ad_114 failure rate", "value": 7.45}, {"label": "ad_114 signed clearance", "value": 63.0}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget left", "value": 145}, {"label": "shared cap", "value": 145}, {"label": "superseded shared cap", "value": 153}]}
+  ]
+}

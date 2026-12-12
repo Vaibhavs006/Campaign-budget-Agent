@@ -1,0 +1,167 @@
+{
+  "case_id": "case_145",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-25",
+  "budget_usd": 125,
+  "objective": "net_value",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_92",
+      "scope_id": "scope_389",
+      "allocation_usd": 125
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_92",
+      "scope_id": "scope_389",
+      "primary": {
+        "name": "projected_net_value_after_reservation",
+        "value": 343,
+        "unit": "USD",
+        "status": "projected",
+        "derived": true,
+        "note": "floor(125 x 221 / 1480.87) = 18 orders; 18 x (28.00 - 2.00) = 468.00; minus 125 = 343"
+      },
+      "secondary": {
+        "name": "eligible_air_monarch_iv_return_rate",
+        "value": 7.14,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_93",
+      "scope_id": "scope_389",
+      "primary": {
+        "name": "projected_net_value_after_reservation",
+        "value": 259,
+        "unit": "USD",
+        "status": "projected",
+        "derived": true,
+        "note": "floor(125 x 289 / 1480.87) = 24 orders; 24 x (18.00 - 2.00) = 384.00; minus 125 = 259"
+      },
+      "secondary": {
+        "name": "eligible_air_monarch_iv_return_rate",
+        "value": 7.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_749",
+      "detail": "Signed finance terms for the $125 ad_92 booking: $28.00 contribution per qualifying order, before the per-order incentive; this reservation only"
+    },
+    {
+      "source_id": "ad-limit_751",
+      "detail": "Signed finance terms for the $125 ad_93 booking: $18.00 contribution per qualifying order, before the per-order incentive"
+    },
+    {
+      "source_id": "ad-limit_750",
+      "detail": "Next-cycle revision of $30.25 for ad_92 is not approved for this booking, so it is not used"
+    },
+    {
+      "source_id": "ad-limit_752",
+      "detail": "A $17.80 term is attached to scope_504, which is not this request's scope, so it is not used"
+    },
+    {
+      "source_id": "delivery_906",
+      "detail": "ad_92 California: 1480.87 historical spend, 221 confirmed retained orders, 7.14% returns (102 of 1428)"
+    },
+    {
+      "source_id": "delivery_907",
+      "detail": "ad_93 California: 1480.87 historical spend, 289 confirmed retained orders, 7.00% returns (119 of 1700)"
+    },
+    {
+      "source_id": "delivery_908",
+      "detail": "São Paulo (scope_390, eligible 0): not eligible, not used"
+    },
+    {
+      "source_id": "scope_389",
+      "detail": "California eligible, max spend 125"
+    }
+  ],
+  "rationale": "Book the signed $125 ad_92 reservation, which has the higher net value. Projecting whole orders from the historical rate (floor of 125 x outcomes / spend) gives 18 retained orders for ad_92 and 24 for ad_93. After the $2.00 per-order incentive, ad_92's 18 orders contribute 468.00 and net 343.00 after the $125 reservation. ad_93's 24 orders contribute 384.00 and net 259.00. Both pass the 10% return limit (7.14% and 7.00%). The reservations are alternatives, so only ad_92 is booked. The $30.25 revision is not approved and the $17.80 term belongs to another scope.",
+  "what_would_change": "ad_93 would be the better booking if ad_92's signed contribution fell below about $23.33 per order (18 x (c - 2) - 125 would drop under 259), or if the $30.25 revision becomes approved for ad_92 (a higher figure would widen the lead). A return rate above 10% on either ad would remove it.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_145_ab.json",
+      "cited": [
+        {
+          "label": "ad_92 spend",
+          "value": 1480.87
+        },
+        {
+          "label": "ad_92 retained orders",
+          "value": 221
+        },
+        {
+          "label": "ad_92 return rate",
+          "value": 7.14
+        },
+        {
+          "label": "ad_93 retained orders",
+          "value": 289
+        },
+        {
+          "label": "ad_93 return rate",
+          "value": 7.0
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "source_id": "ad-limit_749",
+      "cited": [
+        {
+          "label": "ad_92 contribution",
+          "value": 28
+        },
+        {
+          "label": "booking",
+          "value": 125
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "source_id": "ad-limit_751",
+      "cited": [
+        {
+          "label": "ad_93 contribution",
+          "value": 18
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "per-order incentive",
+          "value": 2
+        },
+        {
+          "label": "budget",
+          "value": 125
+        },
+        {
+          "label": "return cap",
+          "value": 10
+        }
+      ]
+    }
+  ]
+}

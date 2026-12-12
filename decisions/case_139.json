@@ -1,0 +1,47 @@
+{
+  "case_id": "case_139",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-24",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_42", "scope_id": "scope_386", "allocation_usd": 80}
+  ],
+  "unallocated_budget_usd": 80,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_42", "scope_id": "scope_386",
+      "primary": {"name": "cost_per_retained_fold8_switcher_order", "value": 6.62, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "eligible_fold8_return_rate", "value": 7.41, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_41", "scope_id": "scope_386",
+      "primary": {"name": "cost_per_retained_fold8_switcher_order", "value": null, "unit": "USD", "status": "pending"},
+      "secondary": {"name": "eligible_fold8_return_rate", "value": 7.14, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_42", "element": "creative version",
+     "proposed_change": "Keep ad_42 as the funded creative in California, capped at its approved ceiling.",
+     "reference": null,
+     "reason": "11 confirmed retained orders (above the 9-order minimum) at 6.62 each, with a 7.41% return rate.",
+     "source_id": "delivery_902"}
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_902", "detail": "ad_42 California: 72.82 spend, 11 confirmed retained orders, 6.62 each; 2 of 27 returns (7.41%)"},
+    {"source_id": "delivery_901", "detail": "ad_41 California: 72.82 spend; primary pending, so no confirmed count; 2 of 28 returns (7.14%)"},
+    {"source_id": "ad-limit_85", "detail": "ad_42 approved ceiling of 80 (effective 2026-03-23)"},
+    {"source_id": "scope_386", "detail": "California eligible, max spend 160"}
+  ],
+  "rationale": "Commit $80 now to ad_42 in California, its approved ceiling. It has 11 confirmed retained orders (above the 9-order minimum) at 6.62 each and a 7.41% return rate under the 10% limit. ad_41 has no confirmed orders yet, so it is an unproven option and is not funded. The other $80 stays unallocated because the only proven option is capped at $80.",
+  "what_would_change": "If ad_41's pending orders settle with at least 9 confirmed, a cost at or below 6.62 and returns at or below 10%, it could take part of the remaining $80. A higher ceiling for ad_42 would let more go there.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_139_ab.json",
+     "cited": [{"label": "ad_42 spend", "value": 72.82}, {"label": "ad_42 orders", "value": 11}, {"label": "ad_42 cost", "value": 6.62},
+               {"label": "ad_42 return rate", "value": 7.41}, {"label": "ad_42 ceiling", "value": 80.0}, {"label": "ad_41 return rate", "value": 7.14}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 160}, {"label": "minimum confirmed outcomes", "value": 9}, {"label": "return cap", "value": 10}]}
+  ]
+}

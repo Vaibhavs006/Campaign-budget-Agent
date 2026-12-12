@@ -1,0 +1,60 @@
+{
+  "case_id": "case_142",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-09",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_127", "scope_id": "scope_1136", "allocation_usd": 160}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_127", "scope_id": "scope_1136",
+      "primary": {"name": "cost_per_retained_order_with_creme_bar", "value": 4.74, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "featured_bar_substitution_rate", "value": 8.11, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_128", "scope_id": "scope_1136",
+      "primary": {"name": "cost_per_retained_order_with_creme_bar", "value": 5.79, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "featured_bar_substitution_rate", "value": 7.81, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_127", "scope_id": "scope_1135",
+      "primary": {"name": "cost_per_retained_order_with_creme_bar", "value": null, "unit": "USD", "status": "pending"},
+      "secondary": {"name": "featured_bar_substitution_rate", "value": null, "unit": "percent", "status": "pending",
+                    "operator": "<=", "limit": 10, "meets_limit": null}
+    },
+    {
+      "ad_variant_id": "ad_128", "scope_id": "scope_1137",
+      "primary": {"name": "cost_per_retained_order_with_creme_bar", "value": 3.84, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "featured_bar_substitution_rate", "value": 7.69, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_127", "element": "creative version",
+     "proposed_change": "Fund ad_127 in the Northeast eligible scope (scope_1136).",
+     "reference": null,
+     "reason": "Lowest cost per retained Creme Bar order among eligible options (4.74 on 330 orders) with 8.11% substitutions under the 10% limit.",
+     "source_id": "delivery_2036"}
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_2039", "detail": "Reference extract: ad_127 in scope_1135, pending at 2026-05-09 and not eligible (eligible = 0), so it cannot be a client benchmark"},
+    {"source_id": "delivery_2036", "detail": "ad_127 Northeast eligible (scope_1136): 1563.3 spend, 330 retained orders, 4.74 each; 45 of 555 substitutions (8.11%)"},
+    {"source_id": "delivery_2037", "detail": "ad_128 Northeast eligible: 5.79 each on 270 orders; 75 of 960 substitutions (7.81%)"},
+    {"source_id": "delivery_2038", "detail": "ad_128 Midwest (scope_1137, eligible 0): 3.84 each, not eligible"},
+    {"source_id": "scope_1136", "detail": "Northeast eligible, max spend 160"}
+  ],
+  "rationale": "The past report is not a usable benchmark: the reference extract delivery_2039 is pending and sits in scope_1135, which is not eligible. Fund ad_127 in the eligible Northeast scope (scope_1136) with the full $160. It has the lowest confirmed cost per retained Creme Bar order among eligible options (4.74) and passes the 10% substitution limit (8.11%). ad_128 in the same scope is a passing alternative (5.79). The Midwest option (3.84) is not eligible.",
+  "what_would_change": "If ad_127's substitution rate settles above 10%, move the budget to ad_128 (7.81%, 5.79 each). A Midwest eligibility change would make ad_128 (3.84) there a candidate.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_142_ab.json",
+     "cited": [{"label": "ad_127 eligible cost", "value": 4.74}, {"label": "ad_127 substitution rate", "value": 8.11}, {"label": "ad_127 orders", "value": 330},
+               {"label": "ad_128 cost", "value": 5.79}, {"label": "ad_128 substitution rate", "value": 7.81}, {"label": "ad_128 Midwest cost", "value": 3.84}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 160}, {"label": "substitution cap", "value": 10}]}
+  ]
+}

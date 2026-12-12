@@ -1,0 +1,53 @@
+{
+  "case_id": "case_141",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-26",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_101", "scope_id": "scope_387", "allocation_usd": 135}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_101", "scope_id": "scope_387",
+      "primary": {"name": "cost_per_fulfilled_featured_drink_order", "value": 5.62, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "paid_pickup_cancellation_rate", "value": 6.0, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_102", "scope_id": "scope_387",
+      "primary": {"name": "cost_per_fulfilled_featured_drink_order", "value": 4.28, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "paid_pickup_cancellation_rate", "value": 9.0, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": false}
+    },
+    {
+      "ad_variant_id": "ad_102", "scope_id": "scope_388",
+      "primary": {"name": "cost_per_fulfilled_featured_drink_order", "value": 4.16, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "paid_pickup_cancellation_rate", "value": 7.0, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_101", "element": "creative version",
+     "proposed_change": "Fund ad_101 for the Los Angeles tablet placement.",
+     "reference": null,
+     "reason": "The only option that passes the 8% cancellation cap in the eligible scope: 160 confirmed orders at 5.62 with a 6.0% cancellation rate. ad_102 is cheaper (4.28) but fails at 9.0%.",
+     "source_id": "delivery_904"}
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_904", "detail": "ad_101 Los Angeles iPadOS tablet (scope_387): 898.7 spend, 160 confirmed orders, 5.62 each; 45 of 750 cancellations (6.0%)"},
+    {"source_id": "delivery_903", "detail": "ad_102 Los Angeles (scope_387): 4.28 each on 210 orders, but 45 of 500 cancellations (9.0%) fails the 8% cap"},
+    {"source_id": "delivery_905", "detail": "ad_102 Orange County (scope_388, eligible 0): 4.16 each, not eligible"},
+    {"source_id": "scope_387", "detail": "Los Angeles tablet eligible, max spend 135"}
+  ],
+  "rationale": "Fund ad_101 in the Los Angeles tablet scope with the full $135. ad_102 is the cheaper creative (4.28 against 5.62) but its cancellation rate (9.0%) breaks the 8% cap, so it is excluded. ad_101 passes at 6.0% with 160 confirmed orders. Orange County is not eligible.",
+  "what_would_change": "If ad_101's cancellation rate settles above 8%, no creative in this scope passes and the budget should be held. If ad_102's cancellation rate falls to 8% or below on a settled window, it becomes the cheaper choice.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_141_ab.json",
+     "cited": [{"label": "ad_101 cost", "value": 5.62}, {"label": "ad_101 cancellation", "value": 6.0}, {"label": "ad_102 cost", "value": 4.28},
+               {"label": "ad_102 cancellation", "value": 9.0}, {"label": "ad_102 Orange County cost", "value": 4.16}, {"label": "ad_101 orders", "value": 160}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 135}, {"label": "cancellation cap", "value": 8}]}
+  ]
+}
