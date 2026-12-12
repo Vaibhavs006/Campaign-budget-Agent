@@ -1,0 +1,183 @@
+{
+  "case_id": "case_302",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-17",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_117",
+      "scope_id": "scope_229",
+      "allocation_usd": 150
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_117",
+      "scope_id": "scope_229",
+      "primary": {
+        "name": "cost_per_retained_eligible_soundgear_clips_order",
+        "value": 10.67,
+        "unit": "USD per order",
+        "status": "confirmed",
+        "note": "896.07 spend / 84 retained orders; scope cap 150 equals the budget (zero margin). Control arm of ab-test_302"
+      },
+      "secondary": {
+        "name": "eligible_soundgear_clips_return_rate",
+        "value": 9.32,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_181",
+      "scope_id": "scope_229",
+      "primary": {
+        "name": "cost_per_retained_eligible_soundgear_clips_order",
+        "value": 6.1,
+        "unit": "USD per order",
+        "status": "confirmed",
+        "note": "896.07 spend / 147 retained orders in the treatment arm. Not funded: its return rate is still pending (delivery_679), so it cannot yet be checked against the 10% limit"
+      },
+      "secondary": {
+        "name": "eligible_soundgear_clips_return_rate",
+        "value": null,
+        "unit": "percent",
+        "status": "pending",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": null
+      }
+    },
+    {
+      "ad_variant_id": "ad_118",
+      "scope_id": "scope_230",
+      "primary": {
+        "name": "cost_per_retained_eligible_soundgear_clips_order",
+        "value": 4.18,
+        "unit": "USD per order",
+        "status": "confirmed",
+        "note": "scope_230 is not eligible (eligible 0); not funded"
+      },
+      "secondary": {
+        "name": "eligible_soundgear_clips_return_rate",
+        "value": 9.09,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_181",
+      "element": "caption opening line (proposed edit)",
+      "proposed_change": "Do not apply the proposed edit in California yet. Hold it until ad_181's return rate settles, then apply only if it stays at or below 10%.",
+      "reference": "ab-test_302: treatment ad_181 ('See how the clip sits around your ear before choosing a pair.') vs control ad_117 ('Curious what open-ear clips look like on?'), same media, CTA and offer",
+      "reason": "The edit changes one element (the opening caption line) and cuts cost per retained order from 10.67 to 6.10 on equal spend. The clearance decision depends on the return rate, which is still pending.",
+      "source_id": "delivery_679"
+    }
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_302",
+      "arms": [
+        "control ad_117: 'Curious what open-ear clips look like on?'",
+        "treatment ad_181: 'See how the clip sits around your ear before choosing a pair.'"
+      ],
+      "varied": [
+        "caption opening line only"
+      ],
+      "held_fixed": [
+        "audience",
+        "platform and placement",
+        "delivery dates",
+        "media asset",
+        "offer",
+        "original body copy",
+        "CTA",
+        "spend (896.07 per arm)"
+      ],
+      "finding": "The treatment reached 147 retained orders against 84 for the control on equal spend, so the primary outcome favours the edit. Its return rate is pending, so it is not yet cleared for the 10% limit."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_678",
+      "detail": "ad_117 scope_229 (control): 896.07 spend, 84 retained orders at 10.67 each, 55 of 590 returns (9.32%); cap 150"
+    },
+    {
+      "source_id": "delivery_679",
+      "detail": "ad_181 scope_229 (treatment): 896.07 spend, 147 retained orders at 6.10 each; return rate pending"
+    },
+    {
+      "source_id": "delivery_680",
+      "detail": "ad_118 scope_230 (not eligible): 761.60 spend, excluded"
+    }
+  ],
+  "rationale": "Fund the control ad_117 for the full 150 in scope_229. It is the only California option with a settled return rate inside the 10% limit (9.32%). The proposed caption edit (ad_181) has a better primary result, 147 retained orders against 84 at the same spend, but its return rate is still pending, so it cannot be cleared. Do not apply the edit in California before the next flight. Scope_230 is not eligible. The cap equals the budget (zero margin).",
+  "what_would_change": "If ad_181's return rate settles at or below 10%, the edit could be applied in California at 6.10 per retained order, and ad_181 would take the budget. If it settles above 10%, the edit is rejected and ad_117 stays.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_302.json",
+      "cited": [
+        {
+          "label": "ad_117 spend",
+          "value": 896.07
+        },
+        {
+          "label": "ad_117 outcomes",
+          "value": 84
+        },
+        {
+          "label": "ad_117 cost per order",
+          "value": 10.67
+        },
+        {
+          "label": "ad_117 return rate",
+          "value": 9.32
+        },
+        {
+          "label": "ad_181 outcomes",
+          "value": 147
+        },
+        {
+          "label": "ad_181 cost per order",
+          "value": 6.1
+        }
+      ]
+    },
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_302_ab.json",
+      "cited": [
+        {
+          "label": "treatment outcomes",
+          "value": 147
+        },
+        {
+          "label": "control outcomes",
+          "value": 84
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 150
+        }
+      ]
+    }
+  ]
+}

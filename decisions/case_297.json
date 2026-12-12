@@ -1,0 +1,137 @@
+{
+  "case_id": "case_297",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-08",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_127",
+      "scope_id": "scope_831",
+      "allocation_usd": 160
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_127",
+      "scope_id": "scope_831",
+      "primary": {
+        "name": "cost_per_retained_order_with_featured_creme_bar",
+        "value": 6.28,
+        "unit": "USD per order",
+        "status": "confirmed",
+        "note": "1494.22 spend / 238 retained orders; scope_831 cap 160 equals the budget (zero margin)"
+      },
+      "secondary": {
+        "name": "featured_bar_substitution_rate",
+        "value": 8.21,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_128",
+      "scope_id": "scope_831",
+      "primary": {
+        "name": "cost_per_retained_order_with_featured_creme_bar",
+        "value": 11.86,
+        "unit": "USD per order",
+        "status": "confirmed",
+        "note": "1494.22 spend / 126 retained orders; costlier than ad_127 in the same scope; not funded"
+      },
+      "secondary": {
+        "name": "featured_bar_substitution_rate",
+        "value": 7.14,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_128",
+      "scope_id": "scope_832",
+      "primary": {
+        "name": "cost_per_retained_order_with_featured_creme_bar",
+        "value": 5.08,
+        "unit": "USD per order",
+        "status": "confirmed",
+        "note": "scope_832 is eligible but max_spend_usd is 0, so nothing can be funded there; not funded"
+      },
+      "secondary": {
+        "name": "featured_bar_substitution_rate",
+        "value": 8.33,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_1592",
+      "detail": "ad_127 scope_831: 1494.22 spend, 238 retained orders at 6.28 each, 154 of 1876 substitutions (8.21%); cap 160"
+    },
+    {
+      "source_id": "delivery_1593",
+      "detail": "ad_128 scope_831: 1494.22 spend, 126 retained orders at 11.86 each"
+    },
+    {
+      "source_id": "delivery_1595",
+      "detail": "ad_128 scope_832 (zero cap): 1494.22 spend, 294 retained orders at 5.08 each, not fundable"
+    }
+  ],
+  "rationale": "Fund ad_127 for the full 160 in scope_831. It is the cheapest eligible placement with capacity, at 6.28 per retained order, and its 8.21% substitution rate is within the 10% limit. The breakdown that matters is the scope cap: scope_832 looks cheapest (5.08 for ad_128), but its max spend is 0, so it cannot take money. Scope_833 is not eligible. The cap equals the budget (zero margin).",
+  "what_would_change": "If scope_832's cap were raised above zero, ad_128 there (5.08 per order) would be the better buy. If ad_127's substitution rate rose above 10%, ad_128 in scope_831 (7.14%, but at 11.86 per order) would be the fallback.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_297.json",
+      "cited": [
+        {
+          "label": "ad_127 scope_831 spend",
+          "value": 1494.22
+        },
+        {
+          "label": "ad_127 outcomes",
+          "value": 238
+        },
+        {
+          "label": "ad_127 cost per order",
+          "value": 6.28
+        },
+        {
+          "label": "ad_127 substitution rate",
+          "value": 8.21
+        },
+        {
+          "label": "ad_128 scope_832 cost per order",
+          "value": 5.08
+        },
+        {
+          "label": "ad_128 scope_831 cost per order",
+          "value": 11.86
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 160
+        }
+      ]
+    }
+  ]
+}

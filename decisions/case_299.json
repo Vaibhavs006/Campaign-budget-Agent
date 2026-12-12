@@ -1,0 +1,137 @@
+{
+  "case_id": "case_299",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-10",
+  "budget_usd": 125,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_135",
+      "scope_id": "scope_478",
+      "allocation_usd": 125
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_135",
+      "scope_id": "scope_478",
+      "primary": {
+        "name": "cost_per_first_submitted_review_of_passing_agent_change",
+        "value": 4.47,
+        "unit": "USD per review",
+        "status": "confirmed",
+        "note": "688.24 spend / 154 reviews; scope_478 has a 125 cap equal to the budget (zero margin); failure rate exactly at the 12% limit"
+      },
+      "secondary": {
+        "name": "first_exercise_test_failure_rate",
+        "value": 12.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_136",
+      "scope_id": "scope_478",
+      "primary": {
+        "name": "cost_per_first_submitted_review_of_passing_agent_change",
+        "value": 5.78,
+        "unit": "USD per review",
+        "status": "confirmed",
+        "note": "688.24 spend / 119 reviews; costlier than ad_135; not funded"
+      },
+      "secondary": {
+        "name": "first_exercise_test_failure_rate",
+        "value": 10.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_135",
+      "scope_id": "scope_479",
+      "primary": {
+        "name": "cost_per_first_submitted_review_of_passing_agent_change",
+        "value": 4.39,
+        "unit": "USD per review",
+        "status": "confirmed",
+        "note": "scope_479 is not eligible (eligible 0); not funded"
+      },
+      "secondary": {
+        "name": "first_exercise_test_failure_rate",
+        "value": 11.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_1042",
+      "detail": "ad_135 scope_478: 688.24 spend, 154 reviews at 4.47 each, 54 of 450 failures (12.0%); cap 125"
+    },
+    {
+      "source_id": "delivery_1043",
+      "detail": "ad_136 scope_478: 688.24 spend, 119 reviews at 5.78 each, 49 of 490 failures (10.0%)"
+    },
+    {
+      "source_id": "delivery_1044",
+      "detail": "ad_135 scope_479 (not eligible): 860.30 spend, 196 reviews at 4.39 each, excluded"
+    }
+  ],
+  "rationale": "Fund ad_135 for the full 125 in scope_478. It has the lowest eligible cost per first submitted review of passing agent change (4.47, against 5.78 for ad_136), and its failure rate is 12.0%, which is exactly at the 12% cap. It passes at equality, but there is no margin. Ad_136 has a 10.0% failure rate with more margin at a higher cost. Scope_479 is not eligible. The cap equals the budget (zero margin).",
+  "what_would_change": "If ad_135's failure rate moved above 12.0% on the next settlement, ad_136 (10.0%, 5.78 per review) should take the money. The choice is a judgment between cost and margin on the failure cap; the cost gap is 1.31 per review.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_299.json",
+      "cited": [
+        {
+          "label": "ad_135 spend",
+          "value": 688.24
+        },
+        {
+          "label": "ad_135 reviews",
+          "value": 154
+        },
+        {
+          "label": "ad_135 cost per review",
+          "value": 4.47
+        },
+        {
+          "label": "ad_135 failure rate",
+          "value": 12.0
+        },
+        {
+          "label": "ad_136 cost per review",
+          "value": 5.78
+        },
+        {
+          "label": "ad_136 failure rate",
+          "value": 10.0
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 125
+        }
+      ]
+    }
+  ]
+}

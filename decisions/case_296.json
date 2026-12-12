@@ -1,0 +1,111 @@
+{
+  "case_id": "case_296",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-17",
+  "budget_usd": 155,
+  "objective": "net_value",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_124",
+      "scope_id": "scope_1402",
+      "allocation_usd": 155
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_124",
+      "scope_id": "scope_1402",
+      "primary": {
+        "name": "projected_net_contribution_for_block",
+        "value": 520,
+        "unit": "USD",
+        "status": "confirmed",
+        "note": "signed contribution 25 per qualifying unit (effective 2026-06-16); projected units floor(155 x 192 / 1090.08) = 27; 25 x 27 - 155 = 520. Contribution already reflects returns and offer credits per the brief",
+        "derived": true
+      },
+      "secondary": {
+        "name": "coastal_collection_return_rate",
+        "value": 4.17,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_123",
+      "scope_id": "scope_1402",
+      "primary": {
+        "name": "projected_net_contribution_for_block",
+        "value": 457,
+        "unit": "USD",
+        "status": "confirmed",
+        "note": "signed contribution 18 per qualifying unit; projected units floor(155 x 240 / 1090.08) = 34; 18 x 34 - 155 = 457. Positive but lower than ad_124",
+        "derived": true
+      },
+      "secondary": {
+        "name": "coastal_collection_return_rate",
+        "value": 5.13,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_2403",
+      "detail": "ad_124 scope_1402: 1090.08 spend, 192 outcomes, 28 of 672 returns (4.17%); cap 155"
+    },
+    {
+      "source_id": "delivery_2402",
+      "detail": "ad_123 scope_1402: 1090.08 spend, 240 outcomes, 48 of 936 returns (5.13%)"
+    }
+  ],
+  "rationale": "Lead with ad_124 for the full 155. Using the signed contribution per qualifying unit (25 for ad_124, 18 for ad_123, effective 2026-06-16 and already net of returns and offer credits), ad_124 projects 27 units and a net of 520 for the block, against 457 for ad_123 (34 units). Both pass the 8% return limit (4.17% and 5.13%). The budget is fully used and the scope cap equals the budget (zero margin).",
+  "what_would_change": "If ad_123's signed contribution rose above about 21 per unit (it would need to beat 520 over its 34 projected units), it would become the lead. If ad_124's return rate rose above 8%, the lead would be reconsidered.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_296.json",
+      "cited": [
+        {
+          "label": "ad_124 spend",
+          "value": 1090.08
+        },
+        {
+          "label": "ad_124 outcomes",
+          "value": 192
+        },
+        {
+          "label": "ad_124 return rate",
+          "value": 4.17
+        },
+        {
+          "label": "ad_123 outcomes",
+          "value": 240
+        },
+        {
+          "label": "ad_123 return rate",
+          "value": 5.13
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 155
+        }
+      ]
+    }
+  ]
+}
