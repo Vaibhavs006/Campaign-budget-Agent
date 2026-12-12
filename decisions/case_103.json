@@ -1,0 +1,63 @@
+{
+  "case_id": "case_103",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-15",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_55", "scope_id": "scope_1115", "allocation_usd": 108}
+  ],
+  "unallocated_budget_usd": 22,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_55", "scope_id": "scope_1115",
+      "primary": {"name": "cost_per_attended_qualified_demo", "value": 13.15, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "qualified_demo_no_show_rate", "value": 16.98, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 20, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_54", "scope_id": "scope_1115",
+      "primary": {"name": "cost_per_attended_qualified_demo", "value": 13.15, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "qualified_demo_no_show_rate", "value": 17.74, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 20, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_161", "scope_id": "scope_1116",
+      "primary": {"name": "cost_per_attended_qualified_demo", "value": 8.11, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "qualified_demo_no_show_rate", "value": 17.35, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 20, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_55", "element": "headline and action button",
+     "proposed_change": "Keep the headline 'AI spend changed. Know why.' with the subhead 'Trace changes by provider and model.' and the 'Request a demo' button in the reserved placement. Keep both through any refresh.",
+     "reference": "media/ramp/ai-spend-visibility-29895819873336825.jpg: 'Trace changes by provider and model.'; CTA 'Request a demo'",
+     "reason": "The follow-up sign-off (ad-limit_644) requires provider and model as the explicit dimensions and the Request a demo destination. The still and the CTA both match.",
+     "source_id": "ad-limit_644"},
+    {"ad_variant_id": "ad_54", "element": "action button",
+     "proposed_change": "Do not place ad_54 in the reserved slot: its button reads 'Learn More', not 'Request a demo'.",
+     "reference": "CTA 'Learn More'",
+     "reason": "ad-limit_647 says the reserved destination requires Request a demo, so ad_54 fails the sign-off on the button alone, even though its card shows provider and model.",
+     "source_id": "ad-limit_647"}
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "ad-limit_644", "detail": "Current follow-up sign-off for ad_55 (effective 2026-01-14): provider and model as artwork dimensions; reserved destination Request a demo; cap 108"},
+    {"source_id": "ad-limit_643", "detail": "Earlier working draft for ad_55 (ownership-awareness Learn More), superseded"},
+    {"source_id": "ad-limit_647", "detail": "Current follow-up sign-off for ad_54: same artwork rule, destination Request a demo; cap 130"},
+    {"source_id": "delivery_2009", "detail": "ad_55 Northeast: 315.6 spend, 24 attended qualified demos, 13.15 each, 18 of 106 no-shows (16.98%)"},
+    {"source_id": "delivery_2008", "detail": "ad_54 Northeast: 315.6 spend, 24 demos, 13.15 each, 11 of 62 no-shows (17.74%)"},
+    {"source_id": "delivery_2010", "detail": "ad_161 West Coast: 8.11 each, but scope_1116 is not eligible"},
+    {"source_id": "media/ramp/ai-spend-visibility-29895819873336825.jpg", "detail": "Still text reads 'AI spend changed. Know why. Trace changes by provider and model.'"},
+    {"source_id": "scope_1115", "detail": "Northeast eligible, max spend 130"}
+  ],
+  "rationale": "Reconcile the follow-up sign-off with the art and the button. ad_55 is the only supplied ad that meets both parts: its still states 'Trace changes by provider and model' and its button is 'Request a demo', as the destination requires. ad_54's button is 'Learn More', so it fails even though its card shows provider and model. The current cap for ad_55 is $108 (the 1/14 sign-off supersedes the 1/11 draft at $130), so $108 is booked and $22 stays unallocated. Both units have the same cost (13.15) and pass the 20% no-show limit.",
+  "what_would_change": "If the provider-and-model artwork or the Request a demo button changes on refresh, ad_55 is no longer eligible. Re-check the sign-off before the next booking. The cap could rise if a later signed clearance replaces $108.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_103_ab.json",
+     "cited": [{"label": "ad_55 cost", "value": 13.15}, {"label": "ad_55 no-show rate", "value": 16.98}, {"label": "ad_54 no-show rate", "value": 17.74},
+               {"label": "ad_161 West Coast cost", "value": 8.11}, {"label": "ad_55 demos", "value": 24}]},
+    {"tool": "record", "source_id": "ad-limit_644", "cited": [{"label": "ad_55 current cap", "value": 108}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 130}, {"label": "no-show cap", "value": 20}]}
+  ]
+}

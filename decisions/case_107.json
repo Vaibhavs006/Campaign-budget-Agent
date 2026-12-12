@@ -1,0 +1,66 @@
+{
+  "case_id": "case_107",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-27",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_156", "scope_id": "scope_160", "allocation_usd": 160}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_156", "scope_id": "scope_160",
+      "primary": {"name": "cost_per_retained_fold8_switcher_order", "value": 3.47, "unit": "USD", "status": "confirmed",
+                  "note": "pooled over delivery_574 and delivery_575 (same arm, 582.48 spend, 168 orders)"},
+      "secondary": {"name": "eligible_fold8_return_rate", "value": 8.55, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_41", "scope_id": "scope_160",
+      "primary": {"name": "cost_per_retained_fold8_switcher_order", "value": 7.28, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "eligible_fold8_return_rate", "value": 8.70, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_42", "scope_id": "scope_161",
+      "primary": {"name": "cost_per_retained_fold8_switcher_order", "value": 2.00, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "eligible_fold8_return_rate", "value": 8.60, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_156", "element": "caption opening line",
+     "proposed_change": "Carry forward the single caption change into the California booking: open with 'See what happens to your group chats when you switch to the Fold8.' before the original first sentence. Keep everything else as in the approved ad.",
+     "reference": "“See what happens to your group chats when you switch to the Fold8.”",
+     "reason": "It is the only element that changed between the arms, and the arms were otherwise held fixed. The audit confirms one eligible assignment per subject across both treatment deliveries.",
+     "source_id": "ab-test_107"}
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_107",
+      "arms": ["arm_01 (ad_41, incumbent) delivery_573", "arm_02 (ad_156, group-chat caption) delivery_574 + delivery_575"],
+      "varied": ["caption: adds 'See what happens to your group chats when you switch to the Fold8.' before the original first sentence"],
+      "held_fixed": ["offer and CTA", "original body copy", "media", "California market, channel and delivery dates", "mutually exclusive roster", "arm spend 582.48"],
+      "finding": "The treatment arm (both deliveries pooled, 582.48 spend) produced 168 retained orders at 3.47 each; the incumbent produced 80 at 7.28 each on the same spend. Return rates were 8.55% and 8.70%, both within 10%. The post-flight roster reconciliation found one eligible assignment per subject, with disjoint subjects across the two treatment batches, so pooling is supported. The gain is attributable to the caption, because it is the single element changed."
+    }
+  ],
+  "evidence_refs": [
+    {"source_id": "ab-test_107", "detail": "Completed California comparison; roster reconciliation confirms one eligible assignment per subject; pooling supported"},
+    {"source_id": "delivery_573", "detail": "incumbent ad_41 California: 582.48 spend, 80 confirmed orders, 7.28 each; 48 of 552 returns (8.70%)"},
+    {"source_id": "delivery_574", "detail": "treatment ad_156 California batch 1: 349.44 spend, 40 confirmed orders"},
+    {"source_id": "delivery_575", "detail": "treatment ad_156 California batch 2: 233.04 spend, 128 confirmed orders; disjoint subjects per the audit"},
+    {"source_id": "delivery_576", "detail": "ad_42 Texas: 2.00 each, but scope_161 is not eligible"},
+    {"source_id": "scope_160", "detail": "California eligible, max spend 160"}
+  ],
+  "rationale": "Fund the group-chat caption version (ad_156) in California with the full $160 cap. Its completed comparison shows 3.47 per retained order against 7.28 for the incumbent, on equal spend, with both within the 10% return limit. The audit supports pooling the two treatment deliveries. The carry-forward is the caption opener, because it was the only element changed. Texas (ad_42 at 2.00) is not eligible. A rerun is not needed to book California, but the second batch (233.04 spend) can be checked against the first batch's rate at the next settlement.",
+  "what_would_change": "If ad_156's return rate settles above 10%, switch to the incumbent ad_41 (8.70%, 7.28 each). A Texas eligibility change would make ad_42 (2.00) a candidate.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_107_ab.json",
+     "cited": [{"label": "ad_156 cost", "value": 3.47}, {"label": "ad_156 return rate", "value": 8.55}, {"label": "ad_156 orders", "value": 168},
+               {"label": "ad_41 cost", "value": 7.28}, {"label": "ad_41 return rate", "value": 8.7}, {"label": "ad_41 orders", "value": 80},
+               {"label": "arm spend", "value": 582.48}, {"label": "ad_42 Texas cost", "value": 2.0}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 160}, {"label": "return cap", "value": 10}]}
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "case_id": "case_102",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-02",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_13", "scope_id": "scope_361", "allocation_usd": 130}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_13", "scope_id": "scope_361",
+      "primary": {"name": "cost_per_first_fulfilled_attributed_app_order", "value": 3.36, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "seven_day_uninstall_rate", "value": 7.38, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_12", "scope_id": "scope_361",
+      "primary": {"name": "cost_per_first_fulfilled_attributed_app_order", "value": 5.69, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "seven_day_uninstall_rate", "value": 7.84, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_13", "element": "creative version",
+     "proposed_change": "Fund ad_13 as the Seattle creative for the last $130.",
+     "reference": null,
+     "reason": "Lowest confirmed cost per first fulfilled order (3.36 on 22 orders), above the 11-order minimum, with 7.38% uninstalls under the 10% limit.",
+     "source_id": "delivery_863"}
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_863", "detail": "ad_13 Seattle: 73.99 spend, 22 confirmed first fulfilled orders, 3.36 each; 9 of 122 uninstalls (7.38%)"},
+    {"source_id": "delivery_864", "detail": "ad_12 Seattle: 73.99 spend, 13 confirmed orders, 5.69 each; 4 of 51 uninstalls (7.84%); approved ceiling 65 (ad-limit_78)"},
+    {"source_id": "scope_361", "detail": "Seattle eligible, max spend 130"}
+  ],
+  "rationale": "Commit the last $130 to ad_13 in Seattle. It is confirmed at 3.36 per first fulfilled order on 22 orders, clears the 11-order minimum, and passes the 10% uninstall limit (7.38%). ad_13 has no ad-specific ceiling, so the scope cap of $130 is the binding limit. ad_12 is also proven but costs more (5.69) and is capped at $65, so it is not needed for the full budget.",
+  "what_would_change": "If ad_13's uninstall rate settles above 10%, move the budget to ad_12 up to its $65 ceiling and leave the remainder unallocated.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_102_ab.json",
+     "cited": [{"label": "ad_13 spend", "value": 73.99}, {"label": "ad_13 orders", "value": 22}, {"label": "ad_13 cost", "value": 3.36},
+               {"label": "ad_13 uninstall rate", "value": 7.38}, {"label": "ad_12 cost", "value": 5.69}, {"label": "ad_12 uninstall rate", "value": 7.84},
+               {"label": "ad_12 ceiling", "value": 65.0}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 130}, {"label": "minimum confirmed outcomes", "value": 11}, {"label": "uninstall cap", "value": 10}]}
+  ]
+}

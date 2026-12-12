@@ -1,0 +1,63 @@
+{
+  "case_id": "case_101",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-24",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_102", "scope_id": "scope_1113", "allocation_usd": 135}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_102", "scope_id": "scope_1113",
+      "primary": {"name": "cost_per_fulfilled_featured_drink_order", "value": 4.40, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "paid_pickup_cancellation_rate", "value": 5.88, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_101", "scope_id": "scope_1113",
+      "primary": {"name": "cost_per_fulfilled_featured_drink_order", "value": 4.40, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "paid_pickup_cancellation_rate", "value": 5.17, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_106", "scope_id": "scope_1114",
+      "primary": {"name": "cost_per_fulfilled_featured_drink_order", "value": 4.15, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "paid_pickup_cancellation_rate", "value": 5.47, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_102", "element": "hero: single served Da Hong Pao cocoa-topped cup with cap",
+     "proposed_change": "Go live with ad_102 as served and carry over the single served cocoa-topped cup with cap, with the Da Hong Pao ingredient inset, into any refresh.",
+     "reference": "media/chagee/tiramisu-teas-1-1714832280077078-01.jpg: one cup, cocoa-topped, 'Da Hong Pao Milk Tea with Cap'; polaroid inset of the ingredient",
+     "reason": "The final handoff (ad-limit_650) says shops can safely show Da Hong Pao with cap only, using one served cocoa-topped cup, and an ingredient inset is fine. The still matches.",
+     "source_id": "ad-limit_650"},
+    {"ad_variant_id": "ad_101", "element": "matcha hero with two served drinks",
+     "proposed_change": "Do not place ad_101 in this placement.",
+     "reference": "media/chagee/tiramisu-teas-1-1714832280077078-02.jpg: matcha latte and a second drink, with the matcha hero",
+     "reason": "ad-limit_653 says two served drinks or any matcha hero are outside the placement, so ad_101 fails the sign-off even though its cancellation rate (5.17%) passes.",
+     "source_id": "ad-limit_653"}
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "ad-limit_650", "detail": "Final pickup availability note for ad_102 (effective 2026-07-23): Da Hong Pao with cap only; one served cocoa-topped cup; ingredient inset allowed; two drinks or matcha hero outside"},
+    {"source_id": "ad-limit_653", "detail": "Same sign-off for ad_101; two served drinks or any matcha hero are outside the placement"},
+    {"source_id": "ad-limit_649", "detail": "Preliminary matcha comparison card request for ad_102 (superseded); not used"},
+    {"source_id": "delivery_2005", "detail": "ad_102 Los Angeles: 709.17 spend, 161 fulfilled orders, 4.40 each; 21 of 357 cancellations (5.88%)"},
+    {"source_id": "delivery_2006", "detail": "ad_101 Los Angeles: 709.17 spend, 161 orders, 4.40 each; 21 of 406 cancellations (5.17%); fails the sign-off"},
+    {"source_id": "delivery_2007", "detail": "ad_106 Orange County: 4.15 each, scope_1114 not eligible"},
+    {"source_id": "cache/frames/sheet_cases_93_101.png", "detail": "Stills: ad_102 single cocoa-topped Da Hong Pao cup; ad_101 matcha latte with a second drink"},
+    {"source_id": "scope_1113", "detail": "Los Angeles eligible, max spend 135"}
+  ],
+  "rationale": "Pick the image that matches the final pickup availability note. ad_102's still shows one served cocoa-topped Da Hong Pao cup with its ingredient inset, which the note allows. ad_101's still shows a matcha hero and a second served drink, which the note puts outside the placement. The two ads have the same cost per order (4.40) and both pass the 8% cancellation limit (5.88% and 5.17%), so compliance decides it. Fund ad_102 in Los Angeles with the full $135. Orange County is not eligible.",
+  "what_would_change": "If ad_102's cancellation rate settles above 8%, the placement would need a review. A revised handoff that approves a matcha hero would make ad_101 usable again.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_101_ab.json",
+     "cited": [{"label": "ad_102 cost", "value": 4.4}, {"label": "ad_102 cancellation rate", "value": 5.88}, {"label": "ad_101 cancellation rate", "value": 5.17},
+               {"label": "ad_102 orders", "value": 161}, {"label": "ad_106 Orange County cost", "value": 4.15}, {"label": "scope cap", "value": 135.0}]},
+    {"tool": "record", "source_id": "ad-limit_650", "cited": [{"label": "placement cap", "value": 135}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 135}, {"label": "cancellation cap", "value": 8}]}
+  ]
+}

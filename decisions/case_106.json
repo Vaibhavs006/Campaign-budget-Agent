@@ -1,0 +1,64 @@
+{
+  "case_id": "case_106",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-18",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_117", "scope_id": "scope_1118", "allocation_usd": 150}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_117", "scope_id": "scope_1118",
+      "primary": {"name": "cost_per_retained_soundgear_clips_order", "value": 5.15, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "eligible_soundgear_clips_return_rate", "value": 8.33, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_118", "scope_id": "scope_1118",
+      "primary": {"name": "cost_per_retained_soundgear_clips_order", "value": 7.02, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "eligible_soundgear_clips_return_rate", "value": 7.14, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_118", "scope_id": "scope_1119",
+      "primary": {"name": "cost_per_retained_soundgear_clips_order", "value": 3.64, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "eligible_soundgear_clips_return_rate", "value": 7.61, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": null, "element": "new idea from the peer: call-clarity moment in the opener (proposed test)",
+     "proposed_change": "Test an opener that shows the earbud worn on a call before the fit shot, with the client's own copy and media otherwise unchanged.",
+     "reference": "Peer ad_122 (Anker soundcore) copy: 'The world's clearest open-ear clip-on earbuds for calls' and its reviewer call-clarity preview still",
+     "reason": "The peer leads with call clarity. This is a test candidate only, since the peer's goal is call clarity and its data is not comparable to the client's.",
+     "source_id": "delivery_2014"}
+  ],
+  "comparisons": [
+    {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": ["current opener (client copy and media)", "opener showing the earbud on a call first"],
+      "varied": ["opening moment: call use shown before the fit shot"],
+      "held_fixed": ["California eligible audience (scope_1118)", "Facebook feed", "iOS mobile", "offer", "CTA", "media family", "spend per arm"],
+      "decision_rule": "Switch to the call-first opener only if its cost per retained Soundgear Clips order is below 5.15 and its return rate stays at or below 10% after both arms settle."
+    }
+  ],
+  "evidence_refs": [
+    {"source_id": "delivery_2011", "detail": "ad_117 California: 1003.99 spend, 195 retained orders, 5.15 each; 29 of 348 returns (8.33%)"},
+    {"source_id": "delivery_2012", "detail": "ad_118 California: 1003.99 spend, 143 retained orders, 7.02 each; 18 of 252 returns (7.14%)"},
+    {"source_id": "delivery_2013", "detail": "ad_118 Florida: 3.64 each, but scope_1119 is not eligible"},
+    {"source_id": "delivery_2014", "detail": "Reference extract: peer ad_122 (Anker soundcore) in scope_1117, 338.36 spend; a peer scope and goal, not a client benchmark"},
+    {"source_id": "scope_1118", "detail": "California eligible, max spend 150"}
+  ],
+  "rationale": "Anker soundcore cannot set an engagement target. delivery_2014 is a peer delivery in a non-client scope, and its goal (call clarity for a review) is not the client's primary metric, which is cost per retained order. The client spend that still makes sense is California: ad_117 has the lowest eligible cost per retained order (5.15) and passes the 10% return limit (8.33%), so the full $150 goes there. Florida is not eligible even though ad_118 is cheaper there (3.64).",
+  "what_would_change": "If ad_117's return rate settles above 10%, move the budget to ad_118 (7.14%, 7.02 each). A Florida eligibility change would make ad_118 there (3.64) a candidate.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_106_ab.json",
+     "cited": [{"label": "ad_117 cost", "value": 5.15}, {"label": "ad_117 return rate", "value": 8.33}, {"label": "ad_118 cost", "value": 7.02},
+               {"label": "ad_118 return rate", "value": 7.14}, {"label": "ad_118 Florida cost", "value": 3.64}, {"label": "ad_117 retained orders", "value": 195}]},
+    {"tool": "record", "source_id": "delivery_2014", "cited": [{"label": "peer spend", "value": 338.36}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 150}, {"label": "return cap", "value": 10}]}
+  ]
+}
