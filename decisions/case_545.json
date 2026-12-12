@@ -1,0 +1,134 @@
+{
+  "case_id": "case_545",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-14",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_98",
+      "scope_id": "scope_608",
+      "allocation_usd": 65
+    }
+  ],
+  "unallocated_budget_usd": 65,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_98",
+      "scope_id": "scope_608",
+      "primary": {
+        "name": "cost_per_fulfilled_first_app_order_from_new_install",
+        "value": 10.79,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "118.68 spend / 11 fulfilled first orders; 11 meets the 9-outcome proven threshold; approved ceiling ad-limit_119 at 65"
+      },
+      "secondary": {
+        "name": "seven_day_uninstall_rate",
+        "value": 7.95,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "7 of 88"
+      }
+    },
+    {
+      "ad_variant_id": "ad_97",
+      "scope_id": "scope_608",
+      "primary": {
+        "name": "cost_per_fulfilled_first_app_order_from_new_install",
+        "value": null,
+        "unit": "USD per outcome",
+        "status": "pending",
+        "note": "0 settled outcomes, delivery_1240 still pending (spend 118.68); pending is not a zero result and it is below the 9-outcome threshold, so not funded"
+      },
+      "secondary": {
+        "name": "seven_day_uninstall_rate",
+        "value": 7.25,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "5 of 69"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_119",
+      "detail": "ad_98 scope_608 current approved ceiling 65, effective 2026-10-13"
+    },
+    {
+      "source_id": "delivery_1241",
+      "detail": "ad_98 scope_608 delivery: 118.68 spend, 11 fulfilled first app orders, 7 uninstalls of 88"
+    },
+    {
+      "source_id": "delivery_1240",
+      "detail": "ad_97 scope_608 delivery: 118.68 spend, pending, below threshold, not funded"
+    }
+  ],
+  "rationale": "No, we cannot commit the full $130 today. Only ad_98 is funded, at $65 (its approved ceiling, ad-limit_119). It has 11 fulfilled first app orders, above the 9-outcome proven threshold, at 10.79 per order, with a 7.95% seven-day uninstall rate (limit 10%). ad_97 has no settled outcomes (delivery_1240 is pending), and a pending count is not zero, so it is below the threshold and not funded. The remaining $65 is unallocated because ad_98's ceiling is 65 and no other option is proven. The scope cap of 130 does not change that.",
+  "what_would_change": "If ad_97's delivery settles with at least 9 fulfilled first orders and passes the uninstall limit, it could take part of the remaining $65 in scope_608.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_545.json",
+      "cited": [
+        {
+          "label": "ad_98 cost per outcome",
+          "value": 10.79
+        },
+        {
+          "label": "ad_98 outcomes",
+          "value": 11
+        },
+        {
+          "label": "ad_98 spend",
+          "value": 118.68
+        },
+        {
+          "label": "ad_98 secondary rate pct",
+          "value": 7.95
+        },
+        {
+          "label": "ad_97 secondary rate pct",
+          "value": 7.25
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_119",
+      "cited": [
+        {
+          "label": "ad_98 ceiling",
+          "value": 65
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 130
+        },
+        {
+          "label": "proven threshold",
+          "value": 9
+        },
+        {
+          "label": "uninstall limit pct",
+          "value": 10
+        }
+      ]
+    }
+  ]
+}

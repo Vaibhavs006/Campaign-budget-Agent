@@ -1,0 +1,155 @@
+{
+  "case_id": "case_547",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-20",
+  "budget_usd": 155,
+  "objective": "net_value",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_124",
+      "scope_id": "scope_1011",
+      "allocation_usd": 155
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_124",
+      "scope_id": "scope_1011",
+      "primary": {
+        "name": "net_value_per_dollar_retained_eligible_coastal_collection_order",
+        "value": 11.98,
+        "unit": "net value per USD spent",
+        "status": "confirmed",
+        "derived": true,
+        "note": "42 value x 208 retained orders / 673.28 spend, minus 1; scope cap 155"
+      },
+      "secondary": {
+        "name": "coastal_collection_return_rate",
+        "value": 5.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true,
+        "note": "16 returned of 320"
+      }
+    },
+    {
+      "ad_variant_id": "ad_123",
+      "scope_id": "scope_1011",
+      "primary": {
+        "name": "net_value_per_dollar_retained_eligible_coastal_collection_order",
+        "value": 5.49,
+        "unit": "net value per USD spent",
+        "status": "confirmed",
+        "derived": true,
+        "note": "42 x 104 / 673.28 - 1; lower than ad_124"
+      },
+      "secondary": {
+        "name": "coastal_collection_return_rate",
+        "value": 5.76,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true,
+        "note": "40 returned of 695"
+      }
+    },
+    {
+      "ad_variant_id": "ad_124",
+      "scope_id": "scope_1010",
+      "primary": {
+        "name": "net_value_per_dollar_retained_eligible_coastal_collection_order",
+        "value": 5.99,
+        "unit": "net value per USD spent",
+        "status": "confirmed",
+        "derived": true,
+        "note": "42 x 112 / 673.28 - 1; scope_1010 has a max of 0, so unfundable"
+      },
+      "secondary": {
+        "name": "coastal_collection_return_rate",
+        "value": 4.41,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true,
+        "note": "24 returned of 544"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_1855",
+      "detail": "ad_124 scope_1011 delivery: 673.28 spend, 208 retained orders, 16 returned of 320"
+    },
+    {
+      "source_id": "delivery_1854",
+      "detail": "ad_123 scope_1011 delivery: 673.28 spend, 104 retained orders, 40 returned of 695"
+    },
+    {
+      "source_id": "delivery_1853",
+      "detail": "ad_124 scope_1010 delivery: eligible but scope max 0, unfundable"
+    },
+    {
+      "source_id": "delivery_1856",
+      "detail": "ad_123 scope_1012 delivery: ineligible (X), excluded"
+    }
+  ],
+  "rationale": "Fund ad_124 in scope_1011 at the full $155, the cap. The breakdown that matters is the eligibility-and-cap split: scope_1010 is eligible but capped at 0, so its ad_124 result (5.99 net per dollar) cannot back spend, and scope_1012 is ineligible. Within the usable scope_1011, ad_124 returns 11.98 net per dollar (42 value x 208 retained orders on 673.28 spend, minus 1), against 5.49 for ad_123, and passes the 8% return limit at 5.00%. The $155 budget is fully used within the cap.",
+  "what_would_change": "A raise in scope_1011's cap would let more go to ad_124, the best net product, as long as its return rate stays at or below 8%.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_547.json",
+      "cited": [
+        {
+          "label": "ad_124 outcomes",
+          "value": 208
+        },
+        {
+          "label": "ad_124 spend",
+          "value": 673.28
+        },
+        {
+          "label": "ad_123 outcomes",
+          "value": 104
+        },
+        {
+          "label": "ad_124 secondary rate pct",
+          "value": 5.0
+        },
+        {
+          "label": "ad_123 secondary rate pct",
+          "value": 5.76
+        },
+        {
+          "label": "ad_124 scope_1010 outcomes",
+          "value": 112
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 155
+        },
+        {
+          "label": "outcome value usd",
+          "value": 42
+        },
+        {
+          "label": "return limit pct",
+          "value": 8
+        }
+      ]
+    }
+  ]
+}

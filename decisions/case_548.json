@@ -1,0 +1,144 @@
+{
+  "case_id": "case_548",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-06",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_113",
+      "scope_id": "scope_609",
+      "allocation_usd": 145
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_113",
+      "scope_id": "scope_609",
+      "primary": {
+        "name": "cost_per_verified_first_published_working_project",
+        "value": 3.55,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "638.8 spend / 180 verified first publishes in the eligible market; no cap"
+      },
+      "secondary": {
+        "name": "post_publish_verification_failure_rate",
+        "value": 7.29,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "35 failed of 480"
+      }
+    },
+    {
+      "ad_variant_id": "ad_114",
+      "scope_id": "scope_609",
+      "primary": {
+        "name": "cost_per_verified_first_published_working_project",
+        "value": 5.32,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "638.8 spend / 120 verified publishes; costs more than ad_113 in the same market"
+      },
+      "secondary": {
+        "name": "post_publish_verification_failure_rate",
+        "value": 7.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "70 failed of 1000"
+      }
+    },
+    {
+      "ad_variant_id": "ad_113",
+      "scope_id": "scope_610",
+      "primary": {
+        "name": "cost_per_verified_first_published_working_project",
+        "value": 2.78,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "scope_610 is ineligible (X); its 230 publishes are excluded"
+      },
+      "secondary": {
+        "name": "post_publish_verification_failure_rate",
+        "value": 7.58,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "90 failed of 1188"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_1242",
+      "detail": "ad_113 scope_609 delivery: 638.8 spend, 180 verified first publishes, 35 failed of 480"
+    },
+    {
+      "source_id": "delivery_1243",
+      "detail": "ad_114 scope_609 delivery: 638.8 spend, 120 verified publishes, 70 failed of 1000"
+    },
+    {
+      "source_id": "delivery_1244",
+      "detail": "ad_113 scope_610 delivery: ineligible (X), excluded"
+    }
+  ],
+  "rationale": "Fund ad_113 in scope_609 at the full $145. The disagreement the client sees is a counting issue: the starter-project count and the final result differ because only verified first publishes count here, after the URL and prescribed workflow are checked. In the eligible scope, ad_113 gives 3.55 per verified first publish on 180 builders, with a 7.29% post-publish failure rate (limit 10%). ad_114 costs more in the same market (5.32). scope_610 shows a cheaper 2.78 for ad_113, but it is ineligible, so it is excluded; its counts are not part of the funded read.",
+  "what_would_change": "If the eligible market's verified-publish count moved toward the ineligible scope's count, the plan would not change; it would need a settled reconciliation before the client-facing explanation is final.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_548.json",
+      "cited": [
+        {
+          "label": "ad_113 cost per outcome",
+          "value": 3.55
+        },
+        {
+          "label": "ad_114 cost per outcome",
+          "value": 5.32
+        },
+        {
+          "label": "ad_113 spend",
+          "value": 638.8
+        },
+        {
+          "label": "ad_113 outcomes",
+          "value": 180
+        },
+        {
+          "label": "ad_113 secondary rate pct",
+          "value": 7.29
+        },
+        {
+          "label": "ad_113 scope_610 cost per outcome",
+          "value": 2.78
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 145
+        },
+        {
+          "label": "failure limit pct",
+          "value": 10
+        }
+      ]
+    }
+  ]
+}
