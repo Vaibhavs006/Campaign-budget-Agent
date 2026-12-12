@@ -1,0 +1,199 @@
+{
+  "case_id": "case_541",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-14",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_139",
+      "scope_id": "scope_250",
+      "allocation_usd": 130
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_139",
+      "scope_id": "scope_250",
+      "primary": {
+        "name": "cost_per_first_verified_assigned_workflow_after_install",
+        "value": 6.55,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "425.85 spend / 65 verified completions; control arm of ab-test_541; original opening line"
+      },
+      "secondary": {
+        "name": "workflow_verification_failure_rate",
+        "value": 10.87,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true,
+        "note": "30 failed of 276"
+      }
+    },
+    {
+      "ad_variant_id": "ad_187",
+      "scope_id": "scope_250",
+      "primary": {
+        "name": "cost_per_first_verified_assigned_workflow_after_install",
+        "value": 8.52,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "255.5 spend / 30 verified completions in the eligible scope; the new opener is worse than the control here"
+      },
+      "secondary": {
+        "name": "workflow_verification_failure_rate",
+        "value": 11.11,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true,
+        "note": "30 failed of 270"
+      }
+    },
+    {
+      "ad_variant_id": "ad_187",
+      "scope_id": "scope_252",
+      "primary": {
+        "name": "cost_per_first_verified_assigned_workflow_after_install",
+        "value": 1.89,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "scope_252 is ineligible (X); its 90 completions are excluded from the cohort read"
+      },
+      "secondary": {
+        "name": "workflow_verification_failure_rate",
+        "value": 9.8,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true,
+        "note": "25 failed of 255"
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_187",
+      "element": "opening line",
+      "proposed_change": "Do not roll out the 'Verify the assigned workflow result before finishing the exercise' opener in the Northeast cohort.",
+      "reference": "ab-test_541 arm_02 vs arm_01 in scope_250",
+      "reason": "In the eligible cohort the new opener gives 8.52 per verified completion vs 6.55 for the original, so it does not improve verified completion here."
+    }
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_541",
+      "arms": [
+        "arm_01 ad_139: original first sentence (control, delivery_711)",
+        "arm_02 ad_187: adds 'Verify the assigned workflow result before finishing the exercise.' before the original first sentence (treatment, delivery_712 in scope_250)"
+      ],
+      "varied": [
+        "opening line (one added sentence before the original first sentence)"
+      ],
+      "held_fixed": [
+        "offer and CTA",
+        "media",
+        "original body copy",
+        "market",
+        "channel",
+        "delivery dates"
+      ],
+      "finding": "In the eligible scope_250 cohort the new line gives 30 verified completions on 255.5 spend (8.52 each) vs 65 on 425.85 for the control (6.55 each). It does not improve verified completion. The apparent 1.89 figure comes from delivery_713 in scope_252, which is ineligible and is excluded. The result is not inconclusive in this scope: the eligible read is clearly against the new line.",
+      "estimated_cost_usd": 0,
+      "available_for_test_usd": 0,
+      "fits_budget": true,
+      "feasibility": "Completed comparison; no new spend needed."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_711",
+      "detail": "ad_139 control scope_250: 425.85 spend, 65 verified completions"
+    },
+    {
+      "source_id": "delivery_712",
+      "detail": "ad_187 treatment scope_250: 255.5 spend, 30 verified completions"
+    },
+    {
+      "source_id": "delivery_713",
+      "detail": "ad_187 treatment scope_252: ineligible, 170.35 spend, 90 completions, excluded"
+    },
+    {
+      "source_id": "ab-test_541",
+      "detail": "opening-line experiment, single added sentence, offer and CTA held fixed"
+    }
+  ],
+  "rationale": "Answer: no, the new opening line does not improve verified completion for the Northeast cohort. In the eligible scope_250, the control gives 6.55 per verified completion (65 on 425.85) and the new line gives 8.52 (30 on 255.5). The cheap 1.89 reading for the same creative comes from scope_252, which is ineligible, so it is not used. Fund the control ad_139 in scope_250 at the full $130; both pass the 12% verification-failure limit (10.87% and 11.11% for the new line). No redesign is needed to decide this one. If the evidence were inconclusive, the next design change would be to widen the eligible read to a larger sample and keep the scope split fixed, since the ineligible scope's result cannot be used.",
+  "what_would_change": "A repeat of the eligible-scope comparison showing the new line at or below 6.55 per completion would reopen it.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_541_ab.json",
+      "cited": [
+        {
+          "label": "ad_139 outcomes",
+          "value": 65
+        },
+        {
+          "label": "ad_187 outcomes",
+          "value": 30
+        },
+        {
+          "label": "ad_139 spend",
+          "value": 425.85
+        },
+        {
+          "label": "ad_187 spend",
+          "value": 255.5
+        },
+        {
+          "label": "ad_187 scope_252 outcomes",
+          "value": 90
+        }
+      ]
+    },
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_541.json",
+      "cited": [
+        {
+          "label": "ad_139 cost per outcome",
+          "value": 6.55
+        },
+        {
+          "label": "ad_187 cost per outcome",
+          "value": 8.52
+        },
+        {
+          "label": "ad_139 secondary rate pct",
+          "value": 10.87
+        },
+        {
+          "label": "ad_187 secondary rate pct",
+          "value": 11.11
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 130
+        },
+        {
+          "label": "verification failure limit pct",
+          "value": 12
+        }
+      ]
+    }
+  ]
+}

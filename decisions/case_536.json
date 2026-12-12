@@ -1,0 +1,201 @@
+{
+  "case_id": "case_536",
+  "campaign_id": "campaign_23",
+  "as_of": "2026-10-23",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_204",
+      "scope_id": "scope_1333",
+      "allocation_usd": 140
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_204",
+      "scope_id": "scope_1333",
+      "primary": {
+        "name": "cost_per_first_completed_assigned_test_mode_checkout",
+        "value": 10.65,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "362.2 spend / 34 completed checkouts; the only creative that passes the reminder-placement clearance (ad-limit_850); scope cap 140"
+      },
+      "secondary": {
+        "name": "live_mode_misrouting_rate",
+        "value": 0.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 2,
+        "meets_limit": true,
+        "note": "0 of 275"
+      }
+    },
+    {
+      "ad_variant_id": "ad_205",
+      "scope_id": "scope_1333",
+      "primary": {
+        "name": "cost_per_first_completed_assigned_test_mode_checkout",
+        "value": 7.87,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "362.2 spend / 46 completed checkouts; cheaper, but its played window (21.0-25.8 s) shows checkout capture and no purple title card, so it cannot fill the reminder slot (ad-limit_849); not funded"
+      },
+      "secondary": {
+        "name": "live_mode_misrouting_rate",
+        "value": 0.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 2,
+        "meets_limit": true,
+        "note": "0 of 220"
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_204",
+      "element": "live as served",
+      "proposed_change": "Go live with ad_204 as served: the purple 'Start selling in minutes with payment links' title card is readable at about 20.9-23.0 s of the played window (20.7-24.5 s), with the 'Learn More' CTA and the assigned test-mode destination unchanged.",
+      "reference": "ad-limit_850; played-window frames at 20.9 s, 22.0 s, 23.0 s (readable), 24.3 s (fading)",
+      "reason": "The signed reminder-placement clearance requires the purple Payment Links title card to be readable in the footage that played."
+    },
+    {
+      "ad_variant_id": "ad_205",
+      "element": "not live in this slot",
+      "proposed_change": "Do not run the share-a-payment-link video in this reminder slot; its played window (21.2-25.5 s) shows checkout and payment-method screens only.",
+      "reference": "ad-limit_849; frames at 21.2 s, 22.8 s, 24.0 s, 25.5 s",
+      "reason": "A checkout capture cannot fill this slot, and no purple title card is visible in the played window."
+    }
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_536",
+      "arms": [
+        "arm_01 ad_204: 'get-paid-without-code' video, CTA 'Learn More' (delivery_2310)",
+        "arm_02 ad_205: 'share-a-payment-link' video, CTA 'Sign Up' (delivery_2309)"
+      ],
+      "varied": [
+        "video (different file) AND CTA label (bundled, two elements)"
+      ],
+      "held_fixed": [
+        "audience",
+        "placement",
+        "delivery dates",
+        "offer",
+        "destination (test-mode exercise)",
+        "spend 362.2 per arm"
+      ],
+      "finding": "ad_205 (share-a-payment-link, Sign Up): 46 completed checkouts (7.87 each). ad_204 (get-paid-without-code, Learn More): 34 (10.65 each). The gap cannot be credited to the video or to the CTA alone, since both changed together, and ad_205's played window fails the reminder clearance regardless.",
+      "estimated_cost_usd": 0,
+      "available_for_test_usd": 0,
+      "fits_budget": true,
+      "feasibility": "Completed comparison; no new spend."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_850",
+      "detail": "ad_204 signed trafficking handoff (2026-10-22): purple Payment Links title card must be readable; checkout capture cannot fill the slot; apply the limit to the played footage"
+    },
+    {
+      "source_id": "ad-limit_849",
+      "detail": "ad_205 signed handoff, same conditions (2026-10-22)"
+    },
+    {
+      "source_id": "ad-limit_847",
+      "detail": "ad_204 preliminary slot spec (2026-10-20), superseded"
+    },
+    {
+      "source_id": "ad-limit_848",
+      "detail": "ad_204 next booking proposal (2026-10-24), after as-of; ignored"
+    },
+    {
+      "source_id": "delivery_2310",
+      "detail": "ad_204 played window 20700-24500 ms: purple title card readable at 20.9-23.0 s, fading at 24.3 s"
+    },
+    {
+      "source_id": "delivery_2309",
+      "detail": "ad_205 played window 21000-25800 ms: checkout and payment-method screens, no purple title card"
+    },
+    {
+      "source_id": "scope_1334",
+      "detail": "Second market ineligible (X), ad_178 at 4.75 raw not funded"
+    }
+  ],
+  "rationale": "Go live with ad_204 only, at the full $140 in scope_1333. Its played footage (20.7-24.5 s) carries the purple 'Start selling in minutes with payment links' card, readable at 20.9, 22.0 and 23.0 s, which the signed reminder clearance (ad-limit_850) requires. ad_205 is cheaper (7.87 per completed checkout, 46 vs 34), but its played window (21.0-25.8 s) shows checkout and payment-method screens with no purple title card, and the clearance says a checkout capture cannot fill this slot, so it is not funded. The A/B result (ab-test_536) cannot isolate one element: the two arms differ in both the video file and the CTA label (Learn More vs Sign Up), so the 46 vs 34 gap is a bundled effect. The controlled follow-up, to run after a balance exists, is ad_204 with only the CTA changed to 'Sign Up', keeping the video, the purple title card, the placement, offer and destination fixed; it would show whether the CTA alone moves checkouts.",
+  "what_would_change": "A follow-up CTA test showing more completed checkouts at equal spend, with the purple card still readable in the played window, would justify changing the CTA. If ad_204's played footage lost the readable card, the slot would be blocked.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_536_ab.json",
+      "cited": [
+        {
+          "label": "ad_205 completed checkouts",
+          "value": 46
+        },
+        {
+          "label": "ad_204 completed checkouts",
+          "value": 34
+        },
+        {
+          "label": "ad_204 spend",
+          "value": 362.2
+        }
+      ]
+    },
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_536.json",
+      "cited": [
+        {
+          "label": "ad_204 cost per outcome",
+          "value": 10.65
+        },
+        {
+          "label": "ad_205 cost per outcome",
+          "value": 7.87
+        },
+        {
+          "label": "ad_204 misrouting rate pct",
+          "value": 0.0
+        }
+      ]
+    },
+    {
+      "tool": "inspect_creative",
+      "cache": "cache/creative/ad_204.json",
+      "cited": [
+        {
+          "label": "ad_204 played segment start playbacks",
+          "value": 5434
+        }
+      ]
+    },
+    {
+      "tool": "inspect_creative",
+      "cache": "cache/creative/ad_205.json",
+      "cited": [
+        {
+          "label": "ad_205 played segment start playbacks",
+          "value": 6520
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 140
+        }
+      ]
+    }
+  ]
+}

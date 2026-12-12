@@ -1,0 +1,148 @@
+{
+  "case_id": "case_538",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-12",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_23",
+      "scope_id": "scope_999",
+      "allocation_usd": 135
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_23",
+      "scope_id": "scope_999",
+      "primary": {
+        "name": "cost_per_confirmed_eligible_gift_claim",
+        "value": 3.18,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "533.84 spend / 168 confirmed claims in the eligible market with cap 135"
+      },
+      "secondary": {
+        "name": "rejected_eligible_area_claim_rate",
+        "value": 3.51,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true,
+        "note": "16 rejected of 456"
+      }
+    },
+    {
+      "ad_variant_id": "ad_21",
+      "scope_id": "scope_999",
+      "primary": {
+        "name": "cost_per_confirmed_eligible_gift_claim",
+        "value": 8.34,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "533.84 spend / 64 claims; costs more than ad_23 in the same market"
+      },
+      "secondary": {
+        "name": "rejected_eligible_area_claim_rate",
+        "value": 5.62,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true,
+        "note": "40 rejected of 712"
+      }
+    },
+    {
+      "ad_variant_id": "ad_21",
+      "scope_id": "scope_998",
+      "primary": {
+        "name": "cost_per_confirmed_eligible_gift_claim",
+        "value": 3.93,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "eligible scope with max 0: cannot be funded"
+      },
+      "secondary": {
+        "name": "rejected_eligible_area_claim_rate",
+        "value": 4.92,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true,
+        "note": "27 rejected of 549"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_1835",
+      "detail": "ad_23 scope_999 delivery: 533.84 spend, 168 confirmed claims, 16 rejected of 456"
+    },
+    {
+      "source_id": "delivery_1834",
+      "detail": "ad_21 scope_999 delivery: 533.84 spend, 64 confirmed claims"
+    },
+    {
+      "source_id": "delivery_1832",
+      "detail": "ad_21 scope_998 delivery: eligible but scope max 0, so unfundable"
+    },
+    {
+      "source_id": "delivery_1837",
+      "detail": "ad_23 scope_1000 delivery: scope is ineligible (X), not a funding source"
+    }
+  ],
+  "rationale": "Put the full $135 into ad_23 in scope_999, the eligible market with room. Its delivery-level result is the most efficient qualified result here: 3.18 per confirmed eligible claim on 168 claims, with a 3.51% eligible-area rejection rate (limit 8%). The breakdown that matters is the eligible-area split by scope. scope_998 is eligible but has a max of 0, so its cheap 3.93 result for ad_21 cannot take money. scope_1000 is ineligible, so its figures (8.90 and 4.35) are excluded even though they look large. The more expensive ad_21 in scope_999 (8.34) is not funded.",
+  "what_would_change": "If scope_998's cap rose above 0, ad_21 there (3.93) would be the next place to fund; this request only has the cap at 0.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_538.json",
+      "cited": [
+        {
+          "label": "ad_23 scope_999 cost per outcome",
+          "value": 3.18
+        },
+        {
+          "label": "ad_23 scope_999 rejection rate pct",
+          "value": 3.51
+        },
+        {
+          "label": "ad_23 scope_999 spend",
+          "value": 533.84
+        },
+        {
+          "label": "ad_23 scope_999 outcomes",
+          "value": 168
+        },
+        {
+          "label": "ad_21 scope_999 cost per outcome",
+          "value": 8.34
+        },
+        {
+          "label": "ad_21 scope_998 cost per outcome",
+          "value": 3.93
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 135
+        },
+        {
+          "label": "rejection limit pct",
+          "value": 8
+        }
+      ]
+    }
+  ]
+}

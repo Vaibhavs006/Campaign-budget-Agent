@@ -1,0 +1,167 @@
+{
+  "case_id": "case_537",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-14",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_55",
+      "scope_id": "scope_996",
+      "allocation_usd": 65
+    }
+  ],
+  "unallocated_budget_usd": 65,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_55",
+      "scope_id": "scope_996",
+      "primary": {
+        "name": "cost_per_attended_qualified_token_spend_demo",
+        "value": 7.39,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "480.15 spend / 65 attended demos; placement approval ad-limit_415 at 65 (scope cap 65 binds)"
+      },
+      "secondary": {
+        "name": "qualified_demo_no_show_rate",
+        "value": 15.56,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 20,
+        "meets_limit": true,
+        "note": "21 no-shows of 135"
+      }
+    },
+    {
+      "ad_variant_id": "ad_54",
+      "scope_id": "scope_996",
+      "primary": {
+        "name": "cost_per_attended_qualified_token_spend_demo",
+        "value": 13.72,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "480.15 spend / 35 attended demos; costs more than ad_55 and shares scope_996's 65 cap; not funded"
+      },
+      "secondary": {
+        "name": "qualified_demo_no_show_rate",
+        "value": 17.97,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 20,
+        "meets_limit": true,
+        "note": "46 no-shows of 256"
+      }
+    },
+    {
+      "ad_variant_id": "ad_55",
+      "scope_id": "scope_997",
+      "primary": {
+        "name": "cost_per_attended_qualified_token_spend_demo",
+        "value": 25.51,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "510.15 spend / 20 attended demos; no placement approval visible for this scope, so not fundable"
+      },
+      "secondary": {
+        "name": "qualified_demo_no_show_rate",
+        "value": 17.71,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 20,
+        "meets_limit": true,
+        "note": "51 no-shows of 288"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_415",
+      "detail": "ad_55 scope_996 placement approval 65, effective 2026-01-13"
+    },
+    {
+      "source_id": "ad-limit_414",
+      "detail": "ad_54 scope_996 placement approval 65, effective 2026-01-13"
+    },
+    {
+      "source_id": "delivery_1830",
+      "detail": "ad_55 scope_996 delivery: 480.15 spend, 65 attended demos"
+    },
+    {
+      "source_id": "delivery_1829",
+      "detail": "ad_54 scope_996 delivery: 480.15 spend, 35 attended demos"
+    },
+    {
+      "source_id": "delivery_1831",
+      "detail": "ad_55 scope_997 delivery: 510.15 spend, 20 attended demos, no visible approval"
+    }
+  ],
+  "rationale": "Fund ad_55 in scope_996 at $65. It is the cheaper attended demo (7.39 vs 13.72 for ad_54), and both pass the 20% no-show limit (15.56% for ad_55). scope_996's shared cap of 65 is already used by ad_55's approval (ad-limit_415), so ad_54 cannot also be funded there. The second market, scope_997, has the same creative at 25.51 per demo, but no placement approval is visible for ad_55 in that scope, so it cannot back spend. $65 remains unallocated. That room would only be spent after a placement approval for ad_55 in scope_997 appears.",
+  "what_would_change": "A visible placement approval for ad_55 in scope_997 would let the remaining $65 go there, although at 25.51 per demo it would be the least efficient use of that money.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_537.json",
+      "cited": [
+        {
+          "label": "ad_55 cost per outcome",
+          "value": 7.39
+        },
+        {
+          "label": "ad_54 cost per outcome",
+          "value": 13.72
+        },
+        {
+          "label": "ad_55 spend",
+          "value": 480.15
+        },
+        {
+          "label": "ad_55 outcomes",
+          "value": 65
+        },
+        {
+          "label": "ad_55 secondary rate pct",
+          "value": 15.56
+        },
+        {
+          "label": "ad_54 secondary rate pct",
+          "value": 17.97
+        },
+        {
+          "label": "ad_55 scope_997 cost per outcome",
+          "value": 25.51
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_415",
+      "cited": [
+        {
+          "label": "ad_55 approval",
+          "value": 65
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 130
+        },
+        {
+          "label": "no-show limit pct",
+          "value": 20
+        }
+      ]
+    }
+  ]
+}
