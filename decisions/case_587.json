@@ -1,0 +1,169 @@
+{
+  "case_id": "case_587",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-11",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_58",
+      "scope_id": "scope_1351",
+      "allocation_usd": 135
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_58",
+      "scope_id": "scope_1351",
+      "primary": {
+        "name": "cost_per_first_confirmed_two_channel_cross_post",
+        "value": 3.77,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "338.94 spend / 90 workspaces confirmed live on both channels in the eligible market; scope cap 135"
+      },
+      "secondary": {
+        "name": "two_channel_publication_failure_rate",
+        "value": 10.42,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true,
+        "note": "30 failed of 288"
+      }
+    },
+    {
+      "ad_variant_id": "ad_61",
+      "scope_id": "scope_1351",
+      "primary": {
+        "name": "cost_per_first_confirmed_two_channel_cross_post",
+        "value": 5.14,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "338.94 spend / 66 workspaces; costs more than ad_58 in the same market"
+      },
+      "secondary": {
+        "name": "two_channel_publication_failure_rate",
+        "value": 9.8,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true,
+        "note": "30 failed of 306"
+      }
+    },
+    {
+      "ad_variant_id": "ad_58",
+      "scope_id": "scope_1350",
+      "primary": {
+        "name": "cost_per_first_confirmed_two_channel_cross_post",
+        "value": null,
+        "unit": "USD per outcome",
+        "status": "pending",
+        "note": "reference extract delivery_2335: 320.04 spend, 0 settled outcomes, pending; scope_1350 is ineligible (X); not a benchmark"
+      },
+      "secondary": {
+        "name": "two_channel_publication_failure_rate",
+        "value": null,
+        "unit": "percent",
+        "status": "pending",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": null,
+        "note": "pending on delivery_2335"
+      }
+    },
+    {
+      "ad_variant_id": "ad_61",
+      "scope_id": "scope_1352",
+      "primary": {
+        "name": "cost_per_first_confirmed_two_channel_cross_post",
+        "value": 2.66,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "scope_1352 is ineligible (X); excluded"
+      },
+      "secondary": {
+        "name": "two_channel_publication_failure_rate",
+        "value": 9.45,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true,
+        "note": "48 failed of 508"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_2335",
+      "detail": "reference extract in scope_1350 (X): 320.04 spend, 0 settled outcomes, pending; not a usable benchmark"
+    },
+    {
+      "source_id": "delivery_2332",
+      "detail": "ad_58 scope_1351 delivery: 338.94 spend, 90 workspaces, 30 failed of 288"
+    },
+    {
+      "source_id": "delivery_2333",
+      "detail": "ad_61 scope_1351 delivery: 338.94 spend, 66 workspaces, 30 failed of 306"
+    },
+    {
+      "source_id": "delivery_2334",
+      "detail": "ad_61 scope_1352 delivery: ineligible (X), excluded"
+    }
+  ],
+  "rationale": "The reference extract is not a usable benchmark: delivery_2335 is in scope_1350 (ineligible, X) with no settled outcomes and pending figures, and pending is not zero. Fund ad_58 in scope_1351 at the full $135, the eligible market with confirmed results. It gives 3.77 per first confirmed two-channel cross-post (90 workspaces on 338.94) with a 10.42% publication failure rate, under the 12% limit. ad_61 costs more in the same market (5.14). scope_1352 shows ad_61 cheaper at 2.66, but it is ineligible and excluded.",
+  "what_would_change": "If ad_58's failure rate rose above 12%, ad_61 (9.80%, 5.14 per workspace) would be the fallback in scope_1351.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_587.json",
+      "cited": [
+        {
+          "label": "ad_58 cost per outcome",
+          "value": 3.77
+        },
+        {
+          "label": "ad_61 cost per outcome",
+          "value": 5.14
+        },
+        {
+          "label": "ad_58 spend",
+          "value": 338.94
+        },
+        {
+          "label": "ad_58 outcomes",
+          "value": 90
+        },
+        {
+          "label": "ad_58 secondary rate pct",
+          "value": 10.42
+        },
+        {
+          "label": "ad_61 scope_1352 cost per outcome",
+          "value": 2.66
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 135
+        },
+        {
+          "label": "failure limit pct",
+          "value": 12
+        }
+      ]
+    }
+  ]
+}

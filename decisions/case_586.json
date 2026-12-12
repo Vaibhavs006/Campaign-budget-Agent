@@ -1,0 +1,176 @@
+{
+  "case_id": "case_586",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-24",
+  "budget_usd": 155,
+  "objective": "max_confirmed_outcomes",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_75",
+      "scope_id": "scope_638",
+      "allocation_usd": 139
+    }
+  ],
+  "unallocated_budget_usd": 16,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_75",
+      "scope_id": "scope_638",
+      "primary": {
+        "name": "projected_qualifying_attended_eligible_kangoo_e_tech_test_drives",
+        "value": 29,
+        "unit": "projected attended test drives",
+        "status": "confirmed",
+        "derived": true,
+        "note": "floor(139 signed block / 454.8 historical spend x 96 qualifying outcomes from delivery_1287) = floor(29.34) = 29; signed indivisible block ad-limit_728 ($139, effective 2026-04-23) supersedes the 145 provisional ad-limit_729"
+      },
+      "secondary": {
+        "name": "dealer_no_show_rate",
+        "value": 15.66,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 18,
+        "meets_limit": true,
+        "note": "65 no-shows of 415"
+      }
+    },
+    {
+      "ad_variant_id": "ad_76",
+      "scope_id": "scope_638",
+      "primary": {
+        "name": "projected_qualifying_attended_eligible_kangoo_e_tech_test_drives",
+        "value": 19,
+        "unit": "projected attended test drives",
+        "status": "confirmed",
+        "derived": true,
+        "note": "floor(73 signed block / 454.8 historical spend x 120 qualifying outcomes from delivery_1288) = floor(19.26) = 19; the smaller block gives fewer drives"
+      },
+      "secondary": {
+        "name": "dealer_no_show_rate",
+        "value": 15.31,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 18,
+        "meets_limit": true,
+        "note": "60 no-shows of 392"
+      }
+    },
+    {
+      "ad_variant_id": "ad_75",
+      "scope_id": "scope_639",
+      "primary": {
+        "name": "cost_per_attended_eligible_kangoo_e_tech_test_drive",
+        "value": 2.45,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "scope_639 is ineligible (X); excluded"
+      },
+      "secondary": {
+        "name": "dealer_no_show_rate",
+        "value": 15.38,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 18,
+        "meets_limit": true,
+        "note": "84 no-shows of 546"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_728",
+      "detail": "ad_75 scope_638 signed indivisible booking $139 for the next flight, effective 2026-04-23; full block price, no partial placement"
+    },
+    {
+      "source_id": "ad-limit_730",
+      "detail": "ad_76 scope_638 signed indivisible booking $73, effective 2026-04-23"
+    },
+    {
+      "source_id": "ad-limit_729",
+      "detail": "ad_75 scope_638 earlier provisional quote 145, effective 2026-04-21; superseded"
+    },
+    {
+      "source_id": "delivery_1287",
+      "detail": "ad_75 scope_638 delivery: 454.8 spend, 96 qualifying outcomes, 65 no-shows of 415"
+    },
+    {
+      "source_id": "delivery_1288",
+      "detail": "ad_76 scope_638 delivery: 454.8 spend, 120 qualifying outcomes, 60 no-shows of 392"
+    },
+    {
+      "source_id": "delivery_1289",
+      "detail": "ad_75 scope_639 delivery: ineligible (X), excluded"
+    }
+  ],
+  "rationale": "Book the $139 block for ad_75 in scope_638, the larger projected count. Using the historical spend on each ad (454.8 for both) and the qualifying outcomes from the same delivery: ad_75 projects floor(139 / 454.8 x 96) = floor(29.34) = 29 attended eligible test drives; ad_76's $73 block projects floor(73 / 454.8 x 120) = floor(19.26) = 19. Both pass the 18% dealer no-show ceiling on their settled historical rates (15.66% for ad_75, 15.31% for ad_76). The $139 block is the one that yields more drives per block and it is booked whole. Booking both is not allowed (at most one complete block), and the $16 left is not enough for another block. scope_639 shows ad_75 cheaper, but it is ineligible.",
+  "what_would_change": "If ad_76's block were priced higher than $73 (or ad_75's quote were withdrawn), the other block would be the choice; with the signed quotes, ad_75 leads.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_586.json",
+      "cited": [
+        {
+          "label": "ad_75 spend",
+          "value": 454.8
+        },
+        {
+          "label": "ad_75 outcomes",
+          "value": 96
+        },
+        {
+          "label": "ad_76 outcomes",
+          "value": 120
+        },
+        {
+          "label": "ad_75 secondary rate pct",
+          "value": 15.66
+        },
+        {
+          "label": "ad_76 secondary rate pct",
+          "value": 15.31
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_728",
+      "cited": [
+        {
+          "label": "ad_75 signed block",
+          "value": 139
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_730",
+      "cited": [
+        {
+          "label": "ad_76 signed block",
+          "value": 73
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 155
+        },
+        {
+          "label": "no-show ceiling pct",
+          "value": 18
+        }
+      ]
+    }
+  ]
+}

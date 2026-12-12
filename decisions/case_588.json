@@ -1,0 +1,217 @@
+{
+  "case_id": "case_588",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-25",
+  "budget_usd": 125,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_218",
+      "scope_id": "scope_1353",
+      "allocation_usd": 125
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_218",
+      "scope_id": "scope_1353",
+      "primary": {
+        "name": "cost_per_retained_eligible_air_monarch_iv_order",
+        "value": 7.51,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "518.14 spend / 69 retained orders; black SKU, the only SKU the signed handoff (ad-limit_934, 2026-09-24) allows; ceiling 125"
+      },
+      "secondary": {
+        "name": "eligible_air_monarch_iv_return_rate",
+        "value": 7.14,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "23 returned of 322"
+      }
+    },
+    {
+      "ad_variant_id": "ad_219",
+      "scope_id": "scope_1353",
+      "primary": {
+        "name": "cost_per_retained_eligible_air_monarch_iv_order",
+        "value": 5.57,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "518.14 spend / 93 retained orders; white/navy SKU, cheaper, but the signed handoff says the white SKU cannot be used in this booking (ad-limit_933); not funded"
+      },
+      "secondary": {
+        "name": "eligible_air_monarch_iv_return_rate",
+        "value": 7.02,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "28 returned of 399"
+      }
+    },
+    {
+      "ad_variant_id": "ad_173",
+      "scope_id": "scope_1354",
+      "primary": {
+        "name": "cost_per_retained_eligible_air_monarch_iv_order",
+        "value": 3.55,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "scope_1354 is ineligible (X); excluded"
+      },
+      "secondary": {
+        "name": "eligible_air_monarch_iv_return_rate",
+        "value": 7.64,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "44 returned of 576"
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_218",
+      "element": "shipped SKU and still as served",
+      "proposed_change": "Go live with ad_218 as served: the all-black Air Monarch IV (solid black upper, black Swoosh and black sole, the shoe in the still) with the copy 'See available sizes for the Nike Air Monarch IV before ordering.' and the Shop Now CTA.",
+      "reference": "ad-limit_934 (signed handoff effective 2026-09-24); media/nike/air-monarch-work-3422506447952881.jpg",
+      "reason": "The signed handoff reserves this placement for the all-black shoe in the image; ad_218 is that still."
+    },
+    {
+      "ad_variant_id": "ad_219",
+      "element": "not live in this booking",
+      "proposed_change": "Do not run ad_219 (the white/navy colourway with a navy Swoosh, media/nike/air-monarch-on-and-off-field-1362780035846833.jpg) in this placement.",
+      "reference": "ad-limit_933",
+      "reason": "The white SKU cannot be used in this booking; the preliminary white-SKU spec (ad-limit_929/931, 09-22) is superseded."
+    }
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_588",
+      "arms": [
+        "arm_01 ad_218: all-black Air Monarch IV still (delivery_2337, 69 orders)",
+        "arm_02 ad_219: white/navy Air Monarch IV still (delivery_2336, 93 orders)"
+      ],
+      "varied": [
+        "SKU presentation (colourway and still); copy and CTA identical in both arms"
+      ],
+      "held_fixed": [
+        "audience",
+        "placement",
+        "delivery dates",
+        "qualifying cohort",
+        "offer",
+        "destination"
+      ],
+      "finding": "White/navy arm (ad_219): 93 retained orders on 518.14 spend (5.57 each), 7.02% return rate. Black arm (ad_218): 69 on 518.14 (7.51 each), 7.14% return rate. The white arm won on cost, but the signed placement allows only the black SKU, so the result cannot be used to book white in this placement.",
+      "estimated_cost_usd": 0,
+      "available_for_test_usd": 0,
+      "fits_budget": true,
+      "feasibility": "Completed comparison; no new spend."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_934",
+      "detail": "ad_218 signed trafficking handoff effective 2026-09-24: black SKU reserved for the all-black shoe; the white SKU cannot be used"
+    },
+    {
+      "source_id": "ad-limit_933",
+      "detail": "ad_219 signed handoff, same conditions, effective 2026-09-24: white SKU cannot be used in this booking"
+    },
+    {
+      "source_id": "ad-limit_931",
+      "detail": "ad_218 preliminary white-only spec, 2026-09-22, superseded"
+    },
+    {
+      "source_id": "ad-limit_932",
+      "detail": "ad_218 next booking proposal 2026-09-26, after the as-of; ignored"
+    },
+    {
+      "source_id": "delivery_2337",
+      "detail": "ad_218 scope_1353 delivery: 518.14 spend, 69 retained orders, 23 returned of 322"
+    },
+    {
+      "source_id": "delivery_2336",
+      "detail": "ad_219 scope_1353 delivery: 518.14 spend, 93 retained orders, 28 returned of 399"
+    }
+  ],
+  "rationale": "Go live today with ad_218 only, the all-black Air Monarch IV, at the full $125 in scope_1353. The signed handoff (ad-limit_934, effective 2026-09-24) reserves the placement for the all-black shoe shown in the image and says the white SKU cannot be used in this booking. The still of ad_218 is that all-black shoe, with a solid black upper and black Swoosh, and its copy reads 'See available sizes for the Nike Air Monarch IV before ordering.' The white/navy still of ad_219 is excluded even though it won the completed test (93 retained orders at 5.57 vs 69 at 7.51), since the test changed only the SKU presentation and the white arm cannot be booked here. ad_218 passes the 10% return limit at 7.14%. The preliminary 09-22 white-only spec is superseded and the 09-26 next booking is after the as-of. A follow-up A/B on ad_218 should change only the copy line to 'Check available Air Monarch IV sizes before ordering.' and hold the all-black still, audience, placement, offer, destination and CTA fixed.",
+  "what_would_change": "If the signed handoff for the white SKU were issued before the cutoff, the white arm's lower cost (5.57) would make it the better option for this placement.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_588_ab.json",
+      "cited": [
+        {
+          "label": "ad_218 outcomes",
+          "value": 69
+        },
+        {
+          "label": "ad_219 outcomes",
+          "value": 93
+        },
+        {
+          "label": "ad_218 spend",
+          "value": 518.14
+        }
+      ]
+    },
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_588.json",
+      "cited": [
+        {
+          "label": "ad_218 cost per outcome",
+          "value": 7.51
+        },
+        {
+          "label": "ad_219 cost per outcome",
+          "value": 5.57
+        },
+        {
+          "label": "ad_218 secondary rate pct",
+          "value": 7.14
+        },
+        {
+          "label": "ad_173 scope_1354 cost per outcome",
+          "value": 3.55
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_934",
+      "cited": [
+        {
+          "label": "ad_218 ceiling",
+          "value": 125
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 125
+        },
+        {
+          "label": "return limit pct",
+          "value": 10
+        }
+      ]
+    }
+  ]
+}

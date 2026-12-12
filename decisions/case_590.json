@@ -1,0 +1,144 @@
+{
+  "case_id": "case_590",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-29",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_131",
+      "scope_id": "scope_640",
+      "allocation_usd": 120
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_131",
+      "scope_id": "scope_640",
+      "primary": {
+        "name": "cost_per_verified_first_sandbox_campaign_published",
+        "value": 4.96,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "397.12 spend / 80 organizations with first campaign verified as published in the eligible market; scope cap 120"
+      },
+      "secondary": {
+        "name": "first_sandbox_publish_failure_rate",
+        "value": 10.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "21 failed of 210; passes at exactly the 10% limit with zero margin"
+      }
+    },
+    {
+      "ad_variant_id": "ad_132",
+      "scope_id": "scope_640",
+      "primary": {
+        "name": "cost_per_verified_first_sandbox_campaign_published",
+        "value": 6.62,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "397.12 spend / 60 organizations; costs more than ad_131"
+      },
+      "secondary": {
+        "name": "first_sandbox_publish_failure_rate",
+        "value": 8.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "32 failed of 400"
+      }
+    },
+    {
+      "ad_variant_id": "ad_131",
+      "scope_id": "scope_641",
+      "primary": {
+        "name": "cost_per_verified_first_sandbox_campaign_published",
+        "value": 4.77,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "scope_641 is ineligible (X); excluded"
+      },
+      "secondary": {
+        "name": "first_sandbox_publish_failure_rate",
+        "value": 9.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "18 failed of 200"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_1290",
+      "detail": "ad_131 scope_640 delivery: 397.12 spend, 80 verified organizations, 21 failed of 210"
+    },
+    {
+      "source_id": "delivery_1291",
+      "detail": "ad_132 scope_640 delivery: 397.12 spend, 60 verified organizations, 32 failed of 400"
+    },
+    {
+      "source_id": "delivery_1292",
+      "detail": "ad_131 scope_641 delivery: ineligible (X), excluded"
+    }
+  ],
+  "rationale": "Fund ad_131 in scope_640 at the full $120. It is the cheapest verified first sandbox campaign in the eligible market (4.96 on 80 organizations), and its failure rate is exactly 10.0% (21 of 210). The rule passes equality, so it qualifies, but the margin is zero and the team should watch that rate in the first days. ad_132 is the safer option at 8.0% (32 of 400) but costs 6.62 per organization. scope_641 shows ad_131 at 4.77, but it is ineligible and excluded.",
+  "what_would_change": "If ad_131's failure rate rose above 10% in the flight, ad_132 (8.0%, 6.62 per organization) would be the replacement in scope_640.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_590.json",
+      "cited": [
+        {
+          "label": "ad_131 cost per outcome",
+          "value": 4.96
+        },
+        {
+          "label": "ad_132 cost per outcome",
+          "value": 6.62
+        },
+        {
+          "label": "ad_131 secondary rate pct",
+          "value": 10.0
+        },
+        {
+          "label": "ad_132 secondary rate pct",
+          "value": 8.0
+        },
+        {
+          "label": "ad_131 spend",
+          "value": 397.12
+        },
+        {
+          "label": "ad_131 outcomes",
+          "value": 80
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 120
+        },
+        {
+          "label": "failure limit pct",
+          "value": 10
+        }
+      ]
+    }
+  ]
+}
