@@ -1,0 +1,213 @@
+{
+  "case_id": "case_404",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-16",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_67",
+      "scope_id": "scope_1427",
+      "allocation_usd": 87
+    },
+    {
+      "ad_variant_id": "ad_68",
+      "scope_id": "scope_1428",
+      "allocation_usd": 58
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_67",
+      "scope_id": "scope_1427",
+      "primary": {
+        "name": "cost_per_fulfilled_featured_multipack_order",
+        "value": 6.77,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "1137.92 spend / 168 orders; ad-limit_578 signed clearance 87 applies"
+      },
+      "secondary": {
+        "name": "stock_related_cancellation_rate",
+        "value": 5.33,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_70",
+      "scope_id": "scope_1427",
+      "primary": {
+        "name": "cost_per_fulfilled_featured_multipack_order",
+        "value": 4.9,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "1137.92 spend / 232 orders; cheaper but stock cancellation fails the 8% cap, not funded"
+      },
+      "secondary": {
+        "name": "stock_related_cancellation_rate",
+        "value": 13.04,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": false
+      }
+    },
+    {
+      "ad_variant_id": "ad_68",
+      "scope_id": "scope_1428",
+      "primary": {
+        "name": "cost_per_fulfilled_featured_multipack_order",
+        "value": 10.16,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "1137.92 spend / 112 orders; ad-limit_579 clearance 83 is above the 58 funded after the budget"
+      },
+      "secondary": {
+        "name": "stock_related_cancellation_rate",
+        "value": 4.88,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+    {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+        "creative as approved (montage first)",
+        "retailer availability shown before the festive montage"
+      ],
+      "varied": [
+        "position of retailer availability relative to the festive montage"
+      ],
+      "held_fixed": [
+        "audience",
+        "placement",
+        "offer",
+        "destination",
+        "CTA",
+        "spend per arm"
+      ],
+      "decision_rule": "Adopt the earlier availability line only if its cost per fulfilled featured multipack order is below 6.77 in market scope_1427 and stock-related cancellation stays at or below 8% after both arms settle.",
+      "estimated_cost_usd": null,
+      "available_for_test_usd": 0,
+      "fits_budget": false,
+      "feasibility": "Not funded. All $145 is allocated (87 + 58), leaving no balance, and the request states no test cost. The test is awaiting approval and does not change today's spend."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_577",
+      "detail": "ad_67 scope_1427 provisional 67, effective 2026-12-09; superseded"
+    },
+    {
+      "source_id": "ad-limit_578",
+      "detail": "ad_67 scope_1427 signed clearance 87, effective 2026-12-15; binding"
+    },
+    {
+      "source_id": "ad-limit_579",
+      "detail": "ad_68 scope_1428 signed clearance 83, effective 2026-12-15"
+    },
+    {
+      "source_id": "ad-limit_580",
+      "detail": "ad_67 next allocation 145, effective 2026-12-20; after as-of, ignored"
+    },
+    {
+      "source_id": "delivery_2433",
+      "detail": "ad_67 scope_1427 delivery: 1137.92 spend, 168 orders, 32 cancellations of 600"
+    },
+    {
+      "source_id": "delivery_2434",
+      "detail": "ad_68 scope_1428 delivery: 1137.92 spend, 112 orders, 32 cancellations of 656"
+    },
+    {
+      "source_id": "delivery_2435",
+      "detail": "ad_70 scope_1427 delivery: 232 orders, 120 cancellations of 920; fails the 8% cap"
+    }
+  ],
+  "rationale": "Split the $145 across the two markets by rank: $87 to ad_67 in scope_1427 (6.77 per fulfilled multipack order, 5.33% stock cancellation, limit 8%), its full signed clearance (ad-limit_578), and the remaining $58 to ad_68 in scope_1428 (10.16 per order, 4.88% cancellation), which is below its $83 clearance (ad-limit_579) because the budget runs out. ad_70 is cheaper (4.90) but its cancellation rate is 13.04%, so it is not funded. The availability-before-montage comparison is proposed and does not change today's spend.",
+  "what_would_change": "If the budget grew, ad_68 could take up to its $83 clearance. If ad_70's cancellation rate fell to 8% or below, it would be the cheaper option in scope_1427.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_404.json",
+      "cited": [
+        {
+          "label": "ad_67 spend",
+          "value": 1137.92
+        },
+        {
+          "label": "ad_67 outcomes",
+          "value": 168
+        },
+        {
+          "label": "ad_67 cost per outcome",
+          "value": 6.77
+        },
+        {
+          "label": "ad_67 secondary rate pct",
+          "value": 5.33
+        },
+        {
+          "label": "ad_68 outcomes",
+          "value": 112
+        },
+        {
+          "label": "ad_68 cost per outcome",
+          "value": 10.16
+        },
+        {
+          "label": "ad_68 secondary rate pct",
+          "value": 4.88
+        },
+        {
+          "label": "ad_70 secondary rate pct",
+          "value": 13.04
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_578",
+      "cited": [
+        {
+          "label": "ad_67 clearance",
+          "value": 87
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_579",
+      "cited": [
+        {
+          "label": "ad_68 clearance",
+          "value": 83
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 145
+        }
+      ]
+    }
+  ]
+}

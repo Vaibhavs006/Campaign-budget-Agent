@@ -1,0 +1,140 @@
+{
+  "case_id": "case_407",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-18",
+  "budget_usd": 125,
+  "objective": "net_value",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_51",
+      "scope_id": "scope_1279",
+      "allocation_usd": 125
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_51",
+      "scope_id": "scope_1279",
+      "primary": {
+        "name": "net_value_per_dollar_retained_eligible_playset_order",
+        "value": 1.92,
+        "unit": "USD net per USD spend",
+        "status": "confirmed",
+        "derived": true,
+        "note": "value 26.00 x 77 retained orders / 686.49 spend, minus 1; Country Home play-focused creative meets placement approval"
+      },
+      "secondary": {
+        "name": "late_gift_delivery_rate",
+        "value": 4.92,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_50",
+      "scope_id": "scope_1279",
+      "primary": {
+        "name": "net_value_per_dollar_retained_eligible_playset_order",
+        "value": 1.92,
+        "unit": "USD net per USD spend",
+        "status": "confirmed",
+        "derived": true,
+        "note": "same 77 orders and 686.49 spend as ad_51; not funded because its creative is the Cozy Cottage playset, not Country Home"
+      },
+      "secondary": {
+        "name": "late_gift_delivery_rate",
+        "value": 5.77,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_51",
+      "element": "playset creative and copy",
+      "proposed_change": "Keep the Country Home playset in play on screen (figures and furniture inside the dollhouse) and the copy 'Set the scene for a new story with the Calico Critters Country Home playset'",
+      "reference": "placement approval (Country Home play-focused creative)",
+      "reason": "Played frames at 1.5 s and 4.0 s show the Country Home dollhouse with figures and furniture in play, which meets the placement approval. The copy names Country Home",
+      "source_id": "delivery_2236"
+    },
+    {
+      "ad_variant_id": "ad_51",
+      "element": "delivery promise callout",
+      "proposed_change": "Do not add a delivery promise callout on this evidence",
+      "reference": "delivery_2235",
+      "reason": "The one ad with a delivery-check callout (ad_50, 'check delivery before you order') has a higher late-gift delivery rate (5.77%) than ad_51 without it (4.92%), on identical orders and spend. The data does not show the callout helps",
+      "source_id": "delivery_2235"
+    }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_2235",
+      "detail": "ad_50 scope_1279 delivery: 686.49 spend, 77 orders, Cozy Cottage playset, not Country Home"
+    },
+    {
+      "source_id": "delivery_2236",
+      "detail": "ad_51 scope_1279 delivery: 686.49 spend, 77 orders, Country Home playset, play-focused"
+    },
+    {
+      "source_id": "delivery_2237",
+      "detail": "ad_53 scope_1280 delivery; scope_1280 is ineligible (X), not funded"
+    }
+  ],
+  "rationale": "Fund ad_51 at the full $125 of scope_1279's cap. It is the only option that meets the placement approval: its shipped creative is the Country Home playset in play (the dollhouse with figures and furniture at 4.0 s; copy 'Set the scene for a new story with the Calico Critters Country Home playset'). ad_50 has the same orders and spend but shows the Cozy Cottage playset, so it is not funded. Net value is 1.92 per dollar (26.00 value x 77 retained orders / 686.49 spend, minus 1), and late-gift delivery is 4.92% (limit 8%). The data does not support adding a delivery promise callout, since the callout ad has the higher late-gift rate. ad_53 is in an ineligible scope.",
+  "what_would_change": "If a Cozy Cottage placement were approved, ad_50 would be equal on net value. A delivery callout would need evidence that it lowers the late-gift rate before it is added.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_407.json",
+      "cited": [
+        {
+          "label": "ad_51 spend",
+          "value": 686.49
+        },
+        {
+          "label": "ad_51 outcomes",
+          "value": 77
+        },
+        {
+          "label": "ad_51 secondary rate pct",
+          "value": 4.92
+        },
+        {
+          "label": "ad_50 outcomes",
+          "value": 77
+        },
+        {
+          "label": "ad_50 secondary rate pct",
+          "value": 5.77
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "outcome value per order",
+          "value": 26.0
+        },
+        {
+          "label": "budget",
+          "value": 125
+        },
+        {
+          "label": "late gift rate limit pct",
+          "value": 8
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "case_id": "case_408",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-08",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_114",
+      "scope_id": "scope_536",
+      "allocation_usd": 145
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_114",
+      "scope_id": "scope_536",
+      "primary": {
+        "name": "cost_per_verified_first_published_working_project",
+        "value": 6.17,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "518.4 spend / 84 projects; scope_536 has no cap, so the full budget applies"
+      },
+      "secondary": {
+        "name": "post_publish_verification_failure_rate",
+        "value": 8.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_113",
+      "scope_id": "scope_536",
+      "primary": {
+        "name": "cost_per_verified_first_published_working_project",
+        "value": 4.55,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "518.4 spend / 114 projects; cheaper but fails the 10% verification cap, not funded"
+      },
+      "secondary": {
+        "name": "post_publish_verification_failure_rate",
+        "value": 11.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": false
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_1131",
+      "detail": "ad_114 scope_536 delivery: 518.4 spend, 84 projects, 40 failures of 500"
+    },
+    {
+      "source_id": "delivery_1130",
+      "detail": "ad_113 scope_536 delivery: 518.4 spend, 114 projects, 66 failures of 600; fails the 10% cap"
+    },
+    {
+      "source_id": "delivery_1132",
+      "detail": "ad_113 scope_537 delivery; scope_537 is ineligible (X), not funded"
+    }
+  ],
+  "rationale": "Fund ad_114 at the full $145 in scope_536, which has no cap. Ad_113 is cheaper per verified project (4.55 vs 6.17) but its post-publish verification failure rate is 11.0% (66 of 600), above the 10% cap, so it does not qualify. ad_114's rate is 8.0% (40 of 500), within the cap, at 6.17 per project on 84 projects. Scope_537 is ineligible.",
+  "what_would_change": "If ad_113's verification failure rate fell to 10% or below, it would be the lower-cost option and take the budget. A cap on scope_536 would limit ad_114's share.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_408.json",
+      "cited": [
+        {
+          "label": "ad_114 spend",
+          "value": 518.4
+        },
+        {
+          "label": "ad_114 outcomes",
+          "value": 84
+        },
+        {
+          "label": "ad_114 cost per outcome",
+          "value": 6.17
+        },
+        {
+          "label": "ad_114 secondary rate pct",
+          "value": 8.0
+        },
+        {
+          "label": "ad_113 outcomes",
+          "value": 114
+        },
+        {
+          "label": "ad_113 cost per outcome",
+          "value": 4.55
+        },
+        {
+          "label": "ad_113 secondary rate pct",
+          "value": 11.0
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 145
+        },
+        {
+          "label": "verification cap pct",
+          "value": 10
+        }
+      ]
+    }
+  ]
+}

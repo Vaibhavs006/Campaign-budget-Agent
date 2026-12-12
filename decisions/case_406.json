@@ -1,0 +1,128 @@
+{
+  "case_id": "case_406",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-04",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_114",
+      "scope_id": "scope_534",
+      "allocation_usd": 72
+    }
+  ],
+  "unallocated_budget_usd": 73,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_114",
+      "scope_id": "scope_534",
+      "primary": {
+        "name": "cost_per_verified_first_published_working_project",
+        "value": 8.37,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "418.5 spend / 50 projects; ad-limit_108 current approved ceiling 72 applies"
+      },
+      "secondary": {
+        "name": "post_publish_verification_failure_rate",
+        "value": 7.48,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_113",
+      "scope_id": "scope_534",
+      "primary": {
+        "name": "cost_per_verified_first_published_working_project",
+        "value": null,
+        "unit": "USD per outcome",
+        "status": "pending",
+        "note": "0 counted so far with delivery_1127 pending settlement; not a settled zero, so not funded and no follow-up test is triggered"
+      },
+      "secondary": {
+        "name": "post_publish_verification_failure_rate",
+        "value": 7.41,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_108",
+      "detail": "ad_114 scope_534 current approved ceiling 72, effective 2026-02-03; binding"
+    },
+    {
+      "source_id": "delivery_1127",
+      "detail": "ad_113 scope_534 delivery: 352.45 spend, 0 projects, outcomes pending settlement"
+    },
+    {
+      "source_id": "delivery_1128",
+      "detail": "ad_114 scope_534 delivery: 418.5 spend, 50 projects, 24 failures of 321"
+    },
+    {
+      "source_id": "delivery_1129",
+      "detail": "ad_113 scope_535 delivery; scope_535 is ineligible (X), not funded despite 17.62 raw cost"
+    }
+  ],
+  "rationale": "Commit $72 now, to ad_114 in scope_534. It is the only eligible confirmed option: 50 verified first published projects at 8.37 each on 418.5 spend, with a 7.48% post-publish failure rate (limit 10%). Its approved ceiling is 72 (ad-limit_108). ad_113 in the same scope has zero counted projects, but its outcomes are pending settlement, so a settled count of zero does not exist yet. The account note therefore does not trigger a follow-up creative test for ad_113. The $73 left is unallocated because no other eligible, confirmed option is available. scope_535 is ineligible.",
+  "what_would_change": "If ad_113's pending outcomes settle at zero, the account note would allow a follow-up creative test for ad_113. If the ceiling for ad_114 were raised, more of the $145 could be committed.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_406.json",
+      "cited": [
+        {
+          "label": "ad_114 spend",
+          "value": 418.5
+        },
+        {
+          "label": "ad_114 outcomes",
+          "value": 50
+        },
+        {
+          "label": "ad_114 cost per outcome",
+          "value": 8.37
+        },
+        {
+          "label": "ad_114 secondary rate pct",
+          "value": 7.48
+        },
+        {
+          "label": "ad_113 secondary rate pct",
+          "value": 7.41
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_108",
+      "cited": [
+        {
+          "label": "ad_114 ceiling",
+          "value": 72
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 145
+        }
+      ]
+    }
+  ]
+}
