@@ -1,0 +1,59 @@
+{
+  "case_id": "case_208",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-14",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_28", "scope_id": "scope_766", "allocation_usd": 145}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_28", "scope_id": "scope_766",
+      "primary": {"name": "cost_per_household_four_lines_active", "value": 5.58, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "number_transfer_failure_rate", "value": 5.71, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_29", "scope_id": "scope_766",
+      "primary": {"name": "cost_per_household_four_lines_active", "value": 8.78, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "number_transfer_failure_rate", "value": 7.25, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_29", "scope_id": "scope_767",
+      "primary": {"name": "cost_per_household_four_lines_active", "value": 4.73, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "number_transfer_failure_rate", "value": 7.47, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_28", "element": "creative version (iOS mobile)",
+     "proposed_change": "Fund ad_28 on the DFW iOS mobile placement (scope_766) with the full $145.",
+     "reference": null,
+     "reason": "Lowest cost per four-line household among placements that can take spend (5.58 on 132 households) with 5.71% transfer failures under the 10% limit.",
+     "source_id": "delivery_1484"},
+    {"ad_variant_id": "ad_29", "element": "creative on desktop (not fundable)",
+     "proposed_change": "Do not fund ad_29 on desktop: the desktop scope has a maximum of $0.",
+     "reference": null,
+     "reason": "It has the lowest raw cost (4.73) but no approved room.",
+     "source_id": "delivery_1487"}
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_1484", "detail": "ad_28 DFW iOS mobile (scope_766, eligible): 737.16 spend, 132 households, 5.58 each; 10 of 175 transfer failures (5.71%)"},
+    {"source_id": "delivery_1485", "detail": "ad_29 DFW iOS mobile: 8.78 each on 84 households; 25 of 345 failures (7.25%)"},
+    {"source_id": "delivery_1487", "detail": "ad_29 DFW desktop (scope_767, eligible, max spend 0): 4.73 each, but no approved room"},
+    {"source_id": "delivery_1489", "detail": "ad_29 Houston (scope_768, eligible 0): 6.83 each; not eligible"},
+    {"source_id": "scope_766", "detail": "DFW iOS mobile eligible, max spend 145"}
+  ],
+  "rationale": "The breakdown that matters is the device and OS scope, not the city. DFW desktop (scope_767) has the lowest raw cost for ad_29 (4.73), but its approved maximum is $0, so it cannot take spend. Houston is not eligible. The DFW iOS mobile placement (scope_766) can take spend, and ad_28 there is the most efficient option: 5.58 per four-line household with 5.71% transfer failures under the 10% limit. The full $145 goes there.",
+  "what_would_change": "If the DFW desktop cap rises above zero, ad_29 there (4.73) would be the cheapest option. If ad_28's transfer-failure rate rises above 10%, move the budget to ad_29 on iOS mobile (7.25%, 8.78 each).",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_208_ab.json",
+     "cited": [{"label": "ad_28 iOS cost", "value": 5.58}, {"label": "ad_28 iOS failure rate", "value": 5.71}, {"label": "ad_28 iOS households", "value": 132},
+               {"label": "ad_29 iOS cost", "value": 8.78}, {"label": "ad_29 desktop cost", "value": 4.73}, {"label": "ad_29 Houston cost", "value": 6.83}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 145}, {"label": "failure cap", "value": 10}]}
+  ]
+}

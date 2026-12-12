@@ -1,0 +1,53 @@
+{
+  "case_id": "case_210",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-06",
+  "budget_usd": 125,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_136", "scope_id": "scope_427", "allocation_usd": 62}
+  ],
+  "unallocated_budget_usd": 63,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_136", "scope_id": "scope_427",
+      "primary": {"name": "cost_per_first_verified_agent_change_review", "value": 12.69, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "first_exercise_test_failure_rate", "value": 10.47, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 12, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_135", "scope_id": "scope_427",
+      "primary": {"name": "cost_per_first_verified_agent_change_review", "value": null, "unit": "USD", "status": "pending"},
+      "secondary": {"name": "first_exercise_test_failure_rate", "value": 10.16, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 12, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_135", "scope_id": "scope_428",
+      "primary": {"name": "cost_per_first_verified_agent_change_review", "value": 29.39, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "first_exercise_test_failure_rate", "value": 8.47, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 12, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_135", "element": "creative: follow-up test not yet triggered",
+     "proposed_change": "Do not recommend a follow-up creative test for ad_135 yet. Keep it out of the funded plan until its count settles.",
+     "reference": null,
+     "reason": "The account note triggers a test only if ad_135's current cohort has a settled count of zero. Its Northeast outcome (delivery_964) is still pending, so the condition is not met.",
+     "source_id": "delivery_964"}
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_964", "detail": "ad_135 Northeast: 587.85 spend; first-review outcome pending at the cutoff, so no settled count"},
+    {"source_id": "delivery_965", "detail": "ad_136 Northeast: 698.05 spend, 55 confirmed reviews, 12.69 each; 45 of 430 failures (10.47%); approved ceiling 62 (ad-limit_90)"},
+    {"source_id": "delivery_966", "detail": "ad_135 West Coast (scope_428, eligible 0): 29.39 each; not eligible"},
+    {"source_id": "scope_427", "detail": "Northeast eligible; no scope cap listed"}
+  ],
+  "rationale": "Commit $62 now to ad_136 in the Northeast, its approved ceiling. It has 55 confirmed reviews at 12.69 each and a 10.47% failure rate under the 12% limit. ad_135's Northeast outcome is still pending, so the account note's condition for a follow-up test is not met, and ad_135 is not funded. The West Coast placement is not eligible. The other $63 stays unallocated.",
+  "what_would_change": "If ad_135's Northeast count settles at zero, the account note triggers a follow-up creative test for ad_135. If ad_135's pending result settles with a cost below 12.69 and failures at or below 12%, it could take part of the remaining $63. A higher ceiling for ad_136 would let more go there.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_210_ab.json",
+     "cited": [{"label": "ad_136 cost", "value": 12.69}, {"label": "ad_136 failure rate", "value": 10.47}, {"label": "ad_136 reviews", "value": 55},
+               {"label": "ad_136 ceiling", "value": 62.0}, {"label": "ad_135 West Coast cost", "value": 29.39}, {"label": "ad_135 Northeast failure rate", "value": 10.16}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 125}, {"label": "failure cap", "value": 12}]}
+  ]
+}

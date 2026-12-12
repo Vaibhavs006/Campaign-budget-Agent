@@ -1,0 +1,61 @@
+{
+  "case_id": "case_213",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-10",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_58", "scope_id": "scope_774", "allocation_usd": 135}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_58", "scope_id": "scope_774",
+      "primary": {"name": "cost_per_first_confirmed_cross_post", "value": 3.67, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "two_channel_publication_failure_rate", "value": 9.71, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 12, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_61", "scope_id": "scope_774",
+      "primary": {"name": "cost_per_first_confirmed_cross_post", "value": 6.33, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "two_channel_publication_failure_rate", "value": 10.53, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 12, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_61", "scope_id": "scope_775",
+      "primary": {"name": "cost_per_first_confirmed_cross_post", "value": 3.03, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "two_channel_publication_failure_rate", "value": 9.88, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 12, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_61", "scope_id": "scope_776",
+      "primary": {"name": "cost_per_first_confirmed_cross_post", "value": 4.25, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "two_channel_publication_failure_rate", "value": 9.49, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 12, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_58", "element": "creative version (onboarding after channel connection)",
+     "proposed_change": "Fund ad_58 in the US Eastern onboarding placement (scope_774) with the full $135.",
+     "reference": null,
+     "reason": "The lowest cost per first confirmed cross-post in an eligible scope (3.67 on 57), with 9.71% failures under the 12% limit.",
+     "source_id": "delivery_1499"}
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_1499", "detail": "ad_58 US Eastern onboarding (scope_774, eligible): 209.01 spend, 57 confirmed cross-posts, 3.67 each; 30 of 309 failures (9.71%)"},
+    {"source_id": "delivery_1500", "detail": "ad_61 US Eastern onboarding: 6.33 each on 33 posts; 18 of 171 failures (10.53%)"},
+    {"source_id": "delivery_1501", "detail": "ad_58 US Eastern dashboard before channel connection (scope_775, eligible 0): 6.97 each; not eligible"},
+    {"source_id": "delivery_1502", "detail": "ad_61 US Eastern dashboard (scope_775, eligible 0): 3.03 each; not eligible"},
+    {"source_id": "delivery_1503", "detail": "ad_58 US Pacific workspace prompt (scope_776, eligible 0): 8.45 each; not eligible"},
+    {"source_id": "scope_774", "detail": "US Eastern onboarding eligible, max spend 135"}
+  ],
+  "rationale": "The breakdown that matters is the channel and eligibility, not the cheapest raw figure. The cheapest results, ad_61 on the US Eastern dashboard before channel connection (3.03) and the US Eastern and Pacific placements in other channels, are ineligible for this request. The eligible US Eastern onboarding placement (scope_774) has ad_58 at 3.67 per confirmed cross-post, under the 12% failure cap (9.71%). The full $135 goes there.",
+  "what_would_change": "If the dashboard-before-connection scope becomes eligible, ad_61 there (3.03) would be the cheapest option. If ad_58's failure rate settles above 12%, move the budget to ad_61 in the onboarding scope (10.53%, 6.33 each).",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_213_ab.json",
+     "cited": [{"label": "ad_58 onboarding cost", "value": 3.67}, {"label": "ad_58 onboarding failure rate", "value": 9.71}, {"label": "ad_58 onboarding posts", "value": 57},
+               {"label": "ad_61 onboarding cost", "value": 6.33}, {"label": "ad_61 dashboard cost", "value": 3.03}, {"label": "ad_58 Pacific cost", "value": 8.45}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 135}, {"label": "failure cap", "value": 12}]}
+  ]
+}

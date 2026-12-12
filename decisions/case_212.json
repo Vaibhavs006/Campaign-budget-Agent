@@ -1,0 +1,63 @@
+{
+  "case_id": "case_212",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-18",
+  "budget_usd": 155,
+  "objective": "net_value",
+  "allocations": [
+    {"ad_variant_id": "ad_123", "scope_id": "scope_772", "allocation_usd": 77},
+    {"ad_variant_id": "ad_124", "scope_id": "scope_773", "allocation_usd": 35}
+  ],
+  "unallocated_budget_usd": 43,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_123", "scope_id": "scope_772",
+      "primary": {"name": "net_contribution_per_usd_spent", "value": 4.99, "unit": "USD per USD", "status": "confirmed", "derived": true,
+                  "note": "42 x 176 / 1233.76 = 5.99 gross per $; minus 1 = 4.99 net per $"},
+      "secondary": {"name": "coastal_collection_return_rate", "value": 6.25, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_124", "scope_id": "scope_772",
+      "primary": {"name": "net_contribution_per_usd_spent", "value": 2.74, "unit": "USD per USD", "status": "confirmed", "derived": true,
+                  "note": "42 x 110 / 1233.76 = 3.74 gross per $; minus 1 = 2.74 net per $; not funded because ad_123 uses the shared New York room"},
+      "secondary": {"name": "coastal_collection_return_rate", "value": 5.56, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_124", "scope_id": "scope_773",
+      "primary": {"name": "net_contribution_per_usd_spent", "value": 1.47, "unit": "USD per USD", "status": "confirmed", "derived": true,
+                  "note": "42 x 77 / 1310.87 = 2.47 gross per $; minus 1 = 1.47 net per $"},
+      "secondary": {"name": "coastal_collection_return_rate", "value": 4.55, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_123", "element": "creative version (New York)",
+     "proposed_change": "Fund ad_123 in New York up to its $77 placement approval.",
+     "reference": null,
+     "reason": "The highest confirmed net contribution per dollar (4.99) with 176 retained orders and a 6.25% return rate.",
+     "source_id": "delivery_1497"},
+    {"ad_variant_id": "ad_124", "element": "creative version (Massachusetts)",
+     "proposed_change": "Fund ad_124 in Massachusetts up to the $35 scope cap.",
+     "reference": null,
+     "reason": "Still positive and under the return cap (1.47 net per dollar, 4.55% returns), so the room in Massachusetts is used.",
+     "source_id": "delivery_1498"}
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_1497", "detail": "ad_123 New York (scope_772): 1233.76 spend, 176 retained orders, 7.01 each; 66 of 1056 returns (6.25%); approval 77 (ad-limit_217)"},
+    {"source_id": "delivery_1496", "detail": "ad_124 New York: 11.22 each on 110 orders; 42 of 756 returns (5.56%); approval 77 (ad-limit_216); shared New York room"},
+    {"source_id": "delivery_1498", "detail": "ad_124 Massachusetts (scope_773): 1310.87 spend, 77 retained orders, 17.02 each; 33 of 726 returns (4.55%); scope cap 35"},
+    {"source_id": "scope_772", "detail": "New York eligible, max spend 77 shared by the ads in it"},
+    {"source_id": "scope_773", "detail": "Massachusetts eligible, max spend 35"}
+  ],
+  "rationale": "Use the room in both approved markets where the results support it. New York ad_123 has the best net contribution (4.99 per dollar) and takes the $77 room in that scope, which is shared with ad_124. Massachusetts ad_124 is supported (1.47 net per dollar, 4.55% returns) and takes its $35 cap. The deck's credit is not used as evidence. The total is $112, so $43 stays unallocated: the New York room is shared, and no other eligible room is supported.",
+  "what_would_change": "A higher New York cap would let ad_124 take room there (2.74 net per dollar). If ad_123's return rate settles above 8%, move the New York share to ad_124.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_212_ab.json",
+     "cited": [{"label": "ad_123 NY cost", "value": 7.01}, {"label": "ad_123 NY return rate", "value": 6.25}, {"label": "ad_123 NY orders", "value": 176},
+               {"label": "ad_124 NY cost", "value": 11.22}, {"label": "ad_124 Massachusetts cost", "value": 17.02}, {"label": "ad_124 Massachusetts return rate", "value": 4.55}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 155}, {"label": "outcome value", "value": 42}, {"label": "return cap", "value": 8}]}
+  ]
+}

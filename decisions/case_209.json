@@ -1,0 +1,53 @@
+{
+  "case_id": "case_209",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-15",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_55", "scope_id": "scope_425", "allocation_usd": 130}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_55", "scope_id": "scope_425",
+      "primary": {"name": "cost_per_attended_qualified_demo", "value": 3.73, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "target_company_share_of_booked_demos", "value": 82.5, "unit": "percent", "status": "confirmed",
+                    "operator": ">=", "limit": 80, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_54", "scope_id": "scope_425",
+      "primary": {"name": "cost_per_attended_qualified_demo", "value": 2.84, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "target_company_share_of_booked_demos", "value": 77.5, "unit": "percent", "status": "confirmed",
+                    "operator": ">=", "limit": 80, "meets_limit": false}
+    },
+    {
+      "ad_variant_id": "ad_54", "scope_id": "scope_426",
+      "primary": {"name": "cost_per_attended_qualified_demo", "value": 2.36, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "target_company_share_of_booked_demos", "value": null, "unit": "percent", "status": "pending",
+                    "operator": ">=", "limit": 80, "meets_limit": null}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_55", "element": "creative version",
+     "proposed_change": "Reserve ad_55 for the Northeast slot.",
+     "reference": null,
+     "reason": "It passes the audit: 82.5% of audited bookings came from companies with at least two supported providers and an identified budget owner (the 80% floor). It also costs 3.73 per attended demo.",
+     "source_id": "delivery_962"}
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_962", "detail": "ad_55 Northeast (scope_425): 425.46 spend, 114 attended demos, 3.73 each; audit 99 of 120 bookings from target companies (82.5%)"},
+    {"source_id": "delivery_961", "detail": "ad_54 Northeast: 2.84 each on 150 demos; audit 93 of 120 (77.5%) fails the 80% floor"},
+    {"source_id": "delivery_963", "detail": "ad_54 Singapore (scope_426, eligible 0): audit pending; not eligible"},
+    {"source_id": "scope_425", "detail": "Northeast eligible, max spend 130"}
+  ],
+  "rationale": "Reserve ad_55 in the Northeast with the full $130. The request says to check the booking audit before choosing. ad_54 is the cheaper option in the Northeast (2.84 against 3.73 per attended demo), but its audited share of target-company bookings is 77.5%, below the 80% floor. ad_55 is at 82.5% and passes, at 3.73 per attended demo. The Singapore placement is not eligible and its audit is pending.",
+  "what_would_change": "If ad_55's audit share falls below 80% on a settled window, ad_54 would need the audit to clear before it could be booked. A Singapore eligibility change would need a settled audit first.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_209_ab.json",
+     "cited": [{"label": "ad_55 cost", "value": 3.73}, {"label": "ad_55 audit share", "value": 82.5}, {"label": "ad_54 cost", "value": 2.84},
+               {"label": "ad_54 audit share", "value": 77.5}, {"label": "ad_54 Singapore cost", "value": 2.36}, {"label": "ad_55 Northeast spend", "value": 425.46}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 130}, {"label": "audit floor", "value": 80}]}
+  ]
+}
