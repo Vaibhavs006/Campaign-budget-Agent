@@ -1,0 +1,156 @@
+{
+  "case_id": "case_276",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-21",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_46",
+      "scope_id": "scope_1204",
+      "allocation_usd": 120
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_46",
+      "scope_id": "scope_1204",
+      "primary": {
+        "name": "cost_per_unique_confirmed_ai_factory_guide_download",
+        "value": 4.45,
+        "unit": "USD per download",
+        "status": "confirmed",
+        "note": "400.56 spend / 90 primary outcomes; ties ad_47 at 4.45; cap 120 equals the budget (zero margin)"
+      },
+      "secondary": {
+        "name": "failed_guide_delivery_rate",
+        "value": 5.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_47",
+      "scope_id": "scope_1204",
+      "primary": {
+        "name": "cost_per_unique_confirmed_ai_factory_guide_download",
+        "value": 4.45,
+        "unit": "USD per download",
+        "status": "confirmed",
+        "note": "400.56 spend / 90 primary outcomes; tied with ad_46; not funded because its copy is the sizing/ROI message, not the build and infrastructure message the placement requires"
+      },
+      "secondary": {
+        "name": "failed_guide_delivery_rate",
+        "value": 6.12,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_49",
+      "scope_id": "scope_1205",
+      "primary": {
+        "name": "cost_per_unique_confirmed_ai_factory_guide_download",
+        "value": 3.6,
+        "unit": "USD per download",
+        "status": "confirmed",
+        "note": "scope_1205 West Coast is not eligible (eligible 0); not funded"
+      },
+      "secondary": {
+        "name": "failed_guide_delivery_rate",
+        "value": 5.88,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_46",
+      "element": "opening copy and headline",
+      "proposed_change": "Keep the build-and-infrastructure line visible in the first sentence: 'Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you'll need to make.' Do not replace it with the sizing or ROI wording.",
+      "reference": "ad_47 (ai-factory-roi still, 'Sizing your next AI deployment?') vs ad_46 (ai-factory-build still)",
+      "reason": "Placement approval requires the build and infrastructure guide message, and ad_46 carries it. Ad_47 ties on cost but carries the sizing message, so it cannot be the shipped creative for this placement.",
+      "source_id": "delivery_2133"
+    }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_2133",
+      "detail": "ad_46 scope_1204: 400.56 spend, 90 primary outcomes at 4.45 each, 18 of 360 failed deliveries (5.0%); cap 120"
+    },
+    {
+      "source_id": "delivery_2134",
+      "detail": "ad_47 scope_1204: 400.56 spend, 90 primary outcomes at 4.45 each, 18 of 294 failed deliveries (6.12%)"
+    },
+    {
+      "source_id": "scope_1204",
+      "detail": "US Northeast, eligible 1, max spend 120"
+    }
+  ],
+  "rationale": "Fund ad_46 for the full 120. It ties ad_47 at 4.45 per confirmed guide download, and it is the only one of the two whose copy carries the build and infrastructure message placement approval requires. Both pass the failed-delivery limit of 8%. Ad_49 is in the West Coast scope, which is not eligible, so it is not funded. The budget is fully allocated, so nothing is unallocated and the cap equals the budget (zero margin).",
+  "what_would_change": "If ad_46's build-message creative were not approved, ad_47 would be the next option at the same 4.45 per download, but only with its sizing copy approved. If ad_46's failed-delivery rate rose above 8%, the placement would need to be re-reviewed.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_276.json",
+      "cited": [
+        {
+          "label": "ad_46 spend",
+          "value": 400.56
+        },
+        {
+          "label": "ad_46 primary outcomes",
+          "value": 90
+        },
+        {
+          "label": "ad_46 cost per download",
+          "value": 4.45
+        },
+        {
+          "label": "ad_46 failed delivery rate",
+          "value": 5.0
+        },
+        {
+          "label": "ad_47 failed delivery rate",
+          "value": 6.12
+        },
+        {
+          "label": "ad_49 West Coast cost per download",
+          "value": 3.6
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 120
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "source_id": "delivery_2133",
+      "cited": [
+        {
+          "label": "ad_46 spend",
+          "value": 400.56
+        }
+      ]
+    }
+  ]
+}

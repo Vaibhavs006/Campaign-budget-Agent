@@ -1,0 +1,57 @@
+{
+  "case_id": "case_274",
+  "campaign_id": "campaign_01",
+  "as_of": "2026-01-31",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_01", "scope_id": "scope_1202", "allocation_usd": 120}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_01", "scope_id": "scope_1202",
+      "primary": {"name": "cost_per_confirmed_eligible_kit_request", "value": 6.3, "unit": "USD per request", "status": "confirmed",
+                  "note": "504.15 spend / 80 confirmed kit requests in the New York City eligible scope (scope_1202), cap 120"},
+      "secondary": {"name": "kit_eligibility_rejection_rate", "value": 9.09, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 12, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_05", "scope_id": "scope_1202",
+      "primary": {"name": "cost_per_confirmed_eligible_kit_request", "value": 8.4, "unit": "USD per request", "status": "confirmed",
+                  "note": "Same scope; costlier than ad_01 at the shared cap"},
+      "secondary": {"name": "kit_eligibility_rejection_rate", "value": 9.23, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 12, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_05", "scope_id": "scope_1203",
+      "primary": {"name": "cost_per_confirmed_eligible_kit_request", "value": 4.57, "unit": "USD per request", "status": "confirmed",
+                  "note": "Chicago scope is not eligible (eligible 0); not funded"},
+      "secondary": {"name": "kit_eligibility_rejection_rate", "value": 9.45, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 12, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_01", "scope_id": "scope_1201",
+      "primary": {"name": "cost_per_confirmed_eligible_kit_request", "value": null, "unit": "USD per request", "status": "pending",
+                  "note": "Reference extract delivery_2132: scope not eligible and its 476.15 spend has no settled confirmed count"},
+      "secondary": {"name": "kit_eligibility_rejection_rate", "value": null, "unit": "percent", "status": "pending",
+                    "operator": "<=", "limit": 12, "meets_limit": null}
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_2129", "detail": "ad_01 New York City eligible scope (scope_1202): 504.15 spend, 80 confirmed kit requests at 6.30 each, 9.09% rejections (20 of 220); cap 120"},
+    {"source_id": "delivery_2130", "detail": "ad_05 New York City (scope_1202): 504.15 spend, 60 confirmed requests at 8.40 each, 9.23% rejections"},
+    {"source_id": "delivery_2132", "detail": "Reference extract: scope_1201 is not eligible; 476.15 spend, confirmed count pending, so not a benchmark"}
+  ],
+  "rationale": "Fund ad_01 at the full $120, the New York City eligible cap (scope_1202). It has 80 confirmed kit requests on $504.15, which is $6.30 each, and a 9.09% rejection rate under the 12% cap. ad_05 in the same scope costs $8.40 each, so it gets nothing from the shared cap. The past campaign report (delivery_2132, scope_1201) cannot be used as a benchmark: its scope is not eligible and its 476.15 of spend has no settled confirmed count. ad_05 in Chicago costs $4.57, which looks better, but Chicago is not eligible. So the only fundable option is ad_01 in New York City.",
+  "what_would_change": "If delivery_2132's scope became eligible and its confirmed requests settled below $6.30 each with rejections at or below 12%, it could be compared against ad_01. If the New York City cap rose, more of the budget could go to ad_01 at $6.30 per request.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_274_ab.json",
+     "cited": [{"label": "ad_01 cost per request", "value": 6.3}, {"label": "ad_01 confirmed requests", "value": 80}, {"label": "ad_01 spend", "value": 504.15},
+               {"label": "ad_01 rejection rate", "value": 9.09}, {"label": "ad_05 cost per request (New York City)", "value": 8.4},
+               {"label": "ad_05 cost per request (Chicago, not eligible)", "value": 4.57}, {"label": "scope_1202 cap", "value": 120.0}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 120}]}
+  ]
+}

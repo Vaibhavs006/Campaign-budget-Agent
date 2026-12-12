@@ -1,0 +1,151 @@
+{
+  "case_id": "case_277",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-15",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_139",
+      "scope_id": "scope_1207",
+      "allocation_usd": 130
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_139",
+      "scope_id": "scope_1207",
+      "primary": {
+        "name": "cost_per_first_verified_completed_workflow",
+        "value": 4.51,
+        "unit": "USD per verified workflow",
+        "status": "confirmed",
+        "note": "432.90 spend / 96 primary outcomes; scope cap 130 equals the budget (zero margin)"
+      },
+      "secondary": {
+        "name": "workflow_verification_failure_rate",
+        "value": 10.53,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_140",
+      "scope_id": "scope_1207",
+      "primary": {
+        "name": "cost_per_first_verified_completed_workflow",
+        "value": 6.01,
+        "unit": "USD per verified workflow",
+        "status": "confirmed",
+        "note": "432.90 spend / 72 primary outcomes; costlier than ad_139; not funded"
+      },
+      "secondary": {
+        "name": "workflow_verification_failure_rate",
+        "value": 9.38,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_139",
+      "scope_id": "scope_1206",
+      "primary": {
+        "name": "cost_per_first_verified_completed_workflow",
+        "value": null,
+        "unit": "USD per verified workflow",
+        "status": "pending",
+        "note": "scope_1206 is not eligible (eligible 0); delivery_2139 is still pending, so not usable as the reference extract; not funded"
+      },
+      "secondary": {
+        "name": "workflow_verification_failure_rate",
+        "value": null,
+        "unit": "percent",
+        "status": "pending",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": null
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_2136",
+      "detail": "ad_139 scope_1207: 432.90 spend, 96 verified workflows at 4.51 each, 24 of 228 verification failures (10.53%); cap 130"
+    },
+    {
+      "source_id": "delivery_2137",
+      "detail": "ad_140 scope_1207: 432.90 spend, 72 verified workflows at 6.01 each, 36 of 384 failures (9.38%)"
+    },
+    {
+      "source_id": "delivery_2139",
+      "detail": "Reference extract, scope_1206 (not eligible): 408.84 spend, outcomes and verification still pending, so not used"
+    },
+    {
+      "source_id": "scope_1207",
+      "detail": "US Northeast iOS, eligible 1, max spend 130"
+    }
+  ],
+  "rationale": "Fund ad_139 for the full 130 in scope_1207. It has the lowest cost per verified workflow (4.51 against 6.01 for ad_140) and passes the 12% failure limit at 10.53%. The reference extract delivery_2139 is in scope_1206, which is not eligible, and its outcomes are still pending, so it cannot be used as a benchmark. Budget is fully allocated; the cap equals the budget (zero margin).",
+  "what_would_change": "If delivery_2139 settles with confirmed outcomes in an eligible scope, it could be compared with ad_139. If ad_139's failure rate rose above 12% after verification closes, ad_140 (9.38%) would be the next option.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_277.json",
+      "cited": [
+        {
+          "label": "ad_139 scope_1207 spend",
+          "value": 432.9
+        },
+        {
+          "label": "ad_139 outcomes",
+          "value": 96
+        },
+        {
+          "label": "ad_139 cost per workflow",
+          "value": 4.51
+        },
+        {
+          "label": "ad_139 failure rate",
+          "value": 10.53
+        },
+        {
+          "label": "ad_140 cost per workflow",
+          "value": 6.01
+        },
+        {
+          "label": "ad_140 failure rate",
+          "value": 9.38
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 130
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "source_id": "delivery_2139",
+      "cited": [
+        {
+          "label": "reference spend",
+          "value": 408.84
+        }
+      ]
+    }
+  ]
+}

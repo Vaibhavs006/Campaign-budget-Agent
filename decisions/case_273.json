@@ -1,0 +1,57 @@
+{
+  "case_id": "case_273",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-20",
+  "budget_usd": 125,
+  "objective": "net_value",
+  "allocations": [
+    {"ad_variant_id": "ad_50", "scope_id": "scope_1199", "allocation_usd": 125}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_50", "scope_id": "scope_1199",
+      "primary": {"name": "net_contribution_per_usd_spent", "value": 2.68, "unit": "USD per USD", "status": "confirmed", "derived": true,
+                  "note": "26 x 288 / 2037.12 = 3.68 gross per $; minus 1 = 2.68 net per $; no per-order incentive in this request"},
+      "secondary": {"name": "late_gift_delivery_rate", "value": 4.44, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_51", "scope_id": "scope_1199",
+      "primary": {"name": "net_contribution_per_usd_spent", "value": 1.86, "unit": "USD per USD", "status": "confirmed", "derived": true,
+                  "note": "26 x 224 / 2037.12 = 2.86 gross per $; minus 1 = 1.86 net per $"},
+      "secondary": {"name": "late_gift_delivery_rate", "value": 6.52, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_51", "scope_id": "scope_1200",
+      "primary": {"name": "net_contribution_per_usd_spent", "value": 3.86, "unit": "USD per USD", "status": "confirmed", "derived": true,
+                  "note": "Midwest scope is not eligible (eligible 0); not funded"},
+      "secondary": {"name": "late_gift_delivery_rate", "value": 5.51, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_50", "scope_id": "scope_1198",
+      "primary": {"name": "net_contribution_per_usd_spent", "value": null, "unit": "USD per USD", "status": "pending",
+                  "note": "Reference extract delivery_2128: scope not eligible and its orders are still pending, so it is not a usable benchmark"},
+      "secondary": {"name": "late_gift_delivery_rate", "value": null, "unit": "percent", "status": "pending",
+                    "operator": "<=", "limit": 8, "meets_limit": null}
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_2125", "detail": "ad_50 Northeast eligible scope (scope_1199): 2037.12 spend, 288 retained eligible playset orders, 4.44% late gift deliveries (32 of 720); cap 125"},
+    {"source_id": "delivery_2126", "detail": "ad_51 Northeast eligible scope (scope_1199): 2037.12 spend, 224 retained orders, 6.52% late deliveries (48 of 736)"},
+    {"source_id": "delivery_2128", "detail": "Reference extract: scope_1198 is not eligible (eligible 0); 1924.00 spend with retained orders still pending, so no settled benchmark"}
+  ],
+  "rationale": "Fund ad_50 at $125, the eligible Northeast scope cap (scope_1199). It has 288 retained eligible playset orders on $2,037.12, which is 3.68 gross per dollar, or 2.68 net per dollar after ad spend, with a 4.44% late-delivery rate under the 8% cap. ad_51 in the same scope nets 1.86 per dollar, so it does not get the spend. The past campaign report (delivery_2128, scope_1198) cannot be used as a benchmark: its scope is not eligible and its orders are still pending, with 1,924.00 of spend and no settled count. ad_51 in the Midwest would net more (3.86 per dollar), but that scope is not eligible, so it is not funded. The 26 per-order value in the request is used for the gross figures, with no per-order incentive.",
+  "what_would_change": "If the Midwest scope became eligible, ad_51 there (3.86 net per dollar) would be the strongest option. If delivery_2128 settled with eligible retained orders and a late-delivery rate at or below 8%, it could be compared with ad_50 but would not change the current allocation unless it beat 2.68 net per dollar.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_273_ab.json",
+     "cited": [{"label": "ad_50 retained orders", "value": 288}, {"label": "ad_50 spend", "value": 2037.12}, {"label": "ad_50 late delivery rate", "value": 4.44},
+               {"label": "ad_51 retained orders (Northeast)", "value": 224}, {"label": "ad_51 late delivery rate", "value": 6.52},
+               {"label": "ad_51 retained orders (Midwest, not eligible)", "value": 448}, {"label": "ad_51 Midwest spend", "value": 2399.2}, {"label": "scope_1199 cap", "value": 125.0}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 125}, {"label": "outcome value", "value": 26}]}
+  ]
+}
