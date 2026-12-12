@@ -1,0 +1,153 @@
+{
+  "case_id": "case_285",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-21",
+  "budget_usd": 155,
+  "objective": "net_value",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_123",
+      "scope_id": "scope_1213",
+      "allocation_usd": 155
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_123",
+      "scope_id": "scope_1213",
+      "primary": {
+        "name": "net_contribution_per_ad_dollar",
+        "value": 8.76,
+        "unit": "USD net per USD",
+        "status": "confirmed",
+        "note": "42.00 value x 190 outcomes / 817.80 spend = 9.76 gross, minus 1 = 8.76 net; scope cap 155 equals the budget (zero margin)",
+        "derived": true
+      },
+      "secondary": {
+        "name": "coastal_collection_return_rate",
+        "value": 4.55,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_124",
+      "scope_id": "scope_1213",
+      "primary": {
+        "name": "net_contribution_per_ad_dollar",
+        "value": 6.7,
+        "unit": "USD net per USD",
+        "status": "confirmed",
+        "note": "42.00 x 150 / 817.80 = 7.70 gross, minus 1 = 6.70 net; scope_1213 cap shared; not funded because ad_123 is higher",
+        "derived": true
+      },
+      "secondary": {
+        "name": "coastal_collection_return_rate",
+        "value": 6.35,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_123",
+      "scope_id": "scope_1212",
+      "primary": {
+        "name": "net_contribution_per_ad_dollar",
+        "value": null,
+        "unit": "USD net per USD",
+        "status": "pending",
+        "note": "scope_1212 is not eligible (eligible 0); delivery_2147 is still pending, so it is not usable as the reference extract; not funded"
+      },
+      "secondary": {
+        "name": "coastal_collection_return_rate",
+        "value": null,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": null
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_2144",
+      "detail": "ad_123 scope_1213: 817.80 spend, 190 retained eligible orders, 17 of 374 returns (4.55%); cap 155"
+    },
+    {
+      "source_id": "delivery_2145",
+      "detail": "ad_124 scope_1213: 817.80 spend, 150 retained eligible orders, 28 of 441 returns (6.35%)"
+    },
+    {
+      "source_id": "delivery_2147",
+      "detail": "Reference extract, scope_1212 (not eligible): 772.20 spend, outcomes and returns still pending, so not used"
+    }
+  ],
+  "rationale": "Fund ad_123 for the full 155 in scope_1213. It gives the higher net contribution per ad dollar (8.76 against 6.70 for ad_124) and a 4.55% return rate, within the 8% ceiling. The reference extract delivery_2147 is in scope_1212, which is not eligible and still pending, so it is not used as a benchmark. The cap equals the budget, so nothing is unallocated (zero margin).",
+  "what_would_change": "If ad_124's return rate fell or its order count rose enough to beat 8.76 net per dollar, it would be the better option. If ad_123's return rate rose above 8%, the allocation would be reviewed.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_285.json",
+      "cited": [
+        {
+          "label": "ad_123 spend",
+          "value": 817.8
+        },
+        {
+          "label": "ad_123 outcomes",
+          "value": 190
+        },
+        {
+          "label": "ad_123 return rate",
+          "value": 4.55
+        },
+        {
+          "label": "ad_124 outcomes",
+          "value": 150
+        },
+        {
+          "label": "ad_124 return rate",
+          "value": 6.35
+        },
+        {
+          "label": "ad_124 spend",
+          "value": 817.8
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 155
+        },
+        {
+          "label": "value per order",
+          "value": 42.0
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "source_id": "delivery_2144",
+      "cited": [
+        {
+          "label": "ad_123 spend",
+          "value": 817.8
+        }
+      ]
+    }
+  ]
+}

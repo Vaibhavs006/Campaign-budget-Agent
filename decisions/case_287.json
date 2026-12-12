@@ -1,0 +1,147 @@
+{
+  "case_id": "case_287",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-23",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_72",
+      "scope_id": "scope_1216",
+      "allocation_usd": 150
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_72",
+      "scope_id": "scope_1216",
+      "primary": {
+        "name": "cost_per_verified_in_store_purchase",
+        "value": 5.52,
+        "unit": "USD per purchase",
+        "status": "confirmed",
+        "note": "331.12 spend / 60 verified purchases; scope cap 150 equals the budget (zero margin)"
+      },
+      "secondary": {
+        "name": "invalid_campaign_code_rate",
+        "value": 7.5,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_71",
+      "scope_id": "scope_1217",
+      "primary": {
+        "name": "cost_per_verified_in_store_purchase",
+        "value": 7.53,
+        "unit": "USD per purchase",
+        "status": "confirmed",
+        "note": "331.12 spend / 44 verified purchases; costlier than ad_72; not funded"
+      },
+      "secondary": {
+        "name": "invalid_campaign_code_rate",
+        "value": 7.69,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_71",
+      "scope_id": "scope_1218",
+      "primary": {
+        "name": "cost_per_verified_in_store_purchase",
+        "value": null,
+        "unit": "USD per purchase",
+        "status": "confirmed",
+        "note": "scope_1218 is not eligible (eligible 0); 3.90 is shown in the performance table but cannot be funded"
+      },
+      "secondary": {
+        "name": "invalid_campaign_code_rate",
+        "value": 7.5,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_2148",
+      "detail": "ad_72 scope_1216: 331.12 spend, 60 verified purchases at 5.52 each, 12 of 160 invalid codes (7.5%); cap 150"
+    },
+    {
+      "source_id": "delivery_2149",
+      "detail": "ad_71 scope_1217: 331.12 spend, 44 verified purchases at 7.53 each, 19 of 247 invalid codes (7.69%)"
+    },
+    {
+      "source_id": "delivery_2151",
+      "detail": "Reference extract, scope_1215 (not eligible): 312.76 spend, verification still pending, so not used"
+    }
+  ],
+  "rationale": "Fund ad_72 for the full 150 in scope_1216. It has the lower cost per verified in-store purchase (5.52 against 7.53 for ad_71) and an invalid-code rate of 7.5%, within the 10% limit. The reference extract delivery_2151 is in scope_1215, which is not eligible and still pending, so it is not used. Scope_1218 is not eligible and is excluded. The cap equals the budget (zero margin).",
+  "what_would_change": "If delivery_2151 verifies in an eligible scope, it could be compared with ad_72. If ad_72's invalid-code rate rose above 10%, ad_71 (7.69%) would be the next option.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_287.json",
+      "cited": [
+        {
+          "label": "ad_72 spend",
+          "value": 331.12
+        },
+        {
+          "label": "ad_72 verified purchases",
+          "value": 60
+        },
+        {
+          "label": "ad_72 cost per purchase",
+          "value": 5.52
+        },
+        {
+          "label": "ad_72 invalid code rate",
+          "value": 7.5
+        },
+        {
+          "label": "ad_71 cost per purchase",
+          "value": 7.53
+        },
+        {
+          "label": "ad_71 invalid code rate",
+          "value": 7.69
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 150
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "source_id": "delivery_2148",
+      "cited": [
+        {
+          "label": "ad_72 spend",
+          "value": 331.12
+        }
+      ]
+    }
+  ]
+}

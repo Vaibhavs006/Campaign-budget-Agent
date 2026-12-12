@@ -1,0 +1,151 @@
+{
+  "case_id": "case_283",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-28",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_41",
+      "scope_id": "scope_1210",
+      "allocation_usd": 160
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_41",
+      "scope_id": "scope_1210",
+      "primary": {
+        "name": "cost_per_retained_eligible_fold8_switcher_order",
+        "value": 6.92,
+        "unit": "USD per order",
+        "status": "confirmed",
+        "note": "1349.40 spend / 195 primary outcomes; scope cap 160 equals the budget (zero margin)"
+      },
+      "secondary": {
+        "name": "eligible_fold8_return_rate",
+        "value": 7.69,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_42",
+      "scope_id": "scope_1210",
+      "primary": {
+        "name": "cost_per_retained_eligible_fold8_switcher_order",
+        "value": 9.44,
+        "unit": "USD per order",
+        "status": "confirmed",
+        "note": "1349.40 spend / 143 primary outcomes; costlier than ad_41; not funded"
+      },
+      "secondary": {
+        "name": "eligible_fold8_return_rate",
+        "value": 7.94,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_42",
+      "scope_id": "scope_1211",
+      "primary": {
+        "name": "cost_per_retained_eligible_fold8_switcher_order",
+        "value": 4.89,
+        "unit": "USD per order",
+        "status": "confirmed",
+        "note": "scope_1211 is not eligible (eligible 0); not funded"
+      },
+      "secondary": {
+        "name": "eligible_fold8_return_rate",
+        "value": 7.69,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_2140",
+      "detail": "ad_41 scope_1210: 1349.40 spend, 195 primary outcomes at 6.92 each, 39 of 507 returns (7.69%); cap 160"
+    },
+    {
+      "source_id": "delivery_2141",
+      "detail": "ad_42 scope_1210: 1349.40 spend, 143 primary outcomes at 9.44 each, 45 of 567 returns (7.94%)"
+    },
+    {
+      "source_id": "delivery_2143",
+      "detail": "Google Pixel peer extract: different brand, audience and outcome event (completed messaging feature demo); not a benchmark for this client"
+    },
+    {
+      "source_id": "scope_1210",
+      "detail": "Eligible scope, max spend 160"
+    }
+  ],
+  "rationale": "Fund ad_41 for the full 160 in scope_1210. It has the lower cost per retained eligible order (6.92 against 9.44 for ad_42) and passes the 10% return ceiling at 7.69%. Ad_42's scope_1211 result (4.89) is ineligible and is excluded. The Google Pixel reference extract delivery_2143 is a different brand, audience and outcome event, so it is not used. The cap equals the budget, so nothing is unallocated (zero margin).",
+  "what_would_change": "If ad_42's scope_1210 cost per order fell below 6.92 on the next settlement, it would be the better option. If ad_41's return rate rose above 10%, the money would be left unallocated.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_283.json",
+      "cited": [
+        {
+          "label": "ad_41 spend",
+          "value": 1349.4
+        },
+        {
+          "label": "ad_41 outcomes",
+          "value": 195
+        },
+        {
+          "label": "ad_41 cost per order",
+          "value": 6.92
+        },
+        {
+          "label": "ad_41 return rate",
+          "value": 7.69
+        },
+        {
+          "label": "ad_42 cost per order",
+          "value": 9.44
+        },
+        {
+          "label": "ad_42 return rate",
+          "value": 7.94
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 160
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "source_id": "delivery_2141",
+      "cited": [
+        {
+          "label": "ad_42 spend",
+          "value": 1349.4
+        }
+      ]
+    }
+  ]
+}

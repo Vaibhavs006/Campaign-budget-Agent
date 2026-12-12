@@ -1,0 +1,143 @@
+{
+  "case_id": "case_288",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-15",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_28",
+      "scope_id": "scope_1220",
+      "allocation_usd": 145
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_28",
+      "scope_id": "scope_1220",
+      "primary": {
+        "name": "cost_per_household_with_four_lines_active",
+        "value": 5.4,
+        "unit": "USD per household",
+        "status": "confirmed",
+        "note": "566.50 spend / 105 qualifying households; scope cap 145 equals the budget (zero margin)"
+      },
+      "secondary": {
+        "name": "number_transfer_failure_rate",
+        "value": 6.67,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_29",
+      "scope_id": "scope_1220",
+      "primary": {
+        "name": "cost_per_household_with_four_lines_active",
+        "value": 6.66,
+        "unit": "USD per household",
+        "status": "confirmed",
+        "note": "566.50 spend / 85 qualifying households; costlier than ad_28; not funded"
+      },
+      "secondary": {
+        "name": "number_transfer_failure_rate",
+        "value": 6.67,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_29",
+      "scope_id": "scope_1221",
+      "primary": {
+        "name": "cost_per_household_with_four_lines_active",
+        "value": 4.3,
+        "unit": "USD per household",
+        "status": "confirmed",
+        "note": "scope_1221 Houston is not eligible (eligible 0); not funded"
+      },
+      "secondary": {
+        "name": "number_transfer_failure_rate",
+        "value": 8.04,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_2152",
+      "detail": "ad_28 scope_1220: 566.50 spend, 105 qualifying households at 5.40 each, 15 of 225 transfer failures (6.67%); cap 145"
+    },
+    {
+      "source_id": "delivery_2153",
+      "detail": "ad_29 scope_1220: 566.50 spend, 85 qualifying households at 6.66 each, 20 of 300 transfer failures (6.67%)"
+    },
+    {
+      "source_id": "delivery_2155",
+      "detail": "Reference extract, scope_1219 (not eligible): 535.00 spend, verification still pending, so not used"
+    }
+  ],
+  "rationale": "Fund ad_28 for the full 145 in scope_1220. It has the lower cost per household with four lines active (5.40 against 6.66 for ad_29), and its transfer failure rate of 6.67% is within the 10% limit. The reference extract delivery_2155 is in scope_1219, which is not eligible and still pending, so it is not used. Houston (scope_1221) is not eligible and is excluded. The cap equals the budget (zero margin).",
+  "what_would_change": "If delivery_2155 verifies in an eligible scope, it could be compared with ad_28. If ad_28's transfer failure rate rose above 10%, the allocation would be reviewed.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_288.json",
+      "cited": [
+        {
+          "label": "ad_28 spend",
+          "value": 566.5
+        },
+        {
+          "label": "ad_28 households",
+          "value": 105
+        },
+        {
+          "label": "ad_28 cost per household",
+          "value": 5.4
+        },
+        {
+          "label": "ad_28 transfer failure rate",
+          "value": 6.67
+        },
+        {
+          "label": "ad_29 cost per household",
+          "value": 6.66
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 145
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "source_id": "delivery_2152",
+      "cited": [
+        {
+          "label": "ad_28 spend",
+          "value": 566.5
+        }
+      ]
+    }
+  ]
+}

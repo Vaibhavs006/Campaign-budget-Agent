@@ -1,0 +1,175 @@
+{
+  "case_id": "case_281",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-06",
+  "budget_usd": 125,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_136",
+      "scope_id": "scope_469",
+      "allocation_usd": 62
+    }
+  ],
+  "unallocated_budget_usd": 63,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_136",
+      "scope_id": "scope_469",
+      "primary": {
+        "name": "cost_per_first_submitted_review_of_passing_agent_change",
+        "value": 11.88,
+        "unit": "USD per review",
+        "status": "confirmed",
+        "note": "522.84 spend / 44 primary outcomes; current ceiling 62 (ad-limit_100, effective 2026-10-05) caps funding; 63 left unallocated"
+      },
+      "secondary": {
+        "name": "first_exercise_test_failure_rate",
+        "value": 10.47,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_135",
+      "scope_id": "scope_469",
+      "primary": {
+        "name": "cost_per_first_submitted_review_of_passing_agent_change",
+        "value": null,
+        "unit": "USD per review",
+        "status": "confirmed",
+        "note": "440.28 spend; 0 settled primary outcomes in the current cohort, so no cost per outcome; not funded"
+      },
+      "secondary": {
+        "name": "first_exercise_test_failure_rate",
+        "value": 10.16,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_135",
+      "element": "creative test (follow-up)",
+      "proposed_change": "Test a revised ad_135 creative against the current one, varying only the opening creative. Keep the audience, YouTube in-feed placement, copy and CTA fixed. Use a new creative supplied by the client; do not create it from the current assets.",
+      "reference": "ad_136 (demo-first-review) at 11.88 per review vs ad_135 with 0 settled outcomes",
+      "reason": "Account note: a follow-up creative test for ad_135 is recommended only when the current cohort has a settled count of zero. ad_135 has 0 settled primary outcomes in scope_469, so the test is warranted. It is proposed, not funded, because the request budget is fully used by ad_136.",
+      "source_id": "delivery_1028"
+    }
+  ],
+  "comparisons": [
+    {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+        "current ad_135 creative",
+        "revised ad_135 creative supplied by the client"
+      ],
+      "varied": [
+        "opening creative only"
+      ],
+      "held_fixed": [
+        "scope_469 audience",
+        "YouTube in-feed",
+        "Windows desktop",
+        "copy",
+        "CTA",
+        "spend per arm"
+      ],
+      "decision_rule": "Switch only if the revised arm's cost per first submitted review of passing agent change is below 11.88 and its first exercise test failure rate stays at or below 12% after both arms settle.",
+      "estimated_cost_usd": 63,
+      "available_for_test_usd": 63,
+      "fits_budget": true,
+      "feasibility": "Fits the 63 left unallocated if the client approves it: two arms at 31.50 each, both held at equal spend so the comparison is fair."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_1029",
+      "detail": "ad_136 scope_469: 522.84 spend, 44 primary outcomes at 11.88 each, 36 of 344 failures (10.47%)"
+    },
+    {
+      "source_id": "delivery_1028",
+      "detail": "ad_135 scope_469: 440.28 spend, 0 settled primary outcomes, 52 of 512 failures (10.16%)"
+    },
+    {
+      "source_id": "scope_469",
+      "detail": "US Northeast YouTube, eligible 1, no max spend"
+    },
+    {
+      "source_id": "ad-limit_100",
+      "detail": "ad_136 scope_469 current approved ceiling 62, effective 2026-10-05"
+    }
+  ],
+  "rationale": "Fund ad_136 for 62, the current ceiling on this line (ad-limit_100, effective 2026-10-05). It has 44 settled reviews at 11.88 each and a 10.47% failure rate, within the 12% limit. The remaining 63 stays unallocated. Ad_135 has no settled reviews in this cohort, so its cost per review cannot be computed, and it is not funded. Because the account note makes the follow-up test conditional on a zero settled count, the revised ad_135 test is recommended and is fundable from the 63 left unallocated, with client approval.",
+  "what_would_change": "If ad_135 settles with reviews in this cohort, the follow-up test would no longer be warranted. If the ceiling on ad_136 were raised, ad_136 could take more of the 125 at 11.88 per review, and the leftover would shrink accordingly.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_281.json",
+      "cited": [
+        {
+          "label": "ad_136 spend",
+          "value": 522.84
+        },
+        {
+          "label": "ad_136 outcomes",
+          "value": 44
+        },
+        {
+          "label": "ad_136 cost per review",
+          "value": 11.88
+        },
+        {
+          "label": "ad_136 failure rate",
+          "value": 10.47
+        },
+        {
+          "label": "ad_135 failure rate",
+          "value": 10.16
+        },
+        {
+          "label": "ad_135 spend",
+          "value": 440.28
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 125
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "source_id": "delivery_1028",
+      "cited": [
+        {
+          "label": "ad_135 spend",
+          "value": 440.28
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "source_id": "ad-limit_100",
+      "cited": [
+        {
+          "label": "ad_136 ceiling",
+          "value": 62.0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+{
+  "case_id": "case_282",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-15",
+  "budget_usd": 150,
+  "objective": "net_value",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_34",
+      "scope_id": "scope_471",
+      "allocation_usd": 150
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_34",
+      "scope_id": "scope_471",
+      "primary": {
+        "name": "projected_net_value_after_reservation",
+        "value": 68.75,
+        "unit": "USD",
+        "status": "confirmed",
+        "derived": true,
+        "note": "signed contribution 9.40 - incentive 0.65 = 8.75 per order; projected orders floor(150 x 154 / 904.12) = 25; 8.75 x 25 - 150 = 68.75. Signed terms, limit ad-limit_748"
+      },
+      "secondary": {
+        "name": "eligible_case_return_rate",
+        "value": 7.25,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_33",
+      "scope_id": "scope_471",
+      "primary": {
+        "name": "projected_net_value_after_reservation",
+        "value": 21.2,
+        "unit": "USD",
+        "status": "confirmed",
+        "derived": true,
+        "note": "signed contribution 6.00 - incentive 0.65 = 5.35 per order; projected orders floor(150 x 196 / 904.12) = 32; 5.35 x 32 - 150 = 21.20. Signed terms, limit ad-limit_746. Positive but lower than ad_34, so not funded"
+      },
+      "secondary": {
+        "name": "eligible_case_return_rate",
+        "value": 7.63,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_33",
+      "scope_id": "scope_472",
+      "primary": {
+        "name": "projected_net_value_after_reservation",
+        "value": null,
+        "unit": "USD",
+        "status": "confirmed",
+        "note": "scope_472 is not eligible (eligible 0); not usable"
+      },
+      "secondary": {
+        "name": "eligible_case_return_rate",
+        "value": 7.09,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_748",
+      "detail": "ad_34 signed reservation: 150 cap, contribution 9.40 per qualifying order before incentive, effective 2026-05-14"
+    },
+    {
+      "source_id": "ad-limit_746",
+      "detail": "ad_33 signed reservation: 150 cap, contribution 6.00 per qualifying order before incentive, effective 2026-05-14"
+    },
+    {
+      "source_id": "ad-limit_747",
+      "detail": "ad_33 next-cycle revision (8.25), not approved and effective after the as-of date; ignored"
+    },
+    {
+      "source_id": "delivery_1032",
+      "detail": "ad_34 scope_471: 904.12 spend, 154 primary outcomes, 35 of 483 returns (7.25%)"
+    },
+    {
+      "source_id": "delivery_1031",
+      "detail": "ad_33 scope_471: 904.12 spend, 196 primary outcomes, 63 of 826 returns (7.63%)"
+    }
+  ],
+  "rationale": "Fund ad_34 for the full 150. Both reservations are full-budget alternatives, and both are positive after the 0.65 incentive. Ad_34 projects 25 qualifying orders at 8.75 each, net 68.75 after the 150 reservation price. Ad_33 projects 32 orders at 5.35 each, net 21.20. Both pass the 10% return ceiling (7.25% and 7.63%). The ad_33 next-cycle revision (8.25) is not approved, so the 6.00 signed contribution is used. Scope_472 is not eligible and is excluded. The cap equals the budget (zero margin).",
+  "what_would_change": "If the ad_33 next-cycle revision were approved for this booking, ad_33 would be re-ranked (8.25 - 0.65 = 7.60 per order, 32 orders = 243.20 less 150 = 93.20), which would beat ad_34's 68.75. If ad_34's return rate rose above 10%, the budget would be left unallocated.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_282.json",
+      "cited": [
+        {
+          "label": "ad_34 spend",
+          "value": 904.12
+        },
+        {
+          "label": "ad_34 outcomes",
+          "value": 154
+        },
+        {
+          "label": "ad_34 return rate",
+          "value": 7.25
+        },
+        {
+          "label": "ad_33 outcomes",
+          "value": 196
+        },
+        {
+          "label": "ad_33 return rate",
+          "value": 7.63
+        },
+        {
+          "label": "ad_33 scope_472 return rate",
+          "value": 7.09
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 150
+        },
+        {
+          "label": "incentive per order",
+          "value": 0.65
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "source_id": "ad-limit_748",
+      "cited": [
+        {
+          "label": "ad_34 signed contribution",
+          "value": 9.4
+        },
+        {
+          "label": "ad_34 cap",
+          "value": 150
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "source_id": "ad-limit_746",
+      "cited": [
+        {
+          "label": "ad_33 signed contribution",
+          "value": 6.0
+        }
+      ]
+    }
+  ]
+}
