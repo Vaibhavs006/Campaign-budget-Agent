@@ -1,0 +1,86 @@
+{
+  "case_id": "case_268",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-13",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_202", "scope_id": "scope_1196", "allocation_usd": 130}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_202", "scope_id": "scope_1196",
+      "primary": {"name": "cost_per_first_verified_completed_workflow", "value": 8.92, "unit": "USD per workflow", "status": "confirmed",
+                  "note": "419.46 spend / 47 verified workflows; played window 2.7-6.2 s shows the New automation dialog with trigger fields, which ad-limit_831 requires"},
+      "secondary": {"name": "workflow_verification_failure_rate", "value": 8.2, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 12, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_203", "scope_id": "scope_1196",
+      "primary": {"name": "cost_per_first_verified_completed_workflow", "value": 6.55, "unit": "USD per workflow", "status": "confirmed",
+                  "note": "Not bookable as delivered: played window 8.7-11.6 s shows the generated Highlights notes, not the setup dialog, which ad-limit_832 excludes"},
+      "secondary": {"name": "workflow_verification_failure_rate", "value": 8.16, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 12, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_141", "scope_id": "scope_1197",
+      "primary": {"name": "cost_per_first_verified_completed_workflow", "value": 4.76, "unit": "USD per workflow", "status": "confirmed",
+                  "note": "West Coast scope is not eligible (eligible 0); not funded"},
+      "secondary": {"name": "workflow_verification_failure_rate", "value": 10.09, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 12, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_202", "element": "opening seconds (follow-up test)",
+     "proposed_change": "Test starting the clip on the New automation dialog. Currently the opening 0-2.7 s shows the 'Set up automations' empty state before the dialog appears. Keep the dialog with Name, Trigger, Time of day, Day of week and Prompt fields visible, and keep the copy, cue, audience, placement, offer, destination and CTA fixed.",
+     "reference": "cache/creative/ad_202.json: played window 2700-6200 ms; cache/frames/copilot_release_notes frames t03.80 to t06.10 show the dialog and trigger fields",
+     "reason": "The single change is the first two seconds of the played window. It keeps the required setup screen, which ad-limit_831 says must be visible, and places it earlier so more of the window shows the required screen.",
+     "source_id": "delivery_2122"},
+    {"ad_variant_id": "ad_203", "element": "onboarding screen (not placement-approved)",
+     "proposed_change": "Do not run ad_203 in the onboarding slot until its played footage shows the setup dialog and trigger fields rather than the generated Highlights notes.",
+     "reference": "cache/creative/ad_203.json: played window 8700-11600 ms; frames t09.00 to t11.50 show generated release notes with a Highlights section",
+     "reason": "The Highlights section satisfies the superseded output-verification slot (ad-limit_829), not the signed onboarding slot, which says generated notes alone cannot fill it.",
+     "source_id": "delivery_2123"}
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_268",
+      "arms": ["arm_01 ad_203 (delivery_2123): 64 verified workflows at 6.55", "arm_02 ad_202 (delivery_2122): 47 verified workflows at 8.92"],
+      "varied": "Played window of the same release-notes clip: ad_202 at 2.7-6.2 s (setup dialog visible); ad_203 at 8.7-11.6 s (generated Highlights notes)",
+      "held_fixed": "Audience eligibility, placement, delivery dates, qualifying cohort, copy, CTA, offer and destination",
+      "finding": "The 64-vs-47 gap is not attributable to the approved package. The arms played different parts of the same clip, and only ad_202's window shows the screen the signed onboarding slot requires. The result supports only that the generated-notes window converted more verified workflows at a lower cost, which is not the cleared content."
+    },
+    {
+      "status": "proposed",
+      "comparison_id": "proposed-268-open-on-dialog",
+      "arms": ["ad_202 as delivered (opens on empty state, dialog from 2.7 s)", "ad_202 opening on the New automation dialog"],
+      "varied": "First two seconds of the played window (empty state removed)",
+      "held_fixed": "Dialog and trigger fields, copy, cue, audience, placement, offer, destination, CTA and dates",
+      "decision_rule": "Switch to arm B only if its cost per verified workflow is at or below ad_202's 8.92 with failures at or below 12%, after at least 32 USD of media per arm.",
+      "estimated_cost_usd": 64,
+      "available_for_test_usd": 0,
+      "fits_budget": false,
+      "feasibility": "Not fundable under the request budget of 130, which the rollout uses in full. The brief's testing allowance is on a 530 total that the request row does not carry, so it needs approval first."
+    }
+  ],
+  "evidence_refs": [
+    {"source_id": "delivery_2122", "detail": "ad_202 Northeast (scope_1196): 419.46 spend, 47 verified workflows at 8.92 each, 8.2% failures (25 of 305); played 2700-6200 ms; onboarding ceiling 130 (ad-limit_831, effective 2026-11-12)"},
+    {"source_id": "delivery_2123", "detail": "ad_203 Northeast (scope_1196): 419.46 spend, 64 verified workflows at 6.55 each, 8.16% failures (24 of 294); played 8700-11600 ms, generated Highlights notes; ad-limit_832 excludes this footage"},
+    {"source_id": "scope_1196", "detail": "Northeast eligible, max spend 130"}
+  ],
+  "rationale": "Go live with ad_202 at $130, the Northeast cap and its signed onboarding ceiling (ad-limit_831). The served cut is the same release-notes clip as ad_203, but ad_202's played window (2.7-6.2 s) shows the New automation dialog with Name, Trigger, Time of day and Prompt fields, which the signed onboarding slot requires. Showing generated notes alone cannot fill that slot. ad_202 has 47 verified workflows on $419.46, which is $8.92 each, with an 8.2% failure rate under the 12% cap. ad_203 costs less ($6.55, 64 workflows), but its played window (8.7-11.6 s) shows the generated Highlights notes, which match only the superseded output-verification slot. The completed comparison therefore does not show that ad_203's footage is the cleared creative. The West Coast scope is not eligible. The proposed next edit removes the 0-2.7 s empty state so the dialog is visible sooner, and it is not funded because the request budget is fully used.",
+  "what_would_change": "If the onboarding clearance is changed to accept generated notes, ad_203 at $6.55 per workflow could be reconsidered. If ad_202's failure rate rose above 12%, it would fail the cap. If the opening-dialog test shows a cost at or below $8.92 with failures at or below 12%, the edit could replace the current opening.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_268_ab.json",
+     "cited": [{"label": "ad_202 cost per workflow", "value": 8.92}, {"label": "ad_202 workflows", "value": 47}, {"label": "ad_202 spend", "value": 419.46},
+               {"label": "ad_202 failure rate", "value": 8.2}, {"label": "ad_203 cost per workflow", "value": 6.55}, {"label": "ad_203 workflows", "value": 64},
+               {"label": "ad_203 failure rate", "value": 8.16}, {"label": "ad_202 ceiling", "value": 130.0}]},
+    {"tool": "inspect_creative", "cache": "cache/creative/ad_202.json",
+     "cited": [{"label": "ad_202 playbacks at start of first delivered segment (2700-3819 ms)", "value": 6659}]},
+    {"tool": "inspect_creative", "cache": "cache/creative/ad_203.json",
+     "cited": [{"label": "ad_203 playbacks at start of first delivered segment (8700-9627 ms)", "value": 7468}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 130}]}
+  ]
+}

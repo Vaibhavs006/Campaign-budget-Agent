@@ -1,0 +1,51 @@
+{
+  "case_id": "case_266",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-14",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_54", "scope_id": "scope_810", "allocation_usd": 65},
+    {"ad_variant_id": "ad_55", "scope_id": "scope_811", "allocation_usd": 35}
+  ],
+  "unallocated_budget_usd": 30,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_54", "scope_id": "scope_810",
+      "primary": {"name": "cost_per_attended_qualified_demo", "value": 7.02, "unit": "USD per demo", "status": "confirmed",
+                  "note": "365.16 spend / 52 attended demos; placement-approved ceiling 65 (ad-limit_240), the shared Northeast cap"},
+      "secondary": {"name": "qualified_demo_no_show_rate", "value": 17.97, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 20, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_55", "scope_id": "scope_810",
+      "primary": {"name": "cost_per_attended_qualified_demo", "value": 13.04, "unit": "USD per demo", "status": "confirmed",
+                  "note": "Northeast: costlier than ad_54 in the same shared cap; ceiling 65 (ad-limit_241) not used"},
+      "secondary": {"name": "qualified_demo_no_show_rate", "value": 15.56, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 20, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_55", "scope_id": "scope_811",
+      "primary": {"name": "cost_per_attended_qualified_demo", "value": 24.25, "unit": "USD per demo", "status": "confirmed",
+                  "note": "West Coast: 388.00 spend / 16 attended demos; scope cap 35, no ad-level ceiling"},
+      "secondary": {"name": "qualified_demo_no_show_rate", "value": 17.71, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 20, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_1560", "detail": "ad_54 Northeast: 365.16 spend, 52 attended demos at 7.02 each, 17.97% no-show (46 of 256); placement approval ceiling 65 (ad-limit_240, effective 2026-01-13)"},
+    {"source_id": "delivery_1561", "detail": "ad_55 Northeast: 365.16 spend, 28 attended demos at 13.04 each, 15.56% no-show (21 of 135); ceiling 65 (ad-limit_241)"},
+    {"source_id": "delivery_1562", "detail": "ad_55 West Coast: 388.00 spend, 16 attended demos at 24.25 each, 17.71% no-show (51 of 288); scope cap 35"}
+  ],
+  "rationale": "Fund ad_54 at $65 in the Northeast, the approved ceiling and the shared Northeast cap. It has 52 attended qualified demos on $365.16, which is $7.02 each, and a 17.97% no-show rate under the 20% cap. ad_55 is costlier in the Northeast ($13.04), so it gets no Northeast spend. The West Coast scope has its own $35 cap, and ad_55 is the only ad delivered there, with 16 attended demos at $24.25 each and a 17.71% no-show rate. The account note asks for room to be used where the results support it, and those 16 confirmed demos are within the no-show cap, so ad_55 takes the $35 West Coast cap, though at a high cost per demo. Total is $100 of the $130 budget, and $30 stays unallocated because the caps bind first.",
+  "what_would_change": "If ad_55's West Coast cost per demo stayed near $24.25 on more settled demos, the cap could be reduced to avoid the high cost. If ad_54's no-show rate rose above 20%, it would fail the cap and ad_55 (15.56% Northeast) would be the fallback at $13.04 per demo.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_266_ab.json",
+     "cited": [{"label": "ad_54 Northeast cost per demo", "value": 7.02}, {"label": "ad_54 demos", "value": 52}, {"label": "ad_54 spend", "value": 365.16},
+               {"label": "ad_54 no-show rate", "value": 17.97}, {"label": "ad_55 Northeast cost per demo", "value": 13.04}, {"label": "ad_55 West Coast cost per demo", "value": 24.25},
+               {"label": "ad_55 West Coast demos", "value": 16}, {"label": "ad_55 West Coast spend", "value": 388.0}, {"label": "Northeast cap", "value": 65.0}, {"label": "West Coast cap", "value": 35.0}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 130}]}
+  ]
+}

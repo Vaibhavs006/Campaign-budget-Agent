@@ -1,0 +1,56 @@
+{
+  "case_id": "case_267",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-21",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_47", "scope_id": "scope_1194", "allocation_usd": 120}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_47", "scope_id": "scope_1194",
+      "primary": {"name": "cost_per_unique_confirmed_ai_factory_guide_download", "value": 3.88, "unit": "USD per download", "status": "confirmed",
+                  "note": "174.39 spend / 45 confirmed downloads; the cost-and-capacity sizing message the placement requires"},
+      "secondary": {"name": "failed_guide_delivery_rate", "value": 6.12, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_46", "scope_id": "scope_1194",
+      "primary": {"name": "cost_per_unique_confirmed_ai_factory_guide_download", "value": 3.88, "unit": "USD per download", "status": "confirmed",
+                  "note": "Same cost and downloads as ad_47, but its copy is an overview, not the cost and capacity sizing message; not placement-approved"},
+      "secondary": {"name": "failed_guide_delivery_rate", "value": 5.0, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_49", "scope_id": "scope_1195",
+      "primary": {"name": "cost_per_unique_confirmed_ai_factory_guide_download", "value": 3.13, "unit": "USD per download", "status": "confirmed",
+                  "note": "West Coast scope is not eligible (eligible 0); not funded"},
+      "secondary": {"name": "failed_guide_delivery_rate", "value": 5.88, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_46", "element": "copy (not placement-approved)",
+     "proposed_change": "Do not run ad_46 in this placement until its copy names the cost and capacity sizing message. Its current copy is 'Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices.'",
+     "reference": "ads.ad_46 copy: 'overview of the systems and infrastructure choices'",
+     "reason": "The placement review requires the cost and capacity sizing message, and ad_46 describes an overview rather than sizing.",
+     "source_id": "delivery_2119"}
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_2120", "detail": "ad_47 Northeast (scope_1194): 174.39 spend, 45 confirmed downloads at 3.88 each, 6.12% failed deliveries (9 of 147); copy 'Sizing your next AI deployment?... explore cost and capacity considerations for your infrastructure team'"},
+    {"source_id": "delivery_2119", "detail": "ad_46 Northeast (scope_1194): 174.39 spend, 45 confirmed downloads at 3.88 each, 5.0% failed deliveries (9 of 180); overview copy, no sizing message"},
+    {"source_id": "scope_1194", "detail": "Northeast eligible, max spend 120"}
+  ],
+  "rationale": "Fund ad_47 at the full $120, the Northeast cap. Its copy carries the cost and capacity sizing message the placement review requires: 'Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.' It has 45 confirmed downloads on $174.39, which is $3.88 each, with a 6.12% failed-delivery rate under the 8% cap. ad_46 matches it on cost and count, but its copy is an overview, so it cannot be placed. On the sizing question: the data does not show that naming the audience more explicitly helps. The two ads with different messages (sizing vs overview) produced identical cost and download counts, and ad_47's copy already names the infrastructure team. The West Coast scope is not eligible.",
+  "what_would_change": "If ad_46's copy were changed to the sizing message and placement-approved, it could share the cap at the same $3.88 per download. An audience-explicitness test would need an arm that changes only the audience line on ad_47, with equal spend.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_267_ab.json",
+     "cited": [{"label": "ad_47 cost per download", "value": 3.88}, {"label": "ad_47 downloads", "value": 45}, {"label": "ad_47 spend", "value": 174.39},
+               {"label": "ad_47 failed rate", "value": 6.12}, {"label": "ad_46 failed rate", "value": 5.0}, {"label": "ad_49 West Coast cost per download", "value": 3.13},
+               {"label": "Northeast cap", "value": 120.0}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 120}]}
+  ]
+}

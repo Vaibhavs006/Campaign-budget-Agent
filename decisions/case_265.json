@@ -1,0 +1,51 @@
+{
+  "case_id": "case_265",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-14",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_33", "scope_id": "scope_808", "allocation_usd": 75},
+    {"ad_variant_id": "ad_34", "scope_id": "scope_809", "allocation_usd": 35}
+  ],
+  "unallocated_budget_usd": 40,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_33", "scope_id": "scope_808",
+      "primary": {"name": "cost_per_retained_eligible_case_order", "value": 3.08, "unit": "USD per order", "status": "confirmed",
+                  "note": "554.58 spend / 180 retained orders; placement-approved ceiling 75 (ad-limit_239), the shared Mumbai cap"},
+      "secondary": {"name": "eligible_case_return_rate", "value": 7.55, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_34", "scope_id": "scope_808",
+      "primary": {"name": "cost_per_retained_eligible_case_order", "value": 4.4, "unit": "USD per order", "status": "confirmed",
+                  "note": "Mumbai: costlier than ad_33 in the same shared cap; ceiling 75 (ad-limit_238) not used"},
+      "secondary": {"name": "eligible_case_return_rate", "value": 8.51, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_34", "scope_id": "scope_809",
+      "primary": {"name": "cost_per_retained_eligible_case_order", "value": 5.95, "unit": "USD per order", "status": "confirmed",
+                  "note": "Delhi NCR: 589.23 spend / 99 retained orders; scope cap 35, no ad-level ceiling"},
+      "secondary": {"name": "eligible_case_return_rate", "value": 7.76, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_1558", "detail": "ad_33 Mumbai: 554.58 spend, 180 retained eligible orders at 3.08 each, 7.55% returns (108 of 1431); placement approval ceiling 75 (ad-limit_239, effective 2026-05-13)"},
+    {"source_id": "delivery_1557", "detail": "ad_34 Mumbai: 554.58 spend, 126 retained orders at 4.40 each, 8.51% returns (36 of 423); ceiling 75 (ad-limit_238)"},
+    {"source_id": "delivery_1559", "detail": "ad_34 Delhi NCR: 589.23 spend, 99 retained orders at 5.95 each, 7.76% returns (162 of 2088); scope cap 35"}
+  ],
+  "rationale": "Fund ad_33 at $75 in Mumbai, the approved placement ceiling, which is also the shared Mumbai cap. It has 180 retained eligible orders on $554.58, which is $3.08 each, with a 7.55% return rate under the 10% cap. ad_34 costs $4.40 in Mumbai, so it gets no Mumbai spend. The Delhi NCR scope has its own $35 cap, and ad_34 is the only ad delivered there, with 99 retained orders at $5.95 each and a 7.76% return rate. The account note asks to use room where the delivery results support it, so ad_34 takes the $35 Delhi cap. Total is $110 of the $150 budget, so $40 stays unallocated because the caps bind before the budget does.",
+  "what_would_change": "If the Mumbai placement approval for ad_33 lapsed, ad_34 at $4.40 could take the Mumbai cap. If the Delhi cap rose, ad_34 at $5.95 could take more. If ad_33's returns settled above 10%, it would fail the cap.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_265_ab.json",
+     "cited": [{"label": "ad_33 Mumbai cost per order", "value": 3.08}, {"label": "ad_33 Mumbai orders", "value": 180}, {"label": "ad_33 Mumbai spend", "value": 554.58},
+               {"label": "ad_33 return rate", "value": 7.55}, {"label": "ad_34 Mumbai cost per order", "value": 4.4}, {"label": "ad_34 Delhi cost per order", "value": 5.95},
+               {"label": "ad_34 Delhi orders", "value": 99}, {"label": "ad_34 Delhi return rate", "value": 7.76}, {"label": "Mumbai cap", "value": 75.0}, {"label": "Delhi cap", "value": 35.0}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 150}]}
+  ]
+}

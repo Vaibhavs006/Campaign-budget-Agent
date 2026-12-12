@@ -1,0 +1,64 @@
+{
+  "case_id": "case_264",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-18",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_24", "scope_id": "scope_1400", "allocation_usd": 80},
+    {"ad_variant_id": "ad_25", "scope_id": "scope_1401", "allocation_usd": 60}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_24", "scope_id": "scope_1400",
+      "primary": {"name": "cost_per_unique_confirmed_guide_download", "value": 5.6, "unit": "USD per download", "status": "confirmed",
+                  "note": "336.12 spend / 60 confirmed downloads; ceiling 80 (ad-limit_526, the latest visible limit)"},
+      "secondary": {"name": "failed_guide_delivery_rate", "value": 4.6, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_25", "scope_id": "scope_1401",
+      "primary": {"name": "cost_per_unique_confirmed_guide_download", "value": 8.0, "unit": "USD per download", "status": "confirmed",
+                  "note": "336.12 spend / 42 confirmed downloads; ceiling 60 (ad-limit_527)"},
+      "secondary": {"name": "failed_guide_delivery_rate", "value": 5.68, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_25", "element": "finance-specific example line (proposed test)",
+     "proposed_change": "Add one finance-specific example line to ad_25's copy, after the existing FinServ opener. Cue, audience, placement, offer, destination, CTA and the FinServ cover stay fixed.",
+     "reference": "ad_25 copy: 'Building APIs in financial services? Get the FinServ edition of Postman's guide to managing API sprawl and avoiding unexpected changes.'",
+     "reason": "ad_25 is the only ad in this case whose guide is the finance edition, so it is the only one where finance-specific examples can help a reader recognise the right guide. A general-edition ad with finance examples would blur which guide it advertises.",
+     "source_id": "delivery_2401"}
+  ],
+  "comparisons": [
+    {
+      "status": "proposed",
+      "comparison_id": "proposed-264-finance-example",
+      "arms": ["ad_25 as delivered", "ad_25 with one finance-specific example line"],
+      "varied": "One added finance-specific example line in the copy",
+      "held_fixed": "FinServ cover, cue, audience, placement, offer, destination, CTA, dates and total arm spend",
+      "decision_rule": "Switch to arm B only if its cost per confirmed download is at or below ad_25's 8.00 with failures at or below 8%, after at least 32 USD of media per arm.",
+      "estimated_cost_usd": 64,
+      "available_for_test_usd": 0,
+      "fits_budget": false,
+      "feasibility": "Awaiting approval, and not fundable within the $140 left: the rollout uses the full $140 across ad_24 (80) and ad_25 (60). The brief's testing allowance is on a 560 total that the request row does not carry."
+    }
+  ],
+  "evidence_refs": [
+    {"source_id": "delivery_2400", "detail": "ad_24 US (scope_1400): 336.12 spend, 60 confirmed downloads at 5.60 each, 4.6% failed deliveries (12 of 261); current signed ceiling 80 (ad-limit_526, effective 2026-02-17) supersedes the provisional 92 (ad-limit_525)"},
+    {"source_id": "delivery_2401", "detail": "ad_25 Canada (scope_1401): 336.12 spend, 42 confirmed downloads at 8.00 each, 5.68% failed deliveries (15 of 264); signed ceiling 60 (ad-limit_527, effective 2026-02-17)"},
+    {"source_id": "scope_1401", "detail": "Canada eligible, max spend 140; the shared cap covering ad_24 and ad_25 is $140 (the 2026-02-17 version; the 2026-02-11 version of $148 is superseded)"}
+  ],
+  "rationale": "The $140 left goes into next week's budget and is fully allocated: $80 to ad_24 and $60 to ad_25, which together equal the current shared cap of $140. The 2026-02-17 signed clearances set the ceilings ($80 and $60), and they supersede the 2026-02-11 provisional limit of $92 for ad_24 and the $148 shared cap. ad_24 is the cheaper per download ($5.60 on 60 downloads, against $8.00 on 42 for ad_25), and both pass the 8% failed-delivery cap (4.6% and 5.68%). Ad_25 is funded at its ceiling because it is the only FinServ-edition ad, and it still meets the cap. For the draft question on finance-specific examples: the test is proposed on ad_25, the only ad whose guide is the finance edition, as a single added example line. It is awaiting approval, and it cannot be funded inside the $140 that the rollout uses.",
+  "what_would_change": "If the finance-example test is approved with its own budget, it could run with at least $32 per arm on ad_25 and be switched in only if its cost per download is at or below $8.00. If ad_24's ceiling rose, more of the shared cap could go to the cheaper ad.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_264_ab.json",
+     "cited": [{"label": "ad_24 cost per download", "value": 5.6}, {"label": "ad_24 downloads", "value": 60}, {"label": "ad_24 failed rate", "value": 4.6},
+               {"label": "ad_24 current ceiling", "value": 80.0}, {"label": "ad_24 superseded ceiling", "value": 92.0},
+               {"label": "ad_25 cost per download", "value": 8.0}, {"label": "ad_25 downloads", "value": 42}, {"label": "ad_25 failed rate", "value": 5.68},
+               {"label": "ad_25 ceiling", "value": 60.0}, {"label": "shared cap", "value": 140.0}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 140}]}
+  ]
+}
