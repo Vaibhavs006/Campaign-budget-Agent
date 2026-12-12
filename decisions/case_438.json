@@ -1,0 +1,177 @@
+{
+  "case_id": "case_438",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-10",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_163",
+      "scope_id": "scope_179",
+      "allocation_usd": 135
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_163",
+      "scope_id": "scope_179",
+      "primary": {
+        "name": "cost_per_first_confirmed_two_channel_cross_post",
+        "value": 3.83,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "597.90 spend / 156 cross-posts (US Eastern, treatment arm); scope_179 cap 135 applies"
+      },
+      "secondary": {
+        "name": "two_channel_publication_failure_rate",
+        "value": 10.81,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_58",
+      "scope_id": "scope_179",
+      "primary": {
+        "name": "cost_per_first_confirmed_two_channel_cross_post",
+        "value": 8.3,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "597.90 spend / 72 cross-posts; control arm, ranked second"
+      },
+      "secondary": {
+        "name": "two_channel_publication_failure_rate",
+        "value": 11.24,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_61",
+      "scope_id": "scope_180",
+      "primary": {
+        "name": "cost_per_first_confirmed_two_channel_cross_post",
+        "value": 2.73,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "508.20 spend / 186 cross-posts; scope_180 is ineligible (X), not a funding source"
+      },
+      "secondary": {
+        "name": "two_channel_publication_failure_rate",
+        "value": 11.11,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_438",
+      "arms": [
+        "ad_58 (arm_01, delivery_602): control 'Schedule a test post' caption and CTA",
+        "ad_163 (arm_02, delivery_603): opening line added and CTA changed to 'Learn More'"
+      ],
+      "varied": [
+        "opening line added and CTA label changed (bundled: two elements change together)"
+      ],
+      "held_fixed": [
+        "audience",
+        "platform and placement (US Eastern)",
+        "delivery dates",
+        "media asset",
+        "offer",
+        "original body copy",
+        "spend per arm 597.90"
+      ],
+      "finding": "The treatment delivered 156 first confirmed cross-posts at 3.83 vs 72 at 8.30 on equal spend, with publication failure at 10.81% (within 12%). Because the opening line and the CTA changed together, the gain cannot be credited to one element."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_602",
+      "detail": "ad_58 control, US Eastern, 597.90 spend, 72 cross-posts, 60 failures of 534 (11.24%)"
+    },
+    {
+      "source_id": "delivery_603",
+      "detail": "ad_163 treatment, US Eastern, 597.90 spend, 156 cross-posts, 72 failures of 666 (10.81%)"
+    },
+    {
+      "source_id": "delivery_604",
+      "detail": "ad_61 scope_180 delivery; scope_180 is ineligible (X), not funded"
+    }
+  ],
+  "rationale": "Fund ad_163 at the full $135 of scope_179's cap. It is the treatment arm: 156 confirmed cross-posts at 3.83 each, with a 10.81% publication failure rate (limit 12%). But the claim is not a single-edit claim. The treatment added an opening line and changed the CTA from 'Schedule a test post' to 'Learn More' at the same time, so the team cannot credit the creative edit to either one alone. It can be repeated only as a bundled change in US Eastern (scope_179); scope_180 is ineligible. The next test should change one element at a time.",
+  "what_would_change": "A single-element test that isolates the opening line or the CTA label would show which change drives the result. If ad_58's control rate fell below 12% on settlement, the result would still stand.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_438.json",
+      "cited": [
+        {
+          "label": "ad_163 spend",
+          "value": 597.9
+        },
+        {
+          "label": "ad_163 outcomes",
+          "value": 156
+        },
+        {
+          "label": "ad_163 cost per outcome",
+          "value": 3.83
+        },
+        {
+          "label": "ad_163 secondary rate pct",
+          "value": 10.81
+        },
+        {
+          "label": "ad_58 outcomes",
+          "value": 72
+        },
+        {
+          "label": "ad_58 cost per outcome",
+          "value": 8.3
+        }
+      ]
+    },
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_438_ab.json",
+      "cited": [
+        {
+          "label": "ab-test_438 ad_58 outcomes",
+          "value": 72
+        },
+        {
+          "label": "ab-test_438 ad_163 outcomes",
+          "value": 156
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 135
+        },
+        {
+          "label": "failure cap pct",
+          "value": 12
+        }
+      ]
+    }
+  ]
+}

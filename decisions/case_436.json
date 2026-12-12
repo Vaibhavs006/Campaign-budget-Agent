@@ -1,0 +1,151 @@
+{
+  "case_id": "case_436",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-17",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_68",
+      "scope_id": "scope_920",
+      "allocation_usd": 72
+    }
+  ],
+  "unallocated_budget_usd": 73,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_68",
+      "scope_id": "scope_920",
+      "primary": {
+        "name": "cost_per_fulfilled_featured_multipack_order",
+        "value": 8.62,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "1344.72 spend / 156 orders (West Midlands); ad-limit_343 approved local backup 72 applies"
+      },
+      "secondary": {
+        "name": "stock_related_cancellation_rate",
+        "value": 6.35,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_67",
+      "scope_id": "scope_919",
+      "primary": {
+        "name": "cost_per_fulfilled_featured_multipack_order",
+        "value": 5.75,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "1344.72 spend / 234 orders (Greater London); latest visible limit is 0 (ad-limit_341, local stock that cannot be transferred), so no spend"
+      },
+      "secondary": {
+        "name": "stock_related_cancellation_rate",
+        "value": 5.56,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_341",
+      "detail": "ad_67 scope_919 updated operations approval 0, effective 2026-12-16; latest visible at as-of, so it governs"
+    },
+    {
+      "source_id": "ad-limit_342",
+      "detail": "ad_67 next release 145, effective 2026-12-21; after as-of, ignored"
+    },
+    {
+      "source_id": "ad-limit_340",
+      "detail": "ad_67 scope_919 provisional 145, effective 2026-12-11; superseded"
+    },
+    {
+      "source_id": "ad-limit_343",
+      "detail": "ad_68 scope_920 approved local backup 72, effective 2026-12-16"
+    },
+    {
+      "source_id": "delivery_1720",
+      "detail": "ad_67 scope_919 delivery: 1344.72 spend, 234 orders, 41 cancellations of 738"
+    },
+    {
+      "source_id": "delivery_1721",
+      "detail": "ad_68 scope_920 delivery: 1344.72 spend, 156 orders, 52 cancellations of 819"
+    }
+  ],
+  "rationale": "Only $72 of the $145 can be used, on ad_68 in scope_920 (West Midlands), at its approved local backup of 72 (ad-limit_343). It costs 8.62 per fulfilled featured multipack order, with a 6.35% stock cancellation rate (limit 8%). ad_67 in Greater London is cheaper (5.75) but its latest visible limit is 0 (ad-limit_341, effective 2026-12-16): the stock is local and cannot be transferred. The 145 release (ad-limit_342) takes effect after the as-of date, so it is not applied. The remaining $73 is unallocated.",
+  "what_would_change": "If ad-limit_342's 145 release for ad_67 applied at the cutoff, ad_67 could take up to 145 at 5.75 per order. A larger local backup for ad_68 would let it use more of the $145.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_436.json",
+      "cited": [
+        {
+          "label": "ad_68 spend",
+          "value": 1344.72
+        },
+        {
+          "label": "ad_68 outcomes",
+          "value": 156
+        },
+        {
+          "label": "ad_68 cost per outcome",
+          "value": 8.62
+        },
+        {
+          "label": "ad_68 secondary rate pct",
+          "value": 6.35
+        },
+        {
+          "label": "ad_67 outcomes",
+          "value": 234
+        },
+        {
+          "label": "ad_67 cost per outcome",
+          "value": 5.75
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_341",
+      "cited": [
+        {
+          "label": "ad_67 limit",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_343",
+      "cited": [
+        {
+          "label": "ad_68 backup",
+          "value": 72
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 145
+        }
+      ]
+    }
+  ]
+}

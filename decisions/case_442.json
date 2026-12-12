@@ -1,0 +1,154 @@
+{
+  "case_id": "case_442",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-02",
+  "budget_usd": 120,
+  "objective": "max_confirmed_outcomes",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_13",
+      "scope_id": "scope_293",
+      "allocation_usd": 42
+    },
+    {
+      "ad_variant_id": "ad_12",
+      "scope_id": "scope_294",
+      "allocation_usd": 58
+    }
+  ],
+  "unallocated_budget_usd": 20,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_13",
+      "scope_id": "scope_293",
+      "primary": {
+        "name": "projected_first_fulfilled_app_orders_bundle",
+        "value": 10,
+        "unit": "orders (fixed option, not prorated)",
+        "status": "projected",
+        "derived": true,
+        "note": "two-market bundle: 42 Seattle spend for 10 qualifying orders; standalone Seattle video (60 for 12) fails the 12% market cap at 3 of 20 installs"
+      },
+      "secondary": {
+        "name": "seven_day_uninstall_rate_seattle_bundle",
+        "value": 8.33,
+        "unit": "percent",
+        "status": "projected",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "derived": true,
+        "note": "rollout uninstall limit 10%; per-market cap 12% also met"
+      }
+    },
+    {
+      "ad_variant_id": "ad_12",
+      "scope_id": "scope_294",
+      "primary": {
+        "name": "projected_first_fulfilled_app_orders_bundle",
+        "value": 7,
+        "unit": "orders (fixed option, not prorated)",
+        "status": "projected",
+        "derived": true,
+        "note": "two-market bundle: 58 Boston spend for 7 qualifying orders; standalone Boston text (60 for 8) is not bought because it overlaps the bundle"
+      },
+      "secondary": {
+        "name": "seven_day_uninstall_rate_boston_bundle",
+        "value": 5.56,
+        "unit": "percent",
+        "status": "projected",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "derived": true,
+        "note": "rollout uninstall limit 10%; per-market cap 12% also met"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_19",
+      "detail": "ad_13 scope_293 (Seattle) signed placement clearance 62, effective 2026-06-01; binding at the as-of date"
+    },
+    {
+      "source_id": "ad-limit_20",
+      "detail": "ad_13 scope_293 revised clearance 57, effective 2026-06-03; after as-of, ignored"
+    },
+    {
+      "source_id": "ad-limit_18",
+      "detail": "ad_13 scope_293 provisional 72, effective 2026-05-28; superseded"
+    },
+    {
+      "source_id": "delivery_759",
+      "detail": "ad_13 Seattle delivery, 105.0 historical spend, 23 orders"
+    },
+    {
+      "source_id": "delivery_760",
+      "detail": "ad_12 Boston delivery, 105.0 historical spend, 18 orders"
+    },
+    {
+      "source_id": "scope_294",
+      "detail": "Boston scope cap 64, no ad-level limit for ad_12"
+    }
+  ],
+  "rationale": "Book the two-market bundle: $42 on ad_13 in Seattle (10 orders, 1 uninstall of 12 installs) and $58 on ad_12 in Boston (7 orders, 1 uninstall of 18 installs). That projects 17 first fulfilled app orders for $100, with $20 unallocated. The standalone Seattle video buy is excluded because it projects 3 uninstalls from 20 installs (15%), above the 12% cap in every funded market. The Boston text buy (8 orders for $60) is the alternative, but it fewer orders and it overlaps the bundle, which cannot be combined with either standalone buy. The bundle's combined rollout uninstall rate is 2 of 30 (6.67%), within the 10% limit. Both bundle amounts are within their scope caps: Seattle's signed clearance of 62 (ad-limit_19) and Boston's cap of 64.",
+  "what_would_change": "If the Seattle standalone's uninstall count fell to 2 or fewer of 20, it would be within the 12% cap and could be compared with the bundle. The bundle counts are fixed and do not change.",
+  "evidence_used": [
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_19",
+      "cited": [
+        {
+          "label": "ad_13 Seattle clearance",
+          "value": 62
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_20",
+      "cited": [
+        {
+          "label": "ad_13 Seattle revised clearance after as-of",
+          "value": 57
+        }
+      ]
+    },
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_442.json",
+      "cited": [
+        {
+          "label": "ad_13 Seattle outcomes",
+          "value": 23
+        },
+        {
+          "label": "ad_12 Boston outcomes",
+          "value": 18
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 120
+        },
+        {
+          "label": "market uninstall cap pct",
+          "value": 12
+        },
+        {
+          "label": "rollout uninstall limit pct",
+          "value": 10
+        }
+      ]
+    }
+  ]
+}

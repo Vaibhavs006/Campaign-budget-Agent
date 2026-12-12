@@ -1,0 +1,169 @@
+{
+  "case_id": "case_441",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-20",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_47",
+      "scope_id": "scope_921",
+      "allocation_usd": 60
+    },
+    {
+      "ad_variant_id": "ad_47",
+      "scope_id": "scope_922",
+      "allocation_usd": 35
+    }
+  ],
+  "unallocated_budget_usd": 25,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_47",
+      "scope_id": "scope_921",
+      "primary": {
+        "name": "cost_per_unique_confirmed_ai_factory_guide_download",
+        "value": 3.62,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "206.07 spend / 57 downloads (Northeast); ad-limit_345 placement approval 60 applies, and it is the scope's shared cap"
+      },
+      "secondary": {
+        "name": "failed_guide_delivery_rate",
+        "value": 5.84,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_46",
+      "scope_id": "scope_921",
+      "primary": {
+        "name": "cost_per_unique_confirmed_ai_factory_guide_download",
+        "value": 5.28,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "206.07 spend / 39 downloads (Northeast); ranked second, scope_921 cap used by ad_47"
+      },
+      "secondary": {
+        "name": "failed_guide_delivery_rate",
+        "value": 6.06,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_47",
+      "scope_id": "scope_922",
+      "primary": {
+        "name": "cost_per_unique_confirmed_ai_factory_guide_download",
+        "value": 7.3,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "218.94 spend / 30 downloads (West Coast); second approved market, scope_922 cap 35 applies"
+      },
+      "secondary": {
+        "name": "failed_guide_delivery_rate",
+        "value": 4.84,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_345",
+      "detail": "ad_47 scope_921 placement approval 60, effective 2026-08-19; binding"
+    },
+    {
+      "source_id": "ad-limit_344",
+      "detail": "ad_46 scope_921 placement approval 60, effective 2026-08-19; scope cap used by ad_47"
+    },
+    {
+      "source_id": "delivery_1723",
+      "detail": "ad_47 Northeast delivery: 206.07 spend, 57 downloads, 8 failures of 137"
+    },
+    {
+      "source_id": "delivery_1724",
+      "detail": "ad_47 West Coast delivery: 218.94 spend, 30 downloads, 6 failures of 124; passes the 8% cap"
+    }
+  ],
+  "rationale": "Fund ad_47 in the Northeast at $60 (its approval and the scope cap): 3.62 per unique confirmed download on 57 downloads, with a 5.84% failure rate (limit 8%). That is the strongest version in its market. Under the account note, the second approved market (West Coast) gets its room where the delivery-level results pass: ad_47 there is at $35 (its cap), at 7.30 per download with a 4.84% failure rate. That totals $95, leaving $25 unallocated. ad_46 in the Northeast costs more (5.28) and has no room left.",
+  "what_would_change": "If the Northeast cap rose, ad_46 (5.28 per download) could take the remaining room there. A higher West Coast cap would let ad_47 use more of the $25.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_441.json",
+      "cited": [
+        {
+          "label": "ad_47 Northeast spend",
+          "value": 206.07
+        },
+        {
+          "label": "ad_47 Northeast outcomes",
+          "value": 57
+        },
+        {
+          "label": "ad_47 Northeast cost per outcome",
+          "value": 3.62
+        },
+        {
+          "label": "ad_47 Northeast secondary rate pct",
+          "value": 5.84
+        },
+        {
+          "label": "ad_47 West Coast outcomes",
+          "value": 30
+        },
+        {
+          "label": "ad_47 West Coast cost per outcome",
+          "value": 7.3
+        },
+        {
+          "label": "ad_47 West Coast secondary rate pct",
+          "value": 4.84
+        },
+        {
+          "label": "ad_46 outcomes",
+          "value": 39
+        },
+        {
+          "label": "ad_46 cost per outcome",
+          "value": 5.28
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_345",
+      "cited": [
+        {
+          "label": "ad_47 approval",
+          "value": 60
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 120
+        }
+      ]
+    }
+  ]
+}
