@@ -1,0 +1,70 @@
+{
+  "case_id": "case_161",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-26",
+  "budget_usd": 125,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_92", "scope_id": "scope_208", "allocation_usd": 125}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_92", "scope_id": "scope_208",
+      "primary": {"name": "cost_per_retained_air_monarch_iv_order", "value": 9.83, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "eligible_air_monarch_iv_return_rate", "value": 9.35, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_173", "scope_id": "scope_208",
+      "primary": {"name": "cost_per_retained_air_monarch_iv_order", "value": 5.65, "unit": "USD", "status": "confirmed",
+                  "note": "treatment arm pooled over delivery_648 and delivery_649 (same arm and scope; 638.85 spend, 113 orders)"},
+      "secondary": {"name": "eligible_air_monarch_iv_return_rate", "value": 10.46, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": false}
+    },
+    {
+      "ad_variant_id": "ad_93", "scope_id": "scope_209",
+      "primary": {"name": "cost_per_retained_air_monarch_iv_order", "value": 3.74, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "eligible_air_monarch_iv_return_rate", "value": 9.47, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_92", "element": "caption opening line (current copy, keep)",
+     "proposed_change": "Go live with ad_92 as delivered: keep the original first sentence.",
+     "reference": "Original caption (ab-test_161 control arm)",
+     "reason": "It is the only version of the two arms whose return rate (9.35%) is under the 10% limit, and it is the control of the completed comparison.",
+     "source_id": "ab-test_161"},
+    {"ad_variant_id": "ad_173", "element": "caption opening line: 'Check available Air Monarch IV sizes before ordering.'",
+     "proposed_change": "Do not ship the size-message opener yet. It fails the return cap at 10.46%. Follow up with a size-fit cue (see the follow-up test) before any rollout.",
+     "reference": "“Check available Air Monarch IV sizes before ordering.” added before the original first sentence",
+     "reason": "It cost less per retained order (5.65 against 9.83) but its return rate breaks the 10% limit in the latest returns review.",
+     "source_id": "ab-test_161"}
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_161",
+      "arms": ["arm_01 (ad_92, incumbent)", "arm_02 (ad_173, size-message opener)"],
+      "varied": ["caption: adds 'Check available Air Monarch IV sizes before ordering.' before the original first sentence"],
+      "held_fixed": ["offer and CTA", "original body copy", "media", "California market, channel and delivery dates", "audience eligibility", "spend 638.85 per arm (pooled)"],
+      "finding": "The size-message arm produced 113 retained orders at 5.65 each (two deliveries pooled, same arm and scope, 638.85 spend) against 65 at 9.83 for the incumbent. Its return rate was 10.46% against the incumbent's 9.35%, so the size message wins on sales but breaks the 10% limit. The test supports a better sales result that cannot ship as is, and points to a returns problem with the size message."}
+  ],
+  "evidence_refs": [
+    {"source_id": "ab-test_161", "detail": "Completed California comparison; arm_02 pooled over delivery_648 and delivery_649; both arms confirmed"},
+    {"source_id": "delivery_647", "detail": "incumbent ad_92 California: 638.85 spend, 65 retained orders, 9.83 each; 50 of 535 returns (9.35%)"},
+    {"source_id": "delivery_648", "detail": "size-message ad_173 California (part 1): 383.35 spend, 30 retained orders"},
+    {"source_id": "delivery_649", "detail": "size-message ad_173 California (part 2): 255.5 spend, 83 retained orders; combined 57 of 545 returns (10.46%)"},
+    {"source_id": "delivery_650", "detail": "ad_93 New York (scope_209, eligible 0): 3.74 each, not eligible"},
+    {"source_id": "scope_208", "detail": "California eligible, max spend 125"}
+  ],
+  "rationale": "The size-message edit wins on sales (5.65 against 9.83 per retained order) but its return rate is 10.46% against the 10% limit, so it cannot ship. The incumbent ad_92 is under the limit (9.35%) and is the control of the completed test, so it goes live with the full $125. The test shows that a size message lifts retained sales but raises returns, so the follow-up should keep the size information while reducing returns, not just move it earlier. ad_93 in New York is not eligible.",
+  "what_would_change": "If the size-message arm's return rate settles at or below 10% on a later review, the message could ship. Propose one follow-up: add a short fit cue (for example, 'Check your usual size and width before ordering') beside the size message, keeping the same media, CTA and offer, and test it against the current opener. Switch only if the size-fit version keeps cost below 9.83 with returns at or below 10%.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_161_ab.json",
+     "cited": [{"label": "ad_92 cost", "value": 9.83}, {"label": "ad_92 return rate", "value": 9.35}, {"label": "ad_92 retained orders", "value": 65},
+               {"label": "ad_173 cost", "value": 5.65}, {"label": "ad_173 return rate", "value": 10.46}, {"label": "ad_173 retained orders", "value": 113},
+               {"label": "ad_93 NY cost", "value": 3.74}, {"label": "arm spend", "value": 638.85}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 125}, {"label": "return cap", "value": 10}]}
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "case_id": "case_166",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-07",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_179", "scope_id": "scope_223", "allocation_usd": 145}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_179", "scope_id": "scope_223",
+      "primary": {"name": "cost_per_verified_first_published_project", "value": 4.67, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "post_publish_verification_failure_rate", "value": 8.54, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_113", "scope_id": "scope_223",
+      "primary": {"name": "cost_per_verified_first_published_project", "value": 10.61, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "post_publish_verification_failure_rate", "value": 8.8, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_114", "scope_id": "scope_224",
+      "primary": {"name": "cost_per_verified_first_published_project", "value": 3.31, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "post_publish_verification_failure_rate", "value": 8.62, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_179", "element": "caption opening line: 'Run the required workflow before publishing your...'",
+     "proposed_change": "Claim and keep the opening that asks builders to run the required workflow before publishing, in the Northeast.",
+     "reference": "“Run the required workflow before publishing your ...” (ab-test_166 treatment)",
+     "reason": "In the completed Northeast test it produced 225 verified projects against 99 for the control, on equal spend (1050.3), at 4.67 against 10.61 per project.",
+     "source_id": "ab-test_166"}
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_166",
+      "arms": ["arm_01 (ad_113, Lovable control)", "arm_02 (ad_179, treatment)"],
+      "varied": ["caption opening: 'Ready to share your first Lovable project? Verify t...' (control) versus 'Run the required workflow before publishing your...' (treatment)"],
+      "held_fixed": ["audience eligibility", "platform and placement", "delivery dates", "media asset", "offer", "original body copy", "arm spend 1050.3"],
+      "finding": "Treatment ad_179 produced 225 verified projects at 4.67 each; control ad_113 produced 99 at 10.61 each. Post-publish failure rates were 8.54% and 8.80%, both within 10%. The result supports the workflow-first opener in the Northeast only."
+    }
+  ],
+  "evidence_refs": [
+    {"source_id": "ab-test_166", "detail": "Completed Northeast comparison, both arms confirmed, reported 2025-12-12"},
+    {"source_id": "delivery_669", "detail": "control ad_113 Northeast: 1050.3 spend, 99 verified projects, 10.61 each; 99 of 1125 failures (8.80%)"},
+    {"source_id": "delivery_670", "detail": "treatment ad_179 Northeast: 1050.3 spend, 225 verified projects, 4.67 each; 63 of 738 failures (8.54%)"},
+    {"source_id": "delivery_671", "detail": "ad_114 West Coast (scope_224, eligible 0): 3.31 each, not eligible"},
+    {"source_id": "scope_223", "detail": "Northeast eligible, max spend 145"}
+  ],
+  "rationale": "Claim: the opener that asks builders to run the required workflow before publishing more than doubled verified first projects at equal spend (225 against 99) and cut the cost from 10.61 to 4.67, with both arms under the 10% failure limit. Repeat it in the Northeast, the only eligible repeat market. Fund ad_179 with the full $145 cap. West Coast's ad_114 is cheaper (3.31) but that scope is not eligible.",
+  "what_would_change": "If ad_179's failure rate settles above 10%, revert to the control opener. A West Coast eligibility change would make ad_114 (3.31) a candidate to test.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_166_ab.json",
+     "cited": [{"label": "arm spend", "value": 1050.3}, {"label": "ad_179 projects", "value": 225}, {"label": "ad_179 cost", "value": 4.67},
+               {"label": "ad_179 failure rate", "value": 8.54}, {"label": "ad_113 projects", "value": 99}, {"label": "ad_113 cost", "value": 10.61},
+               {"label": "ad_114 West Coast cost", "value": 3.31}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 145}, {"label": "failure cap", "value": 10}]}
+  ]
+}

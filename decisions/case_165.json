@@ -1,0 +1,55 @@
+{
+  "case_id": "case_165",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-06",
+  "budget_usd": 125,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_135", "scope_id": "scope_1388", "allocation_usd": 72},
+    {"ad_variant_id": "ad_136", "scope_id": "scope_1389", "allocation_usd": 53}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_135", "scope_id": "scope_1388",
+      "primary": {"name": "cost_per_first_verified_agent_change_review", "value": 4.56, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "first_exercise_test_failure_rate", "value": 9.09, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 12, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_136", "scope_id": "scope_1389",
+      "primary": {"name": "cost_per_first_verified_agent_change_review", "value": 7.30, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "first_exercise_test_failure_rate", "value": 10.47, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 12, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+    {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": ["current ad_135 (demo preview first)", "ad_135 with a passing test result shown before the demo preview"],
+      "varied": ["order of the opening: passing exercise test result shown before the demo preview"],
+      "held_fixed": ["Northeast developers setting up the Cursor starter repo (scope_1388)", "LinkedIn feed", "macOS desktop", "media family and copy", "CTA Open the starter exercise", "shared cap", "spend per arm"],
+      "decision_rule": "Show the passing-result-first version only if its cost per first verified review is below 4.56 and its test-failure rate stays at or below 12% after both arms settle.",
+      "feasibility": "The test is awaiting approval, so it cannot run in next week's flight. Run it after approval, sharing the shared cap across both arms. The current ad is assumed to show the demo preview first."
+    }
+  ],
+  "evidence_refs": [
+    {"source_id": "ad-limit_502", "detail": "Current signed clearance for ad_135 (Northeast), $72, effective 2026-10-05"},
+    {"source_id": "ad-limit_503", "detail": "Current signed clearance for ad_136 (West Coast), $53, effective 2026-10-05"},
+    {"source_id": "ad-limit_501", "detail": "Earlier provisional $84 for ad_135, superseded by the 10-05 clearance"},
+    {"source_id": "delivery_2385", "detail": "ad_135 Northeast: 438.06 spend, 96 confirmed reviews, 4.56 each; 46 of 506 failures (9.09%)"},
+    {"source_id": "delivery_2386", "detail": "ad_136 West Coast: 438.06 spend, 60 confirmed reviews, 7.30 each; 27 of 258 failures (10.47%)"},
+    {"source_id": "request case_165", "detail": "Shared cap for ad_135 and ad_136 together is $125 (published and effective 2026-10-05); the $133 cap from 2026-09-29 is superseded"}
+  ],
+  "rationale": "The client has $125 and the shared cap published on 2026-10-05 is also $125, so $125 can go into next week's budget. The per-ad signed clearances are $72 for ad_135 and $53 for ad_136, which add to $125, so the shared cap and the clearances agree. Fund ad_135 at $72 (4.56 per review, 9.09% failures) and ad_136 at $53 (7.30 per review, 10.47% failures). Both pass the 12% limit. Nothing is left unallocated. The passing-result-first question is a proposed test that waits for approval.",
+  "what_would_change": "If the shared cap is revised below $125, the allocation falls with it, starting with ad_136 (the higher cost per review). If ad_135's failure rate settles above 12%, move its share to ad_136 only within its own $53 clearance.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_165_ab.json",
+     "cited": [{"label": "ad_135 cost", "value": 4.56}, {"label": "ad_135 failure rate", "value": 9.09}, {"label": "ad_136 cost", "value": 7.3},
+               {"label": "ad_136 failure rate", "value": 10.47}, {"label": "ad_135 signed clearance", "value": 72.0}, {"label": "ad_136 signed clearance", "value": 53.0}]},
+    {"tool": "record", "source_id": "ad-limit_502", "cited": [{"label": "signed clearance", "value": 72}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget left", "value": 125}, {"label": "shared cap", "value": 125}, {"label": "superseded shared cap", "value": 133}]}
+  ]
+}

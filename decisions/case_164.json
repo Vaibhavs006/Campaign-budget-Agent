@@ -1,0 +1,55 @@
+{
+  "case_id": "case_164",
+  "campaign_id": "campaign_01",
+  "as_of": "2026-01-29",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_01", "scope_id": "scope_400", "allocation_usd": 120}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_01", "scope_id": "scope_400",
+      "primary": {"name": "cost_per_unique_confirmed_kit_request", "value": 4.86, "unit": "USD", "status": "confirmed",
+                  "note": "signed 7-day reconciliation visible at 2026-01-29 (23 requests, 2026-01-26); the 2026-01-29 dashboard export (27) is operational and not used; the 2026-01-30 signed review (13) is after the cutoff"},
+      "secondary": {"name": "kit_eligibility_rejection_rate", "value": 9.3, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 12, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_05", "scope_id": "scope_400",
+      "primary": {"name": "cost_per_unique_confirmed_kit_request", "value": 6.58, "unit": "USD", "status": "confirmed",
+                  "note": "signed 7-day reconciliation (17 requests, 2026-01-26)"},
+      "secondary": {"name": "kit_eligibility_rejection_rate", "value": 9.62, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 12, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_01", "scope_id": "scope_401",
+      "primary": {"name": "cost_per_unique_confirmed_kit_request", "value": 3.99, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "kit_eligibility_rejection_rate", "value": 9.68, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 12, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_01", "element": "creative version",
+     "proposed_change": "Fund ad_01 for the NYC anchoring-kit placement with the full $120.",
+     "reference": null,
+     "reason": "The lower cost per confirmed request in the eligible NYC scope (4.86 on 23 signed requests) with a 9.3% rejection rate under the 12% limit. The dashboard figure (27 requests) is an operational export and is not used.",
+     "source_id": "delivery_923"}
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_923", "detail": "ad_01 NYC: 111.83 spend; signed reconciliation of 2026-01-26 shows 23 confirmed requests (the 2026-01-29 dashboard export of 27 is operational and excluded; the 2026-01-30 signed review of 13 is after the cutoff); 12 of 129 rejected (9.3%)"},
+    {"source_id": "delivery_924", "detail": "ad_05 NYC: 111.83 spend; signed reconciliation of 2026-01-26 shows 17 confirmed requests, 6.58 each; 10 of 104 rejected (9.62%)"},
+    {"source_id": "delivery_925", "detail": "ad_01 Toronto (scope_401, eligible 0): 3.99 each, not eligible"},
+    {"source_id": "scope_400", "detail": "NYC eligible, max spend 120; no ad-specific limits listed"}
+  ],
+  "rationale": "Use the signed seven-day reconciliation available at the cutoff, not the dashboard. The 2026-01-29 dashboard export (27 requests, which counts repeated household submissions and pending model checks) is operational, so it does not replace the signed count. The latest signed count visible at the cutoff is 23 for ad_01, which gives 4.86 per confirmed request. ad_05 is 6.58 on 17 requests. ad_01 is the cheaper eligible option and passes the 12% rejection limit (9.3%), so the full $120 goes to ad_01 in NYC. Toronto is not eligible.",
+  "what_would_change": "The signed 2026-01-30 review shows 13 requests for ad_01, which would raise its cost to 8.60 and could reverse the choice if it were visible at the cutoff. Re-check at the next allocation, where ad_05 (6.58) would then be cheaper.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_164_ab.json",
+     "cited": [{"label": "ad_01 NYC signed requests", "value": 23}, {"label": "ad_01 NYC cost", "value": 4.86}, {"label": "ad_01 NYC rejection", "value": 9.3},
+               {"label": "ad_05 NYC requests", "value": 17}, {"label": "ad_05 NYC cost", "value": 6.58}, {"label": "ad_01 Toronto cost", "value": 3.99}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 120}, {"label": "rejection cap", "value": 12}]}
+  ]
+}

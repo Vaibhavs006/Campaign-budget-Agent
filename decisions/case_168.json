@@ -1,0 +1,69 @@
+{
+  "case_id": "case_168",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-11",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_29", "scope_id": "scope_404", "allocation_usd": 72}
+  ],
+  "unallocated_budget_usd": 73,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_29", "scope_id": "scope_404",
+      "primary": {"name": "cost_per_household_four_lines_active", "value": 9.32, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "number_transfer_failure_rate", "value": 7.55, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_28", "scope_id": "scope_404",
+      "primary": {"name": "cost_per_household_four_lines_active", "value": 0, "unit": "count", "status": "confirmed",
+                  "note": "settled zero from 470.7 spend; cost ratio left blank"},
+      "secondary": {"name": "number_transfer_failure_rate", "value": 7.87, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_28", "scope_id": "scope_405",
+      "primary": {"name": "cost_per_household_four_lines_active", "value": 23.54, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "number_transfer_failure_rate", "value": 8.22, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_28", "element": "follow-up creative test (proposed)",
+     "proposed_change": "Run the follow-up test for ad_28 in DFW, since the account note's condition is met. Change one element: lead with the unpriced 'Same phones. New plan.' proposition in place of the eligibility line, keeping CTA and audience.",
+     "reference": "ad_28 copy: 'Bring four eligible phones and see whether your household qualifies...'",
+     "reason": "ad_28 has a settled count of zero four-line households on $470.7 in DFW, which meets the account note's trigger. The unpriced 'Same phones' proposition is the creative the same-phones handoff used elsewhere in this campaign.",
+     "source_id": "delivery_929"},
+    {"ad_variant_id": "ad_29", "element": "creative version",
+     "proposed_change": "Keep ad_29 for DFW up to its $72 approved ceiling.",
+     "reference": null,
+     "reason": "The only option with confirmed four-line households in an eligible scope: 60 households at 9.32 with a 7.55% transfer-failure rate.",
+     "source_id": "delivery_930"}
+  ],
+  "comparisons": [
+    {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": ["current ad_28 (eligibility line first)", "ad_28 with the 'Same phones. New plan.' proposition first"],
+      "varied": ["opening proposition: unpriced same-phones line versus the eligibility line"],
+      "held_fixed": ["DFW households pricing four lines (scope_404)", "Instagram feed", "iOS mobile", "CTA", "offer", "media family", "spend per arm"],
+      "decision_rule": "Switch ad_28 to the same-phones opening only if its cost per four-line household is below 9.32 and its transfer-failure rate stays at or below 10% after both arms settle.",
+      "feasibility": "No test prices are given. The 73 left unallocated is not committed to the test."
+    }
+  ],
+  "evidence_refs": [
+    {"source_id": "delivery_929", "detail": "ad_28 DFW: 470.7 spend, 0 confirmed four-line households (settled), 20 of 254 transfer failures (7.87%)"},
+    {"source_id": "delivery_930", "detail": "ad_29 DFW: 558.95 spend, 60 households, 9.32 each; 24 of 318 failures (7.55%); approved ceiling 72 (ad-limit_87)"},
+    {"source_id": "delivery_931", "detail": "ad_28 Houston (scope_405, eligible 0): 23.54 each, not eligible"},
+    {"source_id": "scope_404", "detail": "DFW eligible; no scope cap listed"}
+  ],
+  "rationale": "Commit $72 now to ad_29 in DFW, its approved ceiling. It has 60 confirmed four-line households at 9.32 with a 7.55% failure rate under the 10% limit. ad_28 has a settled count of zero households in DFW, so the account note's condition is met and a follow-up creative test for ad_28 is recommended, with the change limited to the opening proposition. ad_28 is not funded. Houston is not eligible. The other $73 stays unallocated.",
+  "what_would_change": "A follow-up test where ad_28 with the same-phones opener beats 9.32 per household with failures at or below 10% would justify moving spend to it. If ad_29's ceiling rises, more of the budget can go there.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_168_ab.json",
+     "cited": [{"label": "ad_29 cost", "value": 9.32}, {"label": "ad_29 failure rate", "value": 7.55}, {"label": "ad_29 households", "value": 60},
+               {"label": "ad_29 ceiling", "value": 72.0}, {"label": "ad_28 DFW spend", "value": 470.7}, {"label": "ad_28 DFW failure rate", "value": 7.87}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 145}, {"label": "failure cap", "value": 10}]}
+  ]
+}
