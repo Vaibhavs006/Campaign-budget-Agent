@@ -1,0 +1,218 @@
+{
+  "case_id": "case_627",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-13",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_203",
+      "scope_id": "scope_1377",
+      "allocation_usd": 130
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_203",
+      "scope_id": "scope_1377",
+      "primary": {
+        "name": "cost_per_verified_assigned_workflow_result",
+        "value": 6.55,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "419.46 spend / 64 verified results; passes the output-verification slot (ad-limit_838, 11-12, 130): Highlights section visible at about 10.2 s and 11.0 s inside the played window 8.7-11.6 s"
+      },
+      "secondary": {
+        "name": "workflow_verification_failure_rate",
+        "value": 8.16,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true,
+        "note": "24 failed of 294"
+      }
+    },
+    {
+      "ad_variant_id": "ad_202",
+      "scope_id": "scope_1377",
+      "primary": {
+        "name": "cost_per_verified_assigned_workflow_result",
+        "value": 8.92,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "419.46 spend / 47 verified results; not funded: played window 2.7-6.2 s shows only the setup modal, and the signed output-verification slot (ad-limit_837) requires the Highlights section"
+      },
+      "secondary": {
+        "name": "workflow_verification_failure_rate",
+        "value": 8.2,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true,
+        "note": "25 failed of 305"
+      }
+    },
+    {
+      "ad_variant_id": "ad_141",
+      "scope_id": "scope_1378",
+      "primary": {
+        "name": "cost_per_verified_assigned_workflow_result",
+        "value": 5.06,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "West Coast scope is ineligible (X); excluded"
+      },
+      "secondary": {
+        "name": "workflow_verification_failure_rate",
+        "value": 10.09,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true,
+        "note": "66 failed of 654; excluded"
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_203",
+      "element": "video timestamp 8.7-11.6 s",
+      "proposed_change": "Keep the generated draft with its Highlights section in the played window (Highlights visible from about 10.2 s); keep the copy 'Run the assigned GitHub Copilot release-notes workflow and verify the result in your practice organization' and the Download CTA unchanged",
+      "reference": "ad-limit_838",
+      "reason": "The signed output-verification slot requires the Highlights section visible in the footage that played; ad_203 meets it"
+    },
+    {
+      "ad_variant_id": "ad_202",
+      "element": "video timestamp 2.7-6.2 s",
+      "proposed_change": "Do not place ad_202 in the output-verification slot; its played footage is the setup modal with trigger fields and no Highlights section",
+      "reference": "ad-limit_837",
+      "reason": "The setup modal does not count as a result under the signed output-verification slot"
+    }
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_627",
+      "arms": [
+        "arm_01: ad_202, setup-modal cut played 2.7-6.2 s",
+        "arm_02: ad_203, generated-draft cut played 8.7-11.6 s"
+      ],
+      "varied": [
+        "presentation: which part of the workflow footage plays (bundled edit, not a single element)"
+      ],
+      "held_fixed": [
+        "audience",
+        "placement",
+        "offer",
+        "destination",
+        "CTA",
+        "delivery dates",
+        "qualifying cohort"
+      ],
+      "finding": "arm_02 (ad_203) reached 6.55 per verified result on 64 outcomes versus 8.92 on 47 for arm_01 (ad_202); the difference is bundled, so it cannot be credited to the Highlights frame alone",
+      "estimated_cost_usd": 0,
+      "available_for_test_usd": 0,
+      "fits_budget": true,
+      "feasibility": "Completed and visible at the as-of date; no further spend"
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_838",
+      "detail": "ad_203 scope_1377 signed output-verification slot 130, effective 2026-11-12; requires Highlights visible in the played footage"
+    },
+    {
+      "source_id": "ad-limit_837",
+      "detail": "ad_202 scope_1377 signed slot 130, effective 2026-11-12; setup modal does not count as a result"
+    },
+    {
+      "source_id": "ad-limit_833",
+      "detail": "ad_202 scope_1377 preliminary spec 130, effective 2026-11-10; superseded"
+    },
+    {
+      "source_id": "ad-limit_836",
+      "detail": "ad_203 scope_1377 next booking proposal 130, effective 2026-11-14; after the as-of, ignored"
+    },
+    {
+      "source_id": "delivery_2370",
+      "detail": "ad_203 scope_1377 delivery: 419.46 spend, 64 verified results, 24 failed of 294; played 8700-11600 ms"
+    },
+    {
+      "source_id": "delivery_2369",
+      "detail": "ad_202 scope_1377 delivery: 419.46 spend, 47 verified results, 25 failed of 305; played 2700-6200 ms"
+    }
+  ],
+  "rationale": "Put the full $130 on ad_203 in the Northeast scope. Its played window (8.7-11.6 s) shows the generated release-notes draft, and the Highlights section is visible from about 10.2 s, which meets the signed output-verification slot in ad-limit_838 (130, effective 11-12). It costs 6.55 per verified result (419.46 / 64) with an 8.16% failure rate under the 12% cap. ad_202 is not funded: its played window (2.7-6.2 s) shows the setup modal with trigger fields, which the setup-modal rule excludes, and it costs 8.92 per result (47). The earlier preliminary slot (ad-limit_833) is superseded and the 11-14 proposal is after the as-of date. The A/B result (ab-test_627) is bundled and reported as observed. The West Coast scope is ineligible and excluded. Nothing is left unallocated.",
+  "what_would_change": "A failure rate above 12% for ad_203, or a signed slot change that accepts the setup modal for the output-verification slot, would change the allocation; the 11-14 proposal is not in effect at the as-of date.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_627.json",
+      "cited": [
+        {
+          "label": "ad_203 cost per outcome",
+          "value": 6.55
+        },
+        {
+          "label": "ad_203 outcomes",
+          "value": 64
+        },
+        {
+          "label": "ad_203 spend",
+          "value": 419.46
+        },
+        {
+          "label": "ad_203 failure rate pct",
+          "value": 8.16
+        },
+        {
+          "label": "ad_202 cost per outcome",
+          "value": 8.92
+        },
+        {
+          "label": "ad_202 outcomes",
+          "value": 47
+        }
+      ]
+    },
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_627_ab.json",
+      "cited": [
+        {
+          "label": "ab-test_627 arm_02 outcomes",
+          "value": 64
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_838",
+      "cited": [
+        {
+          "label": "ad_203 slot cap",
+          "value": 130
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 130
+        },
+        {
+          "label": "failure limit pct",
+          "value": 12
+        }
+      ]
+    }
+  ]
+}

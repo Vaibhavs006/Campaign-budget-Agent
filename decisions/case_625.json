@@ -1,0 +1,193 @@
+{
+  "case_id": "case_625",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-24",
+  "budget_usd": 155,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_76",
+      "scope_id": "scope_1375",
+      "allocation_usd": 128
+    }
+  ],
+  "unallocated_budget_usd": 27,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_76",
+      "scope_id": "scope_1375",
+      "primary": {
+        "name": "cost_per_attended_eligible_electric_test_drive",
+        "value": 6.27,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "376.3 spend / 60 attended test drives in the featured E-Tech Electric trim; ad-limit_692 (04-23) is the latest visible approval at 128; ad-limit_693 (04-25) is after the as-of and ignored"
+      },
+      "secondary": {
+        "name": "dealer_no_show_rate",
+        "value": 14.29,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 18,
+        "meets_limit": true,
+        "note": "29 no-shows of 203"
+      }
+    },
+    {
+      "ad_variant_id": "ad_75",
+      "scope_id": "scope_1375",
+      "primary": {
+        "name": "cost_per_attended_eligible_electric_test_drive",
+        "value": 6.27,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "376.3 spend / 60 attended; not reservable for the direct Book Now flight: the artwork shows only the generic Kangoo Van title and ad-limit_695 requires the exact E-Tech Electric trim in the artwork"
+      },
+      "secondary": {
+        "name": "dealer_no_show_rate",
+        "value": 14.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 18,
+        "meets_limit": true,
+        "note": "35 no-shows of 250"
+      }
+    },
+    {
+      "ad_variant_id": "ad_169",
+      "scope_id": "scope_1376",
+      "primary": {
+        "name": "cost_per_attended_eligible_electric_test_drive",
+        "value": 4.73,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "West Midlands scope is ineligible (X); excluded"
+      },
+      "secondary": {
+        "name": "dealer_no_show_rate",
+        "value": 16.04,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 18,
+        "meets_limit": true,
+        "note": "85 no-shows of 530; excluded"
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_75",
+      "element": "artwork title and CTA",
+      "proposed_change": "For any Book Now direct-booking flight, the artwork itself must show 'Kangoo E-Tech Electric' (the caption alone does not count); keep the Learn More unit for consideration-page use only",
+      "reference": "ad-limit_695",
+      "reason": "ad_75 artwork reads 'RENAULT KANGOO VAN' and its copy is a Learn More invitation, so it does not meet the direct-booking sign-off"
+    },
+    {
+      "ad_variant_id": "ad_76",
+      "element": "artwork title",
+      "proposed_change": "Keep 'RENAULT KANGOO E-TECH ELECTRIC' in the artwork and the participating-dealer invitation in the copy as they are",
+      "reference": "ad-limit_692",
+      "reason": "ad_76 artwork shows the exact trim and the copy invites a participating-dealer test drive; this is the cue that meets the sign-off"
+    }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_692",
+      "detail": "ad_76 scope_1375 approval 128, effective 2026-04-23, direct-booking Book Now must show the exact E-Tech Electric trim in the artwork"
+    },
+    {
+      "source_id": "ad-limit_695",
+      "detail": "ad_75 scope_1375 unit 155, effective 2026-04-23, requires the trim in the artwork; not met by ad_75 artwork"
+    },
+    {
+      "source_id": "ad-limit_693",
+      "detail": "ad_76 scope_1375 next week approval 155, effective 2026-04-25, after the as-of; ignored"
+    },
+    {
+      "source_id": "delivery_2367",
+      "detail": "ad_76 scope_1375 delivery: 376.3 spend, 60 attended, 29 no-shows of 203"
+    },
+    {
+      "source_id": "delivery_2366",
+      "detail": "ad_75 scope_1375 delivery: 376.3 spend, 60 attended, 35 no-shows of 250"
+    }
+  ],
+  "rationale": "Reserve ad_76 at $128 in Greater London. It is the Book Now direct-booking unit, its artwork shows 'RENAULT KANGOO E-TECH ELECTRIC' and its copy invites a participating-dealer test drive, which meets the signed condition in ad-limit_692 (128 effective 04-23). Its cost is 6.27 per attended test drive (376.3 spend / 60) with a 14.29% no-show rate under the 18% cap (29 of 203). ad_75 ties on cost (6.27) and passes the no-show cap (14.0%), but its artwork shows only the generic 'RENAULT KANGOO VAN' title, so it cannot be reserved for a Book Now flight under ad-limit_695. The remaining $27 stays unallocated because the signed approval for ad_76 is 128, not 155. The 04-25 approvals are after the as-of date and are ignored. Future dealer-calendar artwork should carry the exact trim name 'E-Tech Electric' in the image itself.",
+  "what_would_change": "A signed approval for ad_76 above 128 effective on or before 04-24, or a signed artwork revision of ad_75 that shows the E-Tech Electric trim, would allow more of the $27 to be used.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_625.json",
+      "cited": [
+        {
+          "label": "ad_75 cost per outcome",
+          "value": 6.27
+        },
+        {
+          "label": "ad_76 cost per outcome",
+          "value": 6.27
+        },
+        {
+          "label": "ad_76 spend",
+          "value": 376.3
+        },
+        {
+          "label": "ad_76 outcomes",
+          "value": 60
+        },
+        {
+          "label": "ad_76 no-show rate pct",
+          "value": 14.29
+        },
+        {
+          "label": "ad_75 no-show rate pct",
+          "value": 14.0
+        },
+        {
+          "label": "ad_169 cost per outcome",
+          "value": 4.73
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_692",
+      "cited": [
+        {
+          "label": "ad_76 approval",
+          "value": 128
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_695",
+      "cited": [
+        {
+          "label": "ad_75 unit",
+          "value": 155
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 155
+        },
+        {
+          "label": "no-show limit pct",
+          "value": 18
+        }
+      ]
+    }
+  ]
+}

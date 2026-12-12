@@ -1,0 +1,180 @@
+{
+  "case_id": "case_626",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-03",
+  "budget_usd": 160,
+  "objective": "net_value",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_81",
+      "scope_id": "scope_649",
+      "allocation_usd": 160
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_81",
+      "scope_id": "scope_649",
+      "primary": {
+        "name": "net_value_after_incentive_and_reservation",
+        "value": 109.1,
+        "unit": "USD",
+        "status": "confirmed",
+        "derived": true,
+        "note": "projected 26 whole qualifying orders = floor(160 / 589.6 x 96); net = 26 x (11.60 - 1.25) - 160 = 109.1; uses signed contribution 11.60 (ad-limit_758, 07-02); ad-limit_759 (07-04) is a later, unapproved revision and is ignored"
+      },
+      "secondary": {
+        "name": "substitution_rate",
+        "value": 8.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "64 substituted of 800;"
+      }
+    },
+    {
+      "ad_variant_id": "ad_82",
+      "scope_id": "scope_649",
+      "primary": {
+        "name": "net_value_after_incentive_and_reservation",
+        "value": 27.0,
+        "unit": "USD",
+        "status": "confirmed",
+        "derived": true,
+        "note": "projected 34 whole orders = floor(160 / 589.6 x 128); net = 34 x (6.75 - 1.25) - 160 = 27.0; positive but lower than ad_81"
+      },
+      "secondary": {
+        "name": "substitution_rate",
+        "value": 7.23,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "48 substituted of 664"
+      }
+    },
+    {
+      "ad_variant_id": "ad_81",
+      "scope_id": "scope_650",
+      "primary": {
+        "name": "cost_per_fulfilled_first_grocery_order",
+        "value": 2.73,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "Monterrey scope is ineligible (X); excluded"
+      },
+      "secondary": {
+        "name": "substitution_rate",
+        "value": 7.29,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "56 substituted of 768; excluded"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_758",
+      "detail": "ad_81 scope_649 signed full $160 booking, contribution 11.60 per qualifying order before incentive"
+    },
+    {
+      "source_id": "ad-limit_760",
+      "detail": "ad_82 scope_649 signed full $160 booking, contribution 6.75 per qualifying order before incentive"
+    },
+    {
+      "source_id": "ad-limit_759",
+      "detail": "ad_81 scope_649 next-cycle contribution 13.85, not approved and effective 07-04 after the as-of; ignored"
+    },
+    {
+      "source_id": "delivery_1304",
+      "detail": "ad_81 scope_649 delivery: 589.6 spend, 96 outcomes, 64 substituted of 800"
+    },
+    {
+      "source_id": "delivery_1305",
+      "detail": "ad_82 scope_649 delivery: 589.6 spend, 128 outcomes, 48 substituted of 664"
+    }
+  ],
+  "rationale": "Book the full $160 on ad_81 in Atlanta. For each reservation, the projection is floor(160 / 589.6 historical spend x historical outcomes): 26 orders for ad_81 (96 outcomes) and 34 for ad_82 (128 outcomes). At the signed contributions before the $1.25 incentive, ad_81 nets 26 x (11.60 - 1.25) - 160 = 109.1 and ad_82 nets 34 x (6.75 - 1.25) - 160 = 27.0. Both are positive, and ad_81 is higher, with its substitution rate at 8.0% under the 10% cap (64 of 800). These are full-budget alternatives, so only one is used and the total is $160 with nothing unallocated. The Monterrey scope is ineligible and its cheaper result is excluded. The 07-04 contribution of 13.85 is not approved and is not used.",
+  "what_would_change": "A signed contribution for ad_82 above 13.55 per order, or a substitution rate for ad_81 above 10%, would change the choice; if both reservations produced a negative net, the budget would stay unallocated.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_626.json",
+      "cited": [
+        {
+          "label": "ad_81 spend",
+          "value": 589.6
+        },
+        {
+          "label": "ad_81 outcomes",
+          "value": 96
+        },
+        {
+          "label": "ad_81 substitution rate pct",
+          "value": 8.0
+        },
+        {
+          "label": "ad_82 spend",
+          "value": 589.6
+        },
+        {
+          "label": "ad_82 outcomes",
+          "value": 128
+        },
+        {
+          "label": "ad_82 substitution rate pct",
+          "value": 7.23
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_758",
+      "cited": [
+        {
+          "label": "ad_81 contribution per order",
+          "value": 11.6
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_760",
+      "cited": [
+        {
+          "label": "ad_82 contribution per order",
+          "value": 6.75
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 160
+        },
+        {
+          "label": "incentive per order",
+          "value": 1.25
+        },
+        {
+          "label": "substitution limit pct",
+          "value": 10
+        }
+      ]
+    }
+  ]
+}

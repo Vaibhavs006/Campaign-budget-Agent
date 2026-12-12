@@ -1,0 +1,149 @@
+{
+  "case_id": "case_629",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-23",
+  "budget_usd": 155,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_76",
+      "scope_id": "scope_1078",
+      "allocation_usd": 77
+    }
+  ],
+  "unallocated_budget_usd": 78,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_76",
+      "scope_id": "scope_1078",
+      "primary": {
+        "name": "cost_per_attended_eligible_kangoo_e_tech_test_drive",
+        "value": 4.55,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "290.96 spend / 64 attended in the featured trim; ad-limit_486 (04-22) approves 77 for local backup capacity"
+      },
+      "secondary": {
+        "name": "dealer_no_show_rate",
+        "value": 15.07,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 18,
+        "meets_limit": true,
+        "note": "44 no-shows of 292"
+      }
+    },
+    {
+      "ad_variant_id": "ad_75",
+      "scope_id": "scope_1077",
+      "primary": {
+        "name": "cost_per_attended_eligible_kangoo_e_tech_test_drive",
+        "value": 3.31,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "cheapest, but ad-limit_484 (04-22, updated operations approval) sets the approved amount to 0 for this local availability; ad-limit_485 (04-28) is a next release after the as-of and ignored; a zero cap is eligible but unfundable"
+      },
+      "secondary": {
+        "name": "dealer_no_show_rate",
+        "value": 15.62,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 18,
+        "meets_limit": true,
+        "note": "60 no-shows of 384; not funded"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_484",
+      "detail": "ad_75 scope_1077 current approval 0, effective 2026-04-22; availability is local and cannot be transferred"
+    },
+    {
+      "source_id": "ad-limit_486",
+      "detail": "ad_76 scope_1078 approved local backup capacity 77, effective 2026-04-22"
+    },
+    {
+      "source_id": "ad-limit_485",
+      "detail": "ad_75 scope_1077 next release 155, effective 2026-04-28, after the as-of; ignored"
+    },
+    {
+      "source_id": "delivery_1955",
+      "detail": "ad_75 scope_1077 delivery: 290.96 spend, 88 outcomes"
+    },
+    {
+      "source_id": "delivery_1956",
+      "detail": "ad_76 scope_1078 delivery: 290.96 spend, 64 outcomes, 44 no-shows of 292"
+    }
+  ],
+  "rationale": "Only $77 can be used today. ad_76 in the West Midlands scope (scope_1078) has an approved local backup capacity of 77 (ad-limit_486, 04-22), and its cost is 4.55 per attended test drive in the featured trim (64 on 290.96) with a 15.07% no-show rate under the 18% cap. ad_75 in Greater London looks cheapest (3.31 on 88), but its current approval is 0 (ad-limit_484, 04-22), which says the availability is local and cannot be transferred, so it cannot take spend. The 04-28 release (155) is after the as-of date and is ignored. The remaining $78 stays unallocated because no other approved capacity is visible.",
+  "what_would_change": "A visible approval for ad_75 above zero effective on or before 04-23, or more approved backup capacity for ad_76, would let the balance of the $155 be used.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_629.json",
+      "cited": [
+        {
+          "label": "ad_76 cost per outcome",
+          "value": 4.55
+        },
+        {
+          "label": "ad_76 outcomes",
+          "value": 64
+        },
+        {
+          "label": "ad_76 spend",
+          "value": 290.96
+        },
+        {
+          "label": "ad_76 no-show rate pct",
+          "value": 15.07
+        },
+        {
+          "label": "ad_75 cost per outcome",
+          "value": 3.31
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_486",
+      "cited": [
+        {
+          "label": "ad_76 approved capacity",
+          "value": 77
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_484",
+      "cited": [
+        {
+          "label": "ad_75 approval",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 155
+        },
+        {
+          "label": "no-show limit pct",
+          "value": 18
+        }
+      ]
+    }
+  ]
+}
