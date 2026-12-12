@@ -1,0 +1,123 @@
+{
+  "case_id": "case_521",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-26",
+  "budget_usd": 155,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_75",
+      "scope_id": "scope_598",
+      "allocation_usd": 155
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_75",
+      "scope_id": "scope_598",
+      "primary": {
+        "name": "cost_per_attended_eligible_kangoo_e_tech_test_drive",
+        "value": 4.4,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "484.15 spend / 110 attended test drives in the eligible scope; scope cap 155"
+      },
+      "secondary": {
+        "name": "dealer_no_show_rate",
+        "value": 18.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 18,
+        "meets_limit": true,
+        "note": "90 no-shows of 500; exactly at the 18% cap, passes with zero margin"
+      }
+    },
+    {
+      "ad_variant_id": "ad_76",
+      "scope_id": "scope_598",
+      "primary": {
+        "name": "cost_per_attended_eligible_kangoo_e_tech_test_drive",
+        "value": 5.7,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "484.15 spend / 85 attended; costs more than ad_75, not funded"
+      },
+      "secondary": {
+        "name": "dealer_no_show_rate",
+        "value": 16.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 18,
+        "meets_limit": true,
+        "note": "68 no-shows of 425"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_1224",
+      "detail": "ad_75 scope_598 delivery: 484.15 spend, 110 attended drives, 90 no-shows of 500 (18.0%)"
+    },
+    {
+      "source_id": "delivery_1225",
+      "detail": "ad_76 scope_598 delivery: 484.15 spend, 85 attended, 68 no-shows of 425"
+    },
+    {
+      "source_id": "delivery_1226",
+      "detail": "ad_75 scope_599 delivery: ineligible (X), 4.32 raw, not funded"
+    }
+  ],
+  "rationale": "Fund ad_75 in scope_598 with the full $155. It is the cheapest eligible creative that meets the 18% dealer no-show cap: 4.40 per attended eligible Kangoo E-Tech test drive on 110 drives. Its no-show rate is exactly 18.0% (90 of 500), which passes under the rule (<=) with zero margin, so the choice should be re-checked if the rate moves. ad_76 is safer (16.0% no-shows) but costs more (5.70) and gets no room once ad_75 takes the budget. The scope_599 row for ad_75 is ineligible.",
+  "what_would_change": "If ad_75's no-show rate moved above 18% in a settled report, the spend would move to ad_76 (16.0%, 5.70 per drive).",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_521.json",
+      "cited": [
+        {
+          "label": "ad_75 spend",
+          "value": 484.15
+        },
+        {
+          "label": "ad_75 outcomes",
+          "value": 110
+        },
+        {
+          "label": "ad_75 cost per outcome",
+          "value": 4.4
+        },
+        {
+          "label": "ad_75 no-show rate pct",
+          "value": 18.0
+        },
+        {
+          "label": "ad_76 cost per outcome",
+          "value": 5.7
+        },
+        {
+          "label": "ad_76 no-show rate pct",
+          "value": 16.0
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 155
+        },
+        {
+          "label": "no-show cap pct",
+          "value": 18
+        }
+      ]
+    }
+  ]
+}

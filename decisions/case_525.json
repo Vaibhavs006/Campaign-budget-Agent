@@ -1,0 +1,130 @@
+{
+  "case_id": "case_525",
+  "campaign_id": "campaign_23",
+  "as_of": "2026-10-21",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_108",
+      "scope_id": "scope_601",
+      "allocation_usd": 70
+    }
+  ],
+  "unallocated_budget_usd": 70,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_108",
+      "scope_id": "scope_601",
+      "primary": {
+        "name": "cost_per_first_completed_assigned_test_mode_checkout",
+        "value": 5.27,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "273.8 spend / 52 first completed test-mode checkouts; current approved ceiling 70 (ad-limit_117) applies"
+      },
+      "secondary": {
+        "name": "live_mode_misrouting_rate",
+        "value": 0.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 2,
+        "meets_limit": true,
+        "note": "0 of 380"
+      }
+    },
+    {
+      "ad_variant_id": "ad_107",
+      "scope_id": "scope_601",
+      "primary": {
+        "name": "cost_per_first_completed_assigned_test_mode_checkout",
+        "value": null,
+        "unit": "USD per outcome",
+        "status": "pending",
+        "note": "0 outcomes with delivery_1229 still pending; a pending count is not a settled zero, so no follow-up test is triggered and the option is not funded"
+      },
+      "secondary": {
+        "name": "live_mode_misrouting_rate",
+        "value": 0.0,
+        "unit": "percent",
+        "status": "pending",
+        "operator": "<=",
+        "limit": 2,
+        "meets_limit": true,
+        "note": "0 of 564; not settled"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_117",
+      "detail": "ad_108 scope_601 current approved ceiling 70, effective 2026-10-20"
+    },
+    {
+      "source_id": "delivery_1230",
+      "detail": "ad_108 scope_601 delivery: 273.8 spend, 52 first completed test-mode checkouts, 0 misrouted of 380"
+    },
+    {
+      "source_id": "delivery_1229",
+      "detail": "ad_107 scope_601 delivery: 230.56 spend, 0 outcomes, primary pending; not a settled zero"
+    },
+    {
+      "source_id": "delivery_1231",
+      "detail": "ad_107 scope_602 delivery: ineligible (X), 8 outcomes, not funded"
+    }
+  ],
+  "rationale": "Commit $70 now to ad_108 in scope_601, its approved ceiling (ad-limit_117). It has 52 first completed assigned test-mode checkouts on $273.8, at 5.27 each, with no live-mode misrouting (0 of 380, limit 2%). The follow-up creative test for ad_107 is not triggered: the account note allows it only when the current cohort has a settled count of zero, and ad_107's delivery_1229 is still pending, so its 0 is not a settled zero. ad_107 is not funded. The ineligible scope_602 row for ad_107 (14.41) is not a funding source. The remaining $70 stays unallocated.",
+  "what_would_change": "Once delivery_1229 settles with a count of zero, the follow-up creative test for ad_107 would become eligible and could be proposed. Until then, the revision question has no settled basis.",
+  "evidence_used": [
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_117",
+      "cited": [
+        {
+          "label": "ad_108 approved ceiling",
+          "value": 70
+        }
+      ]
+    },
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_525.json",
+      "cited": [
+        {
+          "label": "ad_108 spend",
+          "value": 273.8
+        },
+        {
+          "label": "ad_108 outcomes",
+          "value": 52
+        },
+        {
+          "label": "ad_108 cost per outcome",
+          "value": 5.27
+        },
+        {
+          "label": "ad_107 scope_601 spend",
+          "value": 230.56
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 140
+        },
+        {
+          "label": "misrouting limit pct",
+          "value": 2
+        }
+      ]
+    }
+  ]
+}

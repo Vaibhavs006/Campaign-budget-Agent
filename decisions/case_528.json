@@ -1,0 +1,168 @@
+{
+  "case_id": "case_528",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-17",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_174",
+      "scope_id": "scope_211",
+      "allocation_usd": 130
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_174",
+      "scope_id": "scope_211",
+      "primary": {
+        "name": "cost_per_fulfilled_first_app_order_from_new_install",
+        "value": 3.31,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "486.92 spend / 147 orders in Colorado (eligible scope); treatment arm of ab-test_528 (single opener edit); scope cap 130"
+      },
+      "secondary": {
+        "name": "seven_day_uninstall_rate",
+        "value": 8.85,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "70 uninstalls of 791"
+      }
+    },
+    {
+      "ad_variant_id": "ad_97",
+      "scope_id": "scope_211",
+      "primary": {
+        "name": "cost_per_fulfilled_first_app_order_from_new_install",
+        "value": 5.8,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "486.92 spend / 84 orders; control arm of ab-test_528, not funded"
+      },
+      "secondary": {
+        "name": "seven_day_uninstall_rate",
+        "value": 9.47,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "63 uninstalls of 665"
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_174",
+      "element": "opening line",
+      "proposed_change": "Apply 'Check the PUMA app for products you can order during the drop.' above the existing copy in Colorado; CTA stays 'Install Now'.",
+      "reference": "ab-test_528, delivery_652",
+      "reason": "This is the only element changed in the completed arm, and the CTA is the same in both arms."
+    }
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_528",
+      "arms": [
+        "arm_01 control ad_97: opener 'Looking for early-access drops?...' (delivery_651)",
+        "arm_02 treatment ad_174: opener 'Check the PUMA app for products you can order during the drop.' (delivery_652)"
+      ],
+      "varied": [
+        "opening line only (CTA 'Install Now' in both arms)"
+      ],
+      "held_fixed": [
+        "audience",
+        "platform and placement (Colorado)",
+        "delivery dates",
+        "media",
+        "offer",
+        "body copy",
+        "CTA 'Install Now'",
+        "total arm spend 486.92"
+      ],
+      "finding": "Treatment: 147 fulfilled first app orders on 486.92 (3.31 each), uninstall rate 8.85%. Control: 84 on 486.92 (5.80 each), uninstall rate 9.47%. Same spend and a single edit; the opener adds 63 orders and both arms are under 10%.",
+      "estimated_cost_usd": 0,
+      "available_for_test_usd": 0,
+      "fits_budget": true,
+      "feasibility": "Completed comparison; no new spend."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "ab-test_528",
+      "detail": "Single-edit comparison (opener only; CTA Install Now in both arms), Colorado"
+    },
+    {
+      "source_id": "delivery_652",
+      "detail": "Treatment: 486.92 spend, 147 orders, 70 uninstalls of 791"
+    },
+    {
+      "source_id": "delivery_651",
+      "detail": "Control: 486.92 spend, 84 orders, 63 uninstalls of 665"
+    },
+    {
+      "source_id": "scope_212",
+      "detail": "Second market ineligible (X), ad_98 at 2.27 raw not funded; no second eligible market to repeat in"
+    }
+  ],
+  "rationale": "Yes, the team can apply the edit in Colorado before the next flight. The completed comparison (ab-test_528) changed only the opener: the treatment's line 'Check the PUMA app for products you can order during the drop.' sits above the same copy, and the CTA stayed 'Install Now' in both arms. It brought 147 fulfilled first app orders on the same $486.92, against 84 for the control (3.31 against 5.80 each). Its uninstall rate, 8.85%, is under the 10% limit. Fund ad_174 in scope_211 at the full $130. The repeat is limited to Colorado (scope_211), since scope_212 is ineligible.",
+  "what_would_change": "If the treatment's uninstall rate rose above 10% in a settled report, the edit would be pulled back to ad_97.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_528_ab.json",
+      "cited": [
+        {
+          "label": "ad_174 orders",
+          "value": 147
+        },
+        {
+          "label": "ad_97 orders",
+          "value": 84
+        },
+        {
+          "label": "ad_174 spend",
+          "value": 486.92
+        }
+      ]
+    },
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_528.json",
+      "cited": [
+        {
+          "label": "ad_174 cost per outcome",
+          "value": 3.31
+        },
+        {
+          "label": "ad_97 cost per outcome",
+          "value": 5.8
+        },
+        {
+          "label": "ad_174 uninstall rate pct",
+          "value": 8.85
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 130
+        },
+        {
+          "label": "uninstall limit pct",
+          "value": 10
+        }
+      ]
+    }
+  ]
+}

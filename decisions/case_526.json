@@ -1,0 +1,164 @@
+{
+  "case_id": "case_526",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-15",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_97",
+      "scope_id": "scope_990",
+      "allocation_usd": 65
+    },
+    {
+      "ad_variant_id": "ad_98",
+      "scope_id": "scope_991",
+      "allocation_usd": 35
+    }
+  ],
+  "unallocated_budget_usd": 30,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_97",
+      "scope_id": "scope_990",
+      "primary": {
+        "name": "cost_per_fulfilled_first_app_order_from_new_install",
+        "value": 5.87,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "903.87 spend / 154 fulfilled first app orders; placement approval ad-limit_407 (65); scope_990 cap 65 is shared with ad_98, so ad_97 uses it"
+      },
+      "secondary": {
+        "name": "seven_day_uninstall_rate",
+        "value": 5.88,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "33 uninstalls of 561"
+      }
+    },
+    {
+      "ad_variant_id": "ad_98",
+      "scope_id": "scope_991",
+      "primary": {
+        "name": "cost_per_fulfilled_first_app_order_from_new_install",
+        "value": 17.46,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "960.41 spend / 55 orders in the second approved market; scope_991 cap 35 applies; delivery-level uninstall rate passes"
+      },
+      "secondary": {
+        "name": "seven_day_uninstall_rate",
+        "value": 6.25,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "22 uninstalls of 352"
+      }
+    },
+    {
+      "ad_variant_id": "ad_98",
+      "scope_id": "scope_990",
+      "primary": {
+        "name": "cost_per_fulfilled_first_app_order_from_new_install",
+        "value": 10.27,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "903.87 spend / 88 orders; placement approval ad-limit_406 (65) but the shared scope_990 cap is used by ad_97"
+      },
+      "secondary": {
+        "name": "seven_day_uninstall_rate",
+        "value": 7.91,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "66 uninstalls of 834"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_407",
+      "detail": "ad_97 scope_990 placement approval 65, effective 2026-10-14"
+    },
+    {
+      "source_id": "ad-limit_406",
+      "detail": "ad_98 scope_990 placement approval 65, effective 2026-10-14; the scope cap is shared, so ad_97 takes it"
+    },
+    {
+      "source_id": "delivery_1822",
+      "detail": "ad_97 scope_990 delivery: 903.87 spend, 154 orders, 33 uninstalls of 561"
+    },
+    {
+      "source_id": "delivery_1823",
+      "detail": "ad_98 scope_991 delivery: 960.41 spend, 55 orders, 22 uninstalls of 352"
+    }
+  ],
+  "rationale": "The deck's credited creative is not named in the request, so the choice rests on the delivery data. In scope_990 ad_97 costs 5.87 per fulfilled first app order (154 orders) with a 5.88% seven-day uninstall rate (limit 10%). It takes the shared scope cap of $65. ad_98 in the same scope costs 10.27 and shares that cap, so it gets no room. Under the account note, the second approved market gets room where delivery results pass: ad_98 in scope_991 costs 17.46 with 55 orders and a 6.25% uninstall rate, and is funded at its cap of $35. Total: $100, leaving $30 unallocated.",
+  "what_would_change": "A larger shared cap in scope_990 would let ad_98 there (10.27) take room. The $30 would go to any other eligible, approved placement.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_526.json",
+      "cited": [
+        {
+          "label": "ad_97 spend",
+          "value": 903.87
+        },
+        {
+          "label": "ad_97 outcomes",
+          "value": 154
+        },
+        {
+          "label": "ad_97 cost per outcome",
+          "value": 5.87
+        },
+        {
+          "label": "ad_97 uninstall rate pct",
+          "value": 5.88
+        },
+        {
+          "label": "ad_98 scope_991 cost per outcome",
+          "value": 17.46
+        },
+        {
+          "label": "ad_98 scope_991 uninstall rate pct",
+          "value": 6.25
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_407",
+      "cited": [
+        {
+          "label": "ad_97 approval",
+          "value": 65
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 130
+        },
+        {
+          "label": "uninstall limit pct",
+          "value": 10
+        }
+      ]
+    }
+  ]
+}

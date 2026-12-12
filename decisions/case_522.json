@@ -1,0 +1,130 @@
+{
+  "case_id": "case_522",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-23",
+  "budget_usd": 125,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_93",
+      "scope_id": "scope_600",
+      "allocation_usd": 62
+    }
+  ],
+  "unallocated_budget_usd": 63,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_93",
+      "scope_id": "scope_600",
+      "primary": {
+        "name": "cost_per_retained_eligible_air_monarch_iv_order",
+        "value": 8.2,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "81.98 spend / 10 retained orders; 10 meets the 8-outcome proven threshold; current approved ceiling 62 (ad-limit_116) applies"
+      },
+      "secondary": {
+        "name": "eligible_air_monarch_iv_return_rate",
+        "value": 7.69,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "4 returns of 52"
+      }
+    },
+    {
+      "ad_variant_id": "ad_92",
+      "scope_id": "scope_600",
+      "primary": {
+        "name": "cost_per_retained_eligible_air_monarch_iv_order",
+        "value": null,
+        "unit": "USD per outcome",
+        "status": "pending",
+        "note": "0 confirmed outcomes; delivery_1227 pending; below the 8-outcome threshold, unproven, not funded"
+      },
+      "secondary": {
+        "name": "eligible_air_monarch_iv_return_rate",
+        "value": 7.89,
+        "unit": "percent",
+        "status": "pending",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "6 returns of 76; not settled"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_116",
+      "detail": "ad_93 scope_600 current approved ceiling 62, effective 2026-09-22"
+    },
+    {
+      "source_id": "delivery_1228",
+      "detail": "ad_93 scope_600 delivery: 81.98 spend, 10 retained orders, 4 returns of 52"
+    },
+    {
+      "source_id": "delivery_1227",
+      "detail": "ad_92 scope_600 delivery: pending, 0 confirmed outcomes; unproven, not funded"
+    }
+  ],
+  "rationale": "Commit $62 today, not the full $125: ad_93 in scope_600 is the only option that clears the proven threshold. It has 10 confirmed retained eligible Air Monarch IV orders (above the 8-outcome requirement), at 8.20 per order, with a 7.69% return rate (limit 10%). Its approved ceiling is 62 (ad-limit_116). ad_92 has no confirmed orders and its delivery is still pending, so it is unproven and cannot be funded. The remaining $63 stays unallocated until another proven option is approved.",
+  "what_would_change": "If ad_92 reached 8 confirmed retained orders with returns at or below 10%, the remaining room could be committed to it. A higher ceiling for ad_93 would let more of the budget run on the proven option.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_522.json",
+      "cited": [
+        {
+          "label": "ad_93 spend",
+          "value": 81.98
+        },
+        {
+          "label": "ad_93 outcomes",
+          "value": 10
+        },
+        {
+          "label": "ad_93 cost per outcome",
+          "value": 8.2
+        },
+        {
+          "label": "ad_93 return rate pct",
+          "value": 7.69
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_116",
+      "cited": [
+        {
+          "label": "ad_93 approved ceiling",
+          "value": 62
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 125
+        },
+        {
+          "label": "outcome threshold",
+          "value": 8
+        },
+        {
+          "label": "return limit pct",
+          "value": 10
+        }
+      ]
+    }
+  ]
+}
