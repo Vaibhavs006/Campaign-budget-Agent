@@ -1,0 +1,212 @@
+{
+  "case_id": "case_533",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-24",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_41",
+      "scope_id": "scope_1442",
+      "allocation_usd": 60
+    },
+    {
+      "ad_variant_id": "ad_42",
+      "scope_id": "scope_1443",
+      "allocation_usd": 90
+    }
+  ],
+  "unallocated_budget_usd": 10,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_41",
+      "scope_id": "scope_1442",
+      "primary": {
+        "name": "cost_per_retained_eligible_fold8_switcher_order",
+        "value": 4.63,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "1121.01 spend / 242 retained orders; signed spend clearance 60 (ad-limit_606) applies; the 75 provisional is superseded and the 160 release (03-28) is after the as-of"
+      },
+      "secondary": {
+        "name": "eligible_fold8_return_rate",
+        "value": 5.56,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "20 returns of 360"
+      }
+    },
+    {
+      "ad_variant_id": "ad_42",
+      "scope_id": "scope_1443",
+      "primary": {
+        "name": "cost_per_retained_eligible_fold8_switcher_order",
+        "value": 6.79,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "1121.01 spend / 165 retained orders in the second approved market; signed spend clearance 90 (ad-limit_607) applies"
+      },
+      "secondary": {
+        "name": "eligible_fold8_return_rate",
+        "value": 6.67,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "39 returns of 585"
+      }
+    },
+    {
+      "ad_variant_id": "ad_45",
+      "scope_id": "scope_1442",
+      "primary": {
+        "name": "cost_per_retained_eligible_fold8_switcher_order",
+        "value": 3.4,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "1121.01 spend / 330 orders; cheapest in scope_1442 but return rate fails the cap, not funded"
+      },
+      "secondary": {
+        "name": "eligible_fold8_return_rate",
+        "value": 15.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": false,
+        "note": "105 returns of 700"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+    {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+        "control: current workflow placement (later exact workflow)",
+        "treatment: exact workflow shown earlier"
+      ],
+      "varied": [
+        "timing of the exact workflow in the video"
+      ],
+      "held_fixed": [
+        "audience",
+        "placement",
+        "offer",
+        "destination",
+        "CTA",
+        "market split 60 / 90"
+      ],
+      "decision_rule": "Move the workflow earlier only if retained orders per dollar rise above the current rollout in both markets with the return rate at or below 10%.",
+      "estimated_cost_usd": 0,
+      "available_for_test_usd": 10,
+      "fits_budget": false,
+      "feasibility": "Not funded. The test is awaiting approval, has no quoted cost or clearance, and the $10 left is not enough for two arms."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_606",
+      "detail": "ad_41 scope_1442 current signed spend clearance 60, effective 2026-03-23"
+    },
+    {
+      "source_id": "ad-limit_607",
+      "detail": "ad_42 scope_1443 current signed spend clearance 90, effective 2026-03-23"
+    },
+    {
+      "source_id": "ad-limit_608",
+      "detail": "ad_41 next allocation window 160, effective 2026-03-28, after as-of; ignored"
+    },
+    {
+      "source_id": "ad-limit_605",
+      "detail": "ad_41 provisional 75, effective 2026-03-17; superseded"
+    },
+    {
+      "source_id": "delivery_2451",
+      "detail": "ad_41 scope_1442 delivery: 1121.01 spend, 242 retained orders, 20 returns of 360"
+    },
+    {
+      "source_id": "delivery_2452",
+      "detail": "ad_42 scope_1443 delivery: 165 retained orders, 39 returns of 585"
+    },
+    {
+      "source_id": "delivery_2453",
+      "detail": "ad_45 scope_1442 delivery: 330 orders, 105 returns of 700 (15.0%), fails the 10% cap"
+    }
+  ],
+  "rationale": "Split the $160 across the two approved markets at the current clearances: $60 to ad_41 in scope_1442 (its signed clearance, ad-limit_606; 4.63 per retained eligible Fold8 switcher order on 242 orders, 5.56% returns) and $90 to ad_42 in scope_1443 (signed clearance, ad-limit_607; 6.79 per order on 165, 6.67% returns). That is $150, leaving $10. ad_45 in scope_1442 is cheaper (3.40) but its return rate is 15.0%, above the 10% cap, so it is not funded. The draft question (showing the exact workflow earlier) has no completed arm and is awaiting approval. It should not change today's spend; it is recommended as a single-edit comparison after approval, but the $10 left cannot fund two arms.",
+  "what_would_change": "A completed comparison showing more retained orders per dollar with returns at or below 10% would justify moving the workflow earlier. A balance of at least two arms' media would be needed to run it.",
+  "evidence_used": [
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_606",
+      "cited": [
+        {
+          "label": "ad_41 clearance",
+          "value": 60
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_607",
+      "cited": [
+        {
+          "label": "ad_42 clearance",
+          "value": 90
+        }
+      ]
+    },
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_533.json",
+      "cited": [
+        {
+          "label": "ad_41 spend",
+          "value": 1121.01
+        },
+        {
+          "label": "ad_41 outcomes",
+          "value": 242
+        },
+        {
+          "label": "ad_41 cost per outcome",
+          "value": 4.63
+        },
+        {
+          "label": "ad_41 return rate pct",
+          "value": 5.56
+        },
+        {
+          "label": "ad_42 cost per outcome",
+          "value": 6.79
+        },
+        {
+          "label": "ad_45 return rate pct",
+          "value": 15.0
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 160
+        },
+        {
+          "label": "return limit pct",
+          "value": 10
+        }
+      ]
+    }
+  ]
+}

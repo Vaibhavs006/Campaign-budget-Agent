@@ -1,0 +1,138 @@
+{
+  "case_id": "case_535",
+  "campaign_id": "campaign_14",
+  "as_of": "2026-09-15",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_63",
+      "scope_id": "scope_605",
+      "allocation_usd": 140
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_63",
+      "scope_id": "scope_605",
+      "primary": {
+        "name": "cost_per_eligible_attributed_first_app_open",
+        "value": 4.72,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "99.16 spend / 21 eligible first app opens; 21 meets the 10-outcome proven threshold; scope cap 140 shared with ad_64"
+      },
+      "secondary": {
+        "name": "install_eligibility_rejection_rate",
+        "value": 2.31,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 5,
+        "meets_limit": true,
+        "note": "3 rejections of 130"
+      }
+    },
+    {
+      "ad_variant_id": "ad_64",
+      "scope_id": "scope_605",
+      "primary": {
+        "name": "cost_per_eligible_attributed_first_app_open",
+        "value": 8.26,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "99.16 spend / 12 opens; proven (12 >= 10) but costs more than ad_63; shared scope cap used by ad_63; approved ceiling 70 (ad-limit_118) not needed"
+      },
+      "secondary": {
+        "name": "install_eligibility_rejection_rate",
+        "value": 2.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 5,
+        "meets_limit": true,
+        "note": "2 rejections of 100"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_1235",
+      "detail": "ad_63 scope_605 delivery: 99.16 spend, 21 eligible first app opens, 3 rejections of 130"
+    },
+    {
+      "source_id": "delivery_1236",
+      "detail": "ad_64 scope_605 delivery: 99.16 spend, 12 opens, 2 rejections of 100"
+    },
+    {
+      "source_id": "ad-limit_118",
+      "detail": "ad_64 approved ceiling 70, effective 2026-09-14"
+    }
+  ],
+  "rationale": "Yes, commit the full $140 today to ad_63 in scope_605. Both creatives are proven, since each has at least 10 confirmed opens (ad_63 21, ad_64 12), so the proven-option rule is met without holding back. ad_63 costs 4.72 per eligible first app open with a 2.31% rejection rate (limit 5%). ad_64 costs more (8.26) and the shared scope cap is used by ad_63, so ad_64 gets no spend. The $140 is the scope cap and the budget, both fully used by ad_63.",
+  "what_would_change": "If ad_63's rejection rate rose above 5%, ad_64 (2.00%, 8.26 per open, approved ceiling 70) would take the room.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_535.json",
+      "cited": [
+        {
+          "label": "ad_63 spend",
+          "value": 99.16
+        },
+        {
+          "label": "ad_63 outcomes",
+          "value": 21
+        },
+        {
+          "label": "ad_63 cost per outcome",
+          "value": 4.72
+        },
+        {
+          "label": "ad_63 rejection rate pct",
+          "value": 2.31
+        },
+        {
+          "label": "ad_64 outcomes",
+          "value": 12
+        },
+        {
+          "label": "ad_64 cost per outcome",
+          "value": 8.26
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_118",
+      "cited": [
+        {
+          "label": "ad_64 approved ceiling",
+          "value": 70
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 140
+        },
+        {
+          "label": "outcome threshold",
+          "value": 10
+        },
+        {
+          "label": "rejection limit pct",
+          "value": 5
+        }
+      ]
+    }
+  ]
+}

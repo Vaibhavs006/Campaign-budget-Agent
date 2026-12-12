@@ -1,0 +1,168 @@
+{
+  "case_id": "case_531",
+  "campaign_id": "campaign_23",
+  "as_of": "2026-10-24",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_177",
+      "scope_id": "scope_219",
+      "allocation_usd": 140
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_177",
+      "scope_id": "scope_219",
+      "primary": {
+        "name": "cost_per_first_completed_assigned_test_mode_checkout",
+        "value": 4.11,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "689.7 spend / 168 first completed assigned checkouts in US Eastern (eligible); treatment arm of ab-test_531 (single opener edit); scope cap 140"
+      },
+      "secondary": {
+        "name": "live_mode_misrouting_rate",
+        "value": 1.18,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 2,
+        "meets_limit": true,
+        "note": "6 misrouted of 510"
+      }
+    },
+    {
+      "ad_variant_id": "ad_107",
+      "scope_id": "scope_219",
+      "primary": {
+        "name": "cost_per_first_completed_assigned_test_mode_checkout",
+        "value": 8.21,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "689.7 spend / 84 checkouts; control arm of ab-test_531, not funded"
+      },
+      "secondary": {
+        "name": "live_mode_misrouting_rate",
+        "value": 0.99,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 2,
+        "meets_limit": true,
+        "note": "6 misrouted of 606"
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_177",
+      "element": "opening line",
+      "proposed_change": "Keep the opener 'Open the assigned Payment Link in test mode before starting checkout.' above the existing copy; CTA stays 'Sign Up'.",
+      "reference": "ab-test_531, delivery_664",
+      "reason": "This is the only element changed in the completed arm; the CTA is 'Sign Up' in both arms."
+    }
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_531",
+      "arms": [
+        "arm_01 control ad_107: 'Try the Payment Link workflow in test mode...' (delivery_663)",
+        "arm_02 treatment ad_177: opener 'Open the assigned Payment Link in test mode before starting checkout.' (delivery_664)"
+      ],
+      "varied": [
+        "opening line only (CTA 'Sign Up' in both arms)"
+      ],
+      "held_fixed": [
+        "audience",
+        "platform and placement (US Eastern)",
+        "delivery dates",
+        "media",
+        "offer",
+        "body copy",
+        "CTA 'Sign Up'",
+        "total arm spend 689.7"
+      ],
+      "finding": "Treatment: 168 first completed assigned test-mode checkouts on 689.7 (4.11 each), misrouting 1.18%. Control: 84 on 689.7 (8.21 each), misrouting 0.99%. Same spend and a single edit; the opener doubles completed checkouts, and both arms stay under the 2% misrouting limit.",
+      "estimated_cost_usd": 0,
+      "available_for_test_usd": 0,
+      "fits_budget": true,
+      "feasibility": "Completed comparison; no new spend."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "ab-test_531",
+      "detail": "Single-edit comparison (opener only; CTA Sign Up in both arms), US Eastern"
+    },
+    {
+      "source_id": "delivery_664",
+      "detail": "Treatment: 689.7 spend, 168 checkouts, 6 misrouted of 510"
+    },
+    {
+      "source_id": "delivery_663",
+      "detail": "Control: 689.7 spend, 84 checkouts, 6 misrouted of 606"
+    },
+    {
+      "source_id": "scope_220",
+      "detail": "Second market ineligible (X), ad_108 at 2.96 raw not funded; no second eligible market to repeat in"
+    }
+  ],
+  "rationale": "Yes, the claim holds as a single-edit result. The completed comparison (ab-test_531) changed only the opener: 'Open the assigned Payment Link in test mode before starting checkout.' with the CTA 'Sign Up' held in both arms. It produced 168 first completed assigned test-mode checkouts on $689.70 (4.11 each), against 84 for the control (8.21 each). Live-mode misrouting stayed under the 2% limit in both arms (1.18% and 0.99%). Fund ad_177 in scope_219 at the full $140. The repeat is limited to US Eastern (scope_219), because scope_220 is ineligible.",
+  "what_would_change": "If the treatment's misrouting rate rose above 2% in a settled report, the edit would be pulled back to ad_107.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_531_ab.json",
+      "cited": [
+        {
+          "label": "ad_177 checkouts",
+          "value": 168
+        },
+        {
+          "label": "ad_107 checkouts",
+          "value": 84
+        },
+        {
+          "label": "ad_177 spend",
+          "value": 689.7
+        }
+      ]
+    },
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_531.json",
+      "cited": [
+        {
+          "label": "ad_177 cost per outcome",
+          "value": 4.11
+        },
+        {
+          "label": "ad_107 cost per outcome",
+          "value": 8.21
+        },
+        {
+          "label": "ad_177 misrouting rate pct",
+          "value": 1.18
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 140
+        },
+        {
+          "label": "misrouting limit pct",
+          "value": 2
+        }
+      ]
+    }
+  ]
+}

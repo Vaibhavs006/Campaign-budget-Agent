@@ -1,0 +1,129 @@
+{
+  "case_id": "case_532",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-16",
+  "budget_usd": 125,
+  "objective": "net_value",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_11",
+      "scope_id": "scope_1441",
+      "allocation_usd": 125
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_11",
+      "scope_id": "scope_1441",
+      "primary": {
+        "name": "net_value_per_dollar_retained_eligible_featured_apple_unit",
+        "value": 2.8,
+        "unit": "net value per USD spent",
+        "status": "confirmed",
+        "derived": true,
+        "note": "25 signed contribution per unit x 192 units / 1261.56 spend, minus 1; signed terms effective 2026-12-15; this product leads"
+      },
+      "secondary": {
+        "name": "late_gift_fulfillment_rate",
+        "value": 3.85,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 6,
+        "meets_limit": true,
+        "note": "24 late of 624"
+      }
+    },
+    {
+      "ad_variant_id": "ad_09",
+      "scope_id": "scope_1441",
+      "primary": {
+        "name": "net_value_per_dollar_retained_eligible_featured_apple_unit",
+        "value": 2.42,
+        "unit": "net value per USD spent",
+        "status": "confirmed",
+        "derived": true,
+        "note": "18 signed contribution per unit x 240 units / 1261.56 spend, minus 1; lower than ad_11"
+      },
+      "secondary": {
+        "name": "late_gift_fulfillment_rate",
+        "value": 3.61,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 6,
+        "meets_limit": true,
+        "note": "33 late of 913"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_2450",
+      "detail": "ad_11 scope_1441 delivery: 1261.56 spend, 192 units, 24 late of 624"
+    },
+    {
+      "source_id": "delivery_2449",
+      "detail": "ad_09 scope_1441 delivery: 1261.56 spend, 240 units, 33 late of 913"
+    },
+    {
+      "source_id": "signed contribution terms 2026-12-15",
+      "detail": "$25 per qualifying unit for ad_11 and $18 for ad_09, both already net of returns and offer credits"
+    }
+  ],
+  "rationale": "Lead with ad_11. Using the signed contribution per qualifying unit (25 for ad_11, 18 for ad_09), net value per dollar is 25 x 192 / 1261.56 - 1 = 2.80 for ad_11, against 18 x 240 / 1261.56 - 1 = 2.42 for ad_09. ad_09 has more units, but its contribution per unit is lower, so it earns less per dollar. Both pass the late-gift service limit (3.85% and 3.61%, limit 6%). Fund the full $125 in scope_1441, the only eligible scope, to ad_11.",
+  "what_would_change": "If ad_09's signed contribution rose above about $25 per unit, it would tie or lead; the late-gift limit holds for both products at current rates.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_532.json",
+      "cited": [
+        {
+          "label": "ad_11 spend",
+          "value": 1261.56
+        },
+        {
+          "label": "ad_11 outcomes",
+          "value": 192
+        },
+        {
+          "label": "ad_09 outcomes",
+          "value": 240
+        },
+        {
+          "label": "ad_11 late rate pct",
+          "value": 3.85
+        },
+        {
+          "label": "ad_09 late rate pct",
+          "value": 3.61
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 125
+        },
+        {
+          "label": "late gift limit pct",
+          "value": 6
+        },
+        {
+          "label": "ad_11 signed contribution per unit",
+          "value": 25
+        },
+        {
+          "label": "ad_09 signed contribution per unit",
+          "value": 18
+        }
+      ]
+    }
+  ]
+}

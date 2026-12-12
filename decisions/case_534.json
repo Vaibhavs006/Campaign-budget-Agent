@@ -1,0 +1,127 @@
+{
+  "case_id": "case_534",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-29",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_131",
+      "scope_id": "scope_1331",
+      "allocation_usd": 120
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_131",
+      "scope_id": "scope_1331",
+      "primary": {
+        "name": "cost_per_verified_first_sandbox_campaign_published",
+        "value": 7.54,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "678.9 spend / 90 organizations in the eligible scope; scope cap 120"
+      },
+      "secondary": {
+        "name": "first_sandbox_publish_failure_rate",
+        "value": 8.33,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "20 failed of 240"
+      }
+    },
+    {
+      "ad_variant_id": "ad_132",
+      "scope_id": "scope_1331",
+      "primary": {
+        "name": "cost_per_verified_first_sandbox_campaign_published",
+        "value": 9.7,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "678.9 spend / 70 organizations; costs more than ad_131, not funded"
+      },
+      "secondary": {
+        "name": "first_sandbox_publish_failure_rate",
+        "value": 7.69,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "20 failed of 260"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_2305",
+      "detail": "ad_131 scope_1331 delivery: 678.9 spend, 90 organizations, 20 failed of 240"
+    },
+    {
+      "source_id": "delivery_2306",
+      "detail": "ad_132 scope_1331 delivery: 678.9 spend, 70 organizations, 20 failed of 260"
+    },
+    {
+      "source_id": "delivery_2308",
+      "detail": "Reference extract in scope_1330 (X): 641.2 spend, 0 confirmed outcomes, pending; not a usable benchmark"
+    },
+    {
+      "source_id": "delivery_2307",
+      "detail": "ad_132 scope_1332 delivery: ineligible (X), 5.71 raw, not funded"
+    }
+  ],
+  "rationale": "The past report is not a usable benchmark. delivery_2308, the reference extract, is in scope_1330 (X, ineligible), with no confirmed outcomes and pending figures, and pending is not zero. Fund ad_131 in scope_1331 at the full $120. It is the eligible scope with confirmed results: 7.54 per verified first sandbox campaign on 90 organizations, with an 8.33% failure rate (limit 10%). ad_132 in the same scope costs more (9.70). The cheaper row for ad_132 in scope_1332 (5.71) is ineligible and cannot back spend.",
+  "what_would_change": "If scope_1330 settled with confirmed publications and became eligible, its ad_131 row would need to beat 7.54 to take spend.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_534.json",
+      "cited": [
+        {
+          "label": "ad_131 spend",
+          "value": 678.9
+        },
+        {
+          "label": "ad_131 outcomes",
+          "value": 90
+        },
+        {
+          "label": "ad_131 cost per outcome",
+          "value": 7.54
+        },
+        {
+          "label": "ad_131 failure rate pct",
+          "value": 8.33
+        },
+        {
+          "label": "ad_132 cost per outcome",
+          "value": 9.7
+        },
+        {
+          "label": "ad_132 scope_1332 cost per outcome",
+          "value": 5.71
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 120
+        },
+        {
+          "label": "failure limit pct",
+          "value": 10
+        }
+      ]
+    }
+  ]
+}
