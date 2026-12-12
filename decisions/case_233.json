@@ -1,0 +1,72 @@
+{
+  "case_id": "case_233",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-11",
+  "budget_usd": 215,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_28", "scope_id": "scope_301", "allocation_usd": 96},
+    {"ad_variant_id": "ad_29", "scope_id": "scope_302", "allocation_usd": 75}
+  ],
+  "unallocated_budget_usd": 44,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_28", "scope_id": "scope_301",
+      "primary": {"name": "cost_per_four_line_household", "value": 3.58, "unit": "USD per household", "status": "confirmed",
+                  "note": "93.00 spend / 26 qualifying households"},
+      "secondary": {"name": "number_transfer_failure_rate", "value": 7.55, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_29", "scope_id": "scope_302",
+      "primary": {"name": "cost_per_four_line_household", "value": 4.43, "unit": "USD per household", "status": "confirmed",
+                  "note": "93.00 spend / 21 qualifying households"},
+      "secondary": {"name": "number_transfer_failure_rate", "value": 7.84, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_29", "scope_id": "scope_301",
+      "primary": {"name": "cost_per_four_line_household", "value": 2.82, "unit": "USD per household", "status": "confirmed",
+                  "note": "Lowest cost, but transfer failures exceed the 10% cap; not funded"},
+      "secondary": {"name": "number_transfer_failure_rate", "value": 13.11, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": false}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_29", "element": "placement (DFW)",
+     "proposed_change": "Do not fund ad_29 in Dallas-Fort Worth until its number transfer failure rate is at or below 10%.",
+     "reference": "delivery_773: 8 failed transfers of 61 (13.11%) against the 10% cap",
+     "reason": "ad_29 has the lowest cost per four-line household in DFW but fails the transfer cap. The transfer step, not the ad copy, is the failing part of the flow.",
+     "source_id": "delivery_773"}
+  ],
+  "comparisons": [
+    {
+      "status": "proposed",
+      "comparison_id": "proposed-233-three-line-entry",
+      "arms": ["ad_28 as delivered (four-line copy)", "ad_28 with a three-line entry line ('already have three lines? add the fourth')"],
+      "varied": "One added entry line naming a three-line household as the starting point",
+      "held_fixed": "DFW audience, placement, dates, offer, destination, CTA and the 96 ceiling",
+      "decision_rule": "Switch to arm B only if its cost per four-line household is at or below ad_28's 3.58 and its transfer failure rate is at or below 10%, after at least 32 USD of media per arm.",
+      "estimated_cost_usd": 64,
+      "available_for_test_usd": 44,
+      "fits_budget": false,
+      "feasibility": "The DFW test cell needs 64 for two arms at 32 each, but the balance after rollout is 44 (215 minus 96 and 75). A useful two-arm comparison cannot run inside this budget. Propose it when the budget is raised by at least 20 USD, or when DFW's ceiling allows room for a second arm."
+    }
+  ],
+  "evidence_refs": [
+    {"source_id": "delivery_771", "detail": "ad_28 DFW: 93.00 spend, 26 four-line households at 3.58 each, 7.55% transfer failures (4 of 53); ceiling 96 (ad-limit_31, effective 2026-03-10). ad-limit_30 (106, provisional) is superseded"},
+    {"source_id": "delivery_772", "detail": "ad_29 Houston: 93.00 spend, 21 four-line households at 4.43 each, 7.84% transfer failures (4 of 51); ceiling is the Houston scope cap of 75"},
+    {"source_id": "scope_301", "detail": "DFW eligible, max spend 114 shared across ads in scope"}
+  ],
+  "rationale": "Fund the approved rollout placements up to their applicable caps. In DFW, ad_28 is funded at $96, the latest visible signed clearance (ad-limit_31, effective 2026-03-10), which is below the scope's $114 and the superseded provisional $106. Its cost is $3.58 per four-line household with a 7.55% transfer failure rate (under 10%). ad_29 has the lowest DFW cost ($2.82), but its 13.11% transfer failure rate fails the 10% cap, so it is not funded there. In Houston, ad_29 is funded at the scope cap of $75 ($4.43 per household, 7.84% failures). Total rollout is $171, leaving $44 of the $215 request budget. A DFW test needs 32 per arm, so $64 for two arms, which the $44 balance does not cover, so no test is funded now.",
+  "what_would_change": "If the client raises the budget by at least $20, or the DFW ceiling leaves room for a second arm, the three-line-entry comparison could run with 32 per arm. The DFW ceiling falls to $64 under ad-limit_32, effective 2026-03-12, after the as-of date; if it applies, ad_28 would be cut by $32 and the balance would rise to $76, which would then fund the test. Switch the test to whichever arm has at most 3.58 per household with transfer failures at or below 10%.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_233_ab.json",
+     "cited": [{"label": "ad_28 cost per household", "value": 3.58}, {"label": "ad_28 households", "value": 26}, {"label": "ad_28 spend", "value": 93.0},
+               {"label": "ad_28 transfer failure rate", "value": 7.55}, {"label": "ad_28 ceiling", "value": 96.0}, {"label": "ad_28 superseded ceiling", "value": 106.0},
+               {"label": "ad_29 DFW cost per household", "value": 2.82}, {"label": "ad_29 DFW transfer failure rate", "value": 13.11},
+               {"label": "ad_29 Houston cost per household", "value": 4.43}, {"label": "ad_29 Houston transfer failure rate", "value": 7.84},
+               {"label": "DFW scope cap", "value": 114.0}, {"label": "Houston scope cap", "value": 75.0}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 215}]}
+  ]
+}

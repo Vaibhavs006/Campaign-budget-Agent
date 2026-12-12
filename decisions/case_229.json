@@ -1,0 +1,73 @@
+{
+  "case_id": "case_229",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-13",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_21", "scope_id": "scope_1177", "allocation_usd": 135}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_21", "scope_id": "scope_1177",
+      "primary": {"name": "cost_per_confirmed_free_gift_claim", "value": 8.03, "unit": "USD per claim", "status": "confirmed", "derived": true,
+                  "note": "1011.24 spend / 126 confirmed claims = 8.03"},
+      "secondary": {"name": "rejected_eligible_area_claim_rate", "value": 4.0, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_23", "scope_id": "scope_1177",
+      "primary": {"name": "cost_per_confirmed_free_gift_claim", "value": 11.24, "unit": "USD per claim", "status": "confirmed",
+                  "note": "Eligible but higher cost than ad_21 for the same scope cap; not funded"},
+      "secondary": {"name": "rejected_eligible_area_claim_rate", "value": 5.77, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_23", "scope_id": "scope_1178",
+      "primary": {"name": "cost_per_confirmed_free_gift_claim", "value": 5.51, "unit": "USD per claim", "status": "confirmed",
+                  "note": "West Midlands scope is not eligible (eligible 0); not funded"},
+      "secondary": {"name": "rejected_eligible_area_claim_rate", "value": 5.26, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_21", "element": "body copy (follow-up test)",
+     "proposed_change": "Add the line 'delivered straight to your door' to ad_21, stating that the bar will be sent to the claimant after confirmation, with the offer, audience, placement, destination and CTA held fixed.",
+     "reference": "peer ad_20 (Lindt) copy: 'Wrapped, ready and delivered straight to their door.' Peer ad only; not a benchmark.",
+     "reason": "The peer idea sets expectations about delivery of the gift. Our qualifying event requires confirmation that the gift will be sent, so the line can be tested for claim conversion without changing the claim flow. Tested only; the peer's engagement and order numbers are not used.",
+     "source_id": "delivery_2096"}
+  ],
+  "comparisons": [
+    {
+      "status": "proposed",
+      "comparison_id": "proposed-229-delivery-line",
+      "arms": ["ad_21 as delivered", "ad_21 with 'delivered straight to your door' line"],
+      "varied": "One added delivery line in the ad copy",
+      "held_fixed": "Greater London audience, placement, dates, offer, destination, CTA and the 135 scope ceiling",
+      "decision_rule": "Switch to arm B only if its cost per confirmed claim is at or below ad_21's 8.03 with the rejected-area rate at or below 8%, after at least $32 of media per arm.",
+      "estimated_cost_usd": 64,
+      "available_for_test_usd": 0,
+      "fits_budget": false,
+      "feasibility": "Not fundable under the request budget of $135, which the rollout uses in full. The brief's testing allowance is on a $640 total that the request row does not carry, so it needs client approval before it runs."
+    }
+  ],
+  "evidence_refs": [
+    {"source_id": "scope_1177", "detail": "Greater London eligible, max spend 135 shared across ads in scope; ad_21 has no active ad limit"},
+    {"source_id": "delivery_2096", "detail": "Lindt peer extract, paid chocolate-gift orders (80 fulfilled), 1710 engagement interactions on 895.7 spend, window 2026-11-19 to 2026-12-02; different goal, brand and window, so not an engagement target"},
+    {"source_id": "delivery_2093", "detail": "ad_21 Greater London: 1011.24 spend, 126 confirmed claims, 16 of 400 rejected-area claims (4.0%)"}
+  ],
+  "rationale": "Commit the full $135 to ad_21 in Greater London, the scope's ceiling. It has 126 confirmed free-gift claims on $1,011.24 of spend, which is $8.03 per claim, and a 4.0% rejected-area rate (under the 8% cap). ad_23 in the same scope costs $11.24 per claim, and its scope in West Midlands is not eligible. Lindt cannot set the engagement target: delivery_2096 measured paid chocolate-gift orders and interactions over a different window, not confirmed gift claims, so the peer shows no claim rate to match. The peer copy 'delivered straight to their door' is used only as a test idea for ad_21, and the test is not funded because the request budget is fully used by the rollout.",
+  "what_would_change": "If the client approves a second cap for Greater London or a test cell, the delivery-line test could run against ad_21's $8.03 per claim. A higher ceiling for ad_21 would also let more spend go to the best confirmed option. A Lindt engagement target would only become valid if the client defined its own goal on the same claim event.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_229_ab.json",
+     "cited": [{"label": "ad_21 cost per claim", "value": 8.03}, {"label": "ad_21 claims", "value": 126}, {"label": "ad_21 spend", "value": 1011.24},
+               {"label": "ad_21 rejected-area rate", "value": 4.0}, {"label": "ad_23 cost per claim (Greater London)", "value": 11.24},
+               {"label": "ad_23 cost per claim (West Midlands)", "value": 5.51}, {"label": "scope ceiling", "value": 135.0}]},
+    {"tool": "query_perf", "cache": "cache/query_perf_peers/case_229.json",
+     "cited": [{"label": "peer spend", "value": 2506.33}]},
+    {"tool": "record", "cache": "delivery_2096", "source_id": "delivery_2096",
+     "cited": [{"label": "delivery_2096 spend", "value": 895.7}, {"label": "delivery_2096 interactions", "value": 1710}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 135}]}
+  ]
+}

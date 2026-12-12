@@ -1,0 +1,50 @@
+{
+  "case_id": "case_232",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-22",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_101", "scope_id": "scope_440", "allocation_usd": 67}
+  ],
+  "unallocated_budget_usd": 68,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_101", "scope_id": "scope_440",
+      "primary": {"name": "cost_per_fulfilled_featured_drink_order", "value": 10.01, "unit": "USD per order", "status": "confirmed",
+                  "note": "480.52 spend / 48 fulfilled orders"},
+      "secondary": {"name": "paid_pickup_cancellation_rate", "value": 5.94, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_102", "scope_id": "scope_440",
+      "primary": {"name": "cost_per_fulfilled_featured_drink_order", "value": null, "unit": "USD per order", "status": "pending",
+                  "note": "delivery_983 (404.64 spend) has no settled fulfilled-order count yet"},
+      "secondary": {"name": "paid_pickup_cancellation_rate", "value": 5.56, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_102", "scope_id": "scope_441",
+      "primary": {"name": "cost_per_fulfilled_featured_drink_order", "value": 25.29, "unit": "USD per order", "status": "confirmed",
+                  "note": "Orange County scope is not eligible (eligible 0); not funded"},
+      "secondary": {"name": "paid_pickup_cancellation_rate", "value": 4.35, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_984", "detail": "ad_101 Los Angeles: 480.52 spend, 48 fulfilled orders at 10.01 each, 5.94% cancellations (12 of 202); active limit 67 (ad-limit_93, effective 2026-07-21)"},
+    {"source_id": "delivery_983", "detail": "ad_102 Los Angeles: 404.64 spend, fulfilled-order count pending (0 settled); cancellations 5.56% (11 of 198)"},
+    {"source_id": "scope_440", "detail": "Los Angeles eligible, max spend 135 shared across ads in scope"}
+  ],
+  "rationale": "Fund ad_101 at $67 in Los Angeles, its active ceiling (ad-limit_93). It has 48 fulfilled orders on $480.52 of spend, which is $10.01 per order, and a 5.94% cancellation rate under the 8% cap. The scope allows up to $135, but the ad ceiling binds, so $68 stays unallocated. ad_102 has no settled fulfilled-order count yet (its 404.64 of spend is pending), so the client's question about revising its creative cannot be answered from settled data, and no follow-up test is recommended: the account note requires a settled count of zero, and the count is pending, not zero. The Orange County scope is not eligible for funding.",
+  "what_would_change": "If delivery_983 settles at zero fulfilled orders, the account note would allow a follow-up creative test for ad_102, and the $68 unallocated could be considered for it. If the ad_101 ceiling rises, more of the $68 could go to ad_101 at $10.01 per order.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_232_ab.json",
+     "cited": [{"label": "ad_101 cost per order", "value": 10.01}, {"label": "ad_101 orders", "value": 48}, {"label": "ad_101 spend", "value": 480.52},
+               {"label": "ad_101 cancellation rate", "value": 5.94}, {"label": "ad_101 ceiling", "value": 67.0}, {"label": "ad_102 cancellation rate", "value": 5.56},
+               {"label": "ad_102 Orange County cost per order", "value": 25.29}, {"label": "scope ceiling", "value": 135.0}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 135}]}
+  ]
+}

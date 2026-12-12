@@ -1,0 +1,50 @@
+{
+  "case_id": "case_234",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-07",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_114", "scope_id": "scope_788", "allocation_usd": 145}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_114", "scope_id": "scope_788",
+      "primary": {"name": "cost_per_verified_first_published_project", "value": 5.25, "unit": "USD per project", "status": "confirmed",
+                  "note": "1207.70 spend / 230 verified projects; Northeast web desktop"},
+      "secondary": {"name": "post_publish_verification_failure_rate", "value": 6.67, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_113", "scope_id": "scope_787",
+      "primary": {"name": "cost_per_verified_first_published_project", "value": 6.36, "unit": "USD per project", "status": "confirmed",
+                  "note": "Northeast iOS mobile scope has max spend 0; cheaper per project but cannot be funded"},
+      "secondary": {"name": "post_publish_verification_failure_rate", "value": 6.45, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_114", "scope_id": "scope_789",
+      "primary": {"name": "cost_per_verified_first_published_project", "value": 7.36, "unit": "USD per project", "status": "confirmed",
+                  "note": "West Coast scope is not eligible (eligible 0); not funded"},
+      "secondary": {"name": "post_publish_verification_failure_rate", "value": 5.88, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_1525", "detail": "ad_114 Northeast web desktop (scope_788): 1207.7 spend, 230 verified projects at 5.25 each, 6.67% verification failures (cap 145)"},
+    {"source_id": "delivery_1522", "detail": "ad_113 Northeast iOS mobile (scope_787): 1207.7 spend, 190 verified projects at 6.36 each; scope max spend 0, so no funding"},
+    {"source_id": "scope_788", "detail": "Northeast web desktop eligible, max spend 145"}
+  ],
+  "rationale": "The breakdown that matters is the scope, because each scope carries its own cap. The lowest cost per verified project is ad_114 in the Northeast web desktop scope ($5.25 on 230 projects, 6.67% verification failures under the 10% cap), and that scope's cap is 145, so commit the full $145 there. The cheaper-looking iOS mobile result for ad_113 ($6.36 per project) sits in a scope with max spend 0, so it cannot be funded even though it is eligible. The West Coast scope is not eligible.",
+  "what_would_change": "If the iOS mobile scope (scope_787) is given a cap above 0, ad_113 at $6.36 per project would be the next candidate. If scope_788's cap rises, more of the budget could go to ad_114 at $5.25 per project.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_234_ab.json",
+     "cited": [{"label": "ad_114 cost per project (web desktop)", "value": 5.25}, {"label": "ad_114 projects (web desktop)", "value": 230},
+               {"label": "ad_114 failure rate (web desktop)", "value": 6.67}, {"label": "ad_113 cost per project (iOS mobile)", "value": 6.36},
+               {"label": "ad_114 cost per project (West Coast)", "value": 7.36}, {"label": "web desktop scope cap", "value": 145.0}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 145}]}
+  ]
+}

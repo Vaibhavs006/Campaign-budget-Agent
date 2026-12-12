@@ -1,0 +1,85 @@
+{
+  "case_id": "case_228",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-06",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_198", "scope_id": "scope_1174", "allocation_usd": 145}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_198", "scope_id": "scope_1174",
+      "primary": {"name": "cost_per_verified_first_published_project", "value": 20.56, "unit": "USD per outcome", "status": "confirmed"},
+      "secondary": {"name": "post_publish_verification_failure_rate", "value": 7.35, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_199", "scope_id": "scope_1174",
+      "primary": {"name": "cost_per_verified_first_published_project", "value": 15.13, "unit": "USD per outcome", "status": "confirmed",
+                  "note": "Not fundable: the delivered footage was the 0-5.2 s prompt-only window, which the signed handoff rules out for this slot"},
+      "secondary": {"name": "post_publish_verification_failure_rate", "value": 6.45, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_116", "scope_id": "scope_1175",
+      "primary": {"name": "cost_per_verified_first_published_project", "value": 6.37, "unit": "USD per outcome", "status": "confirmed",
+                  "note": "West Coast scope is not eligible (eligible 0); no funding"},
+      "secondary": {"name": "post_publish_verification_failure_rate", "value": 7.25, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_199", "element": "video playback window",
+     "proposed_change": "Stop serving the 0-5.2 s window of the 15 s master for the workflow-results slot. Re-time delivery so the populated weekly shift schedule falls inside the played window, as in ad_198's 6.3-11.5 s window.",
+     "reference": "cache/creative/ad_199.json: delivered window 0-5200 ms; frames t00.50 to t05.00 show only the prompt card, and the populated schedule first appears at t06.50",
+     "reason": "Signed trafficking handoff (ad-limit_813): the workflow-results slot requires the populated schedule, and a window showing only the prompt is insufficient. The limit applies to the footage that actually played.",
+     "source_id": "delivery_2090"},
+    {"ad_variant_id": "ad_198", "element": "creative test (follow-up)",
+     "proposed_change": "A/B test: arm A is ad_198 as delivered (6.3-11.5 s window, populated schedule visible); arm B is the same 15 s master re-cut so the populated schedule is visible from the first frame. Cue, audience, placement, offer, destination, CTA and caption stay fixed.",
+     "reference": "cache/creative/ad_198.json: delivered window 6300-11500 ms; frames t06.50 onward show the populated schedule",
+     "reason": "The single change is the start of the played window, which tests whether earlier schedule visibility lifts verified projects without changing the approved package. It is not funded now: the request budget is fully used by the rollout.",
+     "source_id": "delivery_2091"}
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_228",
+      "arms": ["arm_01 ad_198 (39 verified projects, $20.56 each)", "arm_02 ad_199 (53 verified projects, $15.13 each)"],
+      "varied": "Played window of the same 15 s file: ad_198 at 6.3-11.5 s (schedule visible); ad_199 at 0-5.2 s (prompt only)",
+      "held_fixed": "Audience, placement, delivery dates, qualifying cohort, offer, destination and CTA",
+      "finding": "The 53-vs-39 difference cannot be credited to the approved package, because ad_199 played footage the signed handoff excludes. It shows only that the prompt-only window produced more verified projects at equal spend, so the cheaper result is not a basis for funding."
+    },
+    {
+      "status": "proposed",
+      "comparison_id": "proposed-228-window",
+      "arms": ["ad_198 as delivered (6.3-11.5 s)", "ad_198 re-cut with populated schedule from the first frame"],
+      "varied": "Start of the played window (schedule visible from the first frame vs from about 6.5 s)",
+      "held_fixed": "Cue, audience, placement, offer, destination, CTA, caption and the 145 scope ceiling",
+      "decision_rule": "Switch to arm B only if its cost per verified project is at or below ad_198's $20.56 with failures at or below 10%, after at least $32 of media per arm.",
+      "estimated_cost_usd": 64,
+      "available_for_test_usd": 0,
+      "fits_budget": false,
+      "feasibility": "Not fundable under the request budget of $145, which the rollout uses in full. The brief's $300 testing allowance sits on a $600 total that the request row does not carry, so the test needs client approval of extra budget before it runs."
+    }
+  ],
+  "evidence_refs": [
+    {"source_id": "delivery_2091", "detail": "ad_198 Northeast: 801.9 spend, 39 verified projects at 20.56 each, 7.35% verification failures (45 of 612); active limit 145 (ad-limit_814, effective 2026-02-05)"},
+    {"source_id": "delivery_2090", "detail": "ad_199 Northeast: 801.9 spend, 53 verified projects at 15.13 each, 6.45% failures; played window 0-5200 ms prompt-only, so ad-limit_813 applies to footage that did not show the schedule"},
+    {"source_id": "scope_1174", "detail": "Northeast eligible, max spend 145 shared across ads in scope"}
+  ],
+  "rationale": "Fund ad_198 at $145, the scope ceiling and its active limit (ad-limit_814), in the Northeast. It has 39 verified projects at $20.56 each, a 7.35% verification failure rate (under the 10% cap), and its played window (6.3-11.5 s) shows the populated shift schedule that the signed handoff requires. ad_199 has a lower cost per outcome ($15.13 on 53 projects), but it played only the 0-5.2 s prompt window, which the handoff rules out for this slot, so it is not funded. ad_116 has the lowest cost ($6.37), but its scope (West Coast) is not eligible, so it is not funded. The request budget of $145 is fully allocated; the brief's $600 total and $300 testing allowance are not in the request row, so no test is funded.",
+  "what_would_change": "If the client approves a second cap for scope_1174 or a test cell, a re-cut of ad_199 that shows the populated schedule within its played window, or a rerun showing ad_198 at or below $20.56 with failures at or below 10%, the balance could fund the proposed test or a re-cut arm.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_228_ab.json",
+     "cited": [{"label": "ad_198 cost per outcome", "value": 20.56}, {"label": "ad_198 outcomes", "value": 39}, {"label": "ad_198 failure rate", "value": 7.35},
+               {"label": "ad_199 cost per outcome", "value": 15.13}, {"label": "ad_199 outcomes", "value": 53}, {"label": "ad_199 failure rate", "value": 6.45},
+               {"label": "ad_116 cost per outcome", "value": 6.37}, {"label": "ad_198 ceiling", "value": 145.0}, {"label": "scope ceiling", "value": 145.0}]},
+    {"tool": "inspect_creative", "cache": "cache/creative/ad_199.json",
+     "cited": [{"label": "ad_199 playbacks at start of first delivered segment (0-1663 ms)", "value": 13099}]},
+    {"tool": "inspect_creative", "cache": "cache/creative/ad_198.json",
+     "cited": [{"label": "ad_198 playbacks at start of first delivered segment (6300-7963 ms)", "value": 17299}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 145}]}
+  ]
+}
