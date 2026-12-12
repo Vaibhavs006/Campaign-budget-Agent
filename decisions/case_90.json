@@ -1,0 +1,58 @@
+{
+  "case_id": "case_90",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-19",
+  "budget_usd": 125,
+  "objective": "max_confirmed_outcomes",
+  "allocations": [
+    {"ad_variant_id": "ad_09", "scope_id": "scope_683", "allocation_usd": 125}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_09", "scope_id": "scope_683",
+      "primary": {"name": "projected_net_featured_apple_units", "value": 25, "unit": "units", "status": "projected", "derived": true,
+                  "note": "floor(125 x 38 / 188.62) = floor(25.18); cost per unit 4.96"},
+      "secondary": {"name": "late_gift_fulfillment_rate", "value": 3.28, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 6, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_11", "scope_id": "scope_683",
+      "primary": {"name": "projected_net_featured_apple_units", "value": 14, "unit": "units", "status": "projected", "derived": true,
+                  "note": "floor(125 x 22 / 188.62) = floor(14.58); cost per unit 8.57"},
+      "secondary": {"name": "late_gift_fulfillment_rate", "value": 3.36, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 6, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_11", "scope_id": "scope_684",
+      "primary": {"name": "cost_per_net_featured_apple_unit", "value": 4.10, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "late_gift_fulfillment_rate", "value": 3.33, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 6, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_09", "scope_id": "scope_685",
+      "primary": {"name": "cost_per_net_featured_apple_unit", "value": 11.43, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "late_gift_fulfillment_rate", "value": 3.26, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 6, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_1358", "detail": "ad_09 Twin Cities iOS mobile (scope_683): 188.62 spend, 38 net fulfilled units, 4.96 each, 3.28% late fulfilment"},
+    {"source_id": "delivery_1359", "detail": "ad_11 Twin Cities iOS mobile (scope_683): 188.62 spend, 22 units, 8.57 each, 3.36% late"},
+    {"source_id": "delivery_1360", "detail": "ad_09 Twin Cities web desktop (scope_684): 9.43 each, scope_684 not eligible"},
+    {"source_id": "delivery_1361", "detail": "ad_11 Twin Cities web desktop (scope_684): 4.10 each, the lowest raw cost, but scope_684 not eligible"},
+    {"source_id": "delivery_1362", "detail": "ad_09 Chicago Android (scope_685): 11.43 each, scope_685 not eligible"},
+    {"source_id": "scope_683", "detail": "Twin Cities iOS mobile eligible, max spend 125"}
+  ],
+  "rationale": "Put the $125 into ad_09 in the Twin Cities iOS mobile scope (scope_683). Eligibility decides this, not city. The lowest raw cost (ad_11 on desktop, scope_684, 4.10) and the Chicago placements are ineligible. Within the eligible scope, ad_09 gives the most projected units (25 = floor(125 x 38 / 188.62)) against 14 for ad_11, and both pass the 6% late-fulfilment limit (3.28% and 3.36%).",
+  "what_would_change": "If the desktop scope (scope_684) becomes eligible, ad_11 there (4.10 per unit) would be the most efficient option. If ad_09's late-fulfilment rate rises above 6%, move to ad_11 within scope_683.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_90_ab.json",
+     "cited": [{"label": "ad_09 scope_683 spend", "value": 188.62}, {"label": "ad_09 scope_683 units", "value": 38}, {"label": "ad_09 scope_683 cost", "value": 4.96},
+               {"label": "ad_09 late fulfilment", "value": 3.28}, {"label": "ad_11 scope_683 units", "value": 22}, {"label": "ad_11 scope_684 cost", "value": 4.1},
+               {"label": "ad_09 scope_685 cost", "value": 11.43}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 125}, {"label": "late-fulfilment cap", "value": 6}]}
+  ]
+}

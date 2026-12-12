@@ -1,0 +1,68 @@
+{
+  "case_id": "case_89",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-16",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_33", "scope_id": "scope_154", "allocation_usd": 150}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_33", "scope_id": "scope_154",
+      "primary": {"name": "cost_per_retained_eligible_case_order", "value": 8.17, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "eligible_case_return_rate", "value": 8.74, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_153", "scope_id": "scope_154",
+      "primary": {"name": "cost_per_retained_eligible_case_order", "value": 4.97, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "eligible_case_return_rate", "value": null, "unit": "percent", "status": "pending",
+                    "operator": "<=", "limit": 10, "meets_limit": null}
+    },
+    {
+      "ad_variant_id": "ad_34", "scope_id": "scope_155",
+      "primary": {"name": "cost_per_retained_eligible_case_order", "value": 3.47, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "eligible_case_return_rate", "value": 9.32, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_33", "element": "creative version (control, current Mumbai ad)",
+     "proposed_change": "Keep the current Mumbai creative (ad_33) for the next flight. Do not apply the treatment opening yet.",
+     "reference": "Control caption opens 'Find the Stack Leatherette case for your phone mo...' (ab-test_89 arm_01)",
+     "reason": "The treatment's return rate is still pending until 2026-05-19, after this decision deadline of 2026-05-18. The control's 8.74% return rate is confirmed and passes.",
+     "source_id": "ab-test_89"},
+    {"ad_variant_id": "ad_153", "element": "caption opening line",
+     "proposed_change": "Hold the treatment opening ('Check your iPhone model before choosing a Stack...') until its return rate settles.",
+     "reference": "Treatment caption opens 'Check your iPhone model before choosing a Stack...' (ab-test_89 arm_02)",
+     "reason": "The completed test shows a much lower cost (4.97 against 8.17) and 138 retained orders against 84, but the protected return-rate result is not yet settled.",
+     "source_id": "ab-test_89"}
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_89",
+      "arms": ["arm_01 (ad_33, DailyObjects control)", "arm_02 (ad_153, treatment)"],
+      "varied": ["caption opening: 'Find the Stack Leatherette case for your phone mo...' (control) versus 'Check your iPhone model before choosing a Stack...' (treatment)"],
+      "held_fixed": ["audience eligibility", "platform and placement", "delivery dates", "media asset", "offer", "original body copy", "arm spend 686.16"],
+      "finding": "Treatment ad_153 produced 138 retained orders at 4.97 each; control ad_33 produced 84 at 8.17 each. The control's return rate is 8.74%, within 10%. The treatment's return rate is pending (reported 2026-05-15, settles 2026-05-19), so the protected metric cannot be confirmed before the 2026-05-18 deadline and the edit cannot be applied yet."}
+  ],
+  "evidence_refs": [
+    {"source_id": "ab-test_89", "detail": "Completed Mumbai comparison; arm_02 return rate pending until 2026-05-19"},
+    {"source_id": "delivery_564", "detail": "control ad_33 Mumbai: 686.16 spend, 84 retained orders, 8.17 each; 54 of 618 returns (8.74%)"},
+    {"source_id": "delivery_565", "detail": "treatment ad_153 Mumbai: 686.16 spend, 138 retained orders, 4.97 each; return count pending (settles 2026-05-19)"},
+    {"source_id": "delivery_566", "detail": "ad_34 Delhi NCR: 3.47 each, but scope_155 is not eligible (eligible = 0)"},
+    {"source_id": "scope_154", "detail": "Mumbai eligible, max spend 150"}
+  ],
+  "rationale": "The edit cannot be applied before the next flight on current evidence. The treatment's return rate settles on 2026-05-19, one day after the 2026-05-18 decision deadline, so its 10% limit cannot be confirmed in time. The control ad_33 is confirmed at 8.17 per retained order with an 8.74% return rate, under the limit. Fund ad_33 in Mumbai with the full $150 cap. ad_34 in Delhi NCR is cheaper (3.47) but that scope is not eligible.",
+  "what_would_change": "If the treatment's return rate settles at or below 10% after 2026-05-19, the opening can be applied in the following flight. A later report (2026-05-20) shows 9.20%, which would pass, but it was not visible at the cutoff and is not used here.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_89_ab.json",
+     "cited": [{"label": "ad_33 cost", "value": 8.17}, {"label": "ad_33 return rate", "value": 8.74}, {"label": "ad_153 cost", "value": 4.97},
+               {"label": "ad_153 retained orders", "value": 138}, {"label": "ad_33 retained orders", "value": 84}, {"label": "arm spend", "value": 686.16},
+               {"label": "ad_34 Delhi cost", "value": 3.47}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 150}, {"label": "return cap", "value": 10}]}
+  ]
+}

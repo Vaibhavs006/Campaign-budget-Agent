@@ -1,0 +1,54 @@
+{
+  "case_id": "case_94",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-22",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_71", "scope_id": "scope_692", "allocation_usd": 150}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_71", "scope_id": "scope_692",
+      "primary": {"name": "cost_per_verified_in_store_purchase", "value": 7.04, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "invalid_campaign_code_rate", "value": 7.84, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_72", "scope_id": "scope_690",
+      "primary": {"name": "cost_per_verified_in_store_purchase", "value": 12.32, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "invalid_campaign_code_rate", "value": 8.14, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_72", "scope_id": "scope_689",
+      "primary": {"name": "cost_per_verified_in_store_purchase", "value": 6.16, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "invalid_campaign_code_rate", "value": 7.59, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_71", "scope_id": "scope_691",
+      "primary": {"name": "cost_per_verified_in_store_purchase", "value": 8.96, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "invalid_campaign_code_rate", "value": 6.76, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_1373", "detail": "ad_71 Nashik desktop (scope_692, eligible): 492.75 spend, 70 verified purchases, 7.04 each, 60 of 765 invalid codes (7.84%)"},
+    {"source_id": "delivery_1371", "detail": "ad_72 Parbhani desktop (scope_690, eligible): 12.32 each, 8.14% invalid"},
+    {"source_id": "delivery_1370", "detail": "ad_72 Parbhani mobile (scope_689, eligible 0): 6.16 each, but not eligible"},
+    {"source_id": "delivery_1372", "detail": "ad_71 Nashik mobile (scope_691, eligible 0): 8.96 each, but not eligible"},
+    {"source_id": "scope_692", "detail": "Nashik desktop eligible, max spend 150"}
+  ],
+  "rationale": "The breakdown that matters is device and eligibility, not city. The two cheaper placements are mobile (Parbhani mobile 6.16 and Nashik mobile 8.96), and both are ineligible for this request. The eligible placements are desktop: Nashik desktop (scope_692) has the lower cost (7.04 against 12.32 in Parbhani desktop), with 7.84% invalid codes under the 10% limit. Fund ad_71 in Nashik desktop with the full $150.",
+  "what_would_change": "If a mobile scope becomes eligible, the Parbhani mobile placement (6.16) would be the cheapest option. If ad_71's invalid-code rate settles above 10%, move to ad_72 in Parbhani desktop (8.14%, 12.32).",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_94_ab.json",
+     "cited": [{"label": "ad_71 Nashik desktop cost", "value": 7.04}, {"label": "ad_71 Nashik desktop invalid rate", "value": 7.84}, {"label": "ad_71 purchases", "value": 70},
+               {"label": "ad_72 Parbhani desktop cost", "value": 12.32}, {"label": "ad_72 Parbhani mobile cost", "value": 6.16}, {"label": "ad_71 Nashik mobile cost", "value": 8.96}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 150}, {"label": "invalid-code cap", "value": 10}]}
+  ]
+}

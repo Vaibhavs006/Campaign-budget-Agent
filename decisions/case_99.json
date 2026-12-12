@@ -1,0 +1,61 @@
+{
+  "case_id": "case_99",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-20",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_67", "scope_id": "scope_1111", "allocation_usd": 145}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_67", "scope_id": "scope_1111",
+      "primary": {"name": "cost_per_verified_multipack_order", "value": 5.58, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "stock_related_cancellation_rate", "value": 4.44, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_68", "scope_id": "scope_1111",
+      "primary": {"name": "cost_per_verified_multipack_order", "value": 7.18, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "stock_related_cancellation_rate", "value": 6.38, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_67", "scope_id": "scope_1110",
+      "primary": {"name": "cost_per_verified_multipack_order", "value": null, "unit": "USD", "status": "pending"},
+      "secondary": {"name": "stock_related_cancellation_rate", "value": null, "unit": "percent", "status": "pending",
+                    "operator": "<=", "limit": 8, "meets_limit": null}
+    },
+    {
+      "ad_variant_id": "ad_68", "scope_id": "scope_1112",
+      "primary": {"name": "cost_per_verified_multipack_order", "value": 4.23, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "stock_related_cancellation_rate", "value": 5.38, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_67", "element": "creative version",
+     "proposed_change": "Keep ad_67 as the funded creative in Greater London.",
+     "reference": null,
+     "reason": "Lowest confirmed cost per verified multipack order in an eligible scope (5.58) with stock-related cancellations at 4.44%, well under 8%.",
+     "source_id": "delivery_2001"}
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_2001", "detail": "ad_67 Greater London (scope_1111, eligible): 1406.72 spend, 252 confirmed multipack orders, 5.58 each, 28 of 630 stock cancellations (4.44%)"},
+    {"source_id": "delivery_2002", "detail": "ad_68 Greater London (scope_1111): 7.18 each, 6.38% cancellations"},
+    {"source_id": "delivery_2004", "detail": "Reference extract: ad_67 in scope_1110, pending at 2026-12-20 and not eligible (eligible = 0), so it cannot be a client benchmark"},
+    {"source_id": "delivery_2003", "detail": "ad_68 West Midlands (scope_1112): 4.23 each, but scope_1112 is not eligible"},
+    {"source_id": "scope_1111", "detail": "Greater London eligible, max spend 145"}
+  ],
+  "rationale": "The past report is not a usable benchmark: the reference extract delivery_2004 is pending and sits in scope_1110, which is not eligible. Fund ad_67 in Greater London (scope_1111) with the full $145. It has the lowest confirmed cost per verified multipack order among eligible options (5.58) and passes the 8% stock-cancellation limit (4.44%). West Midlands (4.23) is not eligible.",
+  "what_would_change": "If ad_67's stock-cancellation rate settles above 8%, move to ad_68 in Greater London (6.38%, 7.18 each). A West Midlands or pending-scope eligibility change would make ad_68 there (4.23) a candidate.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_99_ab.json",
+     "cited": [{"label": "ad_67 London spend", "value": 1406.72}, {"label": "ad_67 London orders", "value": 252}, {"label": "ad_67 London cost", "value": 5.58},
+               {"label": "ad_67 cancellation rate", "value": 4.44}, {"label": "ad_68 London cost", "value": 7.18}, {"label": "ad_68 cancellation rate", "value": 6.38},
+               {"label": "ad_68 West Midlands cost", "value": 4.23}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 145}, {"label": "cancellation cap", "value": 8}]}
+  ]
+}

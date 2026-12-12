@@ -1,0 +1,80 @@
+{
+  "case_id": "case_93",
+  "campaign_id": "campaign_08",
+  "as_of": "2026-11-06",
+  "budget_usd": 155,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_214", "scope_id": "scope_1108", "allocation_usd": 155}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_214", "scope_id": "scope_1108",
+      "primary": {"name": "cost_per_completed_eligible_trade_in_estimate", "value": 9.51, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "invalid_estimate_rate", "value": 4.76, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_215", "scope_id": "scope_1108",
+      "primary": {"name": "cost_per_completed_eligible_trade_in_estimate", "value": 7.04, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "invalid_estimate_rate", "value": 5.97, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_40", "scope_id": "scope_1109",
+      "primary": {"name": "cost_per_completed_eligible_trade_in_estimate", "value": 5.50, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "invalid_estimate_rate", "value": 6.12, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_214", "element": "device hero: dark device, front and back",
+     "proposed_change": "Go live with ad_214 as served: the dark (black) device hero with the 'Check trade-in value' button. Keep it through any refresh.",
+     "reference": "media/apple/android-trade-in-1059952120380116.jpg: black device, front and back",
+     "reason": "The signed trafficking handoff (ad-limit_903) clears the dark device hero for this display inventory. The served still matches it.",
+     "source_id": "ad-limit_903"},
+    {"ad_variant_id": "ad_215", "element": "device hero: silver device, front and back",
+     "proposed_change": "Do not place ad_215 in this reservation as served.",
+     "reference": "media/apple/iphone-trade-in-1446205074020714.jpg: silver device, front and back",
+     "reason": "The signed handoff (ad-limit_904) says a silver-device front-and-back render is not approved for this reservation.",
+     "source_id": "ad-limit_904"}
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_93",
+      "arms": ["arm_01 (ad_214, dark device hero)", "arm_02 (ad_215, silver device hero)"],
+      "varied": ["device hero: dark device (arm_01) versus silver device (arm_02)"],
+      "held_fixed": ["California eligible audience (scope_1108)", "Facebook feed", "copy", "CTA Check trade-in value", "offer", "destination", "arm spend 703.52"],
+      "finding": "Silver-device arm ad_215 produced 100 eligible estimates at 7.04 each; dark-device arm ad_214 produced 74 at 9.51 each. Invalid-estimate rates were 5.97% and 4.76%, both within 8%. Only the dark device is cleared for this reservation, so the cheaper silver result cannot be bought."
+    },
+    {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": ["current ad_214 CTA 'Check trade-in value'", "ad_214 with CTA 'See my trade-in estimate'"],
+      "varied": ["button wording only"],
+      "held_fixed": ["dark device hero", "copy", "audience", "placement", "offer", "destination", "spend per arm"],
+      "decision_rule": "Switch the button only if its cost per completed eligible estimate is below 9.51 and its invalid-estimate rate stays at or below 8% after both arms settle, with the dark hero unchanged."
+    }
+  ],
+  "evidence_refs": [
+    {"source_id": "ad-limit_903", "detail": "Signed handoff for ad_214: dark device hero cleared; silver front-and-back not approved; check media as served"},
+    {"source_id": "ad-limit_904", "detail": "Same handoff for ad_215"},
+    {"source_id": "ad-limit_899", "detail": "Superseded preliminary spec (light silver hero); not used"},
+    {"source_id": "delivery_1998", "detail": "ad_214 California (dark device): 703.52 spend, 74 eligible estimates, 9.51 each, 24 of 504 invalid (4.76%)"},
+    {"source_id": "delivery_1999", "detail": "ad_215 California (silver device): 703.52 spend, 100 estimates, 7.04 each, 32 of 536 invalid (5.97%)"},
+    {"source_id": "delivery_2000", "detail": "ad_40 New York: 5.50 each, but scope_1109 is not eligible"},
+    {"source_id": "cache/frames/sheet_cases_93_101.png", "detail": "Stills: ad_214 black device front and back; ad_215 silver device front and back"},
+    {"source_id": "scope_1108", "detail": "California eligible, max spend 155"}
+  ],
+  "rationale": "Match the still to the signed handoff. ad_214's served still is the dark device, which the handoff clears. ad_215 is the silver front-and-back render, which the handoff excludes, even though it is cheaper (7.04 against 9.51) and passes the 8% invalid limit. The completed comparison therefore shows silver was cheaper, but that result cannot be bought for this reservation. Fund ad_214 in California with the full $155 cap. ad_40 in New York is not eligible.",
+  "what_would_change": "A re-issued handoff that clears the silver render would let ad_215 (7.04) compete. If ad_214's invalid-estimate rate rises above 8%, pause the placement.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_93_ab.json",
+     "cited": [{"label": "ad_214 cost", "value": 9.51}, {"label": "ad_214 invalid rate", "value": 4.76}, {"label": "ad_215 cost", "value": 7.04},
+               {"label": "ad_215 invalid rate", "value": 5.97}, {"label": "ad_40 New York cost", "value": 5.5}, {"label": "arm spend", "value": 703.52}]},
+    {"tool": "record", "source_id": "ad-limit_903", "cited": [{"label": "reservation cap", "value": 155}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 155}, {"label": "invalid-estimate cap", "value": 8}]}
+  ]
+}
