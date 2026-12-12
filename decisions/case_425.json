@@ -1,0 +1,141 @@
+{
+  "case_id": "case_425",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-18",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_97",
+      "scope_id": "scope_1287",
+      "allocation_usd": 130
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_97",
+      "scope_id": "scope_1287",
+      "primary": {
+        "name": "cost_per_fulfilled_first_app_order_from_new_install",
+        "value": 5.66,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "951.36 spend / 168 orders; scope_1287 cap 130 applies"
+      },
+      "secondary": {
+        "name": "seven_day_uninstall_rate",
+        "value": 8.51,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_98",
+      "scope_id": "scope_1287",
+      "primary": {
+        "name": "cost_per_fulfilled_first_app_order_from_new_install",
+        "value": 7.93,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "951.36 spend / 120 orders; ranked second, no room after ad_97 takes the 130"
+      },
+      "secondary": {
+        "name": "seven_day_uninstall_rate",
+        "value": 7.84,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_97",
+      "scope_id": "scope_1286",
+      "primary": {
+        "name": "cost_per_fulfilled_first_app_order_from_new_install",
+        "value": null,
+        "unit": "USD per outcome",
+        "status": "pending",
+        "note": "reference delivery_2248: 898.44 spend, 0 counted, outcomes pending; scope_1286 is ineligible (X), so this is not a benchmark or a funding source"
+      },
+      "secondary": {
+        "name": "seven_day_uninstall_rate",
+        "value": null,
+        "unit": "percent",
+        "status": "pending",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": null
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_2248",
+      "detail": "reference report: scope_1286 is ineligible (X), 898.44 spend, outcomes pending settlement; not a usable benchmark"
+    },
+    {
+      "source_id": "delivery_2245",
+      "detail": "ad_97 scope_1287 delivery: 951.36 spend, 168 orders, 48 uninstalls of 564"
+    },
+    {
+      "source_id": "delivery_2246",
+      "detail": "ad_98 scope_1287 delivery: 951.36 spend, 120 orders, 48 uninstalls of 612"
+    },
+    {
+      "source_id": "delivery_2247",
+      "detail": "ad_98 scope_1288 delivery; scope_1288 is ineligible (X), not funded despite 3.89 raw cost"
+    }
+  ],
+  "rationale": "The stronger past report is not a usable benchmark. Its reference extract (delivery_2248, ad_97 in scope_1286) is in an ineligible scope with 898.44 of spend and outcomes still pending, so no settled count supports it. Spend the full $130 in scope_1287: ad_97 costs 5.66 per fulfilled first app order on 168 orders, with an 8.51% seven-day uninstall rate (limit 10%). ad_98 costs more (7.93) and gets no room once ad_97 takes the cap. scope_1288 is ineligible, so its cheaper ad_98 (3.89) is not used.",
+  "what_would_change": "If scope_1286 became eligible and its outcomes settled, the past report could serve as a benchmark. If ad_97's uninstall rate rose above 10%, ad_98 (7.84%) would be the option.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_425.json",
+      "cited": [
+        {
+          "label": "ad_97 spend",
+          "value": 951.36
+        },
+        {
+          "label": "ad_97 outcomes",
+          "value": 168
+        },
+        {
+          "label": "ad_97 cost per outcome",
+          "value": 5.66
+        },
+        {
+          "label": "ad_97 secondary rate pct",
+          "value": 8.51
+        },
+        {
+          "label": "ad_98 outcomes",
+          "value": 120
+        },
+        {
+          "label": "ad_98 cost per outcome",
+          "value": 7.93
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 130
+        }
+      ]
+    }
+  ]
+}

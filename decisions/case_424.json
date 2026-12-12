@@ -1,0 +1,183 @@
+{
+  "case_id": "case_424",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-22",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_157",
+      "scope_id": "scope_165",
+      "allocation_usd": 120
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_157",
+      "scope_id": "scope_165",
+      "primary": {
+        "name": "cost_per_unique_confirmed_ai_factory_guide_download",
+        "value": 5.04,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "544.24 spend / 108 downloads (Northeast); treatment of ab-test_424; scope_165 cap 120 applies"
+      },
+      "secondary": {
+        "name": "failed_guide_delivery_rate",
+        "value": 7.07,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_46",
+      "scope_id": "scope_165",
+      "primary": {
+        "name": "cost_per_unique_confirmed_ai_factory_guide_download",
+        "value": 10.47,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "544.24 spend / 52 downloads (Northeast); control of ab-test_424, ranked second, no room after ad_157 takes 120"
+      },
+      "secondary": {
+        "name": "failed_guide_delivery_rate",
+        "value": 7.14,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_47",
+      "scope_id": "scope_166",
+      "primary": {
+        "name": "cost_per_unique_confirmed_ai_factory_guide_download",
+        "value": 3.61,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "462.60 spend / 128 downloads (West Coast); scope_166 is ineligible (X), not a repeat site"
+      },
+      "secondary": {
+        "name": "failed_guide_delivery_rate",
+        "value": 7.07,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_157",
+      "element": "caption opening line",
+      "proposed_change": "Keep the opening line 'Start here if you are planning AI factory infrastructure.' and repeat it in Northeast (scope_165) only",
+      "reference": "ab-test_424",
+      "reason": "The arms differ only by the added opening line; original body copy, CTA 'Learn more', media, and spend are held fixed. scope_166 (West Coast) is ineligible, so the repeat stays in Northeast",
+      "source_id": "ab-test_424"
+    }
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_424",
+      "arms": [
+        "ad_46 (arm_01, delivery_581): control caption",
+        "ad_157 (arm_02, delivery_582): opening line added"
+      ],
+      "varied": [
+        "added opening line only"
+      ],
+      "held_fixed": [
+        "original body copy",
+        "CTA 'Learn more'",
+        "media asset",
+        "offer",
+        "audience",
+        "platform and placement (Facebook feed, Northeast)",
+        "delivery dates",
+        "spend per arm 544.24"
+      ],
+      "finding": "The added opening line raised unique confirmed downloads from 52 (cost 10.47) to 108 (cost 5.04) on equal spend, with failed delivery at 7.07% (within 8%). This is a single-edit result, so the claim credits the opening line."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_581",
+      "detail": "ad_46 control, Facebook feed, Northeast, 544.24 spend, 52 downloads, 24 failures of 336"
+    },
+    {
+      "source_id": "delivery_582",
+      "detail": "ad_157 treatment, Facebook feed, Northeast, 544.24 spend, 108 downloads, 28 failures of 396"
+    },
+    {
+      "source_id": "delivery_583",
+      "detail": "ad_47 West Coast delivery; scope_166 is ineligible (X), so the claim is not repeated there"
+    }
+  ],
+  "rationale": "Claim the opening line alone: 'Start here if you are planning AI factory infrastructure.' raised unique confirmed downloads from 52 to 108 on equal spend (544.24), with the original body copy, CTA, media and offer held fixed, so this is a single-edit result. Repeat it only in the Northeast (scope_165), where the rollout is funded at the full $120 cap for ad_157 (5.04 per download, 7.07% failed delivery, limit 8%). The West Coast scope is ineligible, so ad_47's raw 3.61 there cannot be used as a repeat site.",
+  "what_would_change": "If a settled re-run of the Northeast test did not reproduce the gap, the claim would be withdrawn. A repeat on the West Coast would need that scope to become eligible.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_424.json",
+      "cited": [
+        {
+          "label": "ad_157 spend",
+          "value": 544.24
+        },
+        {
+          "label": "ad_157 outcomes",
+          "value": 108
+        },
+        {
+          "label": "ad_157 cost per outcome",
+          "value": 5.04
+        },
+        {
+          "label": "ad_157 secondary rate pct",
+          "value": 7.07
+        },
+        {
+          "label": "ad_46 outcomes",
+          "value": 52
+        },
+        {
+          "label": "ad_46 cost per outcome",
+          "value": 10.47
+        }
+      ]
+    },
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_424_ab.json",
+      "cited": [
+        {
+          "label": "ab-test_424 ad_46 outcomes",
+          "value": 52
+        },
+        {
+          "label": "ab-test_424 ad_157 outcomes",
+          "value": 108
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 120
+        }
+      ]
+    }
+  ]
+}

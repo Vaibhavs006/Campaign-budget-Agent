@@ -1,0 +1,119 @@
+{
+  "case_id": "case_429",
+  "campaign_id": "campaign_23",
+  "as_of": "2026-10-23",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "allocations": [],
+  "unallocated_budget_usd": 140,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_107",
+      "scope_id": "scope_548",
+      "primary": {
+        "name": "cost_per_first_completed_assigned_test_mode_checkout",
+        "value": 4.17,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "479.85 spend / 115 completed checkouts; cheapest approved ad, but fails the first-attempt floor, so no spend"
+      },
+      "secondary": {
+        "name": "first_attempt_assigned_test_link_share",
+        "value": 93.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": ">=",
+        "limit": 94,
+        "meets_limit": false
+      }
+    },
+    {
+      "ad_variant_id": "ad_108",
+      "scope_id": "scope_548",
+      "primary": {
+        "name": "cost_per_first_completed_assigned_test_mode_checkout",
+        "value": 5.65,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "479.85 spend / 85 completed checkouts; fails the first-attempt floor, so no spend"
+      },
+      "secondary": {
+        "name": "first_attempt_assigned_test_link_share",
+        "value": 92.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": ">=",
+        "limit": 94,
+        "meets_limit": false
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_1148",
+      "detail": "ad_107 scope_548 delivery: 93 of 100 first attempts on the assigned test link (below the 94% floor)"
+    },
+    {
+      "source_id": "delivery_1149",
+      "detail": "ad_108 scope_548 delivery: 92 of 100 first attempts on the assigned test link (below the 94% floor)"
+    },
+    {
+      "source_id": "delivery_1150",
+      "detail": "ad_107 scope_549 delivery; scope_549 is ineligible (X), and its routing audit is pending, so it is not a funding source"
+    }
+  ],
+  "rationale": "Hold the whole $140. Both approved ads fail the first-attempt routing requirement: ad_107 at 93% (93 of 100) and ad_108 at 92% (92 of 100), each below the 94% floor. The rule is to spend only if both safety checks pass, so no budget is released. ad_107 is the cheaper approved ad (4.17 per completed checkout), but the floor is a separate check and cannot be waived by its cost. The zero-misroute review is not reached, because the floor already fails. scope_549 is ineligible and its audit is pending.",
+  "what_would_change": "If a fresh audit showed ad_107 at 94% or above on first attempts and zero live-mode misroutes, it would be funded (up to its scope cap, to be confirmed). Until then the full $140 stays unallocated.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_429.json",
+      "cited": [
+        {
+          "label": "ad_107 spend",
+          "value": 479.85
+        },
+        {
+          "label": "ad_107 outcomes",
+          "value": 115
+        },
+        {
+          "label": "ad_107 cost per outcome",
+          "value": 4.17
+        },
+        {
+          "label": "ad_107 first-attempt rate pct",
+          "value": 93.0
+        },
+        {
+          "label": "ad_108 outcomes",
+          "value": 85
+        },
+        {
+          "label": "ad_108 cost per outcome",
+          "value": 5.65
+        },
+        {
+          "label": "ad_108 first-attempt rate pct",
+          "value": 92.0
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 140
+        },
+        {
+          "label": "first-attempt floor",
+          "value": 94
+        }
+      ]
+    }
+  ]
+}

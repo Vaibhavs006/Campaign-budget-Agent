@@ -1,0 +1,206 @@
+{
+  "case_id": "case_426",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-09",
+  "budget_usd": 181,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_21",
+      "scope_id": "scope_297",
+      "allocation_usd": 58
+    },
+    {
+      "ad_variant_id": "ad_23",
+      "scope_id": "scope_298",
+      "allocation_usd": 77
+    }
+  ],
+  "unallocated_budget_usd": 46,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_21",
+      "scope_id": "scope_297",
+      "primary": {
+        "name": "cost_per_confirmed_eligible_gift_claim",
+        "value": 4.67,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "112.00 spend / 24 claims (Greater London); ad-limit_25 signed placement clearance 58 applies"
+      },
+      "secondary": {
+        "name": "rejected_eligible_area_claim_rate",
+        "value": 5.88,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_23",
+      "scope_id": "scope_298",
+      "primary": {
+        "name": "cost_per_confirmed_eligible_gift_claim",
+        "value": 6.22,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "112.00 spend / 18 claims (West Midlands); scope_298 cap 77 applies"
+      },
+      "secondary": {
+        "name": "rejected_eligible_area_claim_rate",
+        "value": 6.25,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_23",
+      "scope_id": "scope_297",
+      "primary": {
+        "name": "cost_per_confirmed_eligible_gift_claim",
+        "value": 3.61,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "112.00 spend / 31 claims (Greater London); cheaper, but rejected-claim rate fails the 8% cap, not funded"
+      },
+      "secondary": {
+        "name": "rejected_eligible_area_claim_rate",
+        "value": 10.17,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": false
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+    {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+        "existing booth cut (current poster instructions)",
+        "overlay with poster instructions earlier in the booth cut"
+      ],
+      "varied": [
+        "position of the poster instructions in the booth cut"
+      ],
+      "held_fixed": [
+        "audience",
+        "placement (Greater London)",
+        "offer",
+        "CTA",
+        "destination",
+        "spend per arm 23"
+      ],
+      "decision_rule": "Adopt the earlier instructions only if a result exists by the 2026-12-13 review and its cost per confirmed eligible gift claim is below 4.67 with the rejected-claim rate at or below 8%.",
+      "estimated_cost_usd": 46,
+      "available_for_test_usd": 46,
+      "fits_budget": true,
+      "feasibility": "Money fits (2 arms at 23, no setup, 46 unallocated), but the timing does not. London talent clearance for the overlay starts 2026-12-11. With 19 eligible people per arm and 21 per arm per day, delivery takes 1 full day; the claims review takes 2 more. The result date is 2026-12-14, after the 2026-12-13 review. Not funded."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_25",
+      "detail": "ad_21 scope_297 signed placement clearance 58, effective 2026-12-08; overlay talent clearance begins 2026-12-11; $23 per arm, no setup; 19 people per arm, 21 per arm per day; 2 review days"
+    },
+    {
+      "source_id": "ad-limit_26",
+      "detail": "ad_21 revised clearance 53, effective 2026-12-10; after as-of, ignored"
+    },
+    {
+      "source_id": "ad-limit_24",
+      "detail": "ad_21 provisional 68, effective 2026-12-04; superseded"
+    },
+    {
+      "source_id": "delivery_765",
+      "detail": "ad_21 Greater London delivery: 112.00 spend, 24 claims, 3 rejections of 51"
+    },
+    {
+      "source_id": "delivery_766",
+      "detail": "ad_23 West Midlands delivery: 112.00 spend, 18 claims, 3 rejections of 48"
+    },
+    {
+      "source_id": "delivery_767",
+      "detail": "ad_23 Greater London delivery; 31 claims, 6 rejections of 59 (10.17%), fails the 8% cap"
+    }
+  ],
+  "rationale": "After reserving the two eligible placements, the London and West Midlands bookings take $135 of $181 (ad_21 at its signed $58 clearance, ad-limit_25; ad_23 at its $77 scope cap). That leaves $46, unallocated. The earlier-instruction overlay cannot report by the 12-13 review: its London talent clearance begins 12-11, and with one full delivery day and two review days the result date is 12-14. The money would fit the $46 (2 arms at $23), but the timing does not, so the test is not funded and the existing booth cut stays on the rollout. ad_23 in London has a cheaper 3.61 but fails the 8% rejected-claim cap.",
+  "what_would_change": "If London talent clearance started earlier, or the review date moved to 2026-12-14 or later, the overlay test could report in time and the $46 could fund it.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_426.json",
+      "cited": [
+        {
+          "label": "ad_21 spend",
+          "value": 112.0
+        },
+        {
+          "label": "ad_21 outcomes",
+          "value": 24
+        },
+        {
+          "label": "ad_21 cost per outcome",
+          "value": 4.67
+        },
+        {
+          "label": "ad_21 secondary rate pct",
+          "value": 5.88
+        },
+        {
+          "label": "ad_23 West Midlands outcomes",
+          "value": 18
+        },
+        {
+          "label": "ad_23 West Midlands cost per outcome",
+          "value": 6.22
+        },
+        {
+          "label": "ad_23 West Midlands secondary rate pct",
+          "value": 6.25
+        },
+        {
+          "label": "ad_23 London secondary rate pct",
+          "value": 10.17
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_25",
+      "cited": [
+        {
+          "label": "ad_21 clearance",
+          "value": 58
+        },
+        {
+          "label": "media per arm",
+          "value": 23
+        },
+        {
+          "label": "eligible people per arm",
+          "value": 19
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 181
+        }
+      ]
+    }
+  ]
+}

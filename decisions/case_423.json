@@ -1,0 +1,159 @@
+{
+  "case_id": "case_423",
+  "campaign_id": "campaign_14",
+  "as_of": "2026-09-16",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_64",
+      "scope_id": "scope_909",
+      "allocation_usd": 70
+    }
+  ],
+  "unallocated_budget_usd": 70,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_64",
+      "scope_id": "scope_909",
+      "primary": {
+        "name": "cost_per_eligible_attributed_first_app_open",
+        "value": 5.4,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "486.00 spend / 90 first app opens; ad-limit_337 approved local backup 70 applies"
+      },
+      "secondary": {
+        "name": "install_eligibility_rejection_rate",
+        "value": 1.92,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 5,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_63",
+      "scope_id": "scope_908",
+      "primary": {
+        "name": "cost_per_eligible_attributed_first_app_open",
+        "value": 3.86,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "486.00 spend / 126 first app opens; cheaper, but the latest visible limit is 0 (ad-limit_335, local stock that cannot be transferred), so it cannot take spend"
+      },
+      "secondary": {
+        "name": "install_eligibility_rejection_rate",
+        "value": 2.54,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 5,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_335",
+      "detail": "ad_63 scope_908 updated operations approval 0, effective 2026-09-15; latest visible at as-of, so it governs"
+    },
+    {
+      "source_id": "ad-limit_336",
+      "detail": "ad_63 next release 140, effective 2026-09-19; after as-of, ignored"
+    },
+    {
+      "source_id": "ad-limit_337",
+      "detail": "ad_64 scope_909 approved local backup 70, effective 2026-09-15"
+    },
+    {
+      "source_id": "ad-limit_334",
+      "detail": "ad_63 scope_908 provisional 140, effective 2026-09-10; superseded"
+    },
+    {
+      "source_id": "delivery_1705",
+      "detail": "ad_63 scope_908 delivery: 486.00 spend, 126 first app opens, 18 rejections of 708"
+    },
+    {
+      "source_id": "delivery_1706",
+      "detail": "ad_64 scope_909 delivery: 486.00 spend, 90 first app opens, 12 rejections of 624"
+    }
+  ],
+  "rationale": "Only $70 of the $140 can be used, on ad_64 in scope_909. ad_63 in scope_908 is cheaper (3.86) and passes the 5% rejection limit, but its latest visible limit is 0 (ad-limit_335, effective 2026-09-15: local stock that cannot be transferred), so it cannot take spend before the cutoff. The 140 release (ad-limit_336) takes effect after the as-of date. ad_64 is limited to its approved local backup of 70 (ad-limit_337), under its scope's 140 cap, at 5.40 per first app open with a 1.92% rejection rate. The remaining $70 is unallocated.",
+  "what_would_change": "If ad-limit_336's 140 release applied for ad_63 at the as-of date, ad_63 would take spend at 3.86 per open. A larger backup for ad_64 would let it use more of its 140 cap.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_423.json",
+      "cited": [
+        {
+          "label": "ad_63 spend",
+          "value": 486.0
+        },
+        {
+          "label": "ad_63 outcomes",
+          "value": 126
+        },
+        {
+          "label": "ad_63 cost per outcome",
+          "value": 3.86
+        },
+        {
+          "label": "ad_63 secondary rate pct",
+          "value": 2.54
+        },
+        {
+          "label": "ad_64 outcomes",
+          "value": 90
+        },
+        {
+          "label": "ad_64 cost per outcome",
+          "value": 5.4
+        },
+        {
+          "label": "ad_64 secondary rate pct",
+          "value": 1.92
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_335",
+      "cited": [
+        {
+          "label": "ad_63 limit",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_337",
+      "cited": [
+        {
+          "label": "ad_64 backup",
+          "value": 70
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 140
+        },
+        {
+          "label": "install rejection limit pct",
+          "value": 5
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "case_id": "case_427",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-09",
+  "budget_usd": 125,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_185",
+      "scope_id": "scope_244",
+      "allocation_usd": 125
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_185",
+      "scope_id": "scope_244",
+      "primary": {
+        "name": "cost_per_first_submitted_review_of_passing_agent_change",
+        "value": 2.72,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "212.49 spend / 78 reviews (Northeast); treatment of ab-test_427; scope_244 cap 125 applies"
+      },
+      "secondary": {
+        "name": "first_exercise_test_failure_rate",
+        "value": 10.87,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_135",
+      "scope_id": "scope_244",
+      "primary": {
+        "name": "cost_per_first_submitted_review_of_passing_agent_change",
+        "value": 5.9,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "212.49 spend / 36 reviews; control of ab-test_427, ranked second, no room after ad_185 takes 125"
+      },
+      "secondary": {
+        "name": "first_exercise_test_failure_rate",
+        "value": 10.68,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_136",
+      "scope_id": "scope_245",
+      "primary": {
+        "name": "cost_per_first_submitted_review_of_passing_agent_change",
+        "value": 1.94,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "180.63 spend / 93 reviews; scope_245 is ineligible (X), not a repeat site"
+      },
+      "secondary": {
+        "name": "first_exercise_test_failure_rate",
+        "value": 11.2,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_185",
+      "element": "caption opening line",
+      "proposed_change": "Keep the opening line 'Run the starter tests before submitting your first agent-change review.' and repeat it in Northeast (scope_244) only",
+      "reference": "ab-test_427",
+      "reason": "The arms differ only by the added opening line; the CTA 'Open the starter exercise' is the same in both arms, and media and spend are held fixed. scope_245 is ineligible (X)",
+      "source_id": "ab-test_427"
+    }
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_427",
+      "arms": [
+        "ad_135 (arm_01, delivery_701): control caption",
+        "ad_185 (arm_02, delivery_702): opening line added"
+      ],
+      "varied": [
+        "added opening line only"
+      ],
+      "held_fixed": [
+        "CTA 'Open the starter exercise'",
+        "media asset",
+        "offer",
+        "original body copy",
+        "audience",
+        "placement (Northeast)",
+        "spend per arm 212.49"
+      ],
+      "finding": "The added opening line raised first submitted reviews from 36 (cost 5.90) to 78 (cost 2.72) on equal spend, with the exercise test failure rate at 10.87% (within 12%). The only changed element is the opening line, so the claim credits it alone."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_701",
+      "detail": "ad_135 control, Northeast, 212.49 spend, 36 reviews, 33 failures of 309"
+    },
+    {
+      "source_id": "delivery_702",
+      "detail": "ad_185 treatment, Northeast, 212.49 spend, 78 reviews, 30 failures of 276"
+    },
+    {
+      "source_id": "delivery_703",
+      "detail": "ad_136 scope_245 delivery; scope_245 is ineligible (X), so the claim is not repeated there"
+    }
+  ],
+  "rationale": "Claim the opening line alone: 'Run the starter tests before submitting your first agent-change review.' raised first submitted reviews of passing changes from 36 to 78 on equal spend (212.49). The CTA 'Open the starter exercise' and the other copy and media were held fixed, so this is a single-edit result. Repeat it in the Northeast (scope_244), funded at the full $125 for ad_185 (2.72 per review, 10.87% failure rate, limit 12%). scope_245 is ineligible, so ad_136's raw 1.94 there is not a repeat site.",
+  "what_would_change": "If a settled re-run did not reproduce the gap, the claim would be withdrawn. A repeat outside Northeast would need scope_245 to become eligible.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_427.json",
+      "cited": [
+        {
+          "label": "ad_185 spend",
+          "value": 212.49
+        },
+        {
+          "label": "ad_185 outcomes",
+          "value": 78
+        },
+        {
+          "label": "ad_185 cost per outcome",
+          "value": 2.72
+        },
+        {
+          "label": "ad_185 secondary rate pct",
+          "value": 10.87
+        },
+        {
+          "label": "ad_135 outcomes",
+          "value": 36
+        },
+        {
+          "label": "ad_135 cost per outcome",
+          "value": 5.9
+        }
+      ]
+    },
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_427_ab.json",
+      "cited": [
+        {
+          "label": "ab-test_427 ad_135 outcomes",
+          "value": 36
+        },
+        {
+          "label": "ab-test_427 ad_185 outcomes",
+          "value": 78
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 125
+        }
+      ]
+    }
+  ]
+}
