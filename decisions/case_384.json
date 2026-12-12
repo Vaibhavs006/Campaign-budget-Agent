@@ -1,0 +1,134 @@
+{
+  "case_id": "case_384",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-27",
+  "budget_usd": 125,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_92",
+      "scope_id": "scope_1271",
+      "allocation_usd": 125
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_92",
+      "scope_id": "scope_1271",
+      "primary": {
+        "name": "cost_per_retained_eligible_air_monarch_iv_order",
+        "value": 4.72,
+        "unit": "USD per order",
+        "status": "confirmed",
+        "note": "1061.7 spend / 225 retained orders; scope_1271 cap 125 applies"
+      },
+      "secondary": {
+        "name": "eligible_air_monarch_iv_return_rate",
+        "value": 6.25,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_93",
+      "scope_id": "scope_1271",
+      "primary": {
+        "name": "cost_per_retained_eligible_air_monarch_iv_order",
+        "value": 6.43,
+        "unit": "USD per order",
+        "status": "confirmed",
+        "note": "1061.7 spend / 165 retained orders; ranked second, no room after ad_92 takes the 125 cap"
+      },
+      "secondary": {
+        "name": "eligible_air_monarch_iv_return_rate",
+        "value": 7.35,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_92",
+      "element": "offer validity line",
+      "proposed_change": "Test a store-scoped validity line in the offer copy, as the peer creative does",
+      "reference": "delivery_2225",
+      "reason": "The peer copy states the offer is valid in participating stores through a dated end. The peer has no confirmed outcomes, so only the copy idea is taken, not its performance",
+      "source_id": "delivery_2225"
+    }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_2222",
+      "detail": "ad_92 scope_1271 delivery: 1061.7 spend, 225 retained orders, 30 returns of 480"
+    },
+    {
+      "source_id": "delivery_2223",
+      "detail": "ad_93 scope_1271 delivery: 1061.7 spend, 165 retained orders, 55 returns of 748"
+    },
+    {
+      "source_id": "delivery_2225",
+      "detail": "reference extract: New Balance peer ad_95 in scope_1270; zero confirmed outcomes, so it is not an engagement target for this account"
+    },
+    {
+      "source_id": "delivery_2224",
+      "detail": "ad_93 scope_1272 delivery; scope_1272 is ineligible (X), not funded"
+    }
+  ],
+  "rationale": "Fund ad_92 at the full $125 of scope_1271's cap. It has the lower cost per retained eligible Air Monarch IV order (4.72 vs 6.43 for ad_93) and a 6.25% return rate, within the 10% limit. The engagement target should come from this account's own 4.72. The reference extract (delivery_2225, peer ad_95) has no confirmed outcomes, so it cannot set a target. Its store-scoped validity line is the peer idea to test. Scope_1272 is ineligible.",
+  "what_would_change": "If scope_1271's cap rose above $125, ad_93 could take the remainder at 6.43 per order. If ad_92's return rate rose above 10%, it would not be eligible.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_384.json",
+      "cited": [
+        {
+          "label": "ad_92 spend",
+          "value": 1061.7
+        },
+        {
+          "label": "ad_92 outcomes",
+          "value": 225
+        },
+        {
+          "label": "ad_92 cost per outcome",
+          "value": 4.72
+        },
+        {
+          "label": "ad_92 secondary rate pct",
+          "value": 6.25
+        },
+        {
+          "label": "ad_93 outcomes",
+          "value": 165
+        },
+        {
+          "label": "ad_93 cost per outcome",
+          "value": 6.43
+        },
+        {
+          "label": "ad_93 secondary rate pct",
+          "value": 7.35
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 125
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "case_id": "case_387",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-04",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_81",
+      "scope_id": "scope_892",
+      "allocation_usd": 160
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_81",
+      "scope_id": "scope_892",
+      "primary": {
+        "name": "cost_per_fulfilled_eligible_first_grocery_order",
+        "value": 4.57,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "694.16 spend / 152 orders; scope_892 cap 160 applies"
+      },
+      "secondary": {
+        "name": "substitution_rate",
+        "value": 7.27,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_82",
+      "scope_id": "scope_892",
+      "primary": {
+        "name": "cost_per_fulfilled_eligible_first_grocery_order",
+        "value": 7.89,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "694.16 spend / 88 orders; ranked second, no room after ad_81 takes the 160 cap"
+      },
+      "secondary": {
+        "name": "substitution_rate",
+        "value": 7.94,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_1681",
+      "detail": "ad_81 scope_892 delivery: 694.16 spend, 152 orders, 48 substitutions of 660"
+    },
+    {
+      "source_id": "delivery_1682",
+      "detail": "ad_82 scope_892 delivery: 694.16 spend, 88 orders, 60 substitutions of 756"
+    },
+    {
+      "source_id": "delivery_1683",
+      "detail": "ad_81 scope_893 delivery; scope_893 is ineligible (X), not funded"
+    },
+    {
+      "source_id": "delivery_1684",
+      "detail": "ad_82 scope_893 delivery; scope_893 is ineligible (X), not funded despite a 3.77 raw cost"
+    },
+    {
+      "source_id": "delivery_1685",
+      "detail": "ad_81 scope_894 delivery; scope_894 is ineligible (X), not funded"
+    }
+  ],
+  "rationale": "Put the full $160 into ad_81 in scope_892, the only eligible scope. The breakdown that matters is scope eligibility, not the raw row cost: the cheapest raw figure (ad_82 in scope_893 at 3.77 per order) and the scope_894 rows sit in ineligible scopes, so they cannot back spend. Inside the eligible scope, ad_81 costs 4.57 per fulfilled first order vs 7.89 for ad_82, with a 7.27% substitution rate (limit 10%).",
+  "what_would_change": "If scope_893 or scope_894 became eligible, ad_82's 3.77 raw cost in scope_893 would be a candidate. A cap above 160 in scope_892 would let ad_82 take a share at 7.89 per order.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_387.json",
+      "cited": [
+        {
+          "label": "ad_81 spend",
+          "value": 694.16
+        },
+        {
+          "label": "ad_81 outcomes",
+          "value": 152
+        },
+        {
+          "label": "ad_81 cost per outcome",
+          "value": 4.57
+        },
+        {
+          "label": "ad_81 secondary rate pct",
+          "value": 7.27
+        },
+        {
+          "label": "ad_82 outcomes",
+          "value": 88
+        },
+        {
+          "label": "ad_82 cost per outcome",
+          "value": 7.89
+        },
+        {
+          "label": "ad_82 secondary rate pct",
+          "value": 7.94
+        },
+        {
+          "label": "scope_893 ad_82 raw cost per outcome (ineligible)",
+          "value": 3.77
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 160
+        }
+      ]
+    }
+  ]
+}

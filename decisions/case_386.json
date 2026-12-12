@@ -1,0 +1,185 @@
+{
+  "case_id": "case_386",
+  "campaign_id": "campaign_23",
+  "as_of": "2026-10-21",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_107",
+      "scope_id": "scope_1419",
+      "allocation_usd": 80
+    },
+    {
+      "ad_variant_id": "ad_108",
+      "scope_id": "scope_1420",
+      "allocation_usd": 60
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_107",
+      "scope_id": "scope_1419",
+      "primary": {
+        "name": "cost_per_first_completed_assigned_test_mode_checkout",
+        "value": 3.47,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "434.05 spend / 125 completed checkouts; ad-limit_562 signed clearance 80 applies"
+      },
+      "secondary": {
+        "name": "live_mode_misrouting_rate",
+        "value": 0.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 2,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_108",
+      "scope_id": "scope_1420",
+      "primary": {
+        "name": "cost_per_first_completed_assigned_test_mode_checkout",
+        "value": 4.57,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "434.05 spend / 95 completed checkouts; ad-limit_563 clearance 60 applies"
+      },
+      "secondary": {
+        "name": "live_mode_misrouting_rate",
+        "value": 0.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 2,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+    {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+        "test-mode indicator shown after the first payment interaction (current)",
+        "test-mode indicator shown before the first payment interaction"
+      ],
+      "varied": [
+        "position of the test-mode indicator relative to the first payment interaction"
+      ],
+      "held_fixed": [
+        "audience",
+        "placement",
+        "offer",
+        "destination",
+        "CTA",
+        "spend per arm"
+      ],
+      "decision_rule": "Adopt the earlier indicator only if its cost per first completed assigned test-mode checkout is below 3.47 and live-mode misrouting stays at or below 2% after both arms settle.",
+      "estimated_cost_usd": null,
+      "available_for_test_usd": 0,
+      "fits_budget": false,
+      "feasibility": "Not funded. The shared cap of 140 is fully allocated (80 + 60), leaving no balance, and the request states no test cost. The test is awaiting approval."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_561",
+      "detail": "ad_107 scope_1419 provisional 92, effective 2026-10-14; superseded"
+    },
+    {
+      "source_id": "ad-limit_562",
+      "detail": "ad_107 scope_1419 signed clearance 80, effective 2026-10-20; binding"
+    },
+    {
+      "source_id": "ad-limit_563",
+      "detail": "ad_108 scope_1420 signed clearance 60, effective 2026-10-20"
+    },
+    {
+      "source_id": "ad-limit_564",
+      "detail": "ad_107 next allocation 140, effective 2026-10-25; after as-of, ignored"
+    },
+    {
+      "source_id": "request",
+      "detail": "shared cap published 2026-10-20 is $140; the 2026-10-14 $148 cap is superseded"
+    }
+  ],
+  "rationale": "Allocate $140 across ad_107 ($80) and ad_108 ($60), which fills the shared cap published 2026-10-20 exactly (zero margin). ad_107 has the lower cost per first completed assigned test-mode checkout (3.47 vs 4.57), so it takes its signed $80 clearance (ad-limit_562). ad_108 takes the remaining $60, which is also its signed clearance (ad-limit_563). Both live-mode misrouting rates are 0%, within the 2% limit. The test-mode-indicator placement question is proposed, not funded: no balance is left.",
+  "what_would_change": "A shared cap above $140 would let the proposed indicator test run from new money. The next allocation window (ad-limit_564, 140 for ad_107) starts 2026-10-25 and is not in the current decision.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_386.json",
+      "cited": [
+        {
+          "label": "ad_107 spend",
+          "value": 434.05
+        },
+        {
+          "label": "ad_107 outcomes",
+          "value": 125
+        },
+        {
+          "label": "ad_107 cost per outcome",
+          "value": 3.47
+        },
+        {
+          "label": "ad_107 secondary rate pct",
+          "value": 0.0
+        },
+        {
+          "label": "ad_108 outcomes",
+          "value": 95
+        },
+        {
+          "label": "ad_108 cost per outcome",
+          "value": 4.57
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_562",
+      "cited": [
+        {
+          "label": "ad_107 clearance",
+          "value": 80
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_563",
+      "cited": [
+        {
+          "label": "ad_108 clearance",
+          "value": 60
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 140
+        },
+        {
+          "label": "shared cap 2026-10-20",
+          "value": 140
+        },
+        {
+          "label": "shared cap 2026-10-14 superseded",
+          "value": 148
+        }
+      ]
+    }
+  ]
+}

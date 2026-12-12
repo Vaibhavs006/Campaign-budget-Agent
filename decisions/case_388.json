@@ -1,0 +1,227 @@
+{
+  "case_id": "case_388",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-19",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_216",
+      "scope_id": "scope_1273",
+      "allocation_usd": 120
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_216",
+      "scope_id": "scope_1273",
+      "primary": {
+        "name": "cost_per_first_paid_delivered_eligible_app_order",
+        "value": 5.47,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "509.04 spend / 93 orders; English body copy, which the signed handoff (ad-limit_915) covers"
+      },
+      "secondary": {
+        "name": "first_order_delivery_failure_rate",
+        "value": 7.46,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_217",
+      "scope_id": "scope_1273",
+      "primary": {
+        "name": "cost_per_first_paid_delivered_eligible_app_order",
+        "value": 7.38,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "509.04 spend / 69 orders; not funded: Telugu body copy is outside the signed English-only body-copy clearance (ad-limit_916)"
+      },
+      "secondary": {
+        "name": "first_order_delivery_failure_rate",
+        "value": 7.81,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_217",
+      "element": "caption language",
+      "proposed_change": "Do not serve the Telugu caption in this placement; the partner cleared English body copy only",
+      "reference": "ad-limit_916",
+      "reason": "The delivered ad_217 caption is Telugu (\u0c2b\u0c4d\u0c32\u0c3f\u0c2a\u0c4d\u0c15\u0c3e\u0c30\u0c4d\u0c1f\u0c4d...). The signed handoff covers English body copy only, and a shared image and English button do not establish body-copy language",
+      "source_id": "ad-limit_916"
+    }
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_388",
+      "arms": [
+        "ad_217 (arm_01, delivery_2227): Telugu caption",
+        "ad_216 (arm_02, delivery_2226): English caption"
+      ],
+      "varied": [
+        "caption language (Telugu vs English); the shared image, CTA 'Shop Now', offer and destination are the same"
+      ],
+      "held_fixed": [
+        "audience",
+        "placement",
+        "delivery dates",
+        "qualifying cohort",
+        "offer",
+        "destination",
+        "CTA",
+        "spend per arm 509.04"
+      ],
+      "finding": "The English caption (ad_216) delivered 93 first paid delivered eligible orders at 5.47 each, vs 69 at 7.38 for the Telugu caption (ad_217), on equal spend. The only varied element is the caption language, so the gap is credited to language. Only ad_216 is inside the signed English-only clearance, so only ad_216 goes live."
+    },
+    {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+        "ad_216 as approved (PIN-code delivery line last)",
+        "ad_216 with the PIN-code delivery line moved to the first sentence"
+      ],
+      "varied": [
+        "order of the PIN-code delivery line within the English caption"
+      ],
+      "held_fixed": [
+        "English body copy",
+        "shared image",
+        "CTA 'Shop Now'",
+        "offer",
+        "destination",
+        "audience",
+        "placement",
+        "spend per arm"
+      ],
+      "decision_rule": "Move the line only if its cost per first paid delivered eligible app order is below 5.47 and first-order delivery failure stays at or below 10% after both arms settle.",
+      "estimated_cost_usd": null,
+      "available_for_test_usd": 0,
+      "fits_budget": false,
+      "feasibility": "Not funded. All $120 goes to ad_216, leaving no balance, and the request states no test cost. The test is awaiting approval and stays inside the English-only language."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_915",
+      "detail": "ad_216 scope_1273 signed handoff 120, effective 2026-11-18; English body copy only; media as served"
+    },
+    {
+      "source_id": "ad-limit_916",
+      "detail": "ad_217 scope_1273 signed handoff 120, effective 2026-11-18; English body copy only, so the Telugu caption is outside clearance"
+    },
+    {
+      "source_id": "ad-limit_912",
+      "detail": "ad_216 next booking proposal 120, effective 2026-11-20; after as-of, ignored"
+    },
+    {
+      "source_id": "delivery_2226",
+      "detail": "ad_216 scope_1273 delivery: 509.04 spend, 93 orders"
+    },
+    {
+      "source_id": "delivery_2227",
+      "detail": "ad_217 scope_1273 delivery: 509.04 spend, 69 orders, Telugu caption"
+    },
+    {
+      "source_id": "delivery_2228",
+      "detail": "ad_90 scope_1274 delivery; scope_1274 is ineligible (X), not funded"
+    }
+  ],
+  "rationale": "Go live today with ad_216 at the full $120 of scope_1273's cap. Its delivered caption is English ('New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.') with CTA 'Shop Now' on the shared image, which is the English body copy the placement partner signed (ad-limit_915). ad_217 serves the same image with a Telugu caption, which is outside that English-only clearance (ad-limit_916), so it is not funded. Completed arms: ad_216 93 orders at 5.47 each, ad_217 69 orders at 7.38 each, on 509.04 spend each. The arms differ in caption language only, so the language is what the comparison supports.",
+  "what_would_change": "If the partner cleared Telugu body copy, ad_217's clearance would need that change to be signed; until then it cannot go live. The next booking proposal (ad-limit_912, 2026-11-20) is after the as-of date and is not applied.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_388.json",
+      "cited": [
+        {
+          "label": "ad_216 spend",
+          "value": 509.04
+        },
+        {
+          "label": "ad_216 outcomes",
+          "value": 93
+        },
+        {
+          "label": "ad_216 cost per outcome",
+          "value": 5.47
+        },
+        {
+          "label": "ad_216 secondary rate pct",
+          "value": 7.46
+        },
+        {
+          "label": "ad_217 outcomes",
+          "value": 69
+        },
+        {
+          "label": "ad_217 cost per outcome",
+          "value": 7.38
+        },
+        {
+          "label": "ad_217 secondary rate pct",
+          "value": 7.81
+        }
+      ]
+    },
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_388_ab.json",
+      "cited": [
+        {
+          "label": "ab-test_388 ad_216 outcomes",
+          "value": 93
+        },
+        {
+          "label": "ab-test_388 ad_217 outcomes",
+          "value": 69
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_915",
+      "cited": [
+        {
+          "label": "ad_216 clearance",
+          "value": 120
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_916",
+      "cited": [
+        {
+          "label": "ad_217 clearance",
+          "value": 120
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 120
+        }
+      ]
+    }
+  ]
+}

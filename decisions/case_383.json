@@ -1,0 +1,189 @@
+{
+  "case_id": "case_383",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-17",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_85",
+      "scope_id": "scope_1417",
+      "allocation_usd": 70
+    },
+    {
+      "ad_variant_id": "ad_86",
+      "scope_id": "scope_1418",
+      "allocation_usd": 50
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_85",
+      "scope_id": "scope_1417",
+      "primary": {
+        "name": "cost_per_first_paid_delivered_eligible_app_order",
+        "value": 2.12,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "456.88 spend / 216 orders; ad-limit_558 signed clearance 70 applies"
+      },
+      "secondary": {
+        "name": "first_order_delivery_failure_rate",
+        "value": 7.97,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_86",
+      "scope_id": "scope_1418",
+      "primary": {
+        "name": "cost_per_first_paid_delivered_eligible_app_order",
+        "value": 2.72,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "456.88 spend / 168 orders; ad-limit_559 clearance 50 applies"
+      },
+      "secondary": {
+        "name": "first_order_delivery_failure_rate",
+        "value": 7.79,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+    {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+        "ad_85 as approved (no PIN-code statement)",
+        "ad_85 with a PIN-code eligibility statement added"
+      ],
+      "varied": [
+        "PIN-code eligibility statement in the ad copy"
+      ],
+      "held_fixed": [
+        "audience",
+        "platform",
+        "placement",
+        "offer",
+        "CTA",
+        "spend per arm"
+      ],
+      "decision_rule": "Adopt the PIN-code statement only if its cost per first paid delivered eligible app order is below 2.12 and first-order delivery failure stays at or below 10% after both arms settle.",
+      "estimated_cost_usd": null,
+      "available_for_test_usd": 0,
+      "fits_budget": false,
+      "feasibility": "Not funded. The shared cap of 120 is fully allocated (70 + 50), leaving no balance, and the request states no test cost. The test is awaiting approval."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_557",
+      "detail": "ad_85 scope_1417 provisional 82, effective 2026-11-10; superseded"
+    },
+    {
+      "source_id": "ad-limit_558",
+      "detail": "ad_85 scope_1417 signed clearance 70, effective 2026-11-16; binding"
+    },
+    {
+      "source_id": "ad-limit_559",
+      "detail": "ad_86 scope_1418 signed clearance 50, effective 2026-11-16"
+    },
+    {
+      "source_id": "ad-limit_560",
+      "detail": "ad_85 next allocation 120, effective 2026-11-21; after as-of, ignored"
+    },
+    {
+      "source_id": "request",
+      "detail": "shared cap published 2026-11-16 is $120; the 2026-11-10 $128 cap is superseded"
+    }
+  ],
+  "rationale": "Allocate $120 across ad_85 ($70) and ad_86 ($50), which fills the shared cap published 2026-11-16 exactly (zero margin). ad_85 has the lower cost per first paid delivered eligible app order (2.12 vs 2.72), so it takes its signed $70 clearance (ad-limit_558). ad_86 takes the remaining $50, which is also its $50 clearance (ad-limit_559). Both delivery-failure rates (7.97% and 7.79%) are within the 10% limit. The PIN-code test is proposed, not funded, because no balance is left.",
+  "what_would_change": "If the shared cap were raised above $120, ad_85 could take up to its later $120 window only after 2026-11-21. A test budget of at least the arm cost would need to be freed to run the PIN-code comparison now.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_383.json",
+      "cited": [
+        {
+          "label": "ad_85 spend",
+          "value": 456.88
+        },
+        {
+          "label": "ad_85 outcomes",
+          "value": 216
+        },
+        {
+          "label": "ad_85 cost per outcome",
+          "value": 2.12
+        },
+        {
+          "label": "ad_85 secondary rate pct",
+          "value": 7.97
+        },
+        {
+          "label": "ad_86 outcomes",
+          "value": 168
+        },
+        {
+          "label": "ad_86 cost per outcome",
+          "value": 2.72
+        },
+        {
+          "label": "ad_86 secondary rate pct",
+          "value": 7.79
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_558",
+      "cited": [
+        {
+          "label": "ad_85 clearance",
+          "value": 70
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_559",
+      "cited": [
+        {
+          "label": "ad_86 clearance",
+          "value": 50
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 120
+        },
+        {
+          "label": "shared cap 2026-11-16",
+          "value": 120
+        },
+        {
+          "label": "shared cap 2026-11-10 superseded",
+          "value": 128
+        }
+      ]
+    }
+  ]
+}

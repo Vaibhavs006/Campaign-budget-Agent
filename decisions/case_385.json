@@ -1,0 +1,151 @@
+{
+  "case_id": "case_385",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-15",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_98",
+      "scope_id": "scope_891",
+      "allocation_usd": 65
+    }
+  ],
+  "unallocated_budget_usd": 65,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_98",
+      "scope_id": "scope_891",
+      "primary": {
+        "name": "cost_per_fulfilled_first_app_order_from_new_install",
+        "value": 7.98,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "1435.56 spend / 180 orders; ad-limit_317 approved local backup 65 applies"
+      },
+      "secondary": {
+        "name": "seven_day_uninstall_rate",
+        "value": 6.45,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_97",
+      "scope_id": "scope_890",
+      "primary": {
+        "name": "cost_per_fulfilled_first_app_order_from_new_install",
+        "value": 5.7,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "1435.56 spend / 252 orders; not funded: latest visible limit is 0 (ad-limit_315, operations approval, local stock that cannot be transferred)"
+      },
+      "secondary": {
+        "name": "seven_day_uninstall_rate",
+        "value": 6.12,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_315",
+      "detail": "ad_97 scope_890 operations approval 0, effective 2026-10-14; latest visible at as-of, so it governs"
+    },
+    {
+      "source_id": "ad-limit_316",
+      "detail": "ad_97 next release 130, effective 2026-10-20; after as-of, ignored"
+    },
+    {
+      "source_id": "ad-limit_317",
+      "detail": "ad_98 scope_891 approved local backup 65, effective 2026-10-14"
+    },
+    {
+      "source_id": "delivery_1679",
+      "detail": "ad_97 scope_890 delivery: 1435.56 spend, 252 orders, 36 uninstalls of 588"
+    },
+    {
+      "source_id": "delivery_1680",
+      "detail": "ad_98 scope_891 delivery: 1435.56 spend, 180 orders, 48 uninstalls of 744"
+    }
+  ],
+  "rationale": "Only $65 of the $130 can be used. ad_97 has the lower cost (5.70 per order), but its latest visible limit is 0 (ad-limit_315, effective 2026-10-14): the stock is local and cannot be transferred, and the 130 release (ad-limit_316) takes effect after the as-of date. ad_98 is the only fundable placement: it is limited to its approved local backup of 65 (ad-limit_317), under scope_891's 115 cap, at 7.98 per order with a 6.45% uninstall rate (limit 10%). The remaining $65 is unallocated.",
+  "what_would_change": "If ad-limit_316's 130 release for ad_97 applied on the as-of date, ad_97 could take up to 130 at 5.70 per order. Raising ad_98's backup above 65 would let it use more of the scope's 115 cap.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_385.json",
+      "cited": [
+        {
+          "label": "ad_97 spend",
+          "value": 1435.56
+        },
+        {
+          "label": "ad_97 outcomes",
+          "value": 252
+        },
+        {
+          "label": "ad_97 cost per outcome",
+          "value": 5.7
+        },
+        {
+          "label": "ad_97 secondary rate pct",
+          "value": 6.12
+        },
+        {
+          "label": "ad_98 outcomes",
+          "value": 180
+        },
+        {
+          "label": "ad_98 cost per outcome",
+          "value": 7.98
+        },
+        {
+          "label": "ad_98 secondary rate pct",
+          "value": 6.45
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_315",
+      "cited": [
+        {
+          "label": "ad_97 limit",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_317",
+      "cited": [
+        {
+          "label": "ad_98 limit",
+          "value": 65
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 130
+        }
+      ]
+    }
+  ]
+}
