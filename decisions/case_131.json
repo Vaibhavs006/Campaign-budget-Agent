@@ -1,0 +1,57 @@
+{
+  "case_id": "case_131",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-20",
+  "budget_usd": 125,
+  "objective": "max_confirmed_outcomes",
+  "allocations": [
+    {"ad_variant_id": "ad_09", "scope_id": "scope_1125", "allocation_usd": 125}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_09", "scope_id": "scope_1125",
+      "primary": {"name": "projected_net_featured_apple_units", "value": 30, "unit": "units", "status": "projected", "derived": true,
+                  "note": "floor(125 x 200 / 815.2) = floor(30.66); cost per unit 4.08"},
+      "secondary": {"name": "late_gift_fulfillment_rate", "value": 2.7, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 6, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_11", "scope_id": "scope_1125",
+      "primary": {"name": "projected_net_featured_apple_units", "value": 24, "unit": "units", "status": "projected", "derived": true,
+                  "note": "floor(125 x 160 / 815.2) = floor(24.53); cost per unit 5.10; not funded because ad_09 is the stronger option"},
+      "secondary": {"name": "late_gift_fulfillment_rate", "value": 4.0, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 6, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_11", "scope_id": "scope_1126",
+      "primary": {"name": "cost_per_net_featured_apple_unit", "value": 3.20, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "late_gift_fulfillment_rate", "value": 3.33, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 6, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_09", "element": "creative idea from the peer (proposed test)",
+     "proposed_change": "Test a gift-giver framing in the Target Apple Watch opener, for example 'When you give an Apple Watch...', borrowed from the peer's gift framing. Keep the Target offer and CTA.",
+     "reference": "Peer ad_10 (Best Buy, delivery_2024): 'When you give a Garmin, they get new ways to track their health and wellness. And new reasons for holiday joy.'",
+     "reason": "The peer's gift-recipient framing is a plausible idea. The peer is not a benchmark (different brand, product and scope), so this is a test candidate only.",
+     "source_id": "delivery_2024"}
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_2021", "detail": "ad_09 Twin Cities (scope_1125, eligible): 815.2 spend, 200 confirmed net units, 4.08 each; 10 of 370 late (2.70%)"},
+    {"source_id": "delivery_2022", "detail": "ad_11 Twin Cities (scope_1125): 5.10 each on 160 units; 4.0% late"},
+    {"source_id": "delivery_2023", "detail": "ad_11 Chicago (scope_1126): 3.20 each, but scope_1126 is not eligible"},
+    {"source_id": "delivery_2024", "detail": "Reference extract: Best Buy peer ad_10 in scope_1124 (peer scope), 618.31 spend. A peer benchmark for a different brand and scope, so it cannot set a Target engagement target"},
+    {"source_id": "scope_1125", "detail": "Twin Cities eligible, max spend 125"}
+  ],
+  "rationale": "Best Buy cannot set an engagement target for this client. Its reference extract (delivery_2024) is a peer delivery in another scope, and the client's primary metric is net fulfilled units, not engagement. The client spend that still makes sense is Twin Cities: ad_09 projects the most net units (30 = floor of 125 x 200 / 815.2) against 24 for ad_11, and both pass the 6% late-fulfilment limit (2.70% and 4.0%). Chicago is not eligible even though its cost is lower (3.20). The full $125 goes to ad_09. The peer's gift-recipient framing is a test candidate only.",
+  "what_would_change": "If ad_09's late-fulfilment rate settles above 6%, move the budget to ad_11 in Twin Cities. A Chicago eligibility change would make ad_11 there (3.20 per unit) the most efficient option.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_131_ab.json",
+     "cited": [{"label": "ad_09 Twin Cities spend", "value": 815.2}, {"label": "ad_09 Twin Cities units", "value": 200}, {"label": "ad_09 cost", "value": 4.08},
+               {"label": "ad_09 late fulfilment", "value": 2.7}, {"label": "ad_11 Twin Cities units", "value": 160}, {"label": "ad_11 Chicago cost", "value": 3.2}]},
+    {"tool": "record", "source_id": "delivery_2024", "cited": [{"label": "peer spend", "value": 618.31}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 125}, {"label": "late-fulfilment cap", "value": 6}]}
+  ]
+}

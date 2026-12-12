@@ -1,0 +1,47 @@
+{
+  "case_id": "case_135",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-09",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_61", "scope_id": "scope_384", "allocation_usd": 135}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_61", "scope_id": "scope_384",
+      "primary": {"name": "cost_per_first_confirmed_cross_post", "value": 5.72, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "two_channel_publication_failure_rate", "value": 9.3, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 12, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_58", "scope_id": "scope_384",
+      "primary": {"name": "cost_per_first_confirmed_cross_post", "value": 7.48, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "two_channel_publication_failure_rate", "value": 9.38, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 12, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_58", "scope_id": "scope_385",
+      "primary": {"name": "cost_per_first_confirmed_cross_post", "value": 3.47, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "two_channel_publication_failure_rate", "value": 9.82, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 12, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_899", "detail": "ad_61 US Eastern: 388.88 spend, 68 confirmed cross-posts, 5.72 each; 32 of 344 failures (9.30%)"},
+    {"source_id": "delivery_898", "detail": "ad_58 US Eastern: 388.88 spend, 52 confirmed cross-posts, 7.48 each; 36 of 384 failures (9.38%)"},
+    {"source_id": "delivery_900", "detail": "ad_58 Sydney (scope_385, eligible 0): 3.47 each, not eligible"},
+    {"source_id": "scope_384", "detail": "US Eastern eligible, max spend 135"}
+  ],
+  "rationale": "The scheduled and final counts disagree because announcements scheduled is a funnel step, while the qualifying outcome counts only posts confirmed live on both channels, which is the lower number. That gap is expected and is not a data error. For the next $135, US Eastern (scope_384) is the only eligible market. ad_61 has the lower cost per confirmed cross-post (5.72 against 7.48) and passes the 12% failure limit (9.30%), so the full $135 goes there. Sydney is not eligible even though ad_58 is cheaper there (3.47).",
+  "what_would_change": "If ad_61's failure rate settles above 12%, move the budget to ad_58 (9.38%, 7.48 per post). A Sydney eligibility change would make ad_58 (3.47) a candidate.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_135_ab.json",
+     "cited": [{"label": "ad_61 cost", "value": 5.72}, {"label": "ad_61 failure rate", "value": 9.3}, {"label": "ad_61 confirmed posts", "value": 68},
+               {"label": "ad_58 cost", "value": 7.48}, {"label": "ad_58 failure rate", "value": 9.38}, {"label": "ad_58 Sydney cost", "value": 3.47}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 135}, {"label": "failure cap", "value": 12}]}
+  ]
+}

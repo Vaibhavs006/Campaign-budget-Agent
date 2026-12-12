@@ -1,0 +1,55 @@
+{
+  "case_id": "case_133",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-17",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_54", "scope_id": "scope_1130", "allocation_usd": 130}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_54", "scope_id": "scope_1130",
+      "primary": {"name": "cost_per_attended_qualified_demo", "value": 4.60, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "qualified_demo_no_show_rate", "value": 18.42, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 20, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_55", "scope_id": "scope_1130",
+      "primary": {"name": "cost_per_attended_qualified_demo", "value": 5.75, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "qualified_demo_no_show_rate", "value": 15.69, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 20, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_55", "scope_id": "scope_1131",
+      "primary": {"name": "cost_per_attended_qualified_demo", "value": 3.62, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "qualified_demo_no_show_rate", "value": 17.89, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 20, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_54", "scope_id": "scope_1129",
+      "primary": {"name": "cost_per_attended_qualified_demo", "value": null, "unit": "USD", "status": "pending"},
+      "secondary": {"name": "qualified_demo_no_show_rate", "value": null, "unit": "percent", "status": "pending",
+                    "operator": "<=", "limit": 20, "meets_limit": null}
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_2031", "detail": "Reference extract: ad_54 in scope_1129 is pending at 2026-01-17 and that scope is not eligible, so it cannot be a client benchmark"},
+    {"source_id": "delivery_2028", "detail": "ad_54 Northeast desktop (scope_1130, eligible): 276.24 spend, 60 attended demos, 4.60 each; 21 of 114 no-shows (18.42%)"},
+    {"source_id": "delivery_2029", "detail": "ad_55 Northeast desktop (scope_1130): 5.75 each on 48 demos; 16 of 102 no-shows (15.69%)"},
+    {"source_id": "delivery_2030", "detail": "ad_55 West Coast (scope_1131, eligible 0): 3.62 each, not eligible"},
+    {"source_id": "scope_1130", "detail": "Northeast desktop eligible, max spend 130"}
+  ],
+  "rationale": "The past report is not a usable benchmark: the reference extract delivery_2031 is pending and sits in scope_1129, which is not eligible. The client spend that still makes sense is the eligible Northeast desktop scope (scope_1130). ad_54 has the lowest confirmed cost per attended demo there (4.60) and an 18.42% no-show rate under the 20% limit, so the full $130 goes to it. ad_55 is a passing alternative (5.75, 15.69%). The West Coast result is not eligible.",
+  "what_would_change": "If ad_54's no-show rate settles above 20%, move the budget to ad_55 (15.69%, 5.75 each). A West Coast or pending-scope eligibility change would make ad_55 (3.62) there a candidate.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_133_ab.json",
+     "cited": [{"label": "ad_54 cost", "value": 4.6}, {"label": "ad_54 no-show rate", "value": 18.42}, {"label": "ad_54 demos", "value": 60},
+               {"label": "ad_55 cost", "value": 5.75}, {"label": "ad_55 no-show rate", "value": 15.69}, {"label": "ad_55 West Coast cost", "value": 3.62}]},
+    {"tool": "record", "source_id": "delivery_2031", "cited": [{"label": "reference spend", "value": 260.88}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 130}, {"label": "no-show cap", "value": 20}]}
+  ]
+}

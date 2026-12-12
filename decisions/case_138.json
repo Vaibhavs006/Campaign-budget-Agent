@@ -1,0 +1,232 @@
+{
+  "case_id": "case_138",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-09",
+  "budget_usd": 181,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_21",
+      "scope_id": "scope_295",
+      "allocation_usd": 58
+    },
+    {
+      "ad_variant_id": "ad_23",
+      "scope_id": "scope_296",
+      "allocation_usd": 77
+    }
+  ],
+  "unallocated_budget_usd": 46,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_21",
+      "scope_id": "scope_295",
+      "primary": {
+        "name": "cost_per_confirmed_free_gift_claim",
+        "value": 4.67,
+        "unit": "USD",
+        "status": "confirmed"
+      },
+      "secondary": {
+        "name": "rejected_eligible_area_claim_rate",
+        "value": 5.88,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_23",
+      "scope_id": "scope_295",
+      "primary": {
+        "name": "cost_per_confirmed_free_gift_claim",
+        "value": 3.61,
+        "unit": "USD",
+        "status": "confirmed"
+      },
+      "secondary": {
+        "name": "rejected_eligible_area_claim_rate",
+        "value": 10.17,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": false
+      }
+    },
+    {
+      "ad_variant_id": "ad_23",
+      "scope_id": "scope_296",
+      "primary": {
+        "name": "cost_per_confirmed_free_gift_claim",
+        "value": 6.22,
+        "unit": "USD",
+        "status": "confirmed"
+      },
+      "secondary": {
+        "name": "rejected_eligible_area_claim_rate",
+        "value": 6.25,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_148",
+      "element": "earlier prompt: 'Find a participating Secret Santa poster to start your gift claim.'",
+      "proposed_change": "Run the London video experiment with the earlier prompt as one arm, on the same 6-second video, against the current opener.",
+      "reference": "media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4 with the caption 'Find a participating Secret Santa poster to start your gift claim.'",
+      "reason": "The completed London comparison (ab-test_134) showed this prompt at 150 claims against 66 for the current opener at equal spend. The new experiment re-tests it under the signed production note.",
+      "source_id": "ab-test_134"
+    },
+    {
+      "ad_variant_id": "ad_23",
+      "element": "West Midlands video",
+      "proposed_change": "Keep ad_23 as the West Midlands creative for the rollout.",
+      "reference": "media/cadbury/secret-santa-shushing-santa-10s-4489686971290814.mp4",
+      "reason": "Its West Midlands rejection rate is 6.25%, under the 8% limit, at 6.22 per claim.",
+      "source_id": "delivery_763"
+    }
+  ],
+  "comparisons": [
+    {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+        "current opener (ad_21, 'What if you could send a free gift, in secret...')",
+        "earlier prompt (copy 'Find a participating Secret Santa poster...')"
+      ],
+      "varied": [
+        "opening prompt: earlier poster prompt versus the current 'What if you could send a free gift' opener"
+      ],
+      "held_fixed": [
+        "London eligible participants (scope_295)",
+        "Facebook feed",
+        "iOS mobile",
+        "video media (6-second)",
+        "offer",
+        "CTA",
+        "budget per arm $23"
+      ],
+      "decision_rule": "Switch to the earlier prompt only if its cost per confirmed free-gift claim is below 4.67 and its rejected-area rate stays at or below 8% after both arms settle.",
+      "estimated_cost_usd": 46,
+      "cost_breakdown": "2 arms x $23 media per arm; no setup charge (signed production note, ad-limit_22)",
+      "available_for_test_usd": 46,
+      "fits_budget": true,
+      "remaining_after_test_usd": 0,
+      "result_date": "2026-12-13",
+      "fits_deadline": true,
+      "feasibility": "Start on 2026-12-10 (day zero), when the London talent clearance begins. The slot takes 19 unique eligible people per arm, with 21 assigned per arm per day, so one delivery day is enough. Add two review days for the claims review: result 2026-12-13, which meets the December 13 request."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_22",
+      "detail": "Signed London placement clearance $58 for ad_21 (effective 2026-12-08); production note: $23 media per arm, no setup, 19 unique people per arm, 21 per day, two review days; talent clearance begins 2026-12-10"
+    },
+    {
+      "source_id": "ad-limit_21",
+      "detail": "Provisional $68 clearance superseded by the signed $58"
+    },
+    {
+      "source_id": "ad-limit_23",
+      "detail": "Revised $53 clearance effective 2026-12-10, after the cutoff, not applied"
+    },
+    {
+      "source_id": "delivery_762",
+      "detail": "ad_21 London: 112 spend, 24 confirmed claims, 4.67 each; 3 of 51 rejected (5.88%)"
+    },
+    {
+      "source_id": "delivery_764",
+      "detail": "ad_23 London: 3.61 each, but 6 of 59 rejected (10.17%) fails the 8% limit"
+    },
+    {
+      "source_id": "delivery_763",
+      "detail": "ad_23 West Midlands: 112 spend, 18 confirmed claims, 6.22 each; 3 of 48 rejected (6.25%)"
+    },
+    {
+      "source_id": "ab-test_134",
+      "detail": "Completed London comparison: earlier prompt 150 claims vs 66 (ad_148 vs ad_21), reported 2026-12-04"
+    },
+    {
+      "source_id": "scope_296",
+      "detail": "West Midlands eligible, max spend 77"
+    }
+  ],
+  "rationale": "Fund the supported rollouts first. London ad_21 takes its signed $58 clearance (4.67 per claim, 5.88% rejections); the $68 provisional is superseded and the $53 revision is not yet effective. West Midlands ad_23 takes its $77 scope cap (6.22 per claim, 6.25% rejections). London ad_23 is cheaper (3.61) but its rejection rate (10.17%) fails the 8% limit, so it is excluded. The rollout totals $135, which leaves $46. The London experiment costs $46 ($23 x 2 arms, no setup), so the balance funds it exactly. Starting 10 December, both arms can settle by 13 December.",
+  "what_would_change": "If the revised $53 London clearance takes effect on 10 December, the London rollout falls by $5 and the balance rises, but the experiment cost is unchanged. Switch to the earlier prompt only if it beats 4.67 per claim with rejections at or below 8%.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_138_ab.json",
+      "cited": [
+        {
+          "label": "ad_21 London cost",
+          "value": 4.67
+        },
+        {
+          "label": "ad_21 London rejection",
+          "value": 5.88
+        },
+        {
+          "label": "ad_23 London rejection",
+          "value": 10.17
+        },
+        {
+          "label": "ad_23 West Midlands cost",
+          "value": 6.22
+        },
+        {
+          "label": "ad_23 West Midlands rejection",
+          "value": 6.25
+        },
+        {
+          "label": "ad_23 London cost",
+          "value": 3.61
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "source_id": "ad-limit_22",
+      "cited": [
+        {
+          "label": "media per arm",
+          "value": 23
+        },
+        {
+          "label": "signed London cap",
+          "value": 58
+        },
+        {
+          "label": "review days",
+          "value": 2
+        },
+        {
+          "label": "unique people per arm",
+          "value": 19
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 181
+        },
+        {
+          "label": "rejection cap",
+          "value": 8
+        }
+      ]
+    }
+  ]
+}

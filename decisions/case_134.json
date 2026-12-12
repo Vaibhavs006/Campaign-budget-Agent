@@ -1,0 +1,64 @@
+{
+  "case_id": "case_134",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-12",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_148", "scope_id": "scope_142", "allocation_usd": 135}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_148", "scope_id": "scope_142",
+      "primary": {"name": "cost_per_confirmed_free_gift_claim", "value": 3.37, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "rejected_eligible_area_claim_rate", "value": 6.54, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_21", "scope_id": "scope_142",
+      "primary": {"name": "cost_per_confirmed_free_gift_claim", "value": 7.67, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "rejected_eligible_area_claim_rate", "value": 7.27, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_23", "scope_id": "scope_143",
+      "primary": {"name": "cost_per_confirmed_free_gift_claim", "value": 2.39, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "rejected_eligible_area_claim_rate", "value": 7.23, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_148", "element": "caption opening line",
+     "proposed_change": "Keep the opening 'Find a participating Secret Santa poster to start your gift claim.' and repeat it in Greater London.",
+     "reference": "“Find a participating Secret Santa poster to start your gift claim.”",
+     "reason": "In the completed London test it produced 150 confirmed claims against 66 for the current opener, on equal spend (506.16), with rejections of 6.54% and 7.27%.",
+     "source_id": "ab-test_134"}
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_134",
+      "arms": ["arm_01 (ad_21, Cadbury control)", "arm_02 (ad_148, treatment)"],
+      "varied": ["caption opening: 'What if you could send a free gift, in secret...' (control) versus 'Find a participating Secret Santa poster to start your gift claim.' (treatment)"],
+      "held_fixed": ["audience eligibility", "platform and placement", "delivery dates", "media asset", "offer", "original body copy", "arm spend 506.16"],
+      "finding": "Treatment ad_148 produced 150 confirmed claims at 3.37 each; control ad_21 produced 66 at 7.67 each. Rejected-area rates were 6.54% and 7.27%, both within 8%. The result supports the poster-finding opener in Greater London only."
+    }
+  ],
+  "evidence_refs": [
+    {"source_id": "ab-test_134", "detail": "Completed London comparison, both arms confirmed, reported 2026-12-04"},
+    {"source_id": "delivery_546", "detail": "control ad_21 London: 506.16 spend, 66 confirmed claims, 7.67 each; 48 of 660 rejected (7.27%)"},
+    {"source_id": "delivery_547", "detail": "treatment ad_148 London: 506.16 spend, 150 confirmed claims, 3.37 each; 42 of 642 rejected (6.54%)"},
+    {"source_id": "delivery_548", "detail": "ad_23 West Midlands (scope_143, eligible 0): 2.39 each, not eligible"},
+    {"source_id": "scope_142", "detail": "Greater London eligible, max spend 135"}
+  ],
+  "rationale": "Claim: the poster-finding opener more than doubled confirmed free-gift claims at equal spend in Greater London (150 against 66; 3.37 against 7.67 each), with both arms inside the 8% rejection limit. Repeat it in Greater London, the only eligible repeat market. Fund ad_148 in London with the full $135 cap. The West Midlands result (2.39) is not eligible.",
+  "what_would_change": "If the treatment's rejected-area rate settles above 8% on a later window, revert to the current opener. A West Midlands eligibility change would make ad_23 (2.39) a candidate to test.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_134_ab.json",
+     "cited": [{"label": "arm spend", "value": 506.16}, {"label": "ad_148 claims", "value": 150}, {"label": "ad_148 cost", "value": 3.37},
+               {"label": "ad_148 rejected rate", "value": 6.54}, {"label": "ad_21 claims", "value": 66}, {"label": "ad_21 cost", "value": 7.67},
+               {"label": "ad_21 rejected rate", "value": 7.27}, {"label": "ad_23 West Midlands cost", "value": 2.39}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 135}, {"label": "rejection cap", "value": 8}]}
+  ]
+}
