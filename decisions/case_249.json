@@ -1,0 +1,81 @@
+{
+  "case_id": "case_249",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-05",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_192", "scope_id": "scope_792", "allocation_usd": 130}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_192", "scope_id": "scope_792",
+      "primary": {"name": "cost_per_first_fulfilled_attributed_app_order", "value": 21.19, "unit": "USD per order", "status": "confirmed",
+                  "note": "593.44 spend / 28 first fulfilled orders; the only played cut that fits the 4-second slot and shows the order-ahead message"},
+      "secondary": {"name": "seven_day_uninstall_rate", "value": 5.13, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_193", "scope_id": "scope_792",
+      "primary": {"name": "cost_per_first_fulfilled_attributed_app_order", "value": 15.62, "unit": "USD per order", "status": "confirmed",
+                  "note": "Not bookable as delivered: the played portion runs the full 0-10.0 s, beyond the 4-second slot"},
+      "secondary": {"name": "seven_day_uninstall_rate", "value": 6.54, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_13", "scope_id": "scope_793",
+      "primary": {"name": "cost_per_first_fulfilled_attributed_app_order", "value": 7.42, "unit": "USD per order", "status": "confirmed",
+                  "note": "Instagram scope is not eligible (eligible 0); not funded"},
+      "secondary": {"name": "seven_day_uninstall_rate", "value": 8.05, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_192", "element": "call-to-action label (follow-up test)",
+     "proposed_change": "Test the CTA label only on the 3.9 s cut: 'Learn More' (current) vs 'Install Now' (the label on ad_193). Keep the played window, order-ahead copy, audience, placement, offer and destination fixed.",
+     "reference": "delivery_1531 played 0-3900 ms; frame t03.50 shows 'Order ahead in the app' inside the window",
+     "reason": "The two arms differ in played length as well as CTA, so the CTA effect is not isolated. Testing the label on the compliant 3.9 s cut is the single change the client can run.",
+     "source_id": "delivery_1531"}
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_249",
+      "arms": ["arm_01 ad_192 (delivery_1531): 28 first fulfilled orders at 21.19", "arm_02 ad_193 (delivery_1532): 38 first fulfilled orders at 15.62"],
+      "varied": "Played length of the same clip (ad_192 0-3.9 s; ad_193 0-10.0 s) and CTA ('Learn More' vs 'Install Now')",
+      "held_fixed": "Audience eligibility, placement, delivery dates and qualifying cohort; offer and destination held fixed",
+      "finding": "The arms did not run the same footage. ad_193's full 10-second play exceeds the signed 4-second slot, so its 38 orders and lower cost cannot be credited to the approved package. The comparison establishes only that the 4-second cut costs more per order here, with a 5.13% uninstall rate under the cap."
+    },
+    {
+      "status": "proposed",
+      "comparison_id": "proposed-249-cta",
+      "arms": ["ad_192 CTA 'Learn More'", "ad_192 CTA 'Install Now'"],
+      "varied": "CTA label only",
+      "held_fixed": "3.9 s played window, order-ahead copy, audience, placement, offer, destination and dates",
+      "decision_rule": "Switch to 'Install Now' only if its cost per first fulfilled order is at or below 21.19 with uninstalls at or below 10%, after at least 32 USD of media per arm.",
+      "estimated_cost_usd": 64,
+      "available_for_test_usd": 0,
+      "fits_budget": false,
+      "feasibility": "Not fundable under the request budget of 130, which the rollout uses in full. The brief's testing allowance is on a 580 total that the request row does not carry, so it needs approval first."
+    }
+  ],
+  "evidence_refs": [
+    {"source_id": "delivery_1531", "detail": "ad_192 Seattle: 593.44 spend, 28 first fulfilled orders at 21.19 each, 5.13% uninstalls (16 of 312); played 0-3900 ms; signed 4-second slot ceiling 130 (ad-limit_771, effective 2026-06-04)"},
+    {"source_id": "delivery_1532", "detail": "ad_193 Seattle: 593.44 spend, 38 first fulfilled orders at 15.62 each, 6.54% uninstalls (35 of 535); played 0-10005 ms, beyond the 4-second slot (ad-limit_772)"},
+    {"source_id": "scope_792", "detail": "Seattle Facebook iOS eligible, max spend 130"}
+  ],
+  "rationale": "Go live with ad_192 at $130, the Seattle scope cap. Its signed clearance (ad-limit_771) allows a maximum 4-second slot that shows the order-ahead message. Its played window, 0-3.9 seconds, fits the slot, and the frame at 3.5 seconds shows 'Order ahead in the app'. It has 28 first fulfilled orders on $593.44, which is $21.19 each, with a 5.13% seven-day uninstall rate under the 10% cap. ad_193 is cheaper ($15.62 on 38 orders), but its played window runs the full 10 seconds, which the 4-second slot cannot carry, so its orders cannot be credited. The comparison therefore established only that the 4-second cut is more expensive per order in this placement. The Instagram and Boston scopes are not eligible. A CTA-only test on the compliant cut is proposed, but not funded.",
+  "what_would_change": "If the publisher clears a longer slot for ad_193, its 38 orders at $15.62 could be reconsidered. If the CTA-only test shows 'Install Now' at or below $21.19 per order with uninstalls at or below 10%, the label could change without moving the footage.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_249_ab.json",
+     "cited": [{"label": "ad_192 cost per order", "value": 21.19}, {"label": "ad_192 orders", "value": 28}, {"label": "ad_192 spend", "value": 593.44},
+               {"label": "ad_192 uninstall rate", "value": 5.13}, {"label": "ad_193 cost per order", "value": 15.62}, {"label": "ad_193 orders", "value": 38},
+               {"label": "ad_193 uninstall rate", "value": 6.54}, {"label": "ad_192 ceiling", "value": 130.0}]},
+    {"tool": "inspect_creative", "cache": "cache/creative/ad_192.json",
+     "cited": [{"label": "ad_192 playbacks at start of first delivered segment (0-1247 ms)", "value": 9931}, {"label": "ad_192 playbacks at end of last delivered segment (3900 ms)", "value": 5462}]},
+    {"tool": "inspect_creative", "cache": "cache/creative/ad_193.json",
+     "cited": [{"label": "ad_193 playbacks at start of first delivered segment (0-3201 ms)", "value": 10505}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 130}]}
+  ]
+}

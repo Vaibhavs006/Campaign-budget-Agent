@@ -1,0 +1,65 @@
+{
+  "case_id": "case_250",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-16",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_161", "scope_id": "scope_175", "allocation_usd": 130}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_161", "scope_id": "scope_175",
+      "primary": {"name": "cost_per_attended_qualified_demo", "value": 3.88, "unit": "USD per demo", "status": "confirmed",
+                  "note": "291.06 spend / 75 attended demos; treatment arm of ab-test_250"},
+      "secondary": {"name": "qualified_demo_no_show_rate", "value": 19.09, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 20, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_54", "scope_id": "scope_175",
+      "primary": {"name": "cost_per_attended_qualified_demo", "value": 8.82, "unit": "USD per demo", "status": "confirmed",
+                  "note": "291.06 spend / 33 attended demos; control arm of ab-test_250"},
+      "secondary": {"name": "qualified_demo_no_show_rate", "value": 18.75, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 20, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_55", "scope_id": "scope_176",
+      "primary": {"name": "cost_per_attended_qualified_demo", "value": 2.75, "unit": "USD per demo", "status": "confirmed",
+                  "note": "West Coast scope is not eligible (eligible 0); not funded"},
+      "secondary": {"name": "qualified_demo_no_show_rate", "value": 19.54, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 20, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_161", "element": "opening line and CTA (bundled edit)",
+     "proposed_change": "Keep ad_161 as delivered for the Northeast rollout. Before repeating it, split its two changes (opening line and CTA label) into separate arms.",
+     "reference": "ab-test_250 arm_02 (delivery_597): caption opens 'See which team owns a charge before your next AI-spend review.', button 'See Details'; control arm_01 (delivery_596) opens 'Need to know which teams own your AI spend?', button 'Learn More'",
+     "reason": "The treatment changed the opening line and the CTA together, so the gain cannot be credited to one edit.",
+     "source_id": "delivery_597"}
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_250",
+      "arms": ["arm_01 control ad_54 (delivery_596): 33 attended demos at 8.82", "arm_02 treatment ad_161 (delivery_597): 75 attended demos at 3.88"],
+      "varied": "Added opening line to the caption, and CTA changed from 'Learn More' to 'See Details' (two changes in one treatment)",
+      "held_fixed": "Audience eligibility, LinkedIn feed placement in Northeast, media asset, offer, original body copy and total arm spend (291.06 each); delivery date 2025-10-03",
+      "finding": "The treatment more than doubled attended demos at equal spend (75 vs 33). Because the opening line and the CTA changed together, the gain is credited to the bundled edit, not to either change alone. Both arms stayed under the 20% no-show cap (19.09% vs 18.75%)."
+    }
+  ],
+  "evidence_refs": [
+    {"source_id": "delivery_597", "detail": "ad_161 Northeast: 291.06 spend, 75 attended demos at 3.88 each, 19.09% no-show (21 of 110); caption opens 'See which team owns a charge before your next AI-spend review.'"},
+    {"source_id": "delivery_596", "detail": "ad_54 Northeast control: 291.06 spend, 33 attended demos at 8.82 each, 18.75% no-show (39 of 208)"},
+    {"source_id": "scope_175", "detail": "Northeast eligible, max spend 130; no active ad limit listed"}
+  ],
+  "rationale": "Fund ad_161 at $130 in the Northeast. Its treatment earned 75 attended qualified demos on $291.06 of spend, which is $3.88 each, with a 19.09% no-show rate under the 20% cap. The control (ad_54) earned 33 at $8.82 each, on the same feed, media, offer and dates. The team can claim the bundled edit (new opening line plus 'See Details' CTA) produced the improvement in this Northeast test. It cannot claim that one creative edit caused it, because two changes shipped together. Repeating it is supported only in the Northeast scope, since the West Coast scope is not eligible and its ad_55 result cannot be used.",
+  "what_would_change": "If a split test shows the opening line alone produces most of the gain, the line can be reused on other eligible placements without changing the CTA. If the CTA alone produces it, the CTA can be reused with the existing copy. A second eligible scope would be needed before repeating the bundle anywhere else.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_250_ab.json",
+     "cited": [{"label": "ad_161 cost per demo", "value": 3.88}, {"label": "ad_161 demos", "value": 75}, {"label": "ad_161 spend", "value": 291.06},
+               {"label": "ad_161 no-show rate", "value": 19.09}, {"label": "ad_54 cost per demo", "value": 8.82}, {"label": "ad_54 demos", "value": 33},
+               {"label": "ad_54 no-show rate", "value": 18.75}, {"label": "West Coast cost per demo (not eligible)", "value": 2.75}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 130}]}
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "case_id": "case_253",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-16",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_67", "scope_id": "scope_453", "allocation_usd": 145}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_67", "scope_id": "scope_453",
+      "primary": {"name": "cost_per_verified_multipack_order", "value": 4.75, "unit": "USD per order", "status": "confirmed",
+                  "note": "104.45 spend / 22 fulfilled orders; 22 confirmed clears the 11-order minimum, so this is a proven option"},
+      "secondary": {"name": "stock_related_cancellation_rate", "value": 6.25, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_68", "scope_id": "scope_453",
+      "primary": {"name": "cost_per_verified_multipack_order", "value": 8.03, "unit": "USD per order", "status": "confirmed",
+                  "note": "104.45 spend / 13 fulfilled orders; costlier than ad_67 and capped at 72 by ad-limit_96"},
+      "secondary": {"name": "stock_related_cancellation_rate", "value": 5.41, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_1003", "detail": "ad_67 Greater London: 104.45 spend, 22 fulfilled multipack orders at 4.75 each, 6.25% stock-related cancellations (6 of 96); no active ad limit"},
+    {"source_id": "delivery_1004", "detail": "ad_68 Greater London: 104.45 spend, 13 fulfilled orders at 8.03 each, 5.41% cancellations (4 of 74); ceiling 72 (ad-limit_96, effective 2026-12-15)"},
+    {"source_id": "scope_453", "detail": "Greater London eligible, max spend 145"}
+  ],
+  "rationale": "Commit the full $145 today to ad_67 in Greater London. It has 22 confirmed fulfilled multipack orders on $104.45 of spend, which is $4.75 each, and a 6.25% stock-related cancellation rate under the 8% cap. The 11-order minimum is cleared, so it is a proven option and not an unproven one. ad_68 costs $8.03 per order and is capped at $72 by its active ceiling, so it does not get the spend. No active limit applies to ad_67, so the full scope cap goes to it.",
+  "what_would_change": "If ad_67's cancellation rate settles above 8%, its allocation should move to ad_68 within its $72 ceiling. If ad_68's ceiling is raised, it could take part of the spend at $8.03 per order.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_253_ab.json",
+     "cited": [{"label": "ad_67 cost per order", "value": 4.75}, {"label": "ad_67 orders", "value": 22}, {"label": "ad_67 spend", "value": 104.45},
+               {"label": "ad_67 cancellation rate", "value": 6.25}, {"label": "ad_68 cost per order", "value": 8.03}, {"label": "ad_68 orders", "value": 13},
+               {"label": "ad_68 ceiling", "value": 72.0}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 145}]}
+  ]
+}

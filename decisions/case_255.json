@@ -1,0 +1,58 @@
+{
+  "case_id": "case_255",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-10",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_61", "scope_id": "scope_798", "allocation_usd": 135}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_61", "scope_id": "scope_798",
+      "primary": {"name": "cost_per_first_confirmed_two_channel_cross_post", "value": 2.79, "unit": "USD per cross-post", "status": "confirmed",
+                  "note": "256.68 spend / 92 confirmed cross-posts; dashboard-before-connection channel"},
+      "secondary": {"name": "two_channel_publication_failure_rate", "value": 9.88, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 12, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_58", "scope_id": "scope_798",
+      "primary": {"name": "cost_per_first_confirmed_two_channel_cross_post", "value": 6.42, "unit": "USD per cross-post", "status": "confirmed",
+                  "note": "Eligible scope, costlier than ad_61 in the same scope; not funded"},
+      "secondary": {"name": "two_channel_publication_failure_rate", "value": 9.38, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 12, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_58", "scope_id": "scope_797",
+      "primary": {"name": "cost_per_first_confirmed_two_channel_cross_post", "value": 3.38, "unit": "USD per cross-post", "status": "confirmed",
+                  "note": "onboarding-after-connection scope is not eligible (eligible 0); not funded"},
+      "secondary": {"name": "two_channel_publication_failure_rate", "value": 9.71, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 12, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_61", "scope_id": "scope_799",
+      "primary": {"name": "cost_per_first_confirmed_two_channel_cross_post", "value": 3.91, "unit": "USD per cross-post", "status": "confirmed",
+                  "note": "workspace-prompt scope is not eligible (eligible 0); not funded"},
+      "secondary": {"name": "two_channel_publication_failure_rate", "value": 9.49, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 12, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_1542", "detail": "ad_61 US Eastern, dashboard before channel connection (scope_798): 256.68 spend, 92 confirmed cross-posts at 2.79 each, 9.88% failures (32 of 324); cap 135"},
+    {"source_id": "delivery_1541", "detail": "ad_58 US Eastern, dashboard before channel connection (scope_798): 256.68 spend, 40 confirmed cross-posts at 6.42 each, 9.38% failures"},
+    {"source_id": "scope_798", "detail": "Eligible, dashboard before channel connection, max spend 135"}
+  ],
+  "rationale": "Fund ad_61 at the full $135 in the US Eastern scope where the prompt appears on the dashboard before the channel is connected (scope_798). That is the only eligible scope in this case. It has 92 confirmed two-channel cross-posts on $256.68 of spend, which is $2.79 each, with a 9.88% publication failure rate under the 12% cap. The breakdown that matters is the placement context: the onboarding-after-connection (scope_797) and workspace-prompt (scope_799) scopes are not eligible, even though ad_61 is cheaper in scope_799 ($3.91) than ad_58 is in scope_797 ($3.38), so neither can be funded. Within the eligible scope, ad_61 beats ad_58 ($6.42).",
+  "what_would_change": "If the eligible scopes were expanded to scope_797 or scope_799, ad_58 at $3.38 in scope_797 or ad_61 at $3.91 in scope_799 would be candidates. If scope_798's cap rose, more of the budget could go to ad_61 at $2.79 per cross-post.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_255_ab.json",
+     "cited": [{"label": "ad_61 cost per cross-post (scope_798)", "value": 2.79}, {"label": "ad_61 cross-posts (scope_798)", "value": 92},
+               {"label": "ad_61 spend (scope_798)", "value": 256.68}, {"label": "ad_61 failure rate (scope_798)", "value": 9.88},
+               {"label": "ad_58 cost per cross-post (scope_798)", "value": 6.42}, {"label": "ad_58 cost per cross-post (scope_797, not eligible)", "value": 3.38},
+               {"label": "ad_61 cost per cross-post (scope_799, not eligible)", "value": 3.91}, {"label": "scope_798 cap", "value": 135.0}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 135}]}
+  ]
+}

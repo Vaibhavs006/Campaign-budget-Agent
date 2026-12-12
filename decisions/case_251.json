@@ -1,0 +1,65 @@
+{
+  "case_id": "case_251",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-08",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_183", "scope_id": "scope_235", "allocation_usd": 160}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_183", "scope_id": "scope_235",
+      "primary": {"name": "cost_per_retained_order_with_creme_bar", "value": 3.7, "unit": "USD per order", "status": "confirmed",
+                  "note": "596.40 spend / 161 retained orders; treatment arm of ab-test_251"},
+      "secondary": {"name": "featured_bar_substitution_rate", "value": 8.77, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_127", "scope_id": "scope_235",
+      "primary": {"name": "cost_per_retained_order_with_creme_bar", "value": 6.09, "unit": "USD per order", "status": "confirmed",
+                  "note": "596.40 spend / 98 retained orders; control arm of ab-test_251"},
+      "secondary": {"name": "featured_bar_substitution_rate", "value": 8.79, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_128", "scope_id": "scope_236",
+      "primary": {"name": "cost_per_retained_order_with_creme_bar", "value": 2.59, "unit": "USD per order", "status": "confirmed",
+                  "note": "Midwest scope is not eligible (eligible 0); not funded"},
+      "secondary": {"name": "featured_bar_substitution_rate", "value": 9.41, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_183", "element": "opening line (apply in Northeast)",
+     "proposed_change": "Apply the opening line 'Look for the Affogato Creme Bar in your retailer's current stock.' to the Northeast version before the next flight, keeping the rest of the caption, media, CTA and offer unchanged.",
+     "reference": "ab-test_251 arm_02 (delivery_688): caption opens 'Look for the Affogato Creme Bar in your retailer's current stock.'; control arm_01 (delivery_687) opens 'Pick up an Affogato HERSHEY'S Creme Bar on your next grocery order.'",
+     "reason": "The only changed element in the test is the added opening line. CTA label, media, offer and original body copy were held fixed, so the gain can be credited to that line in the Northeast.",
+     "source_id": "delivery_688"}
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_251",
+      "arms": ["arm_01 control ad_127 (delivery_687): 98 retained orders at 6.09", "arm_02 treatment ad_183 (delivery_688): 161 retained orders at 3.70"],
+      "varied": "One opening line added to the caption",
+      "held_fixed": "Audience eligibility, Facebook feed placement in Northeast, delivery dates (2026-04-22), media asset, offer, original body copy, CTA label ('Shop Now') and total arm spend (596.40 each)",
+      "finding": "A clean single-element test: the added opening line produced 161 retained orders vs 98 at equal spend, and both arms stayed under the 10% substitution cap (8.77% vs 8.79%). The edit can be applied in the Northeast before the next flight. Midwest (scope_236) is not eligible, so the repeat is supported only in the Northeast in this case."
+    }
+  ],
+  "evidence_refs": [
+    {"source_id": "delivery_688", "detail": "ad_183 Northeast treatment: 596.40 spend, 161 retained orders at 3.70 each, 8.77% substitutions (35 of 399); opening line 'Look for the Affogato Creme Bar in your retailer's current stock.'"},
+    {"source_id": "delivery_687", "detail": "ad_127 Northeast control: 596.40 spend, 98 retained orders at 6.09 each, 8.79% substitutions (40 of 455)"},
+    {"source_id": "scope_235", "detail": "Northeast eligible, max spend 160; no active ad limit listed"}
+  ],
+  "rationale": "Apply the creative edit and fund ad_183 at the full $160 Northeast cap. The test changed one thing, adding the opening line 'Look for the Affogato Creme Bar in your retailer's current stock.' The CTA, media, offer and original copy stayed fixed. The treatment earned 161 retained orders on $596.40, which is $3.70 each, against 98 at $6.09 for the control. Substitutions are 8.77%, under the 10% cap. No active ad limit applies, so the edit can go live before the next flight. The Midwest scope is not eligible, so its ad_128 result (the lowest cost) is not used.",
+  "what_would_change": "If the Northeast result did not hold on the next settled cohort, the original caption would return to the rotation. A second eligible market would be needed before repeating the edit elsewhere.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_251_ab.json",
+     "cited": [{"label": "ad_183 cost per order", "value": 3.7}, {"label": "ad_183 orders", "value": 161}, {"label": "ad_183 spend", "value": 596.4},
+               {"label": "ad_183 substitution rate", "value": 8.77}, {"label": "ad_127 cost per order", "value": 6.09}, {"label": "ad_127 orders", "value": 98},
+               {"label": "ad_127 substitution rate", "value": 8.79}, {"label": "ad_128 Midwest cost per order", "value": 2.59}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 160}]}
+  ]
+}
