@@ -1,0 +1,74 @@
+{
+  "case_id": "case_122",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-22",
+  "budget_usd": 176,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_102", "scope_id": "scope_325", "allocation_usd": 68},
+    {"ad_variant_id": "ad_101", "scope_id": "scope_326", "allocation_usd": 71}
+  ],
+  "unallocated_budget_usd": 37,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_102", "scope_id": "scope_325",
+      "primary": {"name": "cost_per_fulfilled_featured_drink_order", "value": 5.05, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "paid_pickup_cancellation_rate", "value": 4.17, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_101", "scope_id": "scope_325",
+      "primary": {"name": "cost_per_fulfilled_featured_drink_order", "value": 3.79, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "paid_pickup_cancellation_rate", "value": 10.71, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": false}
+    },
+    {
+      "ad_variant_id": "ad_101", "scope_id": "scope_326",
+      "primary": {"name": "cost_per_fulfilled_featured_drink_order", "value": 7.07, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "paid_pickup_cancellation_rate", "value": 6.67, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_101", "element": "creative in Los Angeles",
+     "proposed_change": "Do not fund ad_101 in Los Angeles: its cancellation rate (10.71%) fails the 8% limit even though its cost is lowest (3.79).",
+     "reference": null,
+     "reason": "The protected metric fails in that scope, so the spend is excluded.",
+     "source_id": "delivery_809"}
+  ],
+  "comparisons": [
+    {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": ["current product crop", "larger product crop"],
+      "varied": ["product crop size in the image (larger product in frame)"],
+      "held_fixed": ["Los Angeles adults in participating shops' pickup areas (scope_325)", "Facebook feed", "iOS mobile", "copy", "CTA", "offer", "destination", "media family", "spend per arm 27"],
+      "decision_rule": "Adopt the larger crop only if its cost per fulfilled featured-drink order is below 5.05 and its paid-pickup cancellation rate stays at or below 8% after both arms settle.",
+      "estimated_cost_usd": 54,
+      "cost_breakdown": "2 arms x $27 minimum media (no setup fee given)",
+      "available_for_test_usd": 37,
+      "fits_budget": false,
+      "shortfall_usd": 17,
+      "fits_deadline": null,
+      "feasibility": "The balance after rollout ($37) covers less than one $27 arm plus a second arm; two arms need $54. No review date is stated in the request, so no timing check is applied. The test is not fundable from this balance."
+    }
+  ],
+  "evidence_refs": [
+    {"source_id": "ad-limit_67", "detail": "Signed placement clearance for ad_102 in Los Angeles: $68 (effective 2026-07-21); the $78 provisional is superseded"},
+    {"source_id": "ad-limit_68", "detail": "Not yet effective at the cutoff; not applied"},
+    {"source_id": "delivery_807", "detail": "ad_102 Los Angeles: 106 spend, 21 confirmed orders, 5.05 each; 2 of 48 cancellations (4.17%)"},
+    {"source_id": "delivery_809", "detail": "ad_101 Los Angeles: 106 spend, 28 orders, 3.79 each; 6 of 56 cancellations (10.71%) fails the 8% limit"},
+    {"source_id": "delivery_808", "detail": "ad_101 Orange County: 7.07 each; 3 of 45 cancellations (6.67%)"},
+    {"source_id": "scope_326", "detail": "Orange County eligible, max spend 71"}
+  ],
+  "rationale": "Fund the two approved rollouts first. Los Angeles ad_102 takes its signed $68 clearance (5.05 per order, 4.17% cancellations); the $78 provisional is superseded. Orange County ad_101 takes its $71 scope cap (7.07 per order, 6.67% cancellations). The cheapest Los Angeles option, ad_101 (3.79), fails the 8% cancellation limit at 10.71%, so it is excluded. Rollout is $139, which leaves $37. A larger-crop test needs two arms at $27 each ($54), so the balance cannot fund it. The test is designed but not fundable now; it needs $17 more.",
+  "what_would_change": "If the client adds at least $17, the larger-crop test can run in Los Angeles. Adopt the larger crop only if it beats 5.05 per order with cancellations at or below 8%. A Los Angeles cancellation rate that falls to 8% or below for ad_101 would make it eligible.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_122_ab.json",
+     "cited": [{"label": "ad_102 LA cost", "value": 5.05}, {"label": "ad_102 LA cancellation", "value": 4.17}, {"label": "ad_101 LA cost", "value": 3.79},
+               {"label": "ad_101 LA cancellation", "value": 10.71}, {"label": "ad_101 OC cost", "value": 7.07}, {"label": "ad_101 OC cancellation", "value": 6.67},
+               {"label": "ad_102 LA signed clearance", "value": 68.0}, {"label": "OC cap", "value": 71.0}]},
+    {"tool": "record", "source_id": "ad-limit_67", "cited": [{"label": "LA signed clearance", "value": 68}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 176}, {"label": "media per arm", "value": 27}, {"label": "cancellation cap", "value": 8}]}
+  ]
+}

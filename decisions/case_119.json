@@ -1,0 +1,65 @@
+{
+  "case_id": "case_119",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-13",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_55", "scope_id": "scope_377", "allocation_usd": 65}
+  ],
+  "unallocated_budget_usd": 65,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_55", "scope_id": "scope_377",
+      "primary": {"name": "cost_per_attended_qualified_demo", "value": 10.63, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "qualified_demo_no_show_rate", "value": 18.06, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 20, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_54", "scope_id": "scope_377",
+      "primary": {"name": "attended_qualified_demos", "value": 0, "unit": "count", "status": "confirmed",
+                  "note": "settled zero from 268.44 spend; cost ratio left blank"},
+      "secondary": {"name": "qualified_demo_no_show_rate", "value": 17.65, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 20, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_54", "scope_id": "scope_378",
+      "primary": {"name": "cost_per_attended_qualified_demo", "value": 22.37, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "qualified_demo_no_show_rate", "value": 16.98, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 20, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_54", "element": "CTA: Learn More to Request a demo (proposed follow-up test)",
+     "proposed_change": "Run the follow-up creative test for ad_54 in the Northeast, since the account note's condition is met. Change only the action button, to Request a demo; keep the copy and artwork unchanged.",
+     "reference": "ad_54 copy: 'Need to know which teams own your AI spend?...'; CTA 'Learn More'",
+     "reason": "ad_54 has a settled count of zero attended demos on 268.44 spend in the Northeast. The Northeast ad that does convert, ad_55 with a Request a demo button, costs 10.63 per demo.",
+     "source_id": "delivery_887"}
+  ],
+  "comparisons": [
+    {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": ["current ad_54 (Learn More)", "ad_54 with Request a demo button"],
+      "varied": ["action button only"],
+      "held_fixed": ["Northeast finance audience (scope_377)", "Facebook feed", "copy", "artwork", "offer", "spend per arm"],
+      "decision_rule": "Switch ad_54 to Request a demo only if its cost per attended qualified demo is below 10.63 and its no-show rate stays at or below 20% after both arms settle.",
+      "feasibility": "No test prices are given, so the arms are not priced. The 65 left unallocated is not committed to the test."
+    }
+  ],
+  "evidence_refs": [
+    {"source_id": "delivery_887", "detail": "ad_54 Northeast: 268.44 spend, 0 attended qualified demos (settled); 27 of 153 no-shows (17.65%)"},
+    {"source_id": "delivery_888", "detail": "ad_55 Northeast: 318.78 spend, 30 attended demos, 10.63 each; 39 of 216 no-shows (18.06%); approved ceiling 65 (ad-limit_82)"},
+    {"source_id": "delivery_889", "detail": "ad_54 West Coast: 22.37 each, but scope_378 is not eligible"},
+    {"source_id": "ad-limit_82", "detail": "ad_55 Northeast current approved ceiling 65 (effective 2026-01-12)"},
+    {"source_id": "scope_377", "detail": "Northeast eligible; no scope cap listed"}
+  ],
+  "rationale": "Commit $65 now to ad_55 in the Northeast, its approved ceiling. It is confirmed at 10.63 per attended demo with an 18.06% no-show rate under the 20% limit. ad_54 has a settled count of zero attended demos in the Northeast, so the account note's condition is met and a follow-up creative test for ad_54 is recommended, with the button as the single change. ad_54's West Coast result is not eligible. The other $65 stays unallocated until the test is priced.",
+  "what_would_change": "A follow-up test where ad_54 with the Request a demo button beats 10.63 per demo with no-shows at or below 20% would justify moving budget to ad_54. If ad_55's approved ceiling rises, more of the budget can go there.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_119_ab.json",
+     "cited": [{"label": "ad_55 cost", "value": 10.63}, {"label": "ad_55 no-show rate", "value": 18.06}, {"label": "ad_55 ceiling", "value": 65.0},
+               {"label": "ad_54 Northeast no-show rate", "value": 17.65}, {"label": "ad_54 Northeast spend", "value": 268.44}, {"label": "ad_54 West Coast cost", "value": 22.37}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 130}, {"label": "no-show cap", "value": 20}]}
+  ]
+}

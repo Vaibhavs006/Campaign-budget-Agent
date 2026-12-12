@@ -1,0 +1,53 @@
+{
+  "case_id": "case_116",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-23",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_72", "scope_id": "scope_373", "allocation_usd": 150}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_72", "scope_id": "scope_373",
+      "primary": {"name": "cost_per_verified_in_store_purchase", "value": 6.52, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "invalid_campaign_code_rate", "value": 10.0, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_71", "scope_id": "scope_374",
+      "primary": {"name": "cost_per_verified_in_store_purchase", "value": 9.78, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "invalid_campaign_code_rate", "value": 8.0, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_72", "scope_id": "scope_375",
+      "primary": {"name": "cost_per_verified_in_store_purchase", "value": 5.82, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "invalid_campaign_code_rate", "value": 9.0, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_72", "element": "creative version",
+     "proposed_change": "Fund ad_72 for the iPadOS tablet placement in Parbhani (scope_373).",
+     "reference": null,
+     "reason": "Lowest cost per verified purchase among eligible options (6.52 on 90 purchases). Its invalid-code rate is exactly at the 10% cap.",
+     "source_id": "delivery_882"}
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_882", "detail": "ad_72 Parbhani tablet (scope_373, eligible): 586.98 spend, 90 verified purchases, 6.52 each; 60 of 600 invalid codes (10.0%)"},
+    {"source_id": "delivery_883", "detail": "ad_71 Nashik Android mobile (scope_374, eligible): 586.98 spend, 60 purchases, 9.78 each; 48 of 600 invalid (8.0%)"},
+    {"source_id": "delivery_884", "detail": "ad_72 Nashik mobile (scope_375, eligible 0): 5.82 each, not eligible"},
+    {"source_id": "scope_373", "detail": "Parbhani tablet eligible; no scope cap listed"}
+  ],
+  "rationale": "Fund ad_72 on the Parbhani tablet placement (scope_373) with the full $150. It is the lowest-cost eligible option (6.52 per verified purchase) and its invalid-code rate is 10.0%, which meets the at-or-below-10% cap exactly. The margin is zero, so ad_71 in Nashik (9.78, 8.0%) is the lower-risk fallback. ad_72 in Nashik mobile (5.82) is not eligible.",
+  "what_would_change": "If ad_72's invalid-code rate settles above 10% on the next window, move the budget to ad_71 in Nashik Android (9.78 per purchase, 8.0% invalid codes).",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_116_ab.json",
+     "cited": [{"label": "ad_72 tablet cost", "value": 6.52}, {"label": "ad_72 tablet invalid rate", "value": 10.0}, {"label": "ad_72 tablet purchases", "value": 90},
+               {"label": "ad_71 Nashik cost", "value": 9.78}, {"label": "ad_71 Nashik invalid rate", "value": 8.0}, {"label": "ad_72 Nashik mobile cost", "value": 5.82}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 150}, {"label": "invalid-code cap", "value": 10}]}
+  ]
+}

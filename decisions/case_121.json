@@ -1,0 +1,227 @@
+{
+  "case_id": "case_121",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-23",
+  "budget_usd": 184,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_92",
+      "scope_id": "scope_319",
+      "allocation_usd": 52
+    },
+    {
+      "ad_variant_id": "ad_93",
+      "scope_id": "scope_320",
+      "allocation_usd": 70
+    }
+  ],
+  "unallocated_budget_usd": 62,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_92",
+      "scope_id": "scope_319",
+      "primary": {
+        "name": "cost_per_retained_air_monarch_iv_order",
+        "value": 3.54,
+        "unit": "USD",
+        "status": "confirmed"
+      },
+      "secondary": {
+        "name": "eligible_air_monarch_iv_return_rate",
+        "value": 7.55,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_93",
+      "scope_id": "scope_319",
+      "primary": {
+        "name": "cost_per_retained_air_monarch_iv_order",
+        "value": 2.79,
+        "unit": "USD",
+        "status": "confirmed"
+      },
+      "secondary": {
+        "name": "eligible_air_monarch_iv_return_rate",
+        "value": 13.11,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": false
+      }
+    },
+    {
+      "ad_variant_id": "ad_93",
+      "scope_id": "scope_320",
+      "primary": {
+        "name": "cost_per_retained_air_monarch_iv_order",
+        "value": 4.84,
+        "unit": "USD",
+        "status": "confirmed"
+      },
+      "secondary": {
+        "name": "eligible_air_monarch_iv_return_rate",
+        "value": 8.16,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_92",
+      "element": "size cue (proposed test)",
+      "proposed_change": "Test an earlier size cue in California: move the 'check available sizes' line to the first line of the caption, with the image, CTA and offer unchanged.",
+      "reference": "Campaign ad_173's caption 'Check available Air Monarch IV sizes before ordering.' already uses the size wording earlier in the caption",
+      "reason": "The request asks for an earlier size cue. The current evidence shows the size wording is in use but says nothing about its position, so this is a test, not a claim.",
+      "source_id": "ad_173"
+    }
+  ],
+  "comparisons": [
+    {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+        "current ad_92 caption (size cue later)",
+        "ad_92 with the size cue as the first caption line"
+      ],
+      "varied": [
+        "position of the size cue in the caption (first line versus later)"
+      ],
+      "held_fixed": [
+        "eligible California shoppers (scope_319)",
+        "Facebook feed",
+        "iOS mobile",
+        "image",
+        "CTA",
+        "offer",
+        "destination"
+      ],
+      "decision_rule": "Switch to the early size cue only if its cost per retained Air Monarch IV order is below 3.54 and its return rate stays at or below 10% after both arms settle, and the arms are held to the same spend.",
+      "estimated_cost_usd": 60,
+      "cost_breakdown": "2 arms x $27 media + $6 one-time setup",
+      "available_for_test_usd": 62,
+      "fits_budget": true,
+      "remaining_after_test_usd": 2,
+      "fits_deadline": null,
+      "feasibility": "The request gives no review date for the test result, so no deadline check is applied. The $62 balance covers both arms and the setup fee with $2 left."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_58",
+      "detail": "Signed placement clearance for ad_92 in California: $52 (effective 2026-09-22)"
+    },
+    {
+      "source_id": "ad-limit_57",
+      "detail": "Provisional $83 clearance superseded by the signed $52"
+    },
+    {
+      "source_id": "ad-limit_59",
+      "detail": "Not yet effective at the cutoff; not applied"
+    },
+    {
+      "source_id": "delivery_798",
+      "detail": "ad_92 California: 92 spend, 26 retained orders, 3.54 each; 4 of 53 returns (7.55%)"
+    },
+    {
+      "source_id": "delivery_799",
+      "detail": "ad_93 New York: 92 spend, 19 retained orders, 4.84 each; 4 of 49 returns (8.16%)"
+    },
+    {
+      "source_id": "delivery_800",
+      "detail": "ad_93 California: 2.79 each, but 8 of 61 returns (13.11%) fails the 10% limit"
+    },
+    {
+      "source_id": "scope_320",
+      "detail": "New York eligible, max spend 70; no ad-specific ceiling for ad_93"
+    },
+    {
+      "source_id": "scope_319",
+      "detail": "California eligible, max spend 91"
+    }
+  ],
+  "rationale": "Approve the two rollouts. California ad_92 takes its signed $52 clearance (3.54 per retained order, 7.55% returns), which supersedes the $83 provisional. New York ad_93 takes its $70 scope cap (4.84, 8.16%). California ad_93 is cheaper (2.79) but its 13.11% return rate fails the 10% limit, so it is excluded. The rollout totals $122, which leaves $62. The early-size-cue test costs $60 ($27 x 2 arms plus the $6 setup), so the $62 balance covers it with $2 left. The request sets no review date, so the timing is not checked.",
+  "what_would_change": "If ad_92's signed clearance is revised below $52, the rollout and the balance both change. Switch to the early size cue only if it beats 3.54 with returns at or below 10%. A returns rise above 10% on ad_92 would reverse the rollout.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_121_ab.json",
+      "cited": [
+        {
+          "label": "ad_92 cost",
+          "value": 3.54
+        },
+        {
+          "label": "ad_92 return rate",
+          "value": 7.55
+        },
+        {
+          "label": "ad_93 California return rate",
+          "value": 13.11
+        },
+        {
+          "label": "ad_93 California cost",
+          "value": 2.79
+        },
+        {
+          "label": "ad_93 New York cost",
+          "value": 4.84
+        },
+        {
+          "label": "ad_93 New York return rate",
+          "value": 8.16
+        },
+        {
+          "label": "California cap",
+          "value": 91.0
+        },
+        {
+          "label": "New York cap",
+          "value": 70.0
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "source_id": "ad-limit_58",
+      "cited": [
+        {
+          "label": "ad_92 signed clearance",
+          "value": 52
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 184
+        },
+        {
+          "label": "return cap",
+          "value": 10
+        },
+        {
+          "label": "per-arm media",
+          "value": 27
+        },
+        {
+          "label": "setup fee",
+          "value": 6
+        }
+      ]
+    }
+  ]
+}

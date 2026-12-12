@@ -1,0 +1,60 @@
+{
+  "case_id": "case_117",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-12",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_21", "scope_id": "scope_706", "allocation_usd": 135}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_21", "scope_id": "scope_706",
+      "primary": {"name": "cost_per_confirmed_free_gift_claim", "value": 4.10, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "rejected_eligible_area_claim_rate", "value": 4.92, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_23", "scope_id": "scope_706",
+      "primary": {"name": "cost_per_confirmed_free_gift_claim", "value": 7.75, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "rejected_eligible_area_claim_rate", "value": 3.45, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_23", "scope_id": "scope_707",
+      "primary": {"name": "cost_per_confirmed_free_gift_claim", "value": 3.32, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "rejected_eligible_area_claim_rate", "value": 3.51, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_21", "scope_id": "scope_707",
+      "primary": {"name": "cost_per_confirmed_free_gift_claim", "value": 8.72, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "rejected_eligible_area_claim_rate", "value": 5.62, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_21", "element": "creative version",
+     "proposed_change": "Fund ad_21 on the Greater London mobile placement (scope_706).",
+     "reference": null,
+     "reason": "Lowest cost per confirmed claim among options that can be funded (4.10 on 153 claims), with a 4.92% rejection rate under the 8% limit.",
+     "source_id": "delivery_1393"}
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_1393", "detail": "ad_21 London mobile (scope_706): 627.75 spend, 153 confirmed claims, 4.10 each; 24 of 488 rejected (4.92%)"},
+    {"source_id": "delivery_1394", "detail": "ad_23 London mobile (scope_706): 7.75 each; 3.45% rejected"},
+    {"source_id": "delivery_1396", "detail": "ad_23 London desktop (scope_707): 3.32 each, but scope_707 has a max spend of 0"},
+    {"source_id": "scope_707", "detail": "London desktop eligible with max spend 0: no spend may go there"},
+    {"source_id": "scope_708", "detail": "West Midlands eligible = 0"}
+  ],
+  "rationale": "The breakdown that matters is the scope cap, not the cost. London desktop (scope_707) has the cheapest claims (ad_23 at 3.32), but its approved maximum is $0, so it cannot take spend. London mobile (scope_706) is the best option that can be funded: ad_21 at 4.10 per claim with 4.92% rejections, under the 8% limit. The full $135 goes there. West Midlands is not eligible.",
+  "what_would_change": "If the London desktop cap is raised above zero, ad_23 there (3.32 per claim, 3.51% rejected) would be the most efficient placement. If ad_21's rejection rate rises above 8%, move the budget to ad_23 on mobile.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_117_ab.json",
+     "cited": [{"label": "ad_21 mobile cost", "value": 4.1}, {"label": "ad_21 mobile rejection", "value": 4.92}, {"label": "ad_21 mobile claims", "value": 153},
+               {"label": "ad_23 desktop cost", "value": 3.32}, {"label": "ad_23 desktop rejection", "value": 3.51}, {"label": "ad_23 mobile cost", "value": 7.75}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 135}, {"label": "rejection cap", "value": 8}]}
+  ]
+}
