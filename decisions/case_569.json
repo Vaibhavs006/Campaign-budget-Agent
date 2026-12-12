@@ -1,0 +1,129 @@
+{
+  "case_id": "case_569",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-16",
+  "budget_usd": 125,
+  "objective": "net_value",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_51",
+      "scope_id": "scope_1444",
+      "allocation_usd": 125
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_51",
+      "scope_id": "scope_1444",
+      "primary": {
+        "name": "net_value_per_dollar_retained_eligible_playset_order",
+        "value": 4.65,
+        "unit": "net value per USD spent",
+        "status": "confirmed",
+        "derived": true,
+        "note": "25 signed contribution per unit (effective 2026-12-15) x 208 retained orders / 921.05 spend, minus 1; leads"
+      },
+      "secondary": {
+        "name": "late_gift_delivery_rate",
+        "value": 4.84,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true,
+        "note": "39 late of 806"
+      }
+    },
+    {
+      "ad_variant_id": "ad_50",
+      "scope_id": "scope_1444",
+      "primary": {
+        "name": "net_value_per_dollar_retained_eligible_playset_order",
+        "value": 4.08,
+        "unit": "net value per USD spent",
+        "status": "confirmed",
+        "derived": true,
+        "note": "18 signed contribution per unit x 260 retained orders / 921.05 spend, minus 1; more units but less per unit, so lower"
+      },
+      "secondary": {
+        "name": "late_gift_delivery_rate",
+        "value": 4.29,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true,
+        "note": "36 late of 840"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_2455",
+      "detail": "ad_51 scope_1444 delivery: 921.05 spend, 208 retained orders, 39 late of 806"
+    },
+    {
+      "source_id": "delivery_2454",
+      "detail": "ad_50 scope_1444 delivery: 921.05 spend, 260 retained orders, 36 late of 840"
+    },
+    {
+      "source_id": "signed contribution terms 2026-12-15",
+      "detail": "$25 per qualifying unit for ad_51, $18 for ad_50, both net of returns and offer credits; the request row's 26 is superseded by the signed terms"
+    }
+  ],
+  "rationale": "Lead with ad_51. Using the signed contribution per qualifying unit (25 for ad_51, 18 for ad_50), net value per dollar is 25 x 208 / 921.05 - 1 = 4.65 for ad_51, against 18 x 260 / 921.05 - 1 = 4.08 for ad_50. ad_50 has more retained orders (260 vs 208), but its per-unit contribution is lower, so ad_51 earns more per dollar. Both pass the 8% late-delivery limit (4.84% and 4.29%). Fund the full $125 block in scope_1444, the only eligible scope, to ad_51.",
+  "what_would_change": "If ad_50's signed contribution rose above about $25 per unit, it would tie or lead on the same spend.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_569.json",
+      "cited": [
+        {
+          "label": "ad_51 outcomes",
+          "value": 208
+        },
+        {
+          "label": "ad_50 outcomes",
+          "value": 260
+        },
+        {
+          "label": "ad_51 spend",
+          "value": 921.05
+        },
+        {
+          "label": "ad_51 secondary rate pct",
+          "value": 4.84
+        },
+        {
+          "label": "ad_50 secondary rate pct",
+          "value": 4.29
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 125
+        },
+        {
+          "label": "late gift limit pct",
+          "value": 8
+        },
+        {
+          "label": "ad_51 signed contribution per unit",
+          "value": 25
+        },
+        {
+          "label": "ad_50 signed contribution per unit",
+          "value": 18
+        }
+      ]
+    }
+  ]
+}

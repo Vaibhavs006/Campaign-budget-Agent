@@ -1,0 +1,138 @@
+{
+  "case_id": "case_568",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-16",
+  "budget_usd": 125,
+  "objective": "max_confirmed_outcomes",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_09",
+      "scope_id": "scope_627",
+      "allocation_usd": 125
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_09",
+      "scope_id": "scope_627",
+      "primary": {
+        "name": "cost_per_net_fulfilled_featured_apple_unit",
+        "value": 4.53,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "95.06 spend / 21 net fulfilled units; 21 meets the 10-outcome proven threshold; no ad ceiling visible, so the scope cap 125 governs"
+      },
+      "secondary": {
+        "name": "late_gift_fulfillment_rate",
+        "value": 2.96,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 6,
+        "meets_limit": true,
+        "note": "4 late of 135"
+      }
+    },
+    {
+      "ad_variant_id": "ad_11",
+      "scope_id": "scope_627",
+      "primary": {
+        "name": "cost_per_net_fulfilled_featured_apple_unit",
+        "value": 7.92,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "95.06 spend / 12 net units; proven (12 >= 10) but costs more; approved ceiling ad-limit_122 at 62"
+      },
+      "secondary": {
+        "name": "late_gift_fulfillment_rate",
+        "value": 3.54,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 6,
+        "meets_limit": true,
+        "note": "4 late of 113"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_1270",
+      "detail": "ad_09 scope_627 delivery: 95.06 spend, 21 net fulfilled units, 4 late of 135"
+    },
+    {
+      "source_id": "delivery_1271",
+      "detail": "ad_11 scope_627 delivery: 95.06 spend, 12 net units, 4 late of 113"
+    },
+    {
+      "source_id": "ad-limit_122",
+      "detail": "ad_11 scope_627 current approved ceiling 62, effective 2026-12-15"
+    }
+  ],
+  "rationale": "Yes, commit the full $125 today, to ad_09 in scope_627. It is proven, with 21 confirmed net fulfilled featured Apple units (above the 10-outcome threshold), at 4.53 per unit with a 2.96% late rate (limit 6%). ad_11 is also proven (12 units) but costs more (7.92) and carries a 62 ceiling, so it takes no share of the $125. No ad ceiling is visible for ad_09, so the scope cap of 125 governs. The plan is fully allocated.",
+  "what_would_change": "If ad_09's late rate rose above 6% before the booking deadline, ad_11 (3.54%, 7.92 per unit, ceiling 62) would be the fallback.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_568.json",
+      "cited": [
+        {
+          "label": "ad_09 cost per outcome",
+          "value": 4.53
+        },
+        {
+          "label": "ad_11 cost per outcome",
+          "value": 7.92
+        },
+        {
+          "label": "ad_09 outcomes",
+          "value": 21
+        },
+        {
+          "label": "ad_09 spend",
+          "value": 95.06
+        },
+        {
+          "label": "ad_09 secondary rate pct",
+          "value": 2.96
+        },
+        {
+          "label": "ad_11 secondary rate pct",
+          "value": 3.54
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_122",
+      "cited": [
+        {
+          "label": "ad_11 ceiling",
+          "value": 62
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 125
+        },
+        {
+          "label": "proven threshold",
+          "value": 10
+        },
+        {
+          "label": "late limit pct",
+          "value": 6
+        }
+      ]
+    }
+  ]
+}

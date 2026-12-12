@@ -1,0 +1,178 @@
+{
+  "case_id": "case_565",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-28",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_131",
+      "scope_id": "scope_239",
+      "allocation_usd": 120
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_131",
+      "scope_id": "scope_239",
+      "primary": {
+        "name": "cost_per_verified_first_sandbox_campaign_published",
+        "value": 11.2,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "615.9 spend / 55 verified first publishes (outcome rows; drafts are funnel and not counted); incumbent arm of ab-test_565"
+      },
+      "secondary": {
+        "name": "first_sandbox_publish_failure_rate",
+        "value": 8.89,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "28 failed of 315"
+      }
+    },
+    {
+      "ad_variant_id": "ad_184",
+      "scope_id": "scope_239",
+      "primary": {
+        "name": "cost_per_verified_first_sandbox_campaign_published",
+        "value": 5.6,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "615.9 spend / 110 verified publishes across two deliveries (25 on delivery_694, 85 on delivery_695); the lift rests on delivery_695 alone, so not funded on this readout"
+      },
+      "secondary": {
+        "name": "first_sandbox_publish_failure_rate",
+        "value": 8.77,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "50 failed of 570"
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_184",
+      "element": "caption opener",
+      "proposed_change": "Do not finance the newer LinkedIn sandbox ad for the next enrollment on this readout. Re-run the comparison with one delivery per arm, matched funnel and spend, before applying the opener.",
+      "reference": "ab-test_565 arm_02 vs arm_01 in scope_239",
+      "reason": "Without delivery_695, the treatment is 25 verified publishes on 369.55 spend (14.78 each) against 11.20 for the control, so the apparent gain depends on one delivery."
+    }
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_565",
+      "arms": [
+        "arm_01 ad_131: original first sentence (control, delivery_693)",
+        "arm_02 ad_184: adds 'Create a draft in the sandbox, then publish your first test campaign.' before the original first sentence (treatment, delivery_694 and delivery_695)"
+      ],
+      "varied": [
+        "caption opener (one added sentence)"
+      ],
+      "held_fixed": [
+        "offer and CTA",
+        "media",
+        "original body copy",
+        "market",
+        "channel",
+        "delivery dates"
+      ],
+      "finding": "Treatment: 110 verified first publishes on 615.9 spend (5.60 each) across two deliveries, vs control 55 on 615.9 (11.20 each). Drafts are a funnel stage and were not counted. delivery_695 contributes 85 of the 110 verified publishes at a much higher draft-to-publish rate (85 of 215) than delivery_694 (25 of 355). Without delivery_695 the treatment is 25 on 369.55 (14.78 each), worse than the control.",
+      "estimated_cost_usd": 0,
+      "available_for_test_usd": 0,
+      "fits_budget": true,
+      "feasibility": "Completed comparison; the read is not robust to the delivery split and needs a clean re-run."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_693",
+      "detail": "ad_131 control: 615.9 spend, 55 verified publishes, 354 drafts (funnel)"
+    },
+    {
+      "source_id": "delivery_694",
+      "detail": "ad_184 treatment: 369.55 spend, 25 verified publishes, 355 drafts (funnel)"
+    },
+    {
+      "source_id": "delivery_695",
+      "detail": "ad_184 treatment: 246.35 spend, 85 verified publishes, 215 drafts (funnel); carries the lift"
+    },
+    {
+      "source_id": "ab-test_565",
+      "detail": "single-edit opener test in scope_239 with offer, CTA, media and body copy held fixed"
+    }
+  ],
+  "rationale": "Texas should not finance the newer LinkedIn sandbox ad (ad_184) for the next enrollment on this readout. Verified first publishes are the outcome counts; drafts are funnel stages and are not counted. The treatment looks better in total (110 on 615.9, 5.60 each, vs 55 on 615.9, 11.20 each), but 85 of its 110 come from one delivery (delivery_695, 85 of 215 drafts), while the other treatment delivery converts 25 of 355 drafts. Without delivery_695 the treatment is 14.78 per publish, worse than the control. Fund the incumbent ad_131 in scope_239 at $120; it passes the 10% failure limit at 8.89%. To revise: re-run with one delivery per arm and matched spend and drafts, and wait for that before financing the edit. The failure-rate guardrail passes for both arms, so the readout is about delivery consistency, not safety.",
+  "what_would_change": "A clean re-run where the treatment keeps a lift without a single dominant delivery, with the failure rate at or below 10%, would justify financing ad_184.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_565_ab.json",
+      "cited": [
+        {
+          "label": "ad_131 outcomes",
+          "value": 55
+        },
+        {
+          "label": "ad_184 outcomes",
+          "value": 110
+        },
+        {
+          "label": "ad_184 delivery_694 outcomes",
+          "value": 25
+        },
+        {
+          "label": "ad_184 delivery_695 outcomes",
+          "value": 85
+        },
+        {
+          "label": "ad_131 spend",
+          "value": 615.9
+        }
+      ]
+    },
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_565.json",
+      "cited": [
+        {
+          "label": "ad_131 cost per outcome",
+          "value": 11.2
+        },
+        {
+          "label": "ad_184 cost per outcome",
+          "value": 5.6
+        },
+        {
+          "label": "ad_131 secondary rate pct",
+          "value": 8.89
+        },
+        {
+          "label": "ad_184 secondary rate pct",
+          "value": 8.77
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 120
+        },
+        {
+          "label": "failure limit pct",
+          "value": 10
+        }
+      ]
+    }
+  ]
+}

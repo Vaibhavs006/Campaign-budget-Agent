@@ -1,0 +1,146 @@
+{
+  "case_id": "case_567",
+  "campaign_id": "campaign_08",
+  "as_of": "2026-11-05",
+  "budget_usd": 155,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_37",
+      "scope_id": "scope_1025",
+      "allocation_usd": 155
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_37",
+      "scope_id": "scope_1025",
+      "primary": {
+        "name": "cost_per_first_completed_eligible_trade_in_estimate",
+        "value": 8.33,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "1049.22 spend / 126 completed estimates; latest visible approval ad-limit_443 at 155 (effective 11-04); ad-limit_444 next release (11-10) ignored; ad-limit_442 provisional superseded"
+      },
+      "secondary": {
+        "name": "invalid_estimate_rate",
+        "value": 4.6,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true,
+        "note": "36 invalid of 783"
+      }
+    },
+    {
+      "ad_variant_id": "ad_38",
+      "scope_id": "scope_1026",
+      "primary": {
+        "name": "cost_per_first_completed_eligible_trade_in_estimate",
+        "value": 14.57,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "1049.22 spend / 72 completed estimates; backup approval ad-limit_445 at 77; costs far more than ad_37; not funded"
+      },
+      "secondary": {
+        "name": "invalid_estimate_rate",
+        "value": 5.26,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true,
+        "note": "45 invalid of 855"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_443",
+      "detail": "ad_37 scope_1025 updated operations approval 155, effective 2026-11-04; availability local and cannot be transferred"
+    },
+    {
+      "source_id": "ad-limit_444",
+      "detail": "ad_37 scope_1025 next release 155, effective 2026-11-10, after the as-of; ignored"
+    },
+    {
+      "source_id": "ad-limit_442",
+      "detail": "ad_37 scope_1025 provisional 155, effective 2026-10-30; superseded"
+    },
+    {
+      "source_id": "ad-limit_445",
+      "detail": "ad_38 scope_1026 approved local backup 77, effective 2026-11-04"
+    },
+    {
+      "source_id": "delivery_1873",
+      "detail": "ad_37 scope_1025 delivery: 1049.22 spend, 126 completed estimates, 36 invalid of 783"
+    },
+    {
+      "source_id": "delivery_1874",
+      "detail": "ad_38 scope_1026 delivery: 1049.22 spend, 72 completed estimates, 45 invalid of 855"
+    }
+  ],
+  "rationale": "Only $155 of additional spend can be used, on ad_37 in scope_1025, the full budget. Its latest visible approval is 155 (ad-limit_443, effective 11-04), which covers the budget; the 155 next release starts 11-10, after the cutoff, and the earlier provisional approval is superseded. ad_37 gives 8.33 per first completed eligible trade-in estimate on 126 estimates, with a 4.60% invalid rate (limit 8%). ad_38 in scope_1026 is the approved backup at 77, but it costs 14.57 per estimate, so it is not funded. Availability is local and cannot be transferred, so the approval stays in scope_1025.",
+  "what_would_change": "If ad_37's approval were cut below the budget before the cutoff, the difference would move to ad_38's backup approval of 77.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_567.json",
+      "cited": [
+        {
+          "label": "ad_37 cost per outcome",
+          "value": 8.33
+        },
+        {
+          "label": "ad_38 cost per outcome",
+          "value": 14.57
+        },
+        {
+          "label": "ad_37 spend",
+          "value": 1049.22
+        },
+        {
+          "label": "ad_37 outcomes",
+          "value": 126
+        },
+        {
+          "label": "ad_37 secondary rate pct",
+          "value": 4.6
+        },
+        {
+          "label": "ad_38 backup approval",
+          "value": 77
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_443",
+      "cited": [
+        {
+          "label": "ad_37 approval",
+          "value": 155
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 155
+        },
+        {
+          "label": "invalid rate limit pct",
+          "value": 8
+        }
+      ]
+    }
+  ]
+}
