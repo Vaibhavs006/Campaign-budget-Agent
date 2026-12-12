@@ -1,0 +1,146 @@
+{
+  "case_id": "case_622",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-15",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_97",
+      "scope_id": "scope_1070",
+      "allocation_usd": 130
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_97",
+      "scope_id": "scope_1070",
+      "primary": {
+        "name": "cost_per_fulfilled_first_app_order_from_new_install",
+        "value": 5.21,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "1642.35 spend / 315 fulfilled first orders in Colorado; updated operations approval ad-limit_476 at 130 (10-14); ad-limit_477 next release (10-20) is after the as-of and ignored; ad-limit_475 provisional superseded"
+      },
+      "secondary": {
+        "name": "seven_day_uninstall_rate",
+        "value": 6.12,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "45 of 735"
+      }
+    },
+    {
+      "ad_variant_id": "ad_98",
+      "scope_id": "scope_1071",
+      "primary": {
+        "name": "cost_per_fulfilled_first_app_order_from_new_install",
+        "value": 7.3,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "1642.35 spend / 225 fulfilled orders in Texas; backup approval ad-limit_478 at 65; costs more than ad_97 and the full budget fits on ad_97"
+      },
+      "secondary": {
+        "name": "seven_day_uninstall_rate",
+        "value": 6.45,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "60 of 930"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_476",
+      "detail": "ad_97 scope_1070 updated operations approval 130, effective 2026-10-14; local, cannot be transferred"
+    },
+    {
+      "source_id": "ad-limit_475",
+      "detail": "ad_97 scope_1070 provisional 130, effective 2026-10-09; superseded"
+    },
+    {
+      "source_id": "ad-limit_477",
+      "detail": "ad_97 scope_1070 next release 130, effective 2026-10-20, after the as-of; ignored"
+    },
+    {
+      "source_id": "ad-limit_478",
+      "detail": "ad_98 scope_1071 approved local backup 65, effective 2026-10-14"
+    },
+    {
+      "source_id": "delivery_1945",
+      "detail": "ad_97 scope_1070 delivery: 1642.35 spend, 315 fulfilled orders, 45 of 735 uninstalled"
+    },
+    {
+      "source_id": "delivery_1946",
+      "detail": "ad_98 scope_1071 delivery: 1642.35 spend, 225 fulfilled orders, 60 of 930 uninstalled"
+    }
+  ],
+  "rationale": "Only $130 of additional spend can be used, all of it on ad_97 in scope_1070 (Colorado). Its latest visible approval is 130 (ad-limit_476, effective 10-14), which covers the budget; the next release starts 10-20, after the cutoff, and the provisional approval is superseded. ad_97 gives 5.21 per fulfilled first app order from a new install (315 on 1642.35), with a 6.12% seven-day uninstall rate (limit 10%). ad_98 in Texas is the approved backup at 65, but it costs 7.30 per order, so it is not needed while the full budget fits on ad_97.",
+  "what_would_change": "If ad_97's approval were cut below 130 before the cutoff, the remainder would move to ad_98's backup of 65.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_622.json",
+      "cited": [
+        {
+          "label": "ad_97 cost per outcome",
+          "value": 5.21
+        },
+        {
+          "label": "ad_98 cost per outcome",
+          "value": 7.3
+        },
+        {
+          "label": "ad_97 spend",
+          "value": 1642.35
+        },
+        {
+          "label": "ad_97 outcomes",
+          "value": 315
+        },
+        {
+          "label": "ad_97 secondary rate pct",
+          "value": 6.12
+        },
+        {
+          "label": "ad_98 backup approval",
+          "value": 65
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_476",
+      "cited": [
+        {
+          "label": "ad_97 approval",
+          "value": 130
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 130
+        },
+        {
+          "label": "uninstall limit pct",
+          "value": 10
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "case_id": "case_624",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-17",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_117",
+      "scope_id": "scope_1074",
+      "allocation_usd": 150
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_117",
+      "scope_id": "scope_1074",
+      "primary": {
+        "name": "cost_per_retained_eligible_soundgear_clips_order",
+        "value": 5.88,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "1059.12 spend / 180 retained orders; scope_1074 is the only eligible scope; no visible per-ad limit row, so the scope cap of 150 governs"
+      },
+      "secondary": {
+        "name": "eligible_soundgear_clips_return_rate",
+        "value": 7.62,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "72 returned of 945"
+      }
+    },
+    {
+      "ad_variant_id": "ad_118",
+      "scope_id": "scope_1074",
+      "primary": {
+        "name": "cost_per_retained_eligible_soundgear_clips_order",
+        "value": 12.61,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "84 retained orders in scope_1074; not the cheapest eligible option"
+      },
+      "secondary": {
+        "name": "eligible_soundgear_clips_return_rate",
+        "value": 8.24,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "84 returned of 1020"
+      }
+    },
+    {
+      "ad_variant_id": "ad_118",
+      "scope_id": "scope_1075",
+      "primary": {
+        "name": "cost_per_retained_eligible_soundgear_clips_order",
+        "value": 4.65,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "California scope is ineligible (X); cheaper result excluded from funding"
+      },
+      "secondary": {
+        "name": "eligible_soundgear_clips_return_rate",
+        "value": 6.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "36 returned of 600"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_1949",
+      "detail": "ad_117 scope_1074 delivery: 1059.12 spend, 180 retained orders, 72 returned of 945"
+    },
+    {
+      "source_id": "delivery_1950",
+      "detail": "ad_118 scope_1074 delivery: 84 retained orders, 84 returned of 1020"
+    },
+    {
+      "source_id": "delivery_1952",
+      "detail": "ad_118 scope_1075 (ineligible) delivery: 4.65 per order, excluded"
+    }
+  ],
+  "rationale": "Only scope_1074 is eligible in this request's market set, so the full $150 goes to ad_117, the cheapest eligible option at 5.88 per retained Soundgear Clips order (1059.12 spend / 180 orders), with a 7.62% return rate under the 10% cap (72 of 945). ad_118 in the same scope costs 12.61 per order and is not funded. ad_118 is cheapest in the California scope (4.65) and ad_117 and ad_118 are cheapest in other scopes, but scope_1075 and scope_1076 are ineligible (X), so their results are excluded and do not back spend. No visible per-ad limit row applies, so the scope cap of 150 is the binding limit. Nothing is left unallocated.",
+  "what_would_change": "A visible per-ad limit below 150 for ad_117 in scope_1074, or a return rate above 10% for ad_117, would reduce or move the spend; a newly eligible scope with a cheaper confirmed cost would also change the ranking.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_624.json",
+      "cited": [
+        {
+          "label": "ad_117 cost per outcome",
+          "value": 5.88
+        },
+        {
+          "label": "ad_117 outcomes",
+          "value": 180
+        },
+        {
+          "label": "ad_117 spend",
+          "value": 1059.12
+        },
+        {
+          "label": "ad_117 secondary rate pct",
+          "value": 7.62
+        },
+        {
+          "label": "ad_118 cost per outcome",
+          "value": 12.61
+        },
+        {
+          "label": "ad_118 secondary rate pct",
+          "value": 8.24
+        },
+        {
+          "label": "ad_118 scope_1075 cost per outcome",
+          "value": 4.65
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 150
+        },
+        {
+          "label": "return limit pct",
+          "value": 10
+        }
+      ]
+    }
+  ]
+}

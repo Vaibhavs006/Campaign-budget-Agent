@@ -1,0 +1,159 @@
+{
+  "case_id": "case_620",
+  "campaign_id": "campaign_14",
+  "as_of": "2026-09-16",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_64",
+      "scope_id": "scope_1068",
+      "allocation_usd": 70
+    }
+  ],
+  "unallocated_budget_usd": 70,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_64",
+      "scope_id": "scope_1068",
+      "primary": {
+        "name": "cost_per_eligible_attributed_first_app_open",
+        "value": 5.84,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "700.8 spend / 120 eligible first app opens in designated area A; placement approval ad-limit_474 at 70 = shared scope cap 70"
+      },
+      "secondary": {
+        "name": "install_eligibility_rejection_rate",
+        "value": 2.61,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 5,
+        "meets_limit": true,
+        "note": "24 rejected of 920"
+      }
+    },
+    {
+      "ad_variant_id": "ad_63",
+      "scope_id": "scope_1068",
+      "primary": {
+        "name": "cost_per_eligible_attributed_first_app_open",
+        "value": 9.73,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "700.8 spend / 72 opens; costs more than ad_64 and shares the 70 cap (ad-limit_473)"
+      },
+      "secondary": {
+        "name": "install_eligibility_rejection_rate",
+        "value": 2.56,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 5,
+        "meets_limit": true,
+        "note": "8 rejected of 312"
+      }
+    },
+    {
+      "ad_variant_id": "ad_64",
+      "scope_id": "scope_1069",
+      "primary": {
+        "name": "cost_per_eligible_attributed_first_app_open",
+        "value": 15.51,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "744.56 spend / 48 opens in designated area B; eligible but no placement approval visible for ad_64 there, so not fundable"
+      },
+      "secondary": {
+        "name": "install_eligibility_rejection_rate",
+        "value": 1.89,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 5,
+        "meets_limit": true,
+        "note": "8 rejected of 424"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_474",
+      "detail": "ad_64 scope_1068 placement approval 70, effective 2026-09-15; shares the cap"
+    },
+    {
+      "source_id": "ad-limit_473",
+      "detail": "ad_63 scope_1068 placement approval 70, effective 2026-09-15; shares the cap"
+    },
+    {
+      "source_id": "delivery_1943",
+      "detail": "ad_64 scope_1068 delivery: 700.8 spend, 120 opens, 24 rejected of 920"
+    },
+    {
+      "source_id": "delivery_1944",
+      "detail": "ad_64 scope_1069 delivery: 744.56 spend, 48 opens, no visible approval"
+    }
+  ],
+  "rationale": "Fund ad_64 in scope_1068 (designated area A) at $70, the shared cap that both approvals sit under. It is the cheapest eligible first app open there (5.84 on 120 opens), with a 2.61% rejection rate (limit 5%). ad_63 costs more (9.73) and shares the same cap, so it gets nothing. The second eligible market, scope_1069 (designated area B), has ad_64 at 15.51 per open, but no placement approval is visible there, so that room cannot be used. The remaining $70 is unallocated until such an approval exists.",
+  "what_would_change": "A visible placement approval for ad_64 in scope_1069 would let up to $70 go there, at 15.51 per open, which is the weaker option.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_620.json",
+      "cited": [
+        {
+          "label": "ad_64 cost per outcome",
+          "value": 5.84
+        },
+        {
+          "label": "ad_63 cost per outcome",
+          "value": 9.73
+        },
+        {
+          "label": "ad_64 spend",
+          "value": 700.8
+        },
+        {
+          "label": "ad_64 outcomes",
+          "value": 120
+        },
+        {
+          "label": "ad_64 rejection rate pct",
+          "value": 2.61
+        },
+        {
+          "label": "ad_64 scope_1069 cost per outcome",
+          "value": 15.51
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_474",
+      "cited": [
+        {
+          "label": "ad_64 approval",
+          "value": 70
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 140
+        },
+        {
+          "label": "rejection limit pct",
+          "value": 5
+        }
+      ]
+    }
+  ]
+}

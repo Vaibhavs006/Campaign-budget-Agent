@@ -1,0 +1,130 @@
+{
+  "case_id": "case_619",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-01",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_82",
+      "scope_id": "scope_647",
+      "allocation_usd": 80
+    }
+  ],
+  "unallocated_budget_usd": 80,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_82",
+      "scope_id": "scope_647",
+      "primary": {
+        "name": "cost_per_fulfilled_eligible_first_grocery_order",
+        "value": 8.91,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "106.89 spend / 12 fulfilled first orders in Atlanta; 12 meets the 10-outcome proven threshold; current approved ceiling ad-limit_127 at 80"
+      },
+      "secondary": {
+        "name": "substitution_rate",
+        "value": 7.53,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "7 substituted of 93"
+      }
+    },
+    {
+      "ad_variant_id": "ad_81",
+      "scope_id": "scope_647",
+      "primary": {
+        "name": "cost_per_fulfilled_eligible_first_grocery_order",
+        "value": null,
+        "unit": "USD per outcome",
+        "status": "pending",
+        "note": "0 confirmed; delivery_1300 pending on 106.89 spend; below the 10-outcome threshold and pending is not zero, so not funded"
+      },
+      "secondary": {
+        "name": "substitution_rate",
+        "value": 7.89,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "9 substituted of 114"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_127",
+      "detail": "ad_82 scope_647 current approved ceiling 80, effective 2026-06-30"
+    },
+    {
+      "source_id": "delivery_1301",
+      "detail": "ad_82 scope_647 delivery: 106.89 spend, 12 fulfilled first orders, 7 substituted of 93"
+    },
+    {
+      "source_id": "delivery_1300",
+      "detail": "ad_81 scope_647 delivery: pending, below threshold, not funded"
+    }
+  ],
+  "rationale": "No, we cannot commit the full $160 today. Only ad_82 is funded, at $80, its approved ceiling (ad-limit_127). It has 12 fulfilled first grocery orders, above the 10-outcome proven threshold, at 8.91 each with a 7.53% substitution rate (limit 10%). ad_81 has no confirmed orders yet (delivery_1300 is pending); pending is not zero, so it is below the threshold and not funded. The remaining $80 stays unallocated until ad_81 is proven or another ceiling is approved.",
+  "what_would_change": "If ad_81's delivery settles with at least 10 fulfilled first orders and substitution at or below 10%, it could take part of the remaining $80.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_619.json",
+      "cited": [
+        {
+          "label": "ad_82 cost per outcome",
+          "value": 8.91
+        },
+        {
+          "label": "ad_82 outcomes",
+          "value": 12
+        },
+        {
+          "label": "ad_82 spend",
+          "value": 106.89
+        },
+        {
+          "label": "ad_82 secondary rate pct",
+          "value": 7.53
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_127",
+      "cited": [
+        {
+          "label": "ad_82 ceiling",
+          "value": 80
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 160
+        },
+        {
+          "label": "proven threshold",
+          "value": 10
+        },
+        {
+          "label": "substitution limit pct",
+          "value": 10
+        }
+      ]
+    }
+  ]
+}
