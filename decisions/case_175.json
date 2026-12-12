@@ -1,0 +1,60 @@
+{
+  "case_id": "case_175",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-14",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_140", "scope_id": "scope_742", "allocation_usd": 130}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_140", "scope_id": "scope_742",
+      "primary": {"name": "cost_per_first_verified_workflow", "value": 3.32, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "workflow_verification_failure_rate", "value": 10.0, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 12, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_139", "scope_id": "scope_742",
+      "primary": {"name": "cost_per_first_verified_workflow", "value": 6.64, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "workflow_verification_failure_rate", "value": 10.08, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 12, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_139", "scope_id": "scope_741",
+      "primary": {"name": "cost_per_first_verified_workflow", "value": 3.92, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "workflow_verification_failure_rate", "value": 10.22, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 12, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_140", "scope_id": "scope_743",
+      "primary": {"name": "cost_per_first_verified_workflow", "value": 4.79, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "workflow_verification_failure_rate", "value": 9.3, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 12, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_140", "element": "creative version",
+     "proposed_change": "Fund ad_140 in the Northeast Android mobile placement (scope_742) with the full $130.",
+     "reference": null,
+     "reason": "The lowest cost per verified workflow among eligible placements (3.32 on 182 workflows), with a 10.0% verification-failure rate under the 12% cap.",
+     "source_id": "delivery_1449"}
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_1449", "detail": "ad_140 Northeast Android mobile (scope_742, eligible): 604.1 spend, 182 verified workflows, 3.32 each; 56 of 560 failures (10.0%)"},
+    {"source_id": "delivery_1448", "detail": "ad_139 Northeast Android mobile (scope_742): 6.64 each on 91 workflows; 10.08% failures"},
+    {"source_id": "delivery_1446", "detail": "ad_139 Northeast iOS mobile (scope_741, eligible 0): 3.92 each; not eligible"},
+    {"source_id": "delivery_1451", "detail": "ad_140 West Coast (scope_743, eligible 0): 4.79 each; not eligible"},
+    {"source_id": "scope_742", "detail": "Northeast Android mobile eligible, max spend 130"}
+  ],
+  "rationale": "The breakdown that matters is the platform and eligibility, not the city. The cheapest Northeast option, ad_139 on iOS mobile (3.92), is ineligible, and so is the West Coast option. The eligible Northeast Android placement has ad_140 at 3.32 per verified workflow, the lowest cost among eligible placements, with a 10.0% verification-failure rate under the 12% cap. The full $130 goes there.",
+  "what_would_change": "If the Northeast iOS mobile scope becomes eligible, ad_139 there (3.92) would be the cheaper option, though ad_140 would still be cheaper in Android. If ad_140's verification-failure rate settles above 12%, move the budget to ad_139 in the Android scope (10.08%, 6.64 each).",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_175_ab.json",
+     "cited": [{"label": "ad_140 Android cost", "value": 3.32}, {"label": "ad_140 Android failure rate", "value": 10.0}, {"label": "ad_140 Android workflows", "value": 182},
+               {"label": "ad_139 Android cost", "value": 6.64}, {"label": "ad_139 iOS cost", "value": 3.92}, {"label": "ad_140 West Coast cost", "value": 4.79}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 130}, {"label": "failure cap", "value": 12}]}
+  ]
+}

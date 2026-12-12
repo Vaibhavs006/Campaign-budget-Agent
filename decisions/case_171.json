@@ -1,0 +1,58 @@
+{
+  "case_id": "case_171",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-18",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_68", "scope_id": "scope_1151", "allocation_usd": 145}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_68", "scope_id": "scope_1151",
+      "primary": {"name": "cost_per_verified_multipack_order", "value": 4.60, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "stock_related_cancellation_rate", "value": 6.0, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_67", "scope_id": "scope_1151",
+      "primary": {"name": "cost_per_verified_multipack_order", "value": 4.60, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "stock_related_cancellation_rate", "value": 5.0, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_70", "scope_id": "scope_1152",
+      "primary": {"name": "cost_per_verified_multipack_order", "value": 4.03, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "stock_related_cancellation_rate", "value": 5.79, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_68", "element": "opening line and video: weekend retailer availability",
+     "proposed_change": "Keep visible: 'Picking up drinks for the weekend? Check whether the featured Red Bull multipack is available from your retailer.' with the festive-plans-2 video and the Learn more button.",
+     "reference": "media/red-bull/festive-plans-2-4732549503647523.mp4: caption opens with weekend retailer availability",
+     "reason": "The placement review requires a weekend retailer availability multipack video. ad_68 is the only supplied video whose copy is weekend retailer availability. ad_67's copy is about holiday gatherings.",
+     "source_id": "delivery_2059"},
+    {"ad_variant_id": "ad_67", "element": "holiday-gathering opener",
+     "proposed_change": "Do not place ad_67 under this review: its copy leads with 'Getting together over the holidays?', not weekend availability.",
+     "reference": "media/red-bull/festive-plans-1-1141689365129194.mp4",
+     "reason": "The approval requires weekend retailer availability in the multipack video.",
+     "source_id": "delivery_2058"}
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_2059", "detail": "ad_68 London (scope_1151, eligible): 546.98 spend, 119 confirmed multipack orders, 4.60 each; 21 of 350 stock-related cancellations (6.0%)"},
+    {"source_id": "delivery_2058", "detail": "ad_67 London: 4.60 each on 119 orders; 21 of 420 cancellations (5.0%); copy does not meet the weekend requirement"},
+    {"source_id": "delivery_2060", "detail": "ad_70 West Midlands (scope_1152, eligible 0): 4.03 each, not eligible"},
+    {"source_id": "scope_1151", "detail": "London eligible, max spend 145"}
+  ],
+  "rationale": "Fund ad_68 in London with the full $145. The placement review needs a weekend retailer availability multipack video, and ad_68's copy opens with 'Picking up drinks for the weekend? Check whether the featured Red Bull multipack is available from your retailer.' ad_67 costs the same (4.60) but its copy is about holiday gatherings, so it does not meet the review. On whether retailer availability should come before the festive montage: the data does not compare the two openings. ad_70 and ad_69 use the 'A season full of plans' montage, but neither has a delivery in this scope, so the montage-first versus availability-first question stays open. A test is needed. West Midlands is not eligible.",
+  "what_would_change": "A completed test that puts retailer availability before the montage and lowers cost per multipack order below 4.60 with cancellations at or below 8% would support leading with availability. If ad_68's cancellation rate settles above 8%, re-check the placement.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_171_ab.json",
+     "cited": [{"label": "ad_68 cost", "value": 4.6}, {"label": "ad_68 cancellation rate", "value": 6.0}, {"label": "ad_68 orders", "value": 119},
+               {"label": "ad_67 cancellation rate", "value": 5.0}, {"label": "ad_70 West Midlands cost", "value": 4.03}, {"label": "London cap", "value": 145.0}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 145}, {"label": "cancellation cap", "value": 8}]}
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "case_id": "case_173",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-19",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_68",
+      "scope_id": "scope_736",
+      "allocation_usd": 145
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_68",
+      "scope_id": "scope_736",
+      "primary": {
+        "name": "cost_per_verified_multipack_order",
+        "value": 4.43,
+        "unit": "USD",
+        "status": "confirmed"
+      },
+      "secondary": {
+        "name": "stock_related_cancellation_rate",
+        "value": 5.38,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_67",
+      "scope_id": "scope_736",
+      "primary": {
+        "name": "cost_per_verified_multipack_order",
+        "value": 11.62,
+        "unit": "USD",
+        "status": "confirmed"
+      },
+      "secondary": {
+        "name": "stock_related_cancellation_rate",
+        "value": 5.56,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_67",
+      "scope_id": "scope_735",
+      "primary": {
+        "name": "cost_per_verified_multipack_order",
+        "value": 5.47,
+        "unit": "USD",
+        "status": "confirmed"
+      },
+      "secondary": {
+        "name": "stock_related_cancellation_rate",
+        "value": 5.35,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_68",
+      "scope_id": "scope_737",
+      "primary": {
+        "name": "cost_per_verified_multipack_order",
+        "value": 6.06,
+        "unit": "USD",
+        "status": "confirmed"
+      },
+      "secondary": {
+        "name": "stock_related_cancellation_rate",
+        "value": 5.8,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_68",
+      "element": "creative version",
+      "proposed_change": "Fund ad_68 in the London desktop placement (scope_736) with the full $145.",
+      "reference": null,
+      "reason": "The lowest cost per verified multipack order among eligible placements (4.43 on 210 orders), with 5.38% stock-related cancellations under the 8% limit.",
+      "source_id": "delivery_1437"
+    }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_1437",
+      "detail": "ad_68 London desktop (scope_736, eligible): 929.6 spend, 210 verified orders, 4.43 each; 40 of 744 cancellations (5.38%)"
+    },
+    {
+      "source_id": "delivery_1436",
+      "detail": "ad_67 London desktop: 11.62 each on 80 orders; 5.56% cancellations"
+    },
+    {
+      "source_id": "delivery_1434",
+      "detail": "ad_67 London iOS mobile (scope_735, eligible 0): 5.47 each; not eligible"
+    },
+    {
+      "source_id": "delivery_1439",
+      "detail": "ad_68 West Midlands (scope_737, eligible 0): 6.06 each; not eligible"
+    },
+    {
+      "source_id": "scope_736",
+      "detail": "London desktop eligible, max spend 145"
+    }
+  ],
+  "rationale": "The breakdown that matters is device and eligibility. The cheapest London placement, ad_67 on iOS mobile (5.47), is ineligible, and the cheap West Midlands option is ineligible too. The eligible London desktop placement has ad_68 at 4.43 per verified order, the lowest cost among eligible options, with 5.38% cancellations under the 8% limit. The full $145 goes there.",
+  "what_would_change": "If the London iOS mobile scope becomes eligible, ad_67 there (5.47 per order) would be the cheaper option, while ad_68 there (10.33) would be weaker. If ad_68's cancellation rate settles above 8%, move the budget to ad_67 in the desktop scope (5.56%, 11.62 each).",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_173_ab.json",
+      "cited": [
+        {
+          "label": "ad_68 desktop cost",
+          "value": 4.43
+        },
+        {
+          "label": "ad_68 desktop cancellation",
+          "value": 5.38
+        },
+        {
+          "label": "ad_68 desktop orders",
+          "value": 210
+        },
+        {
+          "label": "ad_67 desktop cost",
+          "value": 11.62
+        },
+        {
+          "label": "ad_67 iOS mobile cost",
+          "value": 5.47
+        },
+        {
+          "label": "ad_68 West Midlands cost",
+          "value": 6.06
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 145
+        },
+        {
+          "label": "cancellation cap",
+          "value": 8
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "case_id": "case_172",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-22",
+  "budget_usd": 155,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_76", "scope_id": "scope_406", "allocation_usd": 77}
+  ],
+  "unallocated_budget_usd": 78,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_76", "scope_id": "scope_406",
+      "primary": {"name": "cost_per_attended_eligible_test_drive", "value": 12.11, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "dealer_no_show_rate", "value": 15.93, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 18, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_75", "scope_id": "scope_406",
+      "primary": {"name": "attended_eligible_test_drives", "value": 0, "unit": "count", "status": "confirmed",
+                  "note": "settled zero from 448.88 spend; cost ratio left blank"},
+      "secondary": {"name": "dealer_no_show_rate", "value": 15.57, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 18, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_75", "scope_id": "scope_407",
+      "primary": {"name": "cost_per_attended_eligible_test_drive", "value": 28.05, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "dealer_no_show_rate", "value": 16.0, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 18, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_75", "element": "follow-up creative test (proposed)",
+     "proposed_change": "Run the follow-up creative test for ad_75 in London, since the account note's condition is met. Change one element: replace the copy with the fleet framing of ad_76 ('Run a small fleet? Book a Kangoo E-Tech electric test drive...'), keeping the image and button.",
+     "reference": "ad_75 copy: 'Could the Kangoo E-Tech electric work for your next route?'; CTA 'Learn More'",
+     "reason": "ad_75 has a settled count of zero attended test drives on $448.88 in London, which meets the account note's trigger. ad_76's fleet framing is the only comparison available in this scope, and it has 44 drives at 12.11 each.",
+     "source_id": "delivery_932"},
+    {"ad_variant_id": "ad_76", "element": "creative version",
+     "proposed_change": "Keep ad_76 for London up to its $77 approved ceiling.",
+     "reference": null,
+     "reason": "The only option with confirmed attended drives in an eligible scope (44 at 12.11), with a 15.93% no-show rate under the 18% limit.",
+     "source_id": "delivery_933"}
+  ],
+  "comparisons": [
+    {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": ["current ad_75 copy ('Could the Kangoo E-Tech electric work for your next route?')", "ad_75 with the fleet-framing copy"],
+      "varied": ["copy only: route question versus the fleet framing"],
+      "held_fixed": ["London local tradespeople (scope_406)", "Instagram stories", "iOS mobile", "image", "CTA Learn More", "offer", "spend per arm"],
+      "decision_rule": "Switch ad_75 to the fleet framing only if its cost per attended eligible test drive is below 12.11 and its no-show rate stays at or below 18% after both arms settle.",
+      "feasibility": "No test prices are given. The 78 left unallocated is not committed to the test."
+    }
+  ],
+  "evidence_refs": [
+    {"source_id": "delivery_932", "detail": "ad_75 London: 448.88 spend, 0 attended eligible test drives (settled), 38 of 244 no-shows (15.57%)"},
+    {"source_id": "delivery_933", "detail": "ad_76 London: 533.04 spend, 44 attended drives, 12.11 each; 72 of 452 no-shows (15.93%); approved ceiling 77 (ad-limit_88)"},
+    {"source_id": "delivery_934", "detail": "ad_75 West Midlands (scope_407, eligible 0): 28.05 each, not eligible"},
+    {"source_id": "scope_406", "detail": "London eligible, max spend 155"}
+  ],
+  "rationale": "Commit $77 now to ad_76 in London, its approved ceiling. It has 44 attended drives at 12.11 each and a 15.93% no-show rate under the 18% limit. ad_75 has a settled count of zero attended drives in London, so the account note's condition is met and a follow-up creative test for ad_75 is recommended, with the copy as the single change. ad_75 is not funded now. West Midlands is not eligible, so the other $78 stays unallocated.",
+  "what_would_change": "If ad_75's follow-up copy reaches below 12.11 per drive with no-shows at or below 18%, move budget to it. If ad_76's ceiling rises, more of the budget can go there.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_172_ab.json",
+     "cited": [{"label": "ad_76 cost", "value": 12.11}, {"label": "ad_76 no-show rate", "value": 15.93}, {"label": "ad_76 drives", "value": 44},
+               {"label": "ad_76 ceiling", "value": 77.0}, {"label": "ad_75 London no-show rate", "value": 15.57}, {"label": "ad_75 West Midlands cost", "value": 28.05}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 155}, {"label": "no-show cap", "value": 18}]}
+  ]
+}

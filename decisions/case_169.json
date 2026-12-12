@@ -1,0 +1,59 @@
+{
+  "case_id": "case_169",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-22",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_47", "scope_id": "scope_733", "allocation_usd": 120}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_47", "scope_id": "scope_733",
+      "primary": {"name": "cost_per_unique_confirmed_guide_download", "value": 3.68, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "failed_guide_delivery_rate", "value": 6.29, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_46", "scope_id": "scope_733",
+      "primary": {"name": "cost_per_unique_confirmed_guide_download", "value": 9.66, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "failed_guide_delivery_rate", "value": 5.63, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_46", "scope_id": "scope_732",
+      "primary": {"name": "cost_per_unique_confirmed_guide_download", "value": 4.55, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "failed_guide_delivery_rate", "value": 4.76, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_47", "scope_id": "scope_734",
+      "primary": {"name": "cost_per_unique_confirmed_guide_download", "value": 5.03, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "failed_guide_delivery_rate", "value": 5.56, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_47", "element": "creative version (desktop Northeast)",
+     "proposed_change": "Fund ad_47 in the Northeast desktop scope (scope_733).",
+     "reference": null,
+     "reason": "The lowest confirmed cost per download among placements that can take spend (3.68 on 63 downloads), with 6.29% failed deliveries under the 8% limit.",
+     "source_id": "delivery_1431"}
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_1431", "detail": "ad_47 Northeast desktop (scope_733): 231.81 spend, 63 confirmed downloads, 3.68 each; 27 of 429 failed (6.29%)"},
+    {"source_id": "delivery_1428", "detail": "ad_46 Northeast iOS mobile (scope_732): 4.55 each on 51 downloads, but scope_732 has a max spend of 0"},
+    {"source_id": "delivery_1433", "detail": "ad_47 West Coast (scope_734, eligible 0): 5.03 each, not eligible"},
+    {"source_id": "scope_733", "detail": "Northeast desktop eligible, max spend 120"}
+  ],
+  "rationale": "The breakdown that matters is the device scope, not the city. The Northeast iOS mobile placement (scope_732) has the cheapest eligible-looking downloads (4.55), but its approved maximum is $0, so it cannot take spend. The Northeast desktop placement (scope_733) can, and ad_47 there is the most efficient option that can be funded (3.68 per download, 6.29% failures under the 8% limit). The full $120 goes there. West Coast is not eligible.",
+  "what_would_change": "If the Northeast iOS mobile cap rises above zero, ad_46 there (4.55) would become a candidate. If ad_47's failed-delivery rate rises above 8%, move the budget to ad_46 in the desktop scope (5.63%, 9.66 each).",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_169_ab.json",
+     "cited": [{"label": "ad_47 desktop cost", "value": 3.68}, {"label": "ad_47 desktop failure rate", "value": 6.29}, {"label": "ad_47 desktop downloads", "value": 63},
+               {"label": "ad_46 iOS mobile cost", "value": 4.55}, {"label": "ad_46 desktop cost", "value": 9.66}, {"label": "ad_47 West Coast cost", "value": 5.03}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 120}, {"label": "failed-delivery cap", "value": 8}]}
+  ]
+}
