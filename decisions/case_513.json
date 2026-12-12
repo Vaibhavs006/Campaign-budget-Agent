@@ -1,0 +1,140 @@
+{
+  "case_id": "case_513",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-24",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "allocations": [],
+  "unallocated_budget_usd": 135,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_101",
+      "scope_id": "scope_1323",
+      "primary": {
+        "name": "cost_per_fulfilled_paid_featured_tiramisu_drink_order",
+        "value": 5.33,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "736.08 spend / 138 fulfilled featured orders; artwork matches the 07-23 pickup card (both matcha presentations incl. green-topped cup), but not reservable"
+      },
+      "secondary": {
+        "name": "paid_pickup_cancellation_rate",
+        "value": 8.91,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": false,
+        "note": "31 cancellations of 348 in the latest closed cohort; fails the 8% cap"
+      }
+    },
+    {
+      "ad_variant_id": "ad_102",
+      "scope_id": "scope_1323",
+      "primary": {
+        "name": "cost_per_fulfilled_paid_featured_tiramisu_drink_order",
+        "value": 5.33,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "736.08 spend / 138 fulfilled featured orders; artwork is single Da Hong Pao oolong, which the 07-23 clearance excludes; not reservable"
+      },
+      "secondary": {
+        "name": "paid_pickup_cancellation_rate",
+        "value": 5.88,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true,
+        "note": "18 cancellations of 306; passes, but artwork blocks it"
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_101",
+      "element": "pickup card artwork (preserve for a later approved run)",
+      "proposed_change": "Preserve the matcha card: both matcha presentations together, including the green-topped cup, with the 'Choose Da Hong Pao oolong or matcha' copy. Exclude single-serve oolong artwork.",
+      "reference": "ad-limit_656 (07-23) and media tiramisu-teas-1-1714832280077078-02.jpg",
+      "reason": "The 07-23 placement sign-off requires both matcha presentations together and excludes single-serve oolong artwork. This is the image that matches."
+    },
+    {
+      "ad_variant_id": "ad_102",
+      "element": "pickup card artwork",
+      "proposed_change": "Do not use the single Da Hong Pao oolong card (media tiramisu-teas-1-1714832280077078-01.jpg) in this placement.",
+      "reference": "ad-limit_659 (07-23)",
+      "reason": "The image shows only the single-serve oolong, which the signed placement sign-off excludes."
+    }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_656",
+      "detail": "ad_101 signed pickup card sign-off (2026-07-23): show both matcha presentations together, including the green-topped cup; single-serve oolong artwork excluded"
+    },
+    {
+      "source_id": "ad-limit_659",
+      "detail": "ad_102 same sign-off (2026-07-23): same requirement; single-serve oolong artwork excluded"
+    },
+    {
+      "source_id": "ad-limit_655",
+      "detail": "Earlier brief requesting a single Da Hong Pao cup (2026-07-20), superseded"
+    },
+    {
+      "source_id": "ad-limit_657",
+      "detail": "Next pickup window (2026-07-25), after the as-of date; restores single oolong, ignored"
+    },
+    {
+      "source_id": "delivery_2296",
+      "detail": "ad_101 scope_1323 latest closed cohort: 31 cancellations of 348 (8.91%)"
+    },
+    {
+      "source_id": "delivery_2295",
+      "detail": "ad_102 scope_1323 latest closed cohort: 18 cancellations of 306 (5.88%)"
+    },
+    {
+      "source_id": "scope_1324",
+      "detail": "ad_106 ineligible (X), not a funding source"
+    }
+  ],
+  "rationale": "Nothing can be reserved today. The placement is blocked for both candidates. The inventory-approved card is ad_101's image (tiramisu-teas-1-\u2026-02.jpg), which shows both matcha presentations together, including the green-topped cup, as the 07-23 sign-off requires. But ad_101's latest closed cancellation cohort is 8.91% (31 of 348), above the 8% cap, so it cannot be reserved. ad_102 passes the cancellation cap at 5.88% (18 of 306), but its image is the single Da Hong Pao oolong card, which the sign-off excludes. The 07-25 restore of single oolong is after the cutoff and ignored. The full $135 stays unallocated. For the designer: preserve the ad_101 matcha card (both presentations, green-topped cup) for a later approved run, and do not run the single oolong card in this placement. A later run also needs ad_101's cancellation rate to come back under 8%.",
+  "what_would_change": "If ad_101's cancellation rate fell to 8% or below in a later closed cohort, its approved matcha card could be reserved. The 07-25 single-oolong restore would matter only after that date.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_513.json",
+      "cited": [
+        {
+          "label": "ad_101 cancellation rate pct",
+          "value": 8.91
+        },
+        {
+          "label": "ad_102 cancellation rate pct",
+          "value": 5.88
+        },
+        {
+          "label": "ad_101 spend",
+          "value": 736.08
+        },
+        {
+          "label": "ad_101 outcomes",
+          "value": 138
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 135
+        },
+        {
+          "label": "cancellation cap pct",
+          "value": 8
+        }
+      ]
+    }
+  ]
+}

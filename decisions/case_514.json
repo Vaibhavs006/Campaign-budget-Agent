@@ -1,0 +1,145 @@
+{
+  "case_id": "case_514",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-24",
+  "budget_usd": 125,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_93",
+      "scope_id": "scope_983",
+      "allocation_usd": 62
+    }
+  ],
+  "unallocated_budget_usd": 63,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_93",
+      "scope_id": "scope_983",
+      "primary": {
+        "name": "cost_per_retained_eligible_air_monarch_iv_order",
+        "value": 6.15,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "811.25 spend / 132 retained orders in the eligible scope; approved local backup 62 (ad-limit_403) applies"
+      },
+      "secondary": {
+        "name": "eligible_air_monarch_iv_return_rate",
+        "value": 7.64,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "72 returns of 942"
+      }
+    },
+    {
+      "ad_variant_id": "ad_92",
+      "scope_id": "scope_982",
+      "primary": {
+        "name": "cost_per_retained_eligible_air_monarch_iv_order",
+        "value": 4.1,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "811.25 spend / 198 orders; latest visible limit ad-limit_401 is 0 (effective 09-23); the 125 release (ad-limit_402, 09-28) is after the as-of; cannot be funded"
+      },
+      "secondary": {
+        "name": "eligible_air_monarch_iv_return_rate",
+        "value": 7.41,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "66 returns of 891"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_403",
+      "detail": "ad_93 scope_983 approved local backup 62, effective 2026-09-23"
+    },
+    {
+      "source_id": "ad-limit_401",
+      "detail": "ad_92 scope_982 updated operations approval 0, effective 2026-09-23; latest visible; availability local and not transferable"
+    },
+    {
+      "source_id": "ad-limit_402",
+      "detail": "ad_92 next release 125, effective 2026-09-28, after as-of; ignored"
+    },
+    {
+      "source_id": "ad-limit_400",
+      "detail": "ad_92 provisional 125, effective 2026-09-18; superseded"
+    },
+    {
+      "source_id": "delivery_1813",
+      "detail": "ad_93 scope_983 delivery: 811.25 spend, 132 retained orders, 72 returns of 942"
+    },
+    {
+      "source_id": "delivery_1812",
+      "detail": "ad_92 scope_982 delivery: 811.25 spend, 198 retained orders, 66 returns of 891; no usable approval at the as-of"
+    }
+  ],
+  "rationale": "Only $62 of the $125 can be used. ad_92 in scope_982 is the most efficient row (4.10 per retained order on 198 orders), but its latest visible approval is 0 (ad-limit_401, effective 09-23), and the 125 release (ad-limit_402) takes effect 09-28, after the 09-24 cutoff. Its availability is local, so no spend can go there. ad_93 in scope_983 has approved local backup of 62 (ad-limit_403). It costs 6.15 per retained eligible Air Monarch IV order on 132 orders, with a 7.64% return rate (limit 10%). Fund ad_93 at $62 and leave $63 unallocated.",
+  "what_would_change": "If ad_92's 125 release (ad-limit_402) took effect on or before the cutoff, ad_92 (4.10 per order) would take the remaining room.",
+  "evidence_used": [
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_403",
+      "cited": [
+        {
+          "label": "ad_93 approved backup capacity",
+          "value": 62
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_401",
+      "cited": [
+        {
+          "label": "ad_92 latest visible limit",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_514.json",
+      "cited": [
+        {
+          "label": "ad_93 cost per outcome",
+          "value": 6.15
+        },
+        {
+          "label": "ad_93 return rate pct",
+          "value": 7.64
+        },
+        {
+          "label": "ad_92 cost per outcome",
+          "value": 4.1
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 125
+        },
+        {
+          "label": "return limit pct",
+          "value": 10
+        }
+      ]
+    }
+  ]
+}

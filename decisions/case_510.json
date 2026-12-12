@@ -1,0 +1,123 @@
+{
+  "case_id": "case_510",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-29",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_132",
+      "scope_id": "scope_590",
+      "allocation_usd": 120
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_132",
+      "scope_id": "scope_590",
+      "primary": {
+        "name": "cost_per_verified_first_sandbox_campaign_published",
+        "value": 6.05,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "272.1 spend / 45 verified first published sandbox campaigns in the eligible scope; scope cap 120"
+      },
+      "secondary": {
+        "name": "first_sandbox_publish_failure_rate",
+        "value": 8.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "20 failed of 250"
+      }
+    },
+    {
+      "ad_variant_id": "ad_131",
+      "scope_id": "scope_590",
+      "primary": {
+        "name": "cost_per_verified_first_sandbox_campaign_published",
+        "value": 4.54,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "272.1 spend / 60 published; cheaper, but its failure rate fails the cap, not funded"
+      },
+      "secondary": {
+        "name": "first_sandbox_publish_failure_rate",
+        "value": 11.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": false,
+        "note": "11 failed of 100"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_1212",
+      "detail": "ad_131 scope_590 delivery: 272.1 spend, 60 published, 11 failed of 100 (11.0%), fails the 10% cap"
+    },
+    {
+      "source_id": "delivery_1213",
+      "detail": "ad_132 scope_590 delivery: 272.1 spend, 45 published, 20 failed of 250 (8.0%)"
+    },
+    {
+      "source_id": "delivery_1214",
+      "detail": "ad_131 scope_591 delivery: ineligible (X), 4.36 raw, not funded"
+    }
+  ],
+  "rationale": "Fund ad_132 in scope_590 with the full $120. It is the cheapest creative that meets the 10% publish failure cap: 6.05 per verified first sandbox campaign on 45 publications, with an 8.0% failure rate (20 of 250). ad_131 in the same scope is cheaper (4.54 on 60) but its failure rate is 11.0% (11 of 100), above the cap, so it cannot be funded. The scope_591 row for ad_131 (4.36) is ineligible.",
+  "what_would_change": "If ad_131's failure rate fell to 10% or below in a settled report, it would be the more efficient option at 4.54 per campaign.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_510.json",
+      "cited": [
+        {
+          "label": "ad_132 spend",
+          "value": 272.1
+        },
+        {
+          "label": "ad_132 outcomes",
+          "value": 45
+        },
+        {
+          "label": "ad_132 cost per outcome",
+          "value": 6.05
+        },
+        {
+          "label": "ad_132 failure rate pct",
+          "value": 8.0
+        },
+        {
+          "label": "ad_131 cost per outcome",
+          "value": 4.54
+        },
+        {
+          "label": "ad_131 failure rate pct",
+          "value": 11.0
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 120
+        },
+        {
+          "label": "failure cap pct",
+          "value": 10
+        }
+      ]
+    }
+  ]
+}
