@@ -1,0 +1,152 @@
+{
+  "case_id": "case_599",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-09",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_58",
+      "scope_id": "scope_1358",
+      "allocation_usd": 135
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_58",
+      "scope_id": "scope_1358",
+      "primary": {
+        "name": "cost_per_first_confirmed_two_channel_cross_post",
+        "value": 5.54,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "581.98 spend / 105 workspaces; the only ad whose copy meets the calendar-first, no-checklist placement note; scope cap 135"
+      },
+      "secondary": {
+        "name": "two_channel_publication_failure_rate",
+        "value": 9.68,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true,
+        "note": "42 failed of 434"
+      }
+    },
+    {
+      "ad_variant_id": "ad_61",
+      "scope_id": "scope_1358",
+      "primary": {
+        "name": "cost_per_first_confirmed_two_channel_cross_post",
+        "value": 5.54,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "581.98 spend / 105 workspaces; same cost as ad_58 but its copy includes 'Scheduling checklist', which the placement forbids; not funded"
+      },
+      "secondary": {
+        "name": "two_channel_publication_failure_rate",
+        "value": 8.2,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true,
+        "note": "35 failed of 427"
+      }
+    },
+    {
+      "ad_variant_id": "ad_59",
+      "scope_id": "scope_1359",
+      "primary": {
+        "name": "cost_per_first_confirmed_two_channel_cross_post",
+        "value": 4.18,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "scope_1359 is ineligible (X); excluded"
+      },
+      "secondary": {
+        "name": "two_channel_publication_failure_rate",
+        "value": 10.19,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true,
+        "note": "77 failed of 756"
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_58",
+      "element": "instruction copy as shipped",
+      "proposed_change": "Ship ad_58 as it is: 'Open on the calendar' with the 'Schedule a test post' CTA and no checklist. Do not add the preview or the two publishing statuses ahead of the calendar line in this placement.",
+      "reference": "ad_58 copy (campaign_13), placement approval note",
+      "reason": "The placement requires a calendar-first text proof with no checklist; adding the preview or the publishing-status lines would move the instruction away from calendar-first and could bring checklist-style steps in."
+    }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_2343",
+      "detail": "ad_61 scope_1358 delivery: 581.98 spend, 105 workspaces, copy includes a scheduling checklist"
+    },
+    {
+      "source_id": "delivery_2342",
+      "detail": "ad_58 scope_1358 delivery: 581.98 spend, 105 workspaces, 42 failed of 434"
+    },
+    {
+      "source_id": "delivery_2344",
+      "detail": "ad_59 scope_1359 delivery: ineligible (X), excluded"
+    }
+  ],
+  "rationale": "Fund ad_58 in scope_1358 at the full $135. Its shipped copy is calendar-first text ('Open on the calendar', CTA 'Schedule a test post') with no checklist, which is what the placement approval requires. ad_61 has the same cost (5.54 on 105 workspaces) and a lower failure rate, but its copy adds 'Scheduling checklist', which the placement forbids. ad_58's publication failure rate is 9.68%, under the 12% limit. ad_59 is ineligible. On the instruction question: do not point the instruction at the preview and both publishing statuses first. Keep the calendar line as the lead and leave ad_58's copy as shipped; adding preview or status lines ahead of it would move away from the calendar-first proof the placement requires.",
+  "what_would_change": "If the placement note were revised to allow a preview line, ad_61 (8.20% failure) could be reconsidered; the current note does not allow it.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_599.json",
+      "cited": [
+        {
+          "label": "ad_58 cost per outcome",
+          "value": 5.54
+        },
+        {
+          "label": "ad_61 cost per outcome",
+          "value": 5.54
+        },
+        {
+          "label": "ad_58 spend",
+          "value": 581.98
+        },
+        {
+          "label": "ad_58 outcomes",
+          "value": 105
+        },
+        {
+          "label": "ad_58 secondary rate pct",
+          "value": 9.68
+        },
+        {
+          "label": "ad_61 secondary rate pct",
+          "value": 8.2
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 135
+        },
+        {
+          "label": "failure limit pct",
+          "value": 12
+        }
+      ]
+    }
+  ]
+}

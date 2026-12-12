@@ -1,0 +1,192 @@
+{
+  "case_id": "case_598",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-13",
+  "budget_usd": 207,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_33",
+      "scope_id": "scope_303",
+      "allocation_usd": 60
+    }
+  ],
+  "unallocated_budget_usd": 147,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_33",
+      "scope_id": "scope_303",
+      "primary": {
+        "name": "cost_per_retained_eligible_stack_case_order",
+        "value": 5.0,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "Mumbai, 100 spend / 20 retained orders; signed rollout clearance ad-limit_34 at 60 (05-12); ad-limit_35 (55, 05-14) is after the as-of and ignored; ad-limit_33 provisional superseded"
+      },
+      "secondary": {
+        "name": "eligible_case_return_rate",
+        "value": 6.38,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "3 returned of 47"
+      }
+    },
+    {
+      "ad_variant_id": "ad_34",
+      "scope_id": "scope_303",
+      "primary": {
+        "name": "cost_per_retained_eligible_stack_case_order",
+        "value": 3.7,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "Mumbai, 27 retained orders; no clearance visible; return rate fails the cap, so not funded"
+      },
+      "secondary": {
+        "name": "eligible_case_return_rate",
+        "value": 12.73,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": false,
+        "note": "7 returned of 55"
+      }
+    },
+    {
+      "ad_variant_id": "ad_34",
+      "scope_id": "scope_304",
+      "primary": {
+        "name": "cost_per_retained_eligible_stack_case_order",
+        "value": 7.14,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "Delhi NCR, 14 retained orders; eligible but no placement approval visible for ad_34, so the Delhi NCR rollout cannot be funded"
+      },
+      "secondary": {
+        "name": "eligible_case_return_rate",
+        "value": 6.82,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "3 returned of 44"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+    {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+        "control: ad_33 as cleared (Mumbai, 60)",
+        "treatment: ad_33 with compatibility led in the caption, e.g. 'Check your phone model before you pick a colour.'"
+      ],
+      "varied": [
+        "caption lead line only (compatibility first)"
+      ],
+      "held_fixed": [
+        "audience",
+        "placement (Mumbai, Facebook feed, iOS)",
+        "offer",
+        "destination",
+        "CTA",
+        "product colour set"
+      ],
+      "decision_rule": "Switch to the compatibility lead only if its cost per retained eligible order is below the control's 5.00 with return rate at or below 10%, on enough orders to be read.",
+      "estimated_cost_usd": 56,
+      "available_for_test_usd": 147,
+      "fits_budget": true,
+      "feasibility": "The balance covers two arms of $20 plus the $16 setup (56), but the treatment has no signed clearance and at about 5 per order each $20 arm yields roughly 4 orders, so the read cannot settle before the 05-15 decision deadline. Propose the test with a longer read window, not for today's decision."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_34",
+      "detail": "ad_33 scope_303 (Mumbai) signed rollout clearance 60, effective 2026-05-12"
+    },
+    {
+      "source_id": "ad-limit_35",
+      "detail": "ad_33 scope_303 revised clearance 55, effective 2026-05-14, after the as-of; ignored"
+    },
+    {
+      "source_id": "ad-limit_33",
+      "detail": "ad_33 scope_303 provisional 98, effective 2026-05-08; superseded"
+    },
+    {
+      "source_id": "delivery_774",
+      "detail": "ad_33 scope_303 delivery: 100 spend, 20 retained orders, 3 returned of 47"
+    },
+    {
+      "source_id": "delivery_776",
+      "detail": "ad_34 scope_303 delivery: 27 orders, 7 returned of 55 (12.73%), fails the cap"
+    },
+    {
+      "source_id": "delivery_775",
+      "detail": "ad_34 scope_304 (Delhi NCR) delivery: eligible, no approval visible"
+    }
+  ],
+  "rationale": "Fund the Mumbai rollout only: ad_33 in scope_303 at $60, the signed rollout clearance (ad-limit_34, effective 05-12). It gives 5.00 per retained eligible order (20 on 100 spend) with a 6.38% return rate (limit 10%). The revised 55 clearance (05-14) is after the as-of and is not applied. ad_34 in Mumbai is cheaper (3.70) but fails the return cap at 12.73%. Delhi NCR (scope_304) has ad_34 at 7.14 with no placement approval, so that rollout cannot be funded. The $147 balance could fund the proposed test (two arms of $20 plus the $16 setup, $56), so budget is not the constraint. But there is no clearance for the compatibility-led version, and about $20 buys roughly 4 orders per arm, so the test cannot settle before the 05-15 decision deadline; it should be proposed with a later read, not used to decide today.",
+  "what_would_change": "A cleared compatibility-led version whose orders run at or below 5.00 with returns at or below 10%, read over enough orders (well beyond the 05-15 deadline), would justify switching.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_598.json",
+      "cited": [
+        {
+          "label": "ad_33 cost per outcome",
+          "value": 5.0
+        },
+        {
+          "label": "ad_34 scope_303 cost per outcome",
+          "value": 3.7
+        },
+        {
+          "label": "ad_33 spend",
+          "value": 100.0
+        },
+        {
+          "label": "ad_33 outcomes",
+          "value": 20
+        },
+        {
+          "label": "ad_33 secondary rate pct",
+          "value": 6.38
+        },
+        {
+          "label": "ad_34 scope_303 secondary rate pct",
+          "value": 12.73
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_34",
+      "cited": [
+        {
+          "label": "ad_33 rollout clearance",
+          "value": 60
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 207
+        },
+        {
+          "label": "return limit pct",
+          "value": 10
+        }
+      ]
+    }
+  ]
+}

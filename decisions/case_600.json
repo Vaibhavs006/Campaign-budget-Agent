@@ -1,0 +1,213 @@
+{
+  "case_id": "case_600",
+  "campaign_id": "campaign_14",
+  "as_of": "2026-09-15",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_63",
+      "scope_id": "scope_1445",
+      "allocation_usd": 50
+    },
+    {
+      "ad_variant_id": "ad_64",
+      "scope_id": "scope_1446",
+      "allocation_usd": 80
+    }
+  ],
+  "unallocated_budget_usd": 10,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_63",
+      "scope_id": "scope_1445",
+      "primary": {
+        "name": "cost_per_eligible_attributed_first_app_open",
+        "value": 3.03,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "983.58 spend / 325 eligible first app opens in the first approved market; current signed spend clearance ad-limit_610 at 50 (09-14); ad-limit_612 (140, 09-18) is the next allocation window after the as-of and is ignored; ad-limit_609 (65) provisional superseded"
+      },
+      "secondary": {
+        "name": "install_eligibility_rejection_rate",
+        "value": 2.8,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 5,
+        "meets_limit": true,
+        "note": "21 rejected of 749"
+      }
+    },
+    {
+      "ad_variant_id": "ad_64",
+      "scope_id": "scope_1446",
+      "primary": {
+        "name": "cost_per_eligible_attributed_first_app_open",
+        "value": 4.2,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "983.58 spend / 234 eligible first app opens in the second approved market; signed spend clearance ad-limit_611 at 80 (09-14); no shared cap"
+      },
+      "secondary": {
+        "name": "install_eligibility_rejection_rate",
+        "value": 2.65,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 5,
+        "meets_limit": true,
+        "note": "18 rejected of 678"
+      }
+    },
+    {
+      "ad_variant_id": "ad_164",
+      "scope_id": "scope_1445",
+      "primary": {
+        "name": "cost_per_eligible_attributed_first_app_open",
+        "value": 2.29,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "983.58 spend / 429 opens; the cheapest in scope_1445 but no signed clearance is visible for ad_164 in this market, so it cannot be funded"
+      },
+      "secondary": {
+        "name": "install_eligibility_rejection_rate",
+        "value": 9.57,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 5,
+        "meets_limit": false,
+        "note": "45 rejected of 470; also fails the 5% cap"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+    {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+        "control: current creative in each market as cleared",
+        "treatment: the same creative with a plainer first-session explanation line added before the original opener"
+      ],
+      "varied": [
+        "first-session explanation line only"
+      ],
+      "held_fixed": [
+        "offer",
+        "CTA",
+        "media",
+        "original body copy",
+        "market",
+        "channel",
+        "delivery dates"
+      ],
+      "decision_rule": "Adopt the plainer explanation only if verified opens per dollar rise above the control's cost (3.03 in scope_1445, 4.20 in scope_1446) with the rejection rate at or below 5%.",
+      "estimated_cost_usd": 0,
+      "available_for_test_usd": 10,
+      "fits_budget": false,
+      "feasibility": "Not funded: the $10 left is below the cost of two arms, and the test is still awaiting approval. It does not change today's spend."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_610",
+      "detail": "ad_63 scope_1445 current signed spend clearance 50, effective 2026-09-14"
+    },
+    {
+      "source_id": "ad-limit_611",
+      "detail": "ad_64 scope_1446 current signed spend clearance 80, effective 2026-09-14"
+    },
+    {
+      "source_id": "ad-limit_612",
+      "detail": "ad_63 scope_1445 next allocation window 140, effective 2026-09-18, after the as-of; ignored"
+    },
+    {
+      "source_id": "ad-limit_609",
+      "detail": "ad_63 scope_1445 earlier provisional 65, effective 2026-09-08; superseded"
+    },
+    {
+      "source_id": "delivery_2456",
+      "detail": "ad_63 scope_1445 delivery: 983.58 spend, 325 eligible first app opens, 21 rejected of 749"
+    },
+    {
+      "source_id": "delivery_2457",
+      "detail": "ad_64 scope_1446 delivery: 983.58 spend, 234 eligible first app opens, 18 rejected of 678"
+    },
+    {
+      "source_id": "delivery_2458",
+      "detail": "ad_164 scope_1445 delivery: 429 opens, 9.57% rejection, no signed clearance"
+    }
+  ],
+  "rationale": "Split the $140 across the two approved markets at the signed clearances: $50 to ad_63 in scope_1445 (ad-limit_610, effective 09-14; 3.03 per eligible first app open on 325 opens, 2.80% rejection) and $80 to ad_64 in scope_1446 (ad-limit_611, effective 09-14; 4.20 per open on 234, 2.65% rejection). That is $130, with $10 unallocated. ad_164 in scope_1445 is the cheapest result (2.29) but has no signed clearance and fails the 5% rejection cap at 9.57%, so it is not funded. The next allocation window (ad-limit_612, 140, effective 09-18) is after the cutoff and is not used. On the draft question (a plainer first-session explanation): it does not change today's spend. The comparison is still awaiting approval and the $10 left cannot pay for two arms; it can be run once funded, as a single-line test on ad_64 in scope_1446, the market with the larger uncapped room.",
+  "what_would_change": "A signed clearance for ad_164 in scope_1445 would take the next dollars there, but its rejection rate (9.57%) would have to fall under 5% first.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_600.json",
+      "cited": [
+        {
+          "label": "ad_63 cost per outcome",
+          "value": 3.03
+        },
+        {
+          "label": "ad_64 cost per outcome",
+          "value": 4.2
+        },
+        {
+          "label": "ad_63 outcomes",
+          "value": 325
+        },
+        {
+          "label": "ad_64 outcomes",
+          "value": 234
+        },
+        {
+          "label": "ad_63 rejection rate pct",
+          "value": 2.8
+        },
+        {
+          "label": "ad_164 rejection rate pct",
+          "value": 9.57
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_610",
+      "cited": [
+        {
+          "label": "ad_63 signed clearance",
+          "value": 50
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_611",
+      "cited": [
+        {
+          "label": "ad_64 signed clearance",
+          "value": 80
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 140
+        },
+        {
+          "label": "rejection limit pct",
+          "value": 5
+        }
+      ]
+    }
+  ]
+}

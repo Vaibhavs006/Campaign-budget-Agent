@@ -1,0 +1,166 @@
+{
+  "case_id": "case_601",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-06",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_13",
+      "scope_id": "scope_1361",
+      "allocation_usd": 130
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_13",
+      "scope_id": "scope_1361",
+      "primary": {
+        "name": "cost_per_first_fulfilled_paid_app_order_per_new_install",
+        "value": 4.58,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "732.72 spend / 160 first fulfilled orders in the eligible Seattle market; no cap in scope"
+      },
+      "secondary": {
+        "name": "seven_day_uninstall_rate",
+        "value": 6.52,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "24 of 368"
+      }
+    },
+    {
+      "ad_variant_id": "ad_12",
+      "scope_id": "scope_1361",
+      "primary": {
+        "name": "cost_per_first_fulfilled_paid_app_order_per_new_install",
+        "value": 5.72,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "732.72 spend / 128 orders; costs more than ad_13 in the same market"
+      },
+      "secondary": {
+        "name": "seven_day_uninstall_rate",
+        "value": 7.69,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "31 of 403"
+      }
+    },
+    {
+      "ad_variant_id": "ad_12",
+      "scope_id": "scope_1362",
+      "primary": {
+        "name": "cost_per_first_fulfilled_paid_app_order_per_new_install",
+        "value": 3.6,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "scope_1362 is Boston, ineligible (X); excluded"
+      },
+      "secondary": {
+        "name": "seven_day_uninstall_rate",
+        "value": 7.87,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "80 of 1016"
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_13",
+      "element": "peer-inspired bundle line (proposal only)",
+      "proposed_change": "Test a single added line that states one all-in bundle price, modelled on the peer breakfast copy ('Everything you want in one breakfast deal ... for $6').",
+      "reference": "peer ad_17 copy in cache/query_perf_peers/case_601.json",
+      "reason": "The peer lead is a single bundled price, which is a single-edit idea for ad_13; it is not evidence for this client, since ad_17 runs a different offer, audience and window."
+    }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_2345",
+      "detail": "ad_13 scope_1361 delivery: 732.72 spend, 160 first fulfilled orders, 24 uninstalls of 368"
+    },
+    {
+      "source_id": "delivery_2346",
+      "detail": "ad_12 scope_1361 delivery: 732.72 spend, 128 orders, 31 of 403"
+    },
+    {
+      "source_id": "delivery_2347",
+      "detail": "ad_12 scope_1362 delivery: Boston, ineligible, excluded"
+    },
+    {
+      "source_id": "delivery_2348",
+      "detail": "reference extract: ad_17 (Dunkin breakfast deal), 486.43 spend, 70 outcomes, in scope_1360 which has no case row for this request; not usable as a benchmark"
+    }
+  ],
+  "rationale": "Dunkin' cannot set the engagement target. The reference extract (delivery_2348) is ad_17, a Dunkin breakfast deal with 486.43 spend and 70 outcomes, in scope_1360, which has no row for this case; it runs a different offer, audience and window, and the peer average (6.20 across 474 outcomes) carries the same mismatch. The target should come from this request's own eligible cohort instead. Within that cohort, Seattle (scope_1361, eligible) is the only market with room, and ad_13 is the efficient option: 4.58 per first fulfilled paid app order on 160 orders, with a 6.52% uninstall rate (limit 10%). Fund ad_13 at the full $130. ad_12 costs more (5.72) in the same market. Boston (scope_1362) shows ad_12 cheaper at 3.60 but is ineligible. One idea from the peer creative, to test later as a single edit: add one line with an all-in bundle price, inspired by ad_17's 'Everything you want in one breakfast deal ... for $6' opener. Note: the request names Dunkin', but the campaign's creatives and audience in this data are Starbucks Rewards for campaign_03; confirm the client before booking.",
+  "what_would_change": "A confirmed Dunkin' campaign for this audience and window would be needed before any peer-derived target could be set.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_601.json",
+      "cited": [
+        {
+          "label": "ad_13 cost per outcome",
+          "value": 4.58
+        },
+        {
+          "label": "ad_12 cost per outcome",
+          "value": 5.72
+        },
+        {
+          "label": "ad_13 spend",
+          "value": 732.72
+        },
+        {
+          "label": "ad_13 outcomes",
+          "value": 160
+        },
+        {
+          "label": "ad_13 secondary rate pct",
+          "value": 6.52
+        }
+      ]
+    },
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf_peers/case_601.json",
+      "cited": [
+        {
+          "label": "peer ad_17 cost per outcome",
+          "value": 6.2
+        },
+        {
+          "label": "peer ad_17 outcomes",
+          "value": 474
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 130
+        },
+        {
+          "label": "uninstall limit pct",
+          "value": 10
+        }
+      ]
+    }
+  ]
+}

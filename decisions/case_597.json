@@ -1,0 +1,134 @@
+{
+  "case_id": "case_597",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-16",
+  "budget_usd": 125,
+  "objective": "max_confirmed_outcomes",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_11",
+      "scope_id": "scope_642",
+      "allocation_usd": 62
+    }
+  ],
+  "unallocated_budget_usd": 63,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_11",
+      "scope_id": "scope_642",
+      "primary": {
+        "name": "cost_per_net_fulfilled_featured_apple_unit",
+        "value": 7.31,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "87.76 spend / 12 net units; 12 meets the 10-outcome proven threshold; approved ceiling ad-limit_125 at 62"
+      },
+      "secondary": {
+        "name": "late_gift_fulfillment_rate",
+        "value": 3.54,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 6,
+        "meets_limit": true,
+        "note": "4 late of 113"
+      }
+    },
+    {
+      "ad_variant_id": "ad_09",
+      "scope_id": "scope_642",
+      "primary": {
+        "name": "cost_per_net_fulfilled_featured_apple_unit",
+        "value": null,
+        "unit": "USD per outcome",
+        "status": "pending",
+        "note": "0 confirmed units; delivery_1293 still pending on 87.76 spend; below the 10-outcome threshold and pending is not zero, so not funded"
+      },
+      "secondary": {
+        "name": "late_gift_fulfillment_rate",
+        "value": 2.96,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 6,
+        "meets_limit": true,
+        "note": "4 late of 135"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_125",
+      "detail": "ad_11 scope_642 current approved ceiling 62, effective 2026-12-15"
+    },
+    {
+      "source_id": "delivery_1294",
+      "detail": "ad_11 scope_642 delivery: 87.76 spend, 12 net units, 4 late of 113"
+    },
+    {
+      "source_id": "delivery_1293",
+      "detail": "ad_09 scope_642 delivery: pending, below threshold, not funded"
+    }
+  ],
+  "rationale": "No, we cannot commit the full $125 today. Only ad_11 is funded, at $62, its approved ceiling (ad-limit_125). It has 12 net fulfilled featured Apple units, above the 10-unit proven threshold, at 7.31 per unit with a 3.54% late rate (limit 6%). ad_09 has no confirmed units yet (delivery_1293 is pending), and a pending count is not zero, so it is below the threshold and not funded. The remaining $63 is unallocated until ad_09 is proven or another ceiling is approved.",
+  "what_would_change": "If ad_09's delivery settles with at least 10 net fulfilled units and a late rate at or below 6%, it could take part of the remaining $63.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_597.json",
+      "cited": [
+        {
+          "label": "ad_11 cost per outcome",
+          "value": 7.31
+        },
+        {
+          "label": "ad_11 outcomes",
+          "value": 12
+        },
+        {
+          "label": "ad_11 spend",
+          "value": 87.76
+        },
+        {
+          "label": "ad_11 secondary rate pct",
+          "value": 3.54
+        },
+        {
+          "label": "ad_09 secondary rate pct",
+          "value": 2.96
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_125",
+      "cited": [
+        {
+          "label": "ad_11 ceiling",
+          "value": 62
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 125
+        },
+        {
+          "label": "proven threshold",
+          "value": 10
+        },
+        {
+          "label": "late limit pct",
+          "value": 6
+        }
+      ]
+    }
+  ]
+}
