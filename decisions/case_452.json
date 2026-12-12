@@ -1,0 +1,123 @@
+{
+  "case_id": "case_452",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-21",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_72",
+      "scope_id": "scope_1297",
+      "allocation_usd": 150
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_72",
+      "scope_id": "scope_1297",
+      "primary": {
+        "name": "cost_per_verified_eligible_in_store_purchase",
+        "value": 5.09,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "488.52 spend / 96 verified purchases; ad_72 passes the Parbhani wording and storefront rule"
+      },
+      "secondary": {
+        "name": "invalid_campaign_code_rate",
+        "value": 8.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "24 invalid of 300"
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_72",
+      "element": "copy and storefront",
+      "proposed_change": "Keep visible: 'Near a participating Amul parlour in Parbhani?' and the Parbhani storefront image (Vidya Nagar, Nandkheda Road, Parbhani).",
+      "reference": "ad_72 creative record and storefront image",
+      "reason": "Placement approval needs Parbhani participating-parlour wording and storefront creative. ad_72 has both; ad_71 names Nashik and fails."
+    },
+    {
+      "ad_variant_id": "ad_72",
+      "element": "parlour name position",
+      "proposed_change": "Do not claim that leading with the parlour name cuts location errors; test it first as a single edit.",
+      "reference": "no ab_tests comparison for case_452",
+      "reason": "There is no completed comparison showing that name-first reduces location errors. ad_71 (Nashik, name first) shows 7.69% invalid codes against 8.0% for ad_72, which is a different city and does not isolate the name position."
+    }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "ad_72",
+      "detail": "Creative copy and Parbhani storefront image; meets the placement rule"
+    },
+    {
+      "source_id": "ad_71",
+      "detail": "Creative copy names Nashik with the Nashik storefront; fails the Parbhani rule"
+    },
+    {
+      "source_id": "ad_73",
+      "detail": "scope_1298 ineligible (X), 4.29 raw, not a funding source"
+    },
+    {
+      "source_id": "delivery_2260",
+      "detail": "ad_72 scope_1297 delivery: 488.52 spend, 96 purchases, 24 invalid codes of 300"
+    }
+  ],
+  "rationale": "Fund ad_72 in scope_1297 at the full $150. Its copy says 'Near a participating Amul parlour in Parbhani?' and its storefront image shows the Parbhani parlour, so it meets the placement approval. It costs 5.09 per verified eligible in-store purchase on 96 purchases, with an 8.0% invalid campaign code rate (limit 10%). ad_71 in scope_1296 costs the same 5.09 but names Nashik, so it fails the placement wording. ad_73 is cheaper (4.29) but its scope is ineligible. Showing the correct parlour name first is not proven to reduce location errors: no completed comparison in the data tests it, so the recommendation is to test name position as a single edit before claiming it.",
+  "what_would_change": "A completed single-edit test showing a lower invalid-code rate for name-first wording would support moving the parlour name to the front. If the Parbhani placement approval were lifted, ad_71 would still fail the wording, so it would stay unfunded.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_452_ab.json",
+      "cited": [
+        {
+          "label": "ad_72 spend",
+          "value": 488.52
+        },
+        {
+          "label": "ad_72 outcomes",
+          "value": 96
+        },
+        {
+          "label": "ad_72 secondary rate pct",
+          "value": 8.0
+        },
+        {
+          "label": "ad_71 secondary rate pct",
+          "value": 7.69
+        }
+      ]
+    },
+    {
+      "tool": "inspect_creative",
+      "cache": "cache/creative/ad_72.json",
+      "cited": [
+        {
+          "label": "ad_72 image width",
+          "value": 600
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 150
+        },
+        {
+          "label": "invalid code limit pct",
+          "value": 10
+        }
+      ]
+    }
+  ]
+}

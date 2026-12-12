@@ -1,0 +1,106 @@
+{
+  "case_id": "case_450",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-08",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_128",
+      "scope_id": "scope_933",
+      "allocation_usd": 160
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_128",
+      "scope_id": "scope_933",
+      "primary": {
+        "name": "cost_per_retained_order_with_featured_creme_bar",
+        "value": 4.99,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "523.8 spend / 105 retained orders with featured Creme Bar in an eligible scope; scope_933 cap 160 applies"
+      },
+      "secondary": {
+        "name": "featured_bar_substitution_rate",
+        "value": 8.33,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "35 substitutions of 420"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_1742",
+      "detail": "ad_128 scope_933 delivery: 523.8 spend, 105 retained featured Creme Bar orders, 35 substitutions of 420"
+    },
+    {
+      "source_id": "delivery_1739",
+      "detail": "ad_127 scope_932 delivery: 6.16 cost, scope cap 0, not fundable"
+    },
+    {
+      "source_id": "delivery_1743",
+      "detail": "ad_127 scope_934 delivery: 13.97, scope ineligible (X)"
+    },
+    {
+      "source_id": "delivery_1744",
+      "detail": "ad_128 scope_934 delivery: 6.82, scope ineligible (X), not funded"
+    }
+  ],
+  "rationale": "Put the full $160 into ad_128 in scope_933. It is the most efficient qualified delivery for retained orders with a featured Creme Bar: 4.99 per order on 105 retained orders, with an 8.33% substitution rate (limit 10%). The breakdown that matters is scope eligibility and cap. scope_932 is eligible but has a cap of 0, so its rows (6.16 for ad_127, 11.64 for ad_128) cannot be funded. scope_934 is ineligible (X), so its cheaper ad_128 row (6.82) is not a funding source either. ad_127 in scope_933 costs 13.09 and is not chosen.",
+  "what_would_change": "If scope_932's cap were raised above zero, its ad_127 and ad_128 rows (6.16 and 11.64) would still cost more than 4.99, so scope_933 stays the choice. If scope_934 became eligible, its ad_128 row at 6.82 would still be more expensive than 4.99.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_450.json",
+      "cited": [
+        {
+          "label": "ad_128 scope_933 spend",
+          "value": 523.8
+        },
+        {
+          "label": "ad_128 scope_933 outcomes",
+          "value": 105
+        },
+        {
+          "label": "ad_128 scope_933 cost per outcome",
+          "value": 4.99
+        },
+        {
+          "label": "ad_128 scope_933 secondary rate pct",
+          "value": 8.33
+        },
+        {
+          "label": "ad_127 scope_933 cost per outcome",
+          "value": 13.09
+        },
+        {
+          "label": "ad_127 scope_932 cost per outcome",
+          "value": 6.16
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 160
+        },
+        {
+          "label": "substitution limit pct",
+          "value": 10
+        }
+      ]
+    }
+  ]
+}

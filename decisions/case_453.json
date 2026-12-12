@@ -1,0 +1,123 @@
+{
+  "case_id": "case_453",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-18",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_98",
+      "scope_id": "scope_558",
+      "allocation_usd": 130
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_98",
+      "scope_id": "scope_558",
+      "primary": {
+        "name": "cost_per_fulfilled_first_app_order_from_new_install",
+        "value": 5.1,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "652.8 spend / 128 fulfilled first app orders in an eligible scope; budget governs (scope cap not printed)"
+      },
+      "secondary": {
+        "name": "seven_day_uninstall_rate",
+        "value": 8.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "46 uninstalls of 575"
+      }
+    },
+    {
+      "ad_variant_id": "ad_97",
+      "scope_id": "scope_558",
+      "primary": {
+        "name": "cost_per_fulfilled_first_app_order_from_new_install",
+        "value": 3.89,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "652.8 spend / 168 orders; cheaper but fails the uninstall cap, not funded"
+      },
+      "secondary": {
+        "name": "seven_day_uninstall_rate",
+        "value": 11.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": false,
+        "note": "66 uninstalls of 600"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_1164",
+      "detail": "ad_98 scope_558 delivery: 652.8 spend, 128 orders, 46 uninstalls of 575"
+    },
+    {
+      "source_id": "delivery_1163",
+      "detail": "ad_97 scope_558 delivery: 652.8 spend, 168 orders, 66 uninstalls of 600 (11.0%), fails the 10% cap"
+    },
+    {
+      "source_id": "delivery_1165",
+      "detail": "ad_97 scope_559 delivery, ineligible (X), 3.78 raw cost, not funded"
+    }
+  ],
+  "rationale": "Put the full $130 into ad_98 in scope_558. The creative that clears the uninstall cap is ad_98: 5.10 per fulfilled first app order on 128 orders, with an 8.0% seven-day uninstall rate (limit 10%). ad_97 in the same scope is cheaper (3.89 on 168 orders) but its uninstall rate is 11.0%, above the cap, so it cannot be funded. Its ineligible scope_559 row (3.78) is not a funding source. The scope cap for scope_558 is not printed, so the budget governs.",
+  "what_would_change": "If ad_97's uninstall rate fell to 10% or below in a settled report, it would become a candidate at 3.89, and the split between ad_97 and ad_98 would be revisited.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_453.json",
+      "cited": [
+        {
+          "label": "ad_98 spend",
+          "value": 652.8
+        },
+        {
+          "label": "ad_98 outcomes",
+          "value": 128
+        },
+        {
+          "label": "ad_98 cost per outcome",
+          "value": 5.1
+        },
+        {
+          "label": "ad_98 secondary rate pct",
+          "value": 8.0
+        },
+        {
+          "label": "ad_97 cost per outcome",
+          "value": 3.89
+        },
+        {
+          "label": "ad_97 secondary rate pct",
+          "value": 11.0
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 130
+        },
+        {
+          "label": "uninstall limit pct",
+          "value": 10
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "case_id": "case_454",
+  "campaign_id": "campaign_08",
+  "as_of": "2026-11-06",
+  "budget_usd": 155,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_215",
+      "scope_id": "scope_1299",
+      "allocation_usd": 155
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_215",
+      "scope_id": "scope_1299",
+      "primary": {
+        "name": "cost_per_first_completed_eligible_trade_in_estimate",
+        "value": 7.04,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "703.52 spend / 100 completed estimates; signed clearance ad-limit_910 (light silver device hero) applies, scope cap 155"
+      },
+      "secondary": {
+        "name": "invalid_estimate_rate",
+        "value": 5.97,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true,
+        "note": "32 invalid of 536"
+      }
+    },
+    {
+      "ad_variant_id": "ad_214",
+      "scope_id": "scope_1299",
+      "primary": {
+        "name": "cost_per_first_completed_eligible_trade_in_estimate",
+        "value": 9.51,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "703.52 spend / 74 estimates; image is a black iPhone, not the cleared light silver hero, not funded"
+      },
+      "secondary": {
+        "name": "invalid_estimate_rate",
+        "value": 4.76,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true,
+        "note": "24 invalid of 504"
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_215",
+      "element": "hero device finish",
+      "proposed_change": "Keep the light silver iPhone hero as served; do not change the device finish.",
+      "reference": "ad-limit_910, ad_215 media iphone-trade-in-1446205074020714.jpg",
+      "reason": "The signed trafficking handoff clears the trade-in slot for the light silver device hero. The served image shows a silver iPhone, which matches."
+    },
+    {
+      "ad_variant_id": "ad_214",
+      "element": "hero device finish",
+      "proposed_change": "Do not go live: the served image is a black iPhone, and the file name says android-trade-in.",
+      "reference": "ad_214 media android-trade-in-1059952120380116.jpg",
+      "reason": "The cleared hero is light silver; the black device fails the visible-finish match even though the copy is the same."
+    }
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_454",
+      "arms": [
+        "arm_02 ad_214: black iPhone hero (delivery_2262)",
+        "arm_01 ad_215: silver iPhone hero (delivery_2263)"
+      ],
+      "varied": [
+        "hero device image (finish and file)"
+      ],
+      "held_fixed": [
+        "copy 'Check your current phone model and condition for an eligible trade-in estimate.'",
+        "CTA 'Check trade-in value'",
+        "placement",
+        "audience",
+        "offer",
+        "destination"
+      ],
+      "finding": "Silver hero: 100 completed estimates on 703.52 spend (7.04 per estimate, 5.97% invalid). Black hero: 74 on 703.52 spend (9.51 per estimate, 4.76% invalid). The same spend bought 26 more estimates with the silver hero; the arms differ only in the device image.",
+      "estimated_cost_usd": 0,
+      "available_for_test_usd": 0,
+      "fits_budget": false,
+      "feasibility": "Read-out of a completed test. The follow-up needs a new balance; the 155 is fully used on ad_215."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_910",
+      "detail": "ad_215 signed trafficking handoff (2026-11-05): trade-in slot cleared for the light silver device hero; match the visible finish"
+    },
+    {
+      "source_id": "ad-limit_909",
+      "detail": "ad_214 signed handoff (2026-11-05) for the same placement; the same clearance applies to the light silver hero, which ad_214 does not meet"
+    },
+    {
+      "source_id": "ad-limit_905",
+      "detail": "Preliminary dark hero slot spec (2026-11-03), superseded by the signed handoff"
+    },
+    {
+      "source_id": "ad-limit_906",
+      "detail": "Next booking proposal (2026-11-07), after the as-of date, ignored"
+    }
+  ],
+  "rationale": "Go live with ad_215 only, at the full $155 in scope_1299. Its served image is a silver iPhone, which matches the signed clearance for the light silver hero (ad-limit_910). The completed arms (ab-test_454) differ only in the hero: silver ad_215 produced 100 completed estimates on $703.52 (7.04 each, 5.97% invalid, limit 8%); black ad_214 produced 74 (9.51 each, 4.76% invalid). The black image is not the cleared finish, and its file is named android-trade-in, so it is not funded. Follow-up test, to run once a balance is available: keep the silver hero and change only the headline line to a wording that names the trade-in value, with all else fixed, to check if copy adds estimates without raising invalid estimates above 8%.",
+  "what_would_change": "If the signed clearance were changed to allow the dark hero, ad_214 would need its own check. If ad_215's invalid-estimate rate rose above 8%, it would fail the limit and ad_214 (4.76%) would be the fallback.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_454_ab.json",
+      "cited": [
+        {
+          "label": "ad_215 completed estimates",
+          "value": 100
+        },
+        {
+          "label": "ad_214 completed estimates",
+          "value": 74
+        },
+        {
+          "label": "ad_215 spend",
+          "value": 703.52
+        }
+      ]
+    },
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_454.json",
+      "cited": [
+        {
+          "label": "ad_215 cost per outcome",
+          "value": 7.04
+        },
+        {
+          "label": "ad_214 cost per outcome",
+          "value": 9.51
+        },
+        {
+          "label": "ad_215 invalid rate pct",
+          "value": 5.97
+        }
+      ]
+    },
+    {
+      "tool": "inspect_creative",
+      "cache": "cache/creative/ad_214.json",
+      "cited": [
+        {
+          "label": "ad_214 image width",
+          "value": 600
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 155
+        },
+        {
+          "label": "invalid estimate limit pct",
+          "value": 8
+        }
+      ]
+    }
+  ]
+}

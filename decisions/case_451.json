@@ -1,0 +1,122 @@
+{
+  "case_id": "case_451",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-18",
+  "budget_usd": 125,
+  "objective": "net_value",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_50",
+      "scope_id": "scope_1294",
+      "allocation_usd": 125
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_50",
+      "scope_id": "scope_1294",
+      "primary": {
+        "name": "net_value_per_dollar_retained_eligible_playset",
+        "value": 2.18,
+        "unit": "net value per USD spent",
+        "status": "confirmed",
+        "derived": true,
+        "note": "value 26.0 x 88 retained eligible playset orders / 719.12 spend, minus 1; ad_50 passes the placement rule (Cozy Cottage playset copy and video)"
+      },
+      "secondary": {
+        "name": "late_gift_delivery_rate",
+        "value": 5.77,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true,
+        "note": "24 late of 416"
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_50",
+      "element": "copy and video",
+      "proposed_change": "Keep visible: 'Take a closer look at the Cozy Cottage playset' (Cozy Cottage unboxing video) and the 'check delivery before you order' line.",
+      "reference": "ad_50 creative record",
+      "reason": "Placement approval needs Cozy Cottage unboxing or gift-focused copy. ad_50 meets it; ad_51 (Country Home copy) does not."
+    },
+    {
+      "ad_variant_id": "ad_50",
+      "element": "delivery promise callout",
+      "proposed_change": "Keep the existing 'check delivery before you order' line; a stronger delivery-promise callout is not added.",
+      "reference": "no delivery-callout test in data",
+      "reason": "There is no completed comparison for a delivery callout. ad_50's late gift rate is 5.77%, under the 8% limit, so a callout is not needed to pass the limit and its effect is not shown."
+    }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "ad_50",
+      "detail": "Creative record: Cozy Cottage playset copy and Cozy Cottage video, meets the placement approval rule"
+    },
+    {
+      "source_id": "ad_51",
+      "detail": "Creative copy about Country Home playset with no Cozy Cottage unboxing or gift-focused copy; fails the placement rule"
+    },
+    {
+      "source_id": "ad_53",
+      "detail": "scope_1295 ineligible (X), 5.84 raw, not a funding source"
+    },
+    {
+      "source_id": "delivery_2256",
+      "detail": "ad_50 delivery: 719.12 spend, 88 retained orders, 24 late of 416"
+    }
+  ],
+  "rationale": "Fund ad_50 in scope_1294 at the full $125. It is the only ad in an eligible scope that meets the placement rule: its copy and video are the Cozy Cottage playset, and it says 'check delivery before you order'. ad_51 in the same scope has the same cost (8.17) and a lower late-gift rate (4.92%), but its copy is Country Home, not Cozy Cottage unboxing or gift-focused, so it fails the placement approval. ad_53 is cheaper (5.84) but its scope is ineligible. The net value at the historical rate is 26 x 88 / 719.12 - 1 = 2.18 per dollar. Keep visible the Cozy Cottage playset line and the 'check delivery before you order' line. A delivery promise callout is not supported by data (no test), so it is not added.",
+  "what_would_change": "If ad_50's late-gift rate rose above 8%, it would fail the secondary limit. If the placement approval were lifted, ad_51 would be the next option but would still need to pass the late-gift check.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_451.json",
+      "cited": [
+        {
+          "label": "ad_50 spend",
+          "value": 719.12
+        },
+        {
+          "label": "ad_50 outcomes",
+          "value": 88
+        },
+        {
+          "label": "ad_50 cost per outcome",
+          "value": 8.17
+        },
+        {
+          "label": "ad_50 late rate pct",
+          "value": 5.77
+        },
+        {
+          "label": "ad_51 late rate pct",
+          "value": 4.92
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 125
+        },
+        {
+          "label": "outcome value usd",
+          "value": 26
+        },
+        {
+          "label": "late delivery limit pct",
+          "value": 8
+        }
+      ]
+    }
+  ]
+}

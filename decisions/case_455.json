@@ -1,0 +1,170 @@
+{
+  "case_id": "case_455",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-19",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_217",
+      "scope_id": "scope_1301",
+      "allocation_usd": 120
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_217",
+      "scope_id": "scope_1301",
+      "primary": {
+        "name": "cost_per_paid_delivered_eligible_first_app_order",
+        "value": 7.38,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "509.04 spend / 69 orders; Telugu body copy meets the signed Hyderabad clearance (ad-limit_922), scope cap 120"
+      },
+      "secondary": {
+        "name": "first_order_delivery_failure_rate",
+        "value": 7.81,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "35 failures of 448"
+      }
+    },
+    {
+      "ad_variant_id": "ad_216",
+      "scope_id": "scope_1301",
+      "primary": {
+        "name": "cost_per_paid_delivered_eligible_first_app_order",
+        "value": 5.47,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "509.04 spend / 93 orders; English body copy, fails the Telugu requirement, not funded"
+      },
+      "secondary": {
+        "name": "first_order_delivery_failure_rate",
+        "value": 7.46,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "35 failures of 469"
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_217",
+      "element": "body copy language",
+      "proposed_change": "Keep the Telugu body copy as served: '\u0c2b\u0c4d\u0c32\u0c3f\u0c2a\u0c4d\u200c\u0c15\u0c3e\u0c30\u0c4d\u0c1f\u0c4d\u200c\u0c32\u0c4b \u0c15\u0c4a\u0c24\u0c4d\u0c24\u0c35\u0c3e\u0c30\u0c3e? ...' (first-order offer explained in Telugu).",
+      "reference": "ad-limit_922",
+      "reason": "The signed Hyderabad inventory requires the offer explanation in Telugu body copy; English copy does not establish it."
+    }
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_455",
+      "arms": [
+        "arm_01 ad_216: English body copy (delivery_2265)",
+        "arm_02 ad_217: Telugu body copy (delivery_2266)"
+      ],
+      "varied": [
+        "body-copy language (the captions are in different languages; this is a bundled change, not one element)"
+      ],
+      "held_fixed": [
+        "shared image apparel-first-order",
+        "CTA 'Shop Now'",
+        "placement",
+        "audience",
+        "offer",
+        "destination"
+      ],
+      "finding": "English: 93 first app orders on 509.04 (5.47 each). Telugu: 69 on 509.04 (7.38 each). The Telugu arm has fewer orders, but the change bundles language with wording, so it cannot be credited to language alone.",
+      "estimated_cost_usd": 0,
+      "available_for_test_usd": 0,
+      "fits_budget": false,
+      "feasibility": "Read-out of a completed test; no new spend."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_922",
+      "detail": "ad_217 signed trafficking handoff (2026-11-18): current Hyderabad inventory requires the offer explanation in Telugu body copy; shared image and English button do not establish it"
+    },
+    {
+      "source_id": "ad-limit_921",
+      "detail": "ad_216 signed handoff for the same placement (2026-11-18): same Telugu requirement, which English body copy does not meet"
+    },
+    {
+      "source_id": "ad-limit_917",
+      "detail": "Preliminary English-only sign-off (2026-11-16), superseded"
+    },
+    {
+      "source_id": "ad-limit_918",
+      "detail": "Next booking proposal (2026-11-20), after the as-of date, ignored"
+    },
+    {
+      "source_id": "scope_1302",
+      "detail": "Second market ineligible (X), ad_90 not funded"
+    }
+  ],
+  "rationale": "Release the full $120 to ad_217 in scope_1301: its body copy is Telugu, which the signed Hyderabad inventory requires (ad-limit_922). It costs 7.38 per paid, delivered, eligible first app order on 69 orders, with a 7.81% first-order delivery failure rate (limit 10%). ad_216 costs less (5.47) but its body copy is English, which the signed handoff says does not establish the language, so it cannot go live in this slot. ad_90 in scope_1302 is ineligible. The comparison (ab-test_455) supports only a bundled result: the two arms differ in caption language and wording together, so it does not show Telugu causes fewer orders. The next test, inside approved language, is two Telugu captions that differ in one line (for example, the offer explanation first vs the delivery-pin line first), with the image, CTA, and offer fixed.",
+  "what_would_change": "If the Telugu requirement were lifted, ad_216 (5.47) would be the better buy. A same-language Telugu test that showed a clear lift would support a change within the approved slot.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_455_ab.json",
+      "cited": [
+        {
+          "label": "ad_216 orders",
+          "value": 93
+        },
+        {
+          "label": "ad_217 orders",
+          "value": 69
+        },
+        {
+          "label": "ad_216 spend",
+          "value": 509.04
+        }
+      ]
+    },
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_455.json",
+      "cited": [
+        {
+          "label": "ad_217 cost per outcome",
+          "value": 7.38
+        },
+        {
+          "label": "ad_216 cost per outcome",
+          "value": 5.47
+        },
+        {
+          "label": "ad_217 secondary rate pct",
+          "value": 7.81
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 120
+        },
+        {
+          "label": "delivery failure limit pct",
+          "value": 10
+        }
+      ]
+    }
+  ]
+}
