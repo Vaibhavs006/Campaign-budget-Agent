@@ -1,0 +1,62 @@
+{
+  "case_id": "case_85",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-17",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_97", "scope_id": "scope_213", "allocation_usd": 130}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_97", "scope_id": "scope_213",
+      "primary": {"name": "cost_per_fulfilled_first_app_order", "value": 5.68, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "seven_day_uninstall_rate", "value": 9.47, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_174", "scope_id": "scope_213",
+      "primary": {"name": "cost_per_fulfilled_first_app_order", "value": 3.24, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "seven_day_uninstall_rate", "value": null, "unit": "percent", "status": "pending",
+                    "operator": "<=", "limit": 10, "meets_limit": null}
+    },
+    {
+      "ad_variant_id": "ad_98", "scope_id": "scope_214",
+      "primary": {"name": "cost_per_fulfilled_first_app_order", "value": 2.23, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "seven_day_uninstall_rate", "value": 8.85, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_174", "element": "caption opening line",
+     "proposed_change": "Hold the proposed edit ('Check the PUMA app for products you can order during the drop.') until its uninstall rate settles. Re-check it at the next review.",
+     "reference": "“Check the PUMA app for products you can order during the drop.”",
+     "reason": "The completed Colorado test shows a lower cost (3.24 against 5.68), but the arm's seven-day uninstall rate is still pending and settles 2026-10-22, after this decision deadline of 2026-10-21.",
+     "source_id": "ab-test_85"}
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_85",
+      "arms": ["arm_01 (ad_97, PUMA control)", "arm_02 (ad_174, treatment)"],
+      "varied": ["caption opening: 'Looking for early-access drops? Check what's available...' (control) versus 'Check the PUMA app for products you can order during...' (treatment)"],
+      "held_fixed": ["audience eligibility", "platform and placement", "delivery dates", "media asset", "offer", "original body copy", "arm spend 476.84"],
+      "finding": "Treatment ad_174 has 147 confirmed first app orders at 3.24 each; control ad_97 has 84 at 5.68 each. The control's seven-day uninstall rate is confirmed at 9.47%, within 10%. The treatment's uninstall rate is pending, so its protected metric cannot be confirmed by the cutoff and the edit cannot be applied yet."}
+  ],
+  "evidence_refs": [
+    {"source_id": "ab-test_85", "detail": "Completed Colorado comparison; arm_02 (treatment) uninstall rate pending"},
+    {"source_id": "delivery_654", "detail": "control ad_97 Colorado: 476.84 spend, 84 confirmed orders, 5.68 each, 63 of 665 uninstalls (9.47%)"},
+    {"source_id": "delivery_655", "detail": "treatment ad_174 Colorado: 476.84 spend, 147 confirmed orders, 3.24 each; uninstall count pending, settles 2026-10-22"},
+    {"source_id": "delivery_656", "detail": "ad_98 Texas: 2.23 each, but scope_214 is not eligible"},
+    {"source_id": "scope_213", "detail": "Colorado eligible, max spend 130"}
+  ],
+  "rationale": "The edit cannot go into the next flight on current evidence. The treatment's seven-day uninstall rate settles on 2026-10-22, one day after the 2026-10-21 decision deadline, so its 10% limit cannot be confirmed in time. The control ad_97 is confirmed at 5.68 per order with 9.47% uninstalls, which passes. So fund ad_97 in Colorado with the full $130 cap. ad_98 in Texas is cheaper (2.23) but that scope is not eligible.",
+  "what_would_change": "If the treatment's uninstall rate settles at or below 10% after 2026-10-22, the edit can be applied in the following flight. A later report (2026-10-24) shows 8.85%, which would pass, but it was not visible at the cutoff and is not used here.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_85_ab.json",
+     "cited": [{"label": "ad_97 cost", "value": 5.68}, {"label": "ad_97 uninstall rate", "value": 9.47}, {"label": "ad_174 cost", "value": 3.24},
+               {"label": "ad_174 orders", "value": 147}, {"label": "ad_97 orders", "value": 84}, {"label": "arm spend", "value": 476.84}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 130}, {"label": "uninstall cap", "value": 10}]}
+  ]
+}

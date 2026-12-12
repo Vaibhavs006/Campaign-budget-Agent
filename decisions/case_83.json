@@ -1,0 +1,59 @@
+{
+  "case_id": "case_83",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-22",
+  "budget_usd": 155,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_76", "scope_id": "scope_356", "allocation_usd": 77}
+  ],
+  "unallocated_budget_usd": 78,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_76", "scope_id": "scope_356",
+      "primary": {"name": "cost_per_attended_eligible_test_drive", "value": 11.59, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "dealer_no_show_rate", "value": 15.93, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 18, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_75", "scope_id": "scope_356",
+      "primary": {"name": "cost_per_attended_eligible_test_drive", "value": null, "unit": "USD", "status": "pending"},
+      "secondary": {"name": "dealer_no_show_rate", "value": 15.57, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 18, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_75", "scope_id": "scope_357",
+      "primary": {"name": "cost_per_attended_eligible_test_drive", "value": 26.83, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "dealer_no_show_rate", "value": 16.0, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 18, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_75", "element": "creative: follow-up test not yet triggered",
+     "proposed_change": "Do not launch a follow-up creative test for ad_75 yet. Keep ad_75 out of the funded plan until its count settles.",
+     "reference": null,
+     "reason": "The account note triggers a test only if ad_75's current cohort has a settled count of zero. As of 2026-04-22 its London count (delivery_855) is pending (reported 2026-04-19, settles 2026-04-27), so the condition is not met.",
+     "source_id": "delivery_855"},
+    {"ad_variant_id": "ad_76", "element": "creative version",
+     "proposed_change": "Keep ad_76 ('Run a small fleet? Book a Kangoo E-Tech electric test drive...', CTA Book Now) as the funded creative in London.",
+     "reference": null,
+     "reason": "The only creative in the eligible London scope with a confirmed cost per attended test drive (11.59) and a dealer no-show rate (15.93%) under the 18% limit.",
+     "source_id": "delivery_856"}
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_856", "detail": "ad_76 London: 764.64 spend, 66 confirmed attended eligible test drives, 11.59 each, 72 of 452 no-shows (15.93%)"},
+    {"source_id": "delivery_855", "detail": "ad_75 London: 643.86 spend; outcome pending at the cutoff (reported 2026-04-19, settles 2026-04-27), so no confirmed count"},
+    {"source_id": "delivery_857", "detail": "ad_75 West Midlands: 26.83 each, but scope_357 is not eligible"},
+    {"source_id": "ad-limit_76", "detail": "ad_76 London approved ceiling 77 effective 2026-04-21"},
+    {"source_id": "scope_356", "detail": "London eligible, max spend 155"}
+  ],
+  "rationale": "Commit $77 now, to ad_76 in London, which is its approved ceiling. It is the only funded option with confirmed outcomes in an eligible scope (11.59 per test drive, 15.93% no-shows). ad_75's London result is still pending, so it cannot be funded or used to trigger the test. The other $78 stays unallocated: ad_75 has no confirmed support and the West Midlands scope is ineligible.",
+  "what_would_change": "If delivery_855 settles at zero attended test drives, the account note's condition is met and a follow-up creative test for ad_75 can be proposed. A later report (2026-04-30) shows that final zero, but it was published after this cutoff and is not used here; re-check at the next review. A higher ad_76 ceiling would let more of the budget go to London.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_83_ab.json",
+     "cited": [{"label": "ad_76 cost", "value": 11.59}, {"label": "ad_76 no-show rate", "value": 15.93}, {"label": "ad_76 London spend", "value": 764.64},
+               {"label": "ad_76 ceiling", "value": 77.0}, {"label": "ad_75 London no-show rate", "value": 15.57}, {"label": "ad_75 West Midlands cost", "value": 26.83}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 155}, {"label": "no-show cap", "value": 18}]}
+  ]
+}
