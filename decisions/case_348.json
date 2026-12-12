@@ -1,0 +1,127 @@
+{
+  "case_id": "case_348",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-13",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_33",
+      "scope_id": "scope_506",
+      "allocation_usd": 150
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_33",
+      "scope_id": "scope_506",
+      "primary": {
+        "name": "cost_per_retained_eligible_stack_case_order",
+        "value": 6.16,
+        "unit": "USD per order",
+        "status": "confirmed",
+        "note": "135.61 spend / 22 retained orders (above the 11-outcome proof bar); no ad-level ceiling; scope cap is not set"
+      },
+      "secondary": {
+        "name": "eligible_case_return_rate",
+        "value": 7.41,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_34",
+      "scope_id": "scope_506",
+      "primary": {
+        "name": "cost_per_retained_eligible_stack_case_order",
+        "value": 10.43,
+        "unit": "USD per order",
+        "status": "confirmed",
+        "note": "135.61 spend / 13 retained orders (above the bar); costlier; ad-limit_105 approved ceiling 75; not funded"
+      },
+      "secondary": {
+        "name": "eligible_case_return_rate",
+        "value": 8.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_1084",
+      "detail": "ad_33 scope_506: 135.61 spend, 22 retained orders at 6.16 each, 8 of 108 returns (7.41%)"
+    },
+    {
+      "source_id": "delivery_1085",
+      "detail": "ad_34 scope_506: 135.61 spend, 13 retained orders at 10.43 each, 8 of 100 returns (8.0%)"
+    },
+    {
+      "source_id": "ad-limit_105",
+      "detail": "ad_34 scope_506 approved ceiling 75, effective 2026-05-12"
+    }
+  ],
+  "rationale": "Yes, commit the last 150 to ad_33. It has 22 confirmed retained orders, above the 11-outcome proof bar, at 6.16 each, and a 7.41% return rate within the 10% limit. Ad_34 has 13 confirmed orders (also above the bar) but costs 10.43 each and its approved ceiling is 75, so it is not the choice. Ad_33 has no ad-level ceiling in the data, so the full 150 can go to it.",
+  "what_would_change": "If ad_33's return rate rose above 10%, ad_34 (8.0%, capped at 75) would be the fallback. If a ceiling were set on ad_33, the allocation would be reduced to it.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_348.json",
+      "cited": [
+        {
+          "label": "ad_33 spend",
+          "value": 135.61
+        },
+        {
+          "label": "ad_33 outcomes",
+          "value": 22
+        },
+        {
+          "label": "ad_33 cost per order",
+          "value": 6.16
+        },
+        {
+          "label": "ad_33 return rate",
+          "value": 7.41
+        },
+        {
+          "label": "ad_34 cost per order",
+          "value": 10.43
+        },
+        {
+          "label": "ad_34 return rate",
+          "value": 8.0
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 150
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "source_id": "ad-limit_105",
+      "cited": [
+        {
+          "label": "ad_34 ceiling",
+          "value": 75.0
+        }
+      ]
+    }
+  ]
+}

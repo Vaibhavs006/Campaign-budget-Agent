@@ -1,0 +1,157 @@
+{
+  "case_id": "case_350",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-05",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_81",
+      "scope_id": "scope_1249",
+      "allocation_usd": 160
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_81",
+      "scope_id": "scope_1249",
+      "primary": {
+        "name": "cost_per_paid_fulfilled_first_grocery_order",
+        "value": 3.52,
+        "unit": "USD per order",
+        "status": "confirmed",
+        "note": "960.57 spend / 273 first orders; scope cap 160 equals the budget (zero margin)"
+      },
+      "secondary": {
+        "name": "substitution_rate",
+        "value": 6.25,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_82",
+      "scope_id": "scope_1249",
+      "primary": {
+        "name": "cost_per_paid_fulfilled_first_grocery_order",
+        "value": 4.35,
+        "unit": "USD per order",
+        "status": "confirmed",
+        "note": "960.57 spend / 221 orders; costlier; not funded"
+      },
+      "secondary": {
+        "name": "substitution_rate",
+        "value": 7.94,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_82",
+      "scope_id": "scope_1250",
+      "primary": {
+        "name": "cost_per_paid_fulfilled_first_grocery_order",
+        "value": 2.81,
+        "unit": "USD per order",
+        "status": "confirmed",
+        "note": "scope_1250 is not eligible (eligible 0); not usable"
+      },
+      "secondary": {
+        "name": "substitution_rate",
+        "value": 7.56,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_81",
+      "scope_id": "scope_1248",
+      "primary": {
+        "name": "cost_per_paid_fulfilled_first_grocery_order",
+        "value": null,
+        "unit": "USD per order",
+        "status": "pending",
+        "note": "scope_1248 is not eligible; delivery_2195 is pending, so it is not usable as the reference extract"
+      },
+      "secondary": {
+        "name": "substitution_rate",
+        "value": null,
+        "unit": "percent",
+        "status": "pending",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": null
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_2192",
+      "detail": "ad_81 scope_1249: 960.57 spend, 273 first orders at 3.52 each, 26 of 416 substitutions (6.25%); cap 160"
+    },
+    {
+      "source_id": "delivery_2193",
+      "detail": "ad_82 scope_1249: 960.57 spend, 221 first orders at 4.35 each, 65 of 819 substitutions (7.94%)"
+    },
+    {
+      "source_id": "delivery_2195",
+      "detail": "Reference extract, scope_1248 (not eligible): 907.14 spend, outcomes pending; not used"
+    }
+  ],
+  "rationale": "Fund ad_81 for the full 160 in scope_1249. It has the lower cost per paid fulfilled first grocery order (3.52 against 4.35 for ad_82) and a 6.25% substitution rate within the 10% limit. The reference extract delivery_2195 is in scope_1248, which is not eligible and still pending, so it is not a usable benchmark. Scope_1250 is not eligible, so its cheaper ad_82 result (2.81) cannot be funded. The cap equals the budget (zero margin).",
+  "what_would_change": "If delivery_2195 verified in an eligible scope with settled orders, it could be compared with ad_81. If ad_81's substitution rate rose above 10%, ad_82 (7.94%) would be the next option.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_350.json",
+      "cited": [
+        {
+          "label": "ad_81 spend",
+          "value": 960.57
+        },
+        {
+          "label": "ad_81 orders",
+          "value": 273
+        },
+        {
+          "label": "ad_81 cost per order",
+          "value": 3.52
+        },
+        {
+          "label": "ad_81 substitution rate",
+          "value": 6.25
+        },
+        {
+          "label": "ad_82 cost per order",
+          "value": 4.35
+        },
+        {
+          "label": "ad_82 scope_1250 cost per order",
+          "value": 2.81
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 160
+        }
+      ]
+    }
+  ]
+}
