@@ -1,0 +1,70 @@
+{
+  "case_id": "case_124",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-04",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_114", "scope_id": "scope_381", "allocation_usd": 72}
+  ],
+  "unallocated_budget_usd": 73,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_114", "scope_id": "scope_381",
+      "primary": {"name": "cost_per_verified_first_published_project", "value": 9.10, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "post_publish_verification_failure_rate", "value": 7.48, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_113", "scope_id": "scope_381",
+      "primary": {"name": "verified_first_published_projects", "value": 0, "unit": "count", "status": "confirmed",
+                  "note": "settled zero from 383.05 spend; cost ratio left blank"},
+      "secondary": {"name": "post_publish_verification_failure_rate", "value": 7.41, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_113", "scope_id": "scope_382",
+      "primary": {"name": "cost_per_verified_first_published_project", "value": 19.16, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "post_publish_verification_failure_rate", "value": 7.27, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_113", "element": "opening line (proposed follow-up test)",
+     "proposed_change": "Run the follow-up creative test for ad_113 in the Northeast, since the account note's condition is met. Change only the opening line: replace 'Ready to share your first Lovable project?' with 'Start with the example brief and build a working version in Lovable.' Keep the media, CTA and audience unchanged.",
+     "reference": "ad_113 copy: 'Ready to share your first Lovable project? Verify that the required workflow works, then publish it and check the URL.'",
+     "reason": "ad_113 has a settled count of zero verified first published projects on $383.05 in the Northeast, which meets the account note's trigger. ad_114's opening produced 50 verified projects at 9.10 each in the same scope.",
+     "source_id": "delivery_893"},
+    {"ad_variant_id": "ad_114", "element": "creative version",
+     "proposed_change": "Keep ad_114 as the funded creative in the Northeast.",
+     "reference": "“Start with the example brief and build a working version in Lovable. Check the starter workflow before you publish.”",
+     "reason": "The only option with confirmed verified projects in the eligible scope at a cost of 9.10 and a 7.48% post-publish failure rate.",
+     "source_id": "delivery_894"}
+  ],
+  "comparisons": [
+    {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": ["current ad_113 opener ('Ready to share your first Lovable project?')", "ad_113 with the 'Start with the example brief' opener"],
+      "varied": ["opening line only"],
+      "held_fixed": ["Northeast first-time builders (scope_381)", "LinkedIn feed", "iOS mobile", "media", "CTA", "offer", "destination", "spend per arm"],
+      "decision_rule": "Switch ad_113 to the new opener only if its cost per verified first published project is below 9.10 and its post-publish failure rate stays at or below 10% after both arms settle.",
+      "feasibility": "No test prices are given, so the arms are not priced. The $73 left unallocated is not committed to the test."
+    }
+  ],
+  "evidence_refs": [
+    {"source_id": "delivery_893", "detail": "ad_113 Northeast: 383.05 spend, 0 verified first published projects (settled), 48 of 648 post-publish failures (7.41%)"},
+    {"source_id": "delivery_894", "detail": "ad_114 Northeast: 454.85 spend, 50 verified projects, 9.10 each; 40 of 535 failures (7.48%)"},
+    {"source_id": "delivery_895", "detail": "ad_113 West Coast: 19.16 each, but scope_382 is not eligible"},
+    {"source_id": "ad-limit_83", "detail": "ad_114 Northeast current approved ceiling 72 (effective 2026-02-03)"},
+    {"source_id": "scope_381", "detail": "Northeast eligible, max spend 145"}
+  ],
+  "rationale": "Commit $72 now to ad_114 in the Northeast, its approved ceiling. It has 50 verified projects at 9.10 each and a 7.48% failure rate under the 10% limit. ad_113's Northeast cohort has a settled count of zero, so the account note's condition is met and a follow-up creative test for ad_113 is recommended, with the opener as the single change. ad_113's West Coast result is not eligible. The other $73 stays unallocated.",
+  "what_would_change": "If ad_113's follow-up opener reaches a cost below 9.10 with failures at or below 10%, move budget to it. If ad_114's ceiling rises, more of the budget can go there.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_124_ab.json",
+     "cited": [{"label": "ad_114 cost", "value": 9.1}, {"label": "ad_114 failure rate", "value": 7.48}, {"label": "ad_114 projects", "value": 50},
+               {"label": "ad_114 ceiling", "value": 72.0}, {"label": "ad_113 spend", "value": 383.05}, {"label": "ad_113 West Coast cost", "value": 19.16}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 145}, {"label": "failure cap", "value": 10}]}
+  ]
+}

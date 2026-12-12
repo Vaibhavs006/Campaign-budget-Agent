@@ -1,0 +1,84 @@
+{
+  "case_id": "case_127",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-13",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_196", "scope_id": "scope_1122", "allocation_usd": 145}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_196", "scope_id": "scope_1122",
+      "primary": {"name": "cost_per_household_four_lines_active", "value": 31.57, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "number_transfer_failure_rate", "value": 7.35, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_197", "scope_id": "scope_1122",
+      "primary": {"name": "cost_per_household_four_lines_active", "value": 23.07, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "number_transfer_failure_rate", "value": 6.45, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_151", "scope_id": "scope_1123",
+      "primary": {"name": "cost_per_household_four_lines_active", "value": 7.03, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "number_transfer_failure_rate", "value": 7.32, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_196", "element": "video opening: 'Same phones. New plan.' (unpriced, bring-your-own-phone)",
+     "proposed_change": "Reserve ad_196 as delivered: keep the 'Same phones. New plan.' opening with the phones shown, and the 'Learn More' CTA.",
+     "reference": "media/att/bring-your-phone-video-1001434886017838.mp4, 0:02 and 0:03.5: 'Same phones. New plan.'; no price on screen in the played window (1.7 to 5.4 s)",
+     "reason": "The signed handoff (ad-limit_795) reserves only the unpriced bring-your-own-phone creative with the 'Same phones' proposition visible, and the rate card is still pending.",
+     "source_id": "ad-limit_795"},
+    {"ad_variant_id": "ad_197", "element": "video window with the price",
+     "proposed_change": "Do not run ad_197 in this reservation as delivered.",
+     "reference": "Same file, 0:07.5 to 0:11: 'AT&T unlimited starting at $25 mo per line for 4 lines'",
+     "reason": "Its played window (7.2 to 11.6 s) is priced, which the handoff excludes while the rate card is pending. The 'Same phones' proposition is not visible in that window.",
+     "source_id": "ad-limit_796"}
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_127",
+      "arms": ["arm_01 (ad_196, Learn More, played 1.7 to 5.4 s: 'Same phones')", "arm_02 (ad_197, Shop Now, played 7.2 to 11.6 s: priced)"],
+      "varied": ["played footage: unpriced 'Same phones' window versus the priced '$25 mo for 4 lines' window; CTA Learn More versus Shop Now"],
+      "held_fixed": ["eligible randomized DFW households (scope_1122)", "Instagram feed", "iOS mobile", "offer", "destination", "copy", "spend 599.76 per arm"],
+      "finding": "Priced window (ad_197) produced 26 four-line households at 23.07 each; the unpriced 'Same phones' window (ad_196) produced 19 at 31.57 each. Transfer-failure rates were 6.45% and 7.35%, both within 10%. The gap mixes the price, the played window and the CTA, so it cannot be credited to one creative edit, and the priced arm cannot be bought under the current handoff."
+    },
+    {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": ["current ad_196 (Learn More)", "ad_196 with Shop Now button"],
+      "varied": ["CTA only: Learn More versus Shop Now, on the same unpriced 'Same phones' footage"],
+      "held_fixed": ["unpriced 'Same phones' footage", "copy", "eligible DFW audience (scope_1122)", "Instagram feed", "offer", "destination", "spend per arm"],
+      "decision_rule": "Switch the button to Shop Now only if its cost per four-line household is below 31.57 and the transfer-failure rate stays at or below 10% after both arms settle, with the unpriced 'Same phones' footage still played.",
+      "feasibility": "The approved package uses the delivered CTA, so a button change needs re-approval first. No test prices are given."
+    }
+  ],
+  "evidence_refs": [
+    {"source_id": "ad-limit_795", "detail": "Signed handoff for ad_196 ($145): reserve only the unpriced bring-your-own-phone creative with 'Same phones' visible; rate-card renewal pending"},
+    {"source_id": "ad-limit_796", "detail": "Same handoff for ad_197 ($145)"},
+    {"source_id": "ad-limit_791", "detail": "Superseded preliminary price-led spec for ad_196; not used"},
+    {"source_id": "ad-limit_793", "detail": "Superseded preliminary price-led spec for ad_197; not used"},
+    {"source_id": "ab-test_127", "detail": "Completed DFW comparison, both arms confirmed; played windows differ"},
+    {"source_id": "delivery_2018", "detail": "ad_196 DFW (played 1.7 to 5.4 s): 599.76 spend, 19 households, 31.57 each; 25 of 340 failures (7.35%)"},
+    {"source_id": "delivery_2019", "detail": "ad_197 DFW (played 7.2 to 11.6 s): 599.76 spend, 26 households, 23.07 each; 24 of 372 failures (6.45%)"},
+    {"source_id": "delivery_2020", "detail": "ad_151 Houston: 7.03 each, but scope_1123 is not eligible"},
+    {"source_id": "cache/frames/att_bring_phone/sheet_case127.png", "detail": "Frames 2.0 to 11.0 s: 'Same phones. New plan.' at 2.0 and 3.5 s; '$25 mo per line for 4 lines' from 7.5 s"},
+    {"source_id": "scope_1122", "detail": "DFW eligible, max spend 145"}
+  ],
+  "rationale": "Reserve ad_196 for the DFW four-line placement. The signed handoff reserves only the unpriced bring-your-own-phone creative with the 'Same phones' proposition visible, and the window that played for ad_196 (1.7 to 5.4 s) shows 'Same phones. New plan.' with no price. ad_197's played window (7.2 to 11.6 s) shows a priced offer ('$25 mo per line for 4 lines'), which the handoff excludes while the rate card is pending. Ad_197 has the lower cost (23.07 against 31.57), but that result comes from a priced window that cannot be bought now. Fund ad_196 with the full $145 cap. Houston is not eligible.",
+  "what_would_change": "If the rate-card renewal settles and the handoff allows the priced window, ad_197 (23.07) becomes a candidate. If ad_196's transfer-failure rate rises above 10%, re-check the placement.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_127_ab.json",
+     "cited": [{"label": "ad_196 cost", "value": 31.57}, {"label": "ad_196 failure rate", "value": 7.35}, {"label": "ad_196 households", "value": 19},
+               {"label": "ad_197 cost", "value": 23.07}, {"label": "ad_197 failure rate", "value": 6.45}, {"label": "ad_197 households", "value": 26},
+               {"label": "ad_151 Houston cost", "value": 7.03}, {"label": "arm spend", "value": 599.76}]},
+    {"tool": "record", "source_id": "ad-limit_795", "cited": [{"label": "reservation cap", "value": 145}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 145}, {"label": "failure cap", "value": 10}]}
+  ]
+}

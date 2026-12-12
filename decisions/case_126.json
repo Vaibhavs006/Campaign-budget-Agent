@@ -1,0 +1,248 @@
+{
+  "case_id": "case_126",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-06",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_199",
+      "scope_id": "scope_1120",
+      "allocation_usd": 145
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_199",
+      "scope_id": "scope_1120",
+      "primary": {
+        "name": "cost_per_verified_first_published_project",
+        "value": 15.13,
+        "unit": "USD",
+        "status": "confirmed"
+      },
+      "secondary": {
+        "name": "post_publish_verification_failure_rate",
+        "value": 6.45,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_198",
+      "scope_id": "scope_1120",
+      "primary": {
+        "name": "cost_per_verified_first_published_project",
+        "value": 20.56,
+        "unit": "USD",
+        "status": "confirmed"
+      },
+      "secondary": {
+        "name": "post_publish_verification_failure_rate",
+        "value": 7.35,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_116",
+      "scope_id": "scope_1121",
+      "primary": {
+        "name": "cost_per_verified_first_published_project",
+        "value": 5.93,
+        "unit": "USD",
+        "status": "confirmed"
+      },
+      "secondary": {
+        "name": "post_publish_verification_failure_rate",
+        "value": 7.25,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_199",
+      "element": "opening: group-chat problem before any build",
+      "proposed_change": "Reserve ad_199 as delivered. Keep the opening where 'Still sorting shifts in the group chat?' and the group-chat messages appear before the build prompt ('Create a shared shift schedule...').",
+      "reference": "media/lovable/tools-that-fit-15s-2671352843267916.mp4, 0:00 to 0:05: 'Still sorting shifts in the group chat?' over group messages; build prompt typed from about 0:02.5",
+      "reason": "The signed awareness handoff (ad-limit_807) requires the original group-chat problem to be visible before any build workflow. The played window (0 to 5.2 s) shows the problem first.",
+      "source_id": "ad-limit_807"
+    },
+    {
+      "ad_variant_id": "ad_198",
+      "element": "opening: finished schedule shown first",
+      "proposed_change": "Do not run ad_198 in the awareness slot as delivered.",
+      "reference": "media/lovable/tools-that-fit-15s-2671352843267916.mp4, 6.3 to 11.5 s: populated weekly shift schedule, 'One schedule the whole team can see'; no group-chat problem in the window",
+      "reason": "Apply the limit to the played footage: this window starts on the finished workflow and does not show the group-chat problem, so the handoff (ad-limit_808) is not met.",
+      "source_id": "ad-limit_808"
+    }
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_126",
+      "arms": [
+        "arm_01 (ad_198, played 6.3 to 11.5 s: finished schedule first)",
+        "arm_02 (ad_199, played 0 to 5.2 s: group-chat problem first)"
+      ],
+      "varied": [
+        "played footage window of the same 15-second video: finished schedule first (arm_01) versus group-chat problem first (arm_02)"
+      ],
+      "held_fixed": [
+        "eligible randomized Northeast audience (scope_1120)",
+        "Facebook feed",
+        "iOS mobile",
+        "offer",
+        "destination",
+        "CTA",
+        "spend 801.9 per arm"
+      ],
+      "finding": "The group-chat-first window (ad_199) produced 53 verified projects at 15.13 each; the finished-schedule window (ad_198) produced 39 at 20.56 each. Failure rates were 6.45% and 7.35%, both within 10%. Only ad_199's window meets the awareness handoff, so the result supports keeping the problem first. The two arms played different footage windows, so the gain is not a clean single-edit result."
+    },
+    {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+        "current ad_199 (group-chat problem first)",
+        "ad_199 with the populated schedule shown right after the build prompt"
+      ],
+      "varied": [
+        "position of the populated schedule: after the build prompt (new) versus at the end of the window (current)"
+      ],
+      "held_fixed": [
+        "group-chat problem as the opening",
+        "build prompt",
+        "Northeast audience (scope_1120)",
+        "Facebook feed",
+        "iOS mobile",
+        "CTA",
+        "offer",
+        "destination",
+        "spend per arm"
+      ],
+      "decision_rule": "Switch to the earlier-schedule version only if its cost per verified first published project is below 15.13 and its failure rate stays at or below 10%, with the group-chat problem still visible before the build prompt in both arms."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_807",
+      "detail": "Signed awareness handoff for ad_199 (effective 2026-02-05): group-chat problem visible before any build workflow; limit applies to the footage that played; $145"
+    },
+    {
+      "source_id": "ad-limit_808",
+      "detail": "Same handoff for ad_198"
+    },
+    {
+      "source_id": "ad-limit_803",
+      "detail": "Superseded preliminary spec requiring a populated weekly schedule in the workflow-results slot; not the current rule"
+    },
+    {
+      "source_id": "ab-test_126",
+      "detail": "Completed Northeast comparison, both arms confirmed; played windows differ"
+    },
+    {
+      "source_id": "delivery_2015",
+      "detail": "ad_199 Northeast (played 0 to 5.2 s): 801.9 spend, 53 verified projects, 15.13 each; 36 of 558 failures (6.45%)"
+    },
+    {
+      "source_id": "delivery_2016",
+      "detail": "ad_198 Northeast (played 6.3 to 11.5 s): 801.9 spend, 39 verified projects, 20.56 each; 45 of 612 failures (7.35%)"
+    },
+    {
+      "source_id": "delivery_2017",
+      "detail": "ad_116 West Coast: 5.93 each, but scope_1121 is not eligible"
+    },
+    {
+      "source_id": "cache/frames/lovable_tools_that_fit/sheet_case126.png",
+      "detail": "Frames 0.5 to 11.3 s of the 15-second video: problem first at 0.5 to 5.0 s; finished schedule from 6.5 s"
+    }
+  ],
+  "rationale": "Reserve ad_199 for the awareness slot. The handoff requires the original group-chat problem to be visible before any build workflow, and the window that actually played for ad_199 (0 to 5.2 s) shows 'Still sorting shifts in the group chat?' before the build prompt at about 2.5 s. ad_198's played window (6.3 to 11.5 s) starts on the finished schedule and shows no group-chat problem, so it fails the handoff even though its failure rate passes. On the completed trial, ad_199 is also cheaper (15.13 against 20.56 per verified project). The trial compared different played windows, so the cost gap is an observed result, not a clean single-edit effect. Fund ad_199 with the full $145 cap. ad_116 in the West Coast is not eligible.",
+  "what_would_change": "If ad_199's failure rate settles above 10%, re-check the placement. A re-issued handoff that allows the finished-schedule opener would make ad_198 usable again. The proposed earlier-schedule test would change the opener only if it beats 15.13 with the problem still first.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_126_ab.json",
+      "cited": [
+        {
+          "label": "ad_199 cost",
+          "value": 15.13
+        },
+        {
+          "label": "ad_199 failure rate",
+          "value": 6.45
+        },
+        {
+          "label": "ad_199 projects",
+          "value": 53
+        },
+        {
+          "label": "ad_198 cost",
+          "value": 20.56
+        },
+        {
+          "label": "ad_198 failure rate",
+          "value": 7.35
+        },
+        {
+          "label": "ad_198 projects",
+          "value": 39
+        },
+        {
+          "label": "ad_199 spend",
+          "value": 801.9
+        },
+        {
+          "label": "ad_116 West Coast cost",
+          "value": 5.93
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "source_id": "delivery_2016",
+      "cited": [
+        {
+          "label": "ad_198 delivery spend",
+          "value": 801.9
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "source_id": "delivery_2015",
+      "cited": [
+        {
+          "label": "ad_199 delivery spend",
+          "value": 801.9
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 145
+        },
+        {
+          "label": "failure cap",
+          "value": 10
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "case_id": "case_123",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-25",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_176", "scope_id": "scope_217", "allocation_usd": 135}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_176", "scope_id": "scope_217",
+      "primary": {"name": "cost_per_fulfilled_featured_drink_order", "value": 3.74, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "paid_pickup_cancellation_rate", "value": 7.5, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_102", "scope_id": "scope_217",
+      "primary": {"name": "cost_per_fulfilled_featured_drink_order", "value": 7.77, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "paid_pickup_cancellation_rate", "value": 6.6, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_101", "scope_id": "scope_218",
+      "primary": {"name": "cost_per_fulfilled_featured_drink_order", "value": 2.68, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "paid_pickup_cancellation_rate", "value": 6.93, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_176", "element": "caption opening line",
+     "proposed_change": "Keep the opening 'Picking up one tiramisu tea? Check which drinks your shop has available.' in Los Angeles.",
+     "reference": "“Picking up one tiramisu tea? Check which drinks your shop has available.”",
+     "reason": "In the completed Los Angeles test this opener produced 162 fulfilled featured-drink orders against 78 for the control, on the same $606.06 spend.",
+     "source_id": "ab-test_123"}
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_123",
+      "arms": ["arm_01 (ad_102, CHAGEE control)", "arm_02 (ad_176, treatment)"],
+      "varied": ["caption opening: 'Which tiramisu tea are you picking up? Choose Da H...' (control) versus 'Picking up one tiramisu tea? Check which drinks your shop has available.' (treatment)"],
+      "held_fixed": ["audience eligibility", "platform and placement", "delivery dates", "media asset", "offer", "original body copy", "arm spend 606.06"],
+      "finding": "Treatment ad_176 produced 162 fulfilled featured-drink orders at 3.74 each; control ad_102 produced 78 at 7.77 each. Cancellation rates were 7.5% and 6.6%, both within 8%. The treatment's margin under the cancellation cap is only 0.5 points, so the rollout needs watching."
+    }
+  ],
+  "evidence_refs": [
+    {"source_id": "ab-test_123", "detail": "Completed Los Angeles comparison, both arms confirmed, reported 2026-07-21"},
+    {"source_id": "delivery_660", "detail": "control ad_102 Los Angeles: 606.06 spend, 78 orders, 7.77 each; 28 of 424 cancellations (6.6%)"},
+    {"source_id": "delivery_661", "detail": "treatment ad_176 Los Angeles: 606.06 spend, 162 orders, 3.74 each; 36 of 480 cancellations (7.5%)"},
+    {"source_id": "delivery_662", "detail": "ad_101 Orange County (scope_218, eligible 0): 2.68 each, not eligible"},
+    {"source_id": "scope_217", "detail": "Los Angeles eligible, max spend 135"}
+  ],
+  "rationale": "Claim: the 'Picking up one tiramisu tea? Check which drinks your shop has available.' opener roughly doubled fulfilled featured-drink orders at equal spend (162 against 78) and cut the cost per order from 7.77 to 3.74. Both arms pass the 8% cancellation limit, but the treatment's 7.5% leaves a narrow margin. Repeat it in Los Angeles, the only eligible repeat market. Fund ad_176 with the full $135 cap. The Orange County placement is not eligible even though ad_101 is cheaper (2.68).",
+  "what_would_change": "If ad_176's cancellation rate settles above 8%, revert to the control opener. An Orange County eligibility change would make ad_101 (2.68) a candidate to test there.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_123_ab.json",
+     "cited": [{"label": "arm spend", "value": 606.06}, {"label": "ad_176 orders", "value": 162}, {"label": "ad_176 cost", "value": 3.74},
+               {"label": "ad_176 cancellation", "value": 7.5}, {"label": "ad_102 orders", "value": 78}, {"label": "ad_102 cost", "value": 7.77},
+               {"label": "ad_102 cancellation", "value": 6.6}, {"label": "ad_101 Orange County cost", "value": 2.68}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 135}, {"label": "cancellation cap", "value": 8}]}
+  ]
+}

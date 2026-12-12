@@ -1,0 +1,41 @@
+{
+  "case_id": "case_129",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-18",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_25", "scope_id": "scope_383", "allocation_usd": 70}
+  ],
+  "unallocated_budget_usd": 70,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_25", "scope_id": "scope_383",
+      "primary": {"name": "cost_per_unique_confirmed_intended_guide_download", "value": 9.84, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "failed_guide_delivery_rate", "value": 5.83, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_24", "scope_id": "scope_383",
+      "primary": {"name": "cost_per_unique_confirmed_intended_guide_download", "value": null, "unit": "USD", "status": "pending"},
+      "secondary": {"name": "failed_guide_delivery_rate", "value": 5.83, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_897", "detail": "ad_25 US (scope_383): 108.27 spend, 11 confirmed intended downloads, 9.84 each; 6 of 103 failed deliveries (5.83%)"},
+    {"source_id": "delivery_896", "detail": "ad_24 US: 108.27 spend; primary downloads pending, so it has no confirmed count; 7 of 120 failed deliveries (5.83%)"},
+    {"source_id": "ad-limit_84", "detail": "ad_25 approved ceiling of 70 (effective 2026-02-17)"},
+    {"source_id": "scope_383", "detail": "US scope eligible, max spend 140"}
+  ],
+  "rationale": "Commit $70 now to ad_25, its approved ceiling. It has 11 confirmed downloads (above the 9-outcome minimum) at 9.84 each, with 5.83% failed deliveries under the 8% limit. ad_24 has no confirmed downloads yet (pending), so it is an unproven option and is not funded. The other $70 stays unallocated because the only proven option is capped at $70.",
+  "what_would_change": "If ad_24's pending downloads settle with at least 9 confirmed, a cost at or below 9.84 and failures at or below 8%, it could take part of the remaining $70. A higher ceiling for ad_25 would let more go there.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_129_ab.json",
+     "cited": [{"label": "ad_25 spend", "value": 108.27}, {"label": "ad_25 downloads", "value": 11}, {"label": "ad_25 cost", "value": 9.84},
+               {"label": "ad_25 failed rate", "value": 5.83}, {"label": "ad_25 ceiling", "value": 70.0}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 140}, {"label": "minimum confirmed outcomes", "value": 9}, {"label": "failed-delivery cap", "value": 8}]}
+  ]
+}

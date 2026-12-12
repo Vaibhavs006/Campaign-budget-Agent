@@ -1,0 +1,168 @@
+{
+  "case_id": "case_128",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-19",
+  "budget_usd": 125,
+  "objective": "max_confirmed_outcomes",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_09",
+      "scope_id": "scope_133",
+      "allocation_usd": 125
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_09",
+      "scope_id": "scope_133",
+      "primary": {
+        "name": "projected_net_featured_apple_units",
+        "value": 13,
+        "unit": "units",
+        "status": "projected",
+        "derived": true,
+        "note": "floor(125 x 91 / 814.87) = floor(13.96) = 13 projected units on the control's own rate; cost per unit 8.95"
+      },
+      "secondary": {
+        "name": "late_gift_fulfillment_rate",
+        "value": 5.49,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 6,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_145",
+      "scope_id": "scope_133",
+      "primary": {
+        "name": "cost_per_net_featured_apple_unit",
+        "value": 5.29,
+        "unit": "USD",
+        "status": "confirmed"
+      },
+      "secondary": {
+        "name": "late_gift_fulfillment_rate",
+        "value": null,
+        "unit": "percent",
+        "status": "pending",
+        "operator": "<=",
+        "limit": 6,
+        "meets_limit": null
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_145",
+      "element": "caption opening: holiday pickup availability first (proposed to apply later)",
+      "proposed_change": "Do not apply ad_145's opener before the next flight. Its late-fulfilment rate is still pending, so the 6% limit cannot be confirmed.",
+      "reference": "“Check holiday pickup availability for this Apple Watch before you order.” (then the original copy)",
+      "reason": "Its primary result is strong (5.29 per unit on 154 units against 8.95 for the control), but the protected metric settles on 2026-12-23 and is reported 2026-12-25, after the 2026-12-22 decision deadline.",
+      "source_id": "ab-test_128"
+    },
+    {
+      "ad_variant_id": "ad_09",
+      "element": "creative version (control, current)",
+      "proposed_change": "Keep ad_09 ('Apple Watch Series 12. Buy now & save 5% with Target Circle Card...') for the next flight.",
+      "reference": "media/target/apple-watch-series-12-1413050974101019.jpg",
+      "reason": "Its late-fulfilment rate (5.49%) is confirmed under the 6% limit.",
+      "source_id": "delivery_532"
+    }
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_128",
+      "arms": [
+        "arm_01 (ad_09, Target control) delivery_532",
+        "arm_02 (ad_145, pickup-availability caption) delivery_533"
+      ],
+      "varied": [
+        "caption opening: 'Apple Watch Series 12. Buy now & save 5%...' (control) versus 'Check holiday pickup availability for this Apple Watch before you order.' (treatment)"
+      ],
+      "held_fixed": [
+        "audience eligibility",
+        "platform and placement",
+        "delivery dates",
+        "media asset (the Apple Watch still)",
+        "offer",
+        "original body copy",
+        "arm spend 814.87"
+      ],
+      "finding": "Treatment ad_145 produced 154 confirmed units at 5.29 each; control ad_09 produced 91 at 8.95 each. The control's late-fulfilment rate is confirmed at 5.49%. The treatment's is pending (settles 2026-12-23, reported 2026-12-25), so the edit cannot be applied before the next flight."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "ab-test_128",
+      "detail": "Completed Twin Cities comparison; arm_02 late-fulfilment rate pending until 2026-12-23 (reported 2026-12-25)"
+    },
+    {
+      "source_id": "delivery_532",
+      "detail": "control ad_09 Twin Cities: 814.87 spend, 91 net units, 8.95 each; 35 of 637 late fulfilments (5.49%)"
+    },
+    {
+      "source_id": "delivery_533",
+      "detail": "treatment ad_145 Twin Cities: 814.87 spend, 154 net units, 5.29 each; late count pending"
+    },
+    {
+      "source_id": "delivery_534",
+      "detail": "ad_11 Chicago: 3.66 each, but scope_134 is not eligible"
+    },
+    {
+      "source_id": "scope_133",
+      "detail": "Twin Cities eligible, max spend 125"
+    }
+  ],
+  "rationale": "The treatment cannot go into the next flight on current evidence. Its primary result is better (5.29 against 8.95 per unit), but its late-fulfilment rate is pending until 2026-12-23 and reported 2026-12-25, after the 2026-12-22 decision deadline, so the 6% limit cannot be confirmed in time. The control ad_09 is confirmed at 5.49% and passes. Fund ad_09 in Twin Cities with the full $125 cap. Chicago is not eligible.",
+  "what_would_change": "If the treatment's late-fulfilment rate settles at or below 6% on the 2026-12-25 report and the next flight is later, the edit can be applied then. A higher result above 6% would keep the control.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_128_ab.json",
+      "cited": [
+        {
+          "label": "ad_09 cost",
+          "value": 8.95
+        },
+        {
+          "label": "ad_09 late fulfilment",
+          "value": 5.49
+        },
+        {
+          "label": "ad_09 units",
+          "value": 91
+        },
+        {
+          "label": "ad_145 cost",
+          "value": 5.29
+        },
+        {
+          "label": "ad_145 units",
+          "value": 154
+        },
+        {
+          "label": "arm spend",
+          "value": 814.87
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 125
+        },
+        {
+          "label": "late-fulfilment cap",
+          "value": 6
+        }
+      ]
+    }
+  ]
+}
