@@ -1,0 +1,161 @@
+{
+  "case_id": "case_199",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-18",
+  "budget_usd": 125,
+  "objective": "net_value",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_51",
+      "scope_id": "scope_419",
+      "allocation_usd": 125
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_51",
+      "scope_id": "scope_419",
+      "primary": {
+        "name": "net_contribution_per_usd_spent",
+        "value": 4.72,
+        "unit": "USD per USD",
+        "status": "confirmed",
+        "derived": true,
+        "note": "26 x 200 / 909.5 = 5.72 gross per $; minus 1 = 4.72 net per $"
+      },
+      "secondary": {
+        "name": "late_gift_delivery_rate",
+        "value": 5.33,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_50",
+      "scope_id": "scope_419",
+      "primary": {
+        "name": "net_contribution_per_usd_spent",
+        "value": 3.57,
+        "unit": "USD per USD",
+        "status": "confirmed",
+        "derived": true,
+        "note": "26 x 160 / 909.5 = 4.57 gross per $; minus 1 = 3.57 net per $"
+      },
+      "secondary": {
+        "name": "late_gift_delivery_rate",
+        "value": 5.34,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_50",
+      "scope_id": "scope_420",
+      "primary": {
+        "name": "net_contribution_per_usd_spent",
+        "value": 7.86,
+        "unit": "USD per USD",
+        "status": "confirmed",
+        "derived": true,
+        "note": "26 x 310 / 909.5 = 8.86 gross per $ in Toronto; minus 1 = 7.86; not eligible"
+      },
+      "secondary": {
+        "name": "late_gift_delivery_rate",
+        "value": 5.49,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_51",
+      "element": "creative version",
+      "proposed_change": "Fund ad_51 in the Northeast (scope_419) with the full $125.",
+      "reference": null,
+      "reason": "The highest net contribution per dollar among eligible placements (4.72) with 200 retained playset orders at 4.55 each and 5.33% late deliveries.",
+      "source_id": "delivery_953"
+    }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_953",
+      "detail": "ad_51 Northeast (scope_419): 909.5 spend, 200 retained playset orders, 4.55 each; 36 of 675 late (5.33%)"
+    },
+    {
+      "source_id": "delivery_952",
+      "detail": "ad_50 Northeast: 909.5 spend, 160 retained orders, 5.68 each; 42 of 786 late (5.34%)"
+    },
+    {
+      "source_id": "delivery_954",
+      "detail": "ad_50 Toronto (scope_420, eligible 0): 310 orders, not eligible"
+    },
+    {
+      "source_id": "scope_419",
+      "detail": "Northeast eligible, max spend 125"
+    }
+  ],
+  "rationale": "The gap between the playset carts and orders placed and the final retained result is the funnel: placed orders count before returns and late cancellations, while the qualifying outcome counts only retained, eligible orders. For the next $125, the Northeast (scope_419) is the only eligible market. ad_51 gives more net per dollar (4.72 against 3.57 for ad_50) and both pass the 8% late-delivery limit. Toronto is not eligible even though ad_50 has more orders there.",
+  "what_would_change": "If ad_51's late-delivery rate settles above 8%, move the budget to ad_50 in the Northeast (5.34%, 3.57 net per dollar). A Toronto eligibility change would make ad_50 there (7.86 net per dollar) the strongest option.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_199_ab.json",
+      "cited": [
+        {
+          "label": "ad_51 Northeast cost",
+          "value": 4.55
+        },
+        {
+          "label": "ad_51 Northeast late rate",
+          "value": 5.33
+        },
+        {
+          "label": "ad_51 Northeast orders",
+          "value": 200
+        },
+        {
+          "label": "ad_50 Northeast cost",
+          "value": 5.68
+        },
+        {
+          "label": "ad_50 Northeast late rate",
+          "value": 5.34
+        },
+        {
+          "label": "ad_50 Toronto orders",
+          "value": 310
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 125
+        },
+        {
+          "label": "value per order",
+          "value": 26
+        },
+        {
+          "label": "late-delivery cap",
+          "value": 8
+        }
+      ]
+    }
+  ]
+}

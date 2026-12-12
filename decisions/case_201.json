@@ -1,0 +1,60 @@
+{
+  "case_id": "case_201",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-25",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_41", "scope_id": "scope_760", "allocation_usd": 80},
+    {"ad_variant_id": "ad_42", "scope_id": "scope_761", "allocation_usd": 35}
+  ],
+  "unallocated_budget_usd": 45,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_41", "scope_id": "scope_760",
+      "primary": {"name": "cost_per_retained_fold8_switcher_order", "value": 5.55, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "eligible_fold8_return_rate", "value": 7.06, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_42", "scope_id": "scope_760",
+      "primary": {"name": "cost_per_retained_fold8_switcher_order", "value": 9.71, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "eligible_fold8_return_rate", "value": 6.25, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_42", "scope_id": "scope_761",
+      "primary": {"name": "cost_per_retained_fold8_switcher_order", "value": 16.5, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "eligible_fold8_return_rate", "value": 7.25, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_41", "element": "creative version (California)",
+     "proposed_change": "Fund ad_41 in California up to its $80 approval.",
+     "reference": null,
+     "reason": "The lowest cost per retained order in California (5.55 on 224 orders) with returns at 7.06%.",
+     "source_id": "delivery_1476"},
+    {"ad_variant_id": "ad_42", "element": "creative version (Texas)",
+     "proposed_change": "Fund ad_42 in Texas up to the $35 scope cap.",
+     "reference": null,
+     "reason": "Still supported where the results allow it (16.50 on 80 orders, 7.25% returns); this is the only ad with results in Texas.",
+     "source_id": "delivery_1478"}
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_1476", "detail": "ad_41 California (scope_760): 1242.56 spend, 224 retained orders, 5.55 each; 84 of 1190 returns (7.06%); approval 80 (ad-limit_208)"},
+    {"source_id": "delivery_1477", "detail": "ad_42 California: 9.71 each on 128 orders; 64 of 1024 returns (6.25%); approval 80 (ad-limit_209)"},
+    {"source_id": "delivery_1478", "detail": "ad_42 Texas (scope_761): 1320.16 spend, 80 retained orders, 16.50 each; 75 of 1035 returns (7.25%); scope cap 35"},
+    {"source_id": "scope_760", "detail": "California eligible, max spend 80 shared by the ads in it"},
+    {"source_id": "scope_761", "detail": "Texas eligible, max spend 35"}
+  ],
+  "rationale": "Use the room in both approved markets where the results support it. California ad_41 has the lowest cost (5.55) and takes its $80 scope cap, which is the room for the California placement. Texas ad_42 is supported (16.50 per order, 7.25% returns) and takes its $35 scope cap. Both pass the 10% return limit. The deck's credit is not used as evidence. The total is $115, so $45 stays unallocated. ad_42 in California (9.71) has no further room under the shared cap.",
+  "what_would_change": "A higher California cap would let ad_42 take room there (9.71 per order). If ad_41's return rate settles above 10%, move the California share to ad_42 within its cap.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_201_ab.json",
+     "cited": [{"label": "ad_41 California cost", "value": 5.55}, {"label": "ad_41 California return rate", "value": 7.06}, {"label": "ad_41 California orders", "value": 224},
+               {"label": "ad_42 California cost", "value": 9.71}, {"label": "ad_42 Texas cost", "value": 16.5}, {"label": "ad_42 Texas return rate", "value": 7.25}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 160}, {"label": "return cap", "value": 10}]}
+  ]
+}

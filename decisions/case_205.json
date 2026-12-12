@@ -1,0 +1,71 @@
+{
+  "case_id": "case_205",
+  "campaign_id": "campaign_14",
+  "as_of": "2026-09-15",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_63", "scope_id": "scope_1392", "allocation_usd": 85},
+    {"ad_variant_id": "ad_64", "scope_id": "scope_1393", "allocation_usd": 55}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_63", "scope_id": "scope_1392",
+      "primary": {"name": "cost_per_eligible_attributed_first_app_open", "value": 3.13, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "install_eligibility_rejection_rate", "value": 2.8, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 5, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_164", "scope_id": "scope_1392",
+      "primary": {"name": "cost_per_eligible_attributed_first_app_open", "value": 2.37, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "install_eligibility_rejection_rate", "value": 9.57, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 5, "meets_limit": false}
+    },
+    {
+      "ad_variant_id": "ad_64", "scope_id": "scope_1393",
+      "primary": {"name": "cost_per_eligible_attributed_first_app_open", "value": 4.35, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "install_eligibility_rejection_rate", "value": 2.65, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 5, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_63", "element": "creative version (area A)",
+     "proposed_change": "Keep ad_63 in designated area A, up to its $85 signed clearance.",
+     "reference": null,
+     "reason": "The lowest cost per eligible first app open that also passes the 5% rejection limit (3.13 on 275 opens, 2.8% rejections).",
+     "source_id": "delivery_2390"},
+    {"ad_variant_id": "ad_64", "element": "creative version (area B)",
+     "proposed_change": "Fund ad_64 in designated area B with the balance of $55.",
+     "reference": null,
+     "reason": "Supported in area B (4.35 on 198 opens, 2.65% rejections) and it takes the rest of the budget after area A.",
+     "source_id": "delivery_2391"}
+  ],
+  "comparisons": [
+    {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": ["current first-session wording", "plainer first-session explanation"],
+      "varied": ["first-session explanation wording, placed before the contest guide"],
+      "held_fixed": ["eligible adults in area A (scope_1392)", "Facebook feed", "iOS mobile", "media", "CTA", "offer", "spend per arm"],
+      "decision_rule": "Switch to the plainer explanation only if its cost per eligible first app open is below 3.13 and its install-eligibility rejection rate stays at or below 5% after both arms settle.",
+      "feasibility": "The test is awaiting approval and does not change today's spend. No test prices are given."
+    }
+  ],
+  "evidence_refs": [
+    {"source_id": "ad-limit_510", "detail": "Current signed spend clearance for ad_63 in area A: $85 (effective 2026-09-14); the $65 provisional is superseded"},
+    {"source_id": "ad-limit_511", "detail": "Current signed spend clearance for ad_64 in area B: $80 (effective 2026-09-14)"},
+    {"source_id": "delivery_2390", "detail": "ad_63 area A: 860.97 spend, 275 eligible first app opens, 3.13 each; 18 of 642 rejections (2.8%)"},
+    {"source_id": "delivery_2392", "detail": "ad_164 area A: 2.37 each, but 45 of 470 rejections (9.57%) fails the 5% limit"},
+    {"source_id": "delivery_2391", "detail": "ad_64 area B: 860.97 spend, 198 opens, 4.35 each; 15 of 565 rejections (2.65%)"},
+    {"source_id": "scope_1392", "detail": "Area A eligible, max spend 140"}
+  ],
+  "rationale": "Split $140 by cost per eligible first open among placements that pass the 5% rejection limit. Area A ad_63 is the cheapest passing option (3.13) and takes its $85 signed clearance. ad_164 is cheaper (2.37) but its 9.57% rejections fail the limit. Area B ad_64 (4.35) takes the remaining $55, below its $80 clearance. The total is $140, so nothing is unallocated. The plainer-explanation question is a proposed test that waits for approval.",
+  "what_would_change": "If ad_64's rejection rate rises above 5%, move the area B share to ad_63 within its clearance. If the plainer-explanation test beats 3.13 with rejections at or below 5%, the explanation would move up in the next flight.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_205_ab.json",
+     "cited": [{"label": "ad_63 cost", "value": 3.13}, {"label": "ad_63 rejection", "value": 2.8}, {"label": "ad_63 opens", "value": 275},
+               {"label": "ad_164 rejection", "value": 9.57}, {"label": "ad_64 cost", "value": 4.35}, {"label": "ad_64 rejection", "value": 2.65}, {"label": "ad_63 signed clearance", "value": 85.0}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 140}, {"label": "rejection cap", "value": 5}]}
+  ]
+}

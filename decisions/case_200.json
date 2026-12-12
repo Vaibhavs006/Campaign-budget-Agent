@@ -1,0 +1,68 @@
+{
+  "case_id": "case_200",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-04",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_81", "scope_id": "scope_200", "allocation_usd": 160}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_81", "scope_id": "scope_200",
+      "primary": {"name": "cost_per_fulfilled_first_grocery_order", "value": 10.13, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "substitution_rate", "value": 8.85, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_170", "scope_id": "scope_200",
+      "primary": {"name": "cost_per_fulfilled_first_grocery_order", "value": 5.99, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "substitution_rate", "value": null, "unit": "percent", "status": "pending",
+                    "operator": "<=", "limit": 10, "meets_limit": null}
+    },
+    {
+      "ad_variant_id": "ad_82", "scope_id": "scope_201",
+      "primary": {"name": "cost_per_fulfilled_first_grocery_order", "value": 4.15, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "substitution_rate", "value": 9.17, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_170", "element": "caption opening line (proposed edit, not yet applicable)",
+     "proposed_change": "Do not apply the 'Check grocery delivery for your ZIP code' opener in Atlanta before the next flight. Hold it until its substitution rate settles.",
+     "reference": "“Check grocery delivery for your ZIP code before buil...” (ab-test_200 treatment)",
+     "reason": "The treatment's substitution rate is pending: the first report (2026-07-03) had no count and settles on 2026-07-09, and the confirmed value (48 of 528, 9.09%) is reported 2026-07-11, after this cutoff.",
+     "source_id": "ab-test_200"},
+    {"ad_variant_id": "ad_81", "element": "creative version (control, current)",
+     "proposed_change": "Keep the current Atlanta control opener for the next flight.",
+     "reference": null,
+     "reason": "Confirmed at 10.13 per first order (78 orders) with an 8.85% substitution rate under the 10% limit.",
+     "source_id": "delivery_634"}
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_200",
+      "arms": ["arm_01 (ad_81, Amazon control)", "arm_02 (ad_170, treatment)"],
+      "varied": ["caption: adds an opening line 'Check grocery delivery for your ZIP code before buil...' ahead of the existing copy"],
+      "held_fixed": ["Atlanta audience", "Instagram feed", "offer", "CTA", "original body copy", "media", "spend 790.32 per arm"],
+      "finding": "Treatment ad_170 has 132 fulfilled first orders at 5.99 each, but its substitution rate is pending (settles 2026-07-09; the confirmed figure is reported 2026-07-11). Control ad_81 has 78 at 10.13 each with 8.85% substitutions. The cost gap is clear, but the protected metric cannot be confirmed by the cutoff, so the edit cannot be applied before the next flight."
+    }
+  ],
+  "evidence_refs": [
+    {"source_id": "ab-test_200", "detail": "Completed Atlanta comparison; treatment substitution rate pending until 2026-07-09 and confirmed on 2026-07-11"},
+    {"source_id": "delivery_634", "detail": "control ad_81 Atlanta: 790.32 spend, 78 orders, 10.13 each; 60 of 678 substitutions (8.85%)"},
+    {"source_id": "delivery_635", "detail": "treatment ad_170 Atlanta: 790.32 spend, 132 orders, 5.99 each; substitution count pending at the cutoff"},
+    {"source_id": "delivery_636", "detail": "ad_82 Chicago (scope_201, eligible 0): 4.15 each; not eligible"},
+    {"source_id": "scope_200", "detail": "Atlanta eligible, max spend 160"}
+  ],
+  "rationale": "The team cannot apply the edit before the next flight. The treatment is cheaper (5.99 against 10.13 per first order), but its substitution rate is still pending at the cutoff, so the 10% limit is not confirmed. The control ad_81 is confirmed at 8.85% and passes. Fund ad_81 in Atlanta with the full $160. Chicago is not eligible.",
+  "what_would_change": "If the treatment's substitution rate settles at or below 10% on the 2026-07-11 report and the next flight is later, the edit can be applied then. The cost advantage (5.99 against 10.13) makes that re-check worth doing.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_200_ab.json",
+     "cited": [{"label": "ad_81 cost", "value": 10.13}, {"label": "ad_81 substitution rate", "value": 8.85}, {"label": "ad_170 cost", "value": 5.99},
+               {"label": "ad_82 Chicago cost", "value": 4.15}, {"label": "arm spend", "value": 790.32}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 160}, {"label": "substitution cap", "value": 10}]}
+  ]
+}

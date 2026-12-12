@@ -1,0 +1,65 @@
+{
+  "case_id": "case_207",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-25",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_131", "scope_id": "scope_1394", "allocation_usd": 70},
+    {"ad_variant_id": "ad_132", "scope_id": "scope_1395", "allocation_usd": 35}
+  ],
+  "unallocated_budget_usd": 15,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_131", "scope_id": "scope_1394",
+      "primary": {"name": "cost_per_verified_first_sandbox_campaign", "value": 5.82, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "first_sandbox_publish_failure_rate", "value": 8.33, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_132", "scope_id": "scope_1395",
+      "primary": {"name": "cost_per_verified_first_sandbox_campaign", "value": 8.15, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "first_sandbox_publish_failure_rate", "value": 6.94, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_131", "element": "creative version (Texas)",
+     "proposed_change": "Fund ad_131 in Texas up to its $70 signed clearance.",
+     "reference": null,
+     "reason": "Lowest cost per verified first campaign (5.82 on 126) with 8.33% publish failures under the 10% limit.",
+     "source_id": "delivery_2393"},
+    {"ad_variant_id": "ad_132", "element": "creative version (New York)",
+     "proposed_change": "Fund ad_132 in New York with the remaining shared-cap room of $35.",
+     "reference": null,
+     "reason": "Supported (8.15 on 90 campaigns, 6.94% failures); its own $50 clearance is larger than the room left under the shared cap.",
+     "source_id": "delivery_2394"}
+  ],
+  "comparisons": [
+    {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": ["current opener (feature-first)", "draft-to-publish step before the high-level benefit"],
+      "varied": ["order of the opener: draft-to-publish step first versus the benefit first"],
+      "held_fixed": ["Texas and New York setup-checklist teams", "LinkedIn feed", "Linux desktop", "offer", "CTA", "media", "spend per arm"],
+      "decision_rule": "Move the draft-to-publish step first only if its cost per verified first sandbox campaign is below 5.82 and its publish-failure rate stays at or below 10% after both arms settle.",
+      "feasibility": "The test is awaiting approval and does not change today's spend. No test prices are given."
+    }
+  ],
+  "evidence_refs": [
+    {"source_id": "ad-limit_514", "detail": "Current signed spend clearance for ad_131 in Texas: $70 (effective 2026-08-24); $82 provisional superseded"},
+    {"source_id": "ad-limit_515", "detail": "Current signed spend clearance for ad_132 in New York: $50 (effective 2026-08-24)"},
+    {"source_id": "ad-limit_513", "detail": "Earlier provisional $82 for ad_131, superseded"},
+    {"source_id": "delivery_2393", "detail": "ad_131 Texas: 733.8 spend, 126 verified first campaigns, 5.82 each; 30 of 360 failures (8.33%)"},
+    {"source_id": "delivery_2394", "detail": "ad_132 New York: 733.8 spend, 90 verified first campaigns, 8.15 each; 30 of 432 failures (6.94%)"},
+    {"source_id": "request case_207", "detail": "Shared cap for ad_131 and ad_132 together is $105 (published and effective 2026-08-24); the $128 cap from 2026-08-18 is superseded"}
+  ],
+  "rationale": "The shared cap binds. The two signed clearances add to $120 ($70 for ad_131, $50 for ad_132), but the shared cap published on 24 August is $105. So next week can take $105 of the $120. Fund ad_131 at $70 (5.82 per campaign, 8.33% failures), then ad_132 at the remaining $35 of the shared cap (8.15 per campaign, 6.94% failures). Both pass the 10% limit. $15 stays unallocated. The draft-to-publish question is a proposed test awaiting approval.",
+  "what_would_change": "If the shared cap changes, the split changes with it. If ad_131's failure rate settles above 10%, move its share to ad_132 within its $50 clearance.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_207_ab.json",
+     "cited": [{"label": "ad_131 cost", "value": 5.82}, {"label": "ad_131 failure rate", "value": 8.33}, {"label": "ad_132 cost", "value": 8.15},
+               {"label": "ad_132 failure rate", "value": 6.94}, {"label": "ad_131 signed clearance", "value": 70.0}, {"label": "ad_132 signed clearance", "value": 50.0}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget left", "value": 120}, {"label": "shared cap", "value": 105}, {"label": "superseded shared cap", "value": 128}]}
+  ]
+}

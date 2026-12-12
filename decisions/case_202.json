@@ -1,0 +1,49 @@
+{
+  "case_id": "case_202",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-18",
+  "budget_usd": 125,
+  "objective": "max_confirmed_outcomes",
+  "allocations": [
+    {"ad_variant_id": "ad_09", "scope_id": "scope_421", "allocation_usd": 125}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_09", "scope_id": "scope_421",
+      "primary": {"name": "projected_net_featured_apple_units", "value": 22, "unit": "units", "status": "projected", "derived": true,
+                  "note": "floor(125 x 105 / 590.05) = floor(22.24); cost per unit 5.62"},
+      "secondary": {"name": "late_gift_fulfillment_rate", "value": 3.85, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 6, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_11", "scope_id": "scope_421",
+      "primary": {"name": "projected_net_featured_apple_units", "value": 15, "unit": "units", "status": "projected", "derived": true,
+                  "note": "floor(125 x 75 / 590.05) = floor(15.89); cost per unit 7.87; not funded because ad_09 projects more"},
+      "secondary": {"name": "late_gift_fulfillment_rate", "value": 4.17, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 6, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_09", "scope_id": "scope_422",
+      "primary": {"name": "cost_per_net_featured_apple_unit", "value": 4.54, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "late_gift_fulfillment_rate", "value": 3.79, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 6, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_955", "detail": "ad_09 Twin Cities iPadOS tablet (scope_421): 590.05 spend, 105 confirmed net units, 5.62 each; 20 of 520 late (3.85%)"},
+    {"source_id": "delivery_956", "detail": "ad_11 Twin Cities: 7.87 each on 75 units; 15 of 360 late (4.17%)"},
+    {"source_id": "delivery_957", "detail": "ad_09 Monterrey (scope_422, eligible 0): 4.54 each; not eligible"},
+    {"source_id": "scope_421", "detail": "Twin Cities iPadOS tablet eligible, max spend 125"}
+  ],
+  "rationale": "The gap between checkout starts and gross orders and the final result is the funnel: starts and gross orders count before cancellations, returns and late fulfilment are deducted, while the qualifying outcome is net fulfilled units. For the next $125, Twin Cities (scope_421) is the only eligible market. ad_09 projects the most units (22 = floor of 125 x 105 / 590.05) against 15 for ad_11, and both pass the 6% late-fulfilment limit (3.85% and 4.17%). Monterrey is not eligible even though ad_09 is cheaper there (4.54).",
+  "what_would_change": "If ad_09's late-fulfilment rate settles above 6%, move the budget to ad_11 in Twin Cities (4.17%). A Monterrey eligibility change would make ad_09 there (4.54 per unit) a candidate.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_202_ab.json",
+     "cited": [{"label": "ad_09 Twin Cities spend", "value": 590.05}, {"label": "ad_09 units", "value": 105}, {"label": "ad_09 cost", "value": 5.62},
+               {"label": "ad_09 late fulfilment", "value": 3.85}, {"label": "ad_11 units", "value": 75}, {"label": "ad_09 Monterrey cost", "value": 4.54}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 125}, {"label": "late-fulfilment cap", "value": 6}]}
+  ]
+}
