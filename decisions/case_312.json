@@ -1,0 +1,135 @@
+{
+  "case_id": "case_312",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-17",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_67",
+      "scope_id": "scope_838",
+      "allocation_usd": 145
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_67",
+      "scope_id": "scope_838",
+      "primary": {
+        "name": "cost_per_fulfilled_featured_multipack_order",
+        "value": 4.75,
+        "unit": "USD per order",
+        "status": "confirmed",
+        "note": "941.05 spend / 198 fulfilled orders; ad-limit_269 operations approval (effective 2026-12-16) sets the cap at 145; ad-limit_270 (effective 2026-12-21) is after the as-of date and is not applied; cap equals the budget (zero margin)"
+      },
+      "secondary": {
+        "name": "stock_related_cancellation_rate",
+        "value": 5.56,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_68",
+      "scope_id": "scope_839",
+      "primary": {
+        "name": "cost_per_fulfilled_featured_multipack_order",
+        "value": 7.13,
+        "unit": "USD per order",
+        "status": "confirmed",
+        "note": "941.05 spend / 132 fulfilled orders; costlier; approved local backup cap 72 (ad-limit_271); not funded"
+      },
+      "secondary": {
+        "name": "stock_related_cancellation_rate",
+        "value": 6.35,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_269",
+      "detail": "ad_67 scope_838 operations approval, cap 145, effective 2026-12-16; availability local, not transferable"
+    },
+    {
+      "source_id": "ad-limit_270",
+      "detail": "ad_67 next release, effective 2026-12-21 after the as-of date; ignored"
+    },
+    {
+      "source_id": "ad-limit_268",
+      "detail": "ad_67 provisional allocation 145, superseded; ignored"
+    },
+    {
+      "source_id": "delivery_1602",
+      "detail": "ad_67 scope_838: 941.05 spend, 198 fulfilled orders at 4.75 each, 44 of 792 stock cancellations (5.56%)"
+    },
+    {
+      "source_id": "delivery_1603",
+      "detail": "ad_68 scope_839: 941.05 spend, 132 fulfilled orders at 7.13 each"
+    }
+  ],
+  "rationale": "Fund ad_67 for the full 145 in scope_838. It has the lowest cost per fulfilled featured multipack order (4.75 against 7.13 for ad_68) and a stock-related cancellation rate of 5.56%, within the 8% limit. The operations approval (ad-limit_269) sets the cap at 145, which covers the full budget. The next release (ad-limit_270) takes effect after the as-of date and is not applied. Ad_68 is more expensive, and its cap of 72 is lower than the budget, so it would not use the full amount.",
+  "what_would_change": "If the 2026-12-21 release applied before the operating cutoff, ad_67's cap would change and the allocation would need review. If ad_67's stock cancellation rate rose above 8%, ad_68 (6.35%) would be the next option, capped at 72.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_312.json",
+      "cited": [
+        {
+          "label": "ad_67 spend",
+          "value": 941.05
+        },
+        {
+          "label": "ad_67 orders",
+          "value": 198
+        },
+        {
+          "label": "ad_67 cost per order",
+          "value": 4.75
+        },
+        {
+          "label": "ad_67 cancellation rate",
+          "value": 5.56
+        },
+        {
+          "label": "ad_68 cost per order",
+          "value": 7.13
+        },
+        {
+          "label": "ad_68 cancellation rate",
+          "value": 6.35
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 145
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "source_id": "ad-limit_269",
+      "cited": [
+        {
+          "label": "ad_67 cap",
+          "value": 145.0
+        }
+      ]
+    }
+  ]
+}

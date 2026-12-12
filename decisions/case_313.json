@@ -1,0 +1,198 @@
+{
+  "case_id": "case_313",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-01",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_81",
+      "scope_id": "scope_1403",
+      "allocation_usd": 95
+    },
+    {
+      "ad_variant_id": "ad_82",
+      "scope_id": "scope_1404",
+      "allocation_usd": 65
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_81",
+      "scope_id": "scope_1403",
+      "primary": {
+        "name": "cost_per_fulfilled_eligible_first_grocery_order",
+        "value": 4.1,
+        "unit": "USD per order",
+        "status": "confirmed",
+        "note": "1321.46 spend / 322 fulfilled first orders; ad-limit_530 signed clearance 95 applies (ad-limit_532's 160 takes effect 2026-07-06, after the as-of date)"
+      },
+      "secondary": {
+        "name": "substitution_rate",
+        "value": 6.67,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_82",
+      "scope_id": "scope_1404",
+      "primary": {
+        "name": "cost_per_fulfilled_eligible_first_grocery_order",
+        "value": 5.9,
+        "unit": "USD per order",
+        "status": "confirmed",
+        "note": "1321.46 spend / 224 fulfilled first orders; ad-limit_531 signed clearance 90 applies; funded at 65 to complete the 160 split"
+      },
+      "secondary": {
+        "name": "substitution_rate",
+        "value": 7.89,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_84",
+      "scope_id": "scope_1403",
+      "primary": {
+        "name": "cost_per_fulfilled_eligible_first_grocery_order",
+        "value": 3.04,
+        "unit": "USD per order",
+        "status": "confirmed",
+        "note": "Cheapest, but its substitution rate (14.95%) breaks the 10% limit; not funded"
+      },
+      "secondary": {
+        "name": "substitution_rate",
+        "value": 14.95,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": false
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+    {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+        "current order: basket example first",
+        "ZIP availability check first, then basket example"
+      ],
+      "varied": [
+        "ZIP availability check placed before the basket example"
+      ],
+      "held_fixed": [
+        "both approved markets",
+        "audience",
+        "placement",
+        "offer",
+        "spend per arm"
+      ],
+      "decision_rule": "Adopt the ZIP-first order only if its cost per fulfilled first grocery order is below the current rollout's cost and its substitution rate stays at or below 10% after both arms settle.",
+      "estimated_cost_usd": 0,
+      "available_for_test_usd": 0,
+      "fits_budget": false,
+      "feasibility": "Awaiting approval and not funded from this booking: the full 160 is allocated to the current rollout. It should not change today's spend."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_2404",
+      "detail": "ad_81 scope_1403: 1321.46 spend, 322 fulfilled first orders at 4.10 each, 42 of 630 substitutions (6.67%)"
+    },
+    {
+      "source_id": "delivery_2405",
+      "detail": "ad_82 scope_1404: 1321.46 spend, 224 fulfilled first orders at 5.90 each, 75 of 950 substitutions (7.89%)"
+    },
+    {
+      "source_id": "ad-limit_530",
+      "detail": "ad_81 scope_1403 signed clearance 95, effective 2026-06-30"
+    },
+    {
+      "source_id": "ad-limit_531",
+      "detail": "ad_82 scope_1404 signed clearance 90, effective 2026-06-30"
+    }
+  ],
+  "rationale": "Split the 160 as 95 to ad_81 in scope_1403 and 65 to ad_82 in scope_1404. Ad_81 is at its signed clearance of 95 and has the lower cost per fulfilled first grocery order (4.10), with a 6.67% substitution rate. Ad_82 is the second approved market, at 5.90 per order and 7.89% substitution, and takes the remaining 65 within its clearance of 90. Ad_84 is cheaper (3.04) but its substitution rate is 14.95%, so it is not funded. The ZIP-first comparison is awaiting approval and does not change today's spend. The split fully uses the 160.",
+  "what_would_change": "If ad-limit_532's 160 clearance applied before the next flight, ad_81 could take more than 95 and the split would move toward scope_1403. If the ZIP-first test is approved and shows a lower cost at the same substitution rate, it could replace the current order later.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_313.json",
+      "cited": [
+        {
+          "label": "ad_81 spend",
+          "value": 1321.46
+        },
+        {
+          "label": "ad_81 outcomes",
+          "value": 322
+        },
+        {
+          "label": "ad_81 cost per order",
+          "value": 4.1
+        },
+        {
+          "label": "ad_81 substitution rate",
+          "value": 6.67
+        },
+        {
+          "label": "ad_82 outcomes",
+          "value": 224
+        },
+        {
+          "label": "ad_82 cost per order",
+          "value": 5.9
+        },
+        {
+          "label": "ad_82 substitution rate",
+          "value": 7.89
+        },
+        {
+          "label": "ad_84 substitution rate",
+          "value": 14.95
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 160
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "source_id": "ad-limit_530",
+      "cited": [
+        {
+          "label": "ad_81 clearance",
+          "value": 95.0
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "source_id": "ad-limit_531",
+      "cited": [
+        {
+          "label": "ad_82 clearance",
+          "value": 90.0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "case_id": "case_311",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-25",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_132",
+      "scope_id": "scope_486",
+      "allocation_usd": 60
+    }
+  ],
+  "unallocated_budget_usd": 60,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_132",
+      "scope_id": "scope_486",
+      "primary": {
+        "name": "cost_per_verified_first_sandbox_campaign",
+        "value": 10.47,
+        "unit": "USD per publication",
+        "status": "confirmed",
+        "note": "104.70 spend / 10 confirmed publications; meets the 8-outcome proof bar; ad-limit_102 approved ceiling 60 applies"
+      },
+      "secondary": {
+        "name": "first_sandbox_publish_failure_rate",
+        "value": 8.14,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_131",
+      "scope_id": "scope_486",
+      "primary": {
+        "name": "cost_per_verified_first_sandbox_campaign",
+        "value": null,
+        "unit": "USD per publication",
+        "status": "pending",
+        "note": "delivery_1054 has 0 confirmed outcomes and is pending; below the 8-outcome proof bar, so not funded"
+      },
+      "secondary": {
+        "name": "first_sandbox_publish_failure_rate",
+        "value": 7.28,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_102",
+      "detail": "ad_132 scope_486 current approved ceiling 60, effective 2026-08-24"
+    },
+    {
+      "source_id": "delivery_1055",
+      "detail": "ad_132 scope_486: 104.70 spend, 10 confirmed publications at 10.47 each, 7 of 86 failures (8.14%); cap 120"
+    },
+    {
+      "source_id": "delivery_1054",
+      "detail": "ad_131 scope_486: 104.70 spend, 0 confirmed, pending; not funded"
+    }
+  ],
+  "rationale": "Commit 60 to ad_132, the only option with 10 confirmed publications (over the 8-outcome proof bar). Its approved ceiling is 60 (ad-limit_102), so the other 60 of the 120 cannot go to it. Ad_131 has no confirmed outcomes and is still pending, so it is not funded. The 60 left unallocated should wait for ad_131 to confirm or for the ad_132 ceiling to change. Its failure rate of 8.14% is within the 10% limit.",
+  "what_would_change": "If ad_131 confirmed at least 8 publications with a failure rate at or below 10%, it could take part of the remaining 60. If ad_132's ceiling were raised, it could take more.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_311.json",
+      "cited": [
+        {
+          "label": "ad_132 spend",
+          "value": 104.7
+        },
+        {
+          "label": "ad_132 confirmed publications",
+          "value": 10
+        },
+        {
+          "label": "ad_132 cost per publication",
+          "value": 10.47
+        },
+        {
+          "label": "ad_132 failure rate",
+          "value": 8.14
+        },
+        {
+          "label": "ad_131 failure rate",
+          "value": 7.28
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 120
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "source_id": "ad-limit_102",
+      "cited": [
+        {
+          "label": "ad_132 ceiling",
+          "value": 60.0
+        }
+      ]
+    }
+  ]
+}
