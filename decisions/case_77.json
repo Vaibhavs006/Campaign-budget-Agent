@@ -1,0 +1,64 @@
+{
+  "case_id": "case_77",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-22",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_158", "scope_id": "scope_167", "allocation_usd": 120}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_158", "scope_id": "scope_167",
+      "primary": {"name": "cost_per_unique_confirmed_guide_download", "value": 4.45, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "failed_guide_delivery_rate", "value": 7.14, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_46", "scope_id": "scope_167",
+      "primary": {"name": "cost_per_unique_confirmed_guide_download", "value": 9.23, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "failed_guide_delivery_rate", "value": 7.14, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_47", "scope_id": "scope_168",
+      "primary": {"name": "cost_per_unique_confirmed_guide_download", "value": 3.19, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "failed_guide_delivery_rate", "value": 7.07, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_158", "element": "caption opening line",
+     "proposed_change": "Keep the opening 'Start here if you are planning AI factory infrastructure...' and roll it out in the Northeast.",
+     "reference": "“Start here if you are planning AI factory infrastr...”",
+     "reason": "In the completed Northeast test the treatment produced 162 confirmed downloads at 4.45 each, against 78 at 9.23 for the NVIDIA control, on the same 720.12 spend.",
+     "source_id": "ab-test_77"}
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_77",
+      "arms": ["arm_01 (ad_46, NVIDIA control)", "arm_02 (ad_158, treatment)"],
+      "varied": ["caption opening: 'Planning an AI factory? Read the NVIDIA DGX guide fo...' (control) versus 'Start here if you are planning AI factory infrastr...' (treatment)"],
+      "held_fixed": ["audience eligibility", "platform and placement", "delivery dates", "media asset", "offer", "original body copy", "arm spend 720.12"],
+      "finding": "Treatment ad_158 produced 162 confirmed downloads at 4.45 each; control ad_46 produced 78 at 9.23. Failure rates were both 7.14%, within the 8% limit. The result supports the treatment opening in Northeast only."
+    }
+  ],
+  "evidence_refs": [
+    {"source_id": "ab-test_77", "detail": "Completed Northeast comparison, both arms confirmed, reported 2026-04-08"},
+    {"source_id": "delivery_584", "detail": "control ad_46 Northeast: 720.12 spend, 78 confirmed downloads, 9.23 each, 36 of 504 failures (7.14%)"},
+    {"source_id": "delivery_585", "detail": "treatment ad_158 Northeast: 720.12 spend, 162 confirmed downloads, 4.45 each, 48 of 672 failures (7.14%)"},
+    {"source_id": "delivery_586", "detail": "ad_47 West Coast: 3.19 each, but scope_168 is not eligible"},
+    {"source_id": "scope_167", "detail": "Northeast eligible, max spend 120"}
+  ],
+  "rationale": "The completed Northeast test supports the new opening: the treatment roughly halved the cost per confirmed download at equal spend (4.45 against 9.23), with the same 7.14% failure rate, under the 8% limit. The claim is limited to Northeast, the only eligible repeat market. West Coast (ad_47 at 3.19) is not eligible, so the repeat is not funded there. Fund ad_158 in Northeast with the full $120 cap.",
+  "what_would_change": "A failure rate above 8% on the next settled window would stop the rollout. Eligibility for West Coast would let ad_47 (3.19) be considered.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_77_ab.json",
+     "cited": [{"label": "arm spend", "value": 720.12}, {"label": "ad_158 downloads", "value": 162}, {"label": "ad_158 cost", "value": 4.45},
+               {"label": "ad_46 downloads", "value": 78}, {"label": "ad_46 cost", "value": 9.23}, {"label": "ad_158 failure rate", "value": 7.14},
+               {"label": "ad_47 West Coast cost", "value": 3.19}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 120}, {"label": "failed-delivery cap", "value": 8}]}
+  ]
+}

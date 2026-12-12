@@ -1,0 +1,58 @@
+{
+  "case_id": "case_76",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-11",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_23", "scope_id": "scope_353", "allocation_usd": 135}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_23", "scope_id": "scope_353",
+      "primary": {"name": "cost_per_confirmed_free_gift_claim", "value": 6.43, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "approved_poster_share_of_qr_entries", "value": 88.18, "unit": "percent", "status": "confirmed",
+                    "operator": ">=", "limit": 88, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_21", "scope_id": "scope_353",
+      "primary": {"name": "cost_per_confirmed_free_gift_claim", "value": 4.29, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "approved_poster_share_of_qr_entries", "value": 83.33, "unit": "percent", "status": "confirmed",
+                    "operator": ">=", "limit": 88, "meets_limit": false}
+    },
+    {
+      "ad_variant_id": "ad_21", "scope_id": "scope_354",
+      "primary": {"name": "cost_per_confirmed_free_gift_claim", "value": 3.35, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "approved_poster_share_of_qr_entries", "value": null, "unit": "percent", "status": "pending",
+                    "operator": ">=", "limit": 88, "meets_limit": null}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_23", "element": "creative version",
+     "proposed_change": "Keep ad_23 as the funded creative in Greater London.",
+     "reference": null,
+     "reason": "Only creative in the eligible London scope that clears both the cost and the 88% audit rate (88.18%).",
+     "source_id": "delivery_851"},
+    {"ad_variant_id": "ad_21", "element": "creative version",
+     "proposed_change": "Do not fund ad_21 in Greater London until its audit rate clears 88%.",
+     "reference": null,
+     "reason": "Its audited share of QR entries is 83.33%, below the 88% floor, even though its cost per claim (4.29) is lower.",
+     "source_id": "delivery_850"}
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_851", "detail": "ad_23 Greater London: 1234.08 spend, 192 confirmed claims, 6.43 each; 97 of 110 audited QR entries at approved posters (88.18%)"},
+    {"source_id": "delivery_850", "detail": "ad_21 Greater London: 1234.08 spend, 288 confirmed claims, 4.29 each; 90 of 108 audited QR entries (83.33%) fails the 88% floor"},
+    {"source_id": "delivery_852", "detail": "ad_21 Dublin: 3.35 each with the audited share pending; scope_354 is not eligible"},
+    {"source_id": "scope_353", "detail": "Greater London eligible, max spend 135"}
+  ],
+  "rationale": "Check the audit first. ad_21 is cheaper per claim (4.29 against 6.43) but its audited approved-poster share is 83.33%, below the 88% floor, so it cannot be credited in London. ad_23 clears the floor at 88.18% and has 192 confirmed claims at 6.43 each. Fund ad_23 in Greater London with the full $135 cap. Dublin is not eligible and its audit is still pending.",
+  "what_would_change": "If ad_21's audited share is re-confirmed at 88% or above for the London poster areas, its cost advantage (4.29) would make it the preferred unit. Dublin would count only once eligible and audited.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_76_ab.json",
+     "cited": [{"label": "ad_23 cost", "value": 6.43}, {"label": "ad_23 audit share", "value": 88.18}, {"label": "ad_23 claims", "value": 192},
+               {"label": "ad_21 cost", "value": 4.29}, {"label": "ad_21 audit share", "value": 83.33}, {"label": "ad_21 Dublin cost", "value": 3.35}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 135}, {"label": "audit floor", "value": 88}]}
+  ]
+}

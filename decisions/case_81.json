@@ -1,0 +1,47 @@
+{
+  "case_id": "case_81",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-17",
+  "budget_usd": 155,
+  "objective": "net_value",
+  "allocations": [
+    {"ad_variant_id": "ad_123", "scope_id": "scope_355", "allocation_usd": 155}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_123", "scope_id": "scope_355",
+      "primary": {"name": "net_contribution_per_usd_spent", "value": 8.17, "unit": "USD per USD", "status": "confirmed", "derived": true,
+                  "note": "42 outcome value x 21 retained orders / 96.14 spend = 9.17 gross; minus 1 for spend = 8.17"},
+      "secondary": {"name": "coastal_collection_return_rate", "value": 5.56, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_124", "scope_id": "scope_355",
+      "primary": {"name": "net_contribution_per_usd_spent", "value": 4.25, "unit": "USD per USD", "status": "confirmed", "derived": true,
+                  "note": "42 x 12 / 96.14 = 5.25 gross; minus 1 = 4.25"},
+      "secondary": {"name": "coastal_collection_return_rate", "value": 5.83, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_123", "element": "creative version", "proposed_change": "Keep ad_123 as the funded creative for the last $155 in New York.",
+     "reference": null, "reason": "Highest net contribution per dollar (8.17 after spend) with 21 confirmed retained orders and a 5.56% return rate.",
+     "source_id": "delivery_853"}
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_853", "detail": "ad_123 New York: 96.14 spend, 21 confirmed retained orders, 4 of 72 returns (5.56%)"},
+    {"source_id": "delivery_854", "detail": "ad_124 New York: 96.14 spend, 12 confirmed retained orders, 6 of 103 returns (5.83%); approved ceiling 77 (ad-limit_75)"},
+    {"source_id": "ad-limit_75", "detail": "ad_124 approved ceiling 77 effective 2026-06-16; not binding because ad_124 is the weaker option"},
+    {"source_id": "scope_355", "detail": "New York eligible, max spend 155"}
+  ],
+  "rationale": "Commit the last $155 to ad_123 in New York. Both ads have at least 10 confirmed outcomes (21 and 12), so neither is unproven. At $42 per outcome, ad_123 yields 9.17 of value per dollar spent (8.17 net) against 5.25 for ad_124 (4.25 net), and both pass the 8% return limit (5.56% and 5.83%). The gap is a 21-versus-12 sample, so the net figure is an extrapolation and is flagged as a caveat.",
+  "what_would_change": "ad_124 would lead if its retained count rose above 21 at its current spend (the same spend as ad_123), or if ad_123's return rate rose above 8% on the next settled window.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_81_ab.json",
+     "cited": [{"label": "ad_123 spend", "value": 96.14}, {"label": "ad_123 retained orders", "value": 21}, {"label": "ad_123 return rate", "value": 5.56},
+               {"label": "ad_124 retained orders", "value": 12}, {"label": "ad_124 return rate", "value": 5.83}, {"label": "ad_124 ceiling", "value": 77.0}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "outcome value", "value": 42}, {"label": "budget", "value": 155}, {"label": "minimum confirmed outcomes", "value": 10}]}
+  ]
+}

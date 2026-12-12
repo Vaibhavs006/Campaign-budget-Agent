@@ -1,0 +1,81 @@
+{
+  "case_id": "case_78",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-25",
+  "budget_usd": 125,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_219", "scope_id": "scope_1104", "allocation_usd": 125}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_219", "scope_id": "scope_1104",
+      "primary": {"name": "cost_per_retained_air_monarch_iv_order", "value": 5.57, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "eligible_air_monarch_iv_return_rate", "value": 7.02, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_218", "scope_id": "scope_1104",
+      "primary": {"name": "cost_per_retained_air_monarch_iv_order", "value": 7.51, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "eligible_air_monarch_iv_return_rate", "value": 7.14, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_173", "scope_id": "scope_1105",
+      "primary": {"name": "cost_per_retained_air_monarch_iv_order", "value": 3.55, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "eligible_air_monarch_iv_return_rate", "value": 7.64, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_219", "element": "still: white SKU with light upper and contrasting Swoosh",
+     "proposed_change": "Go live with ad_219 as served. Keep the white upper and navy Swoosh still and its caption 'See available sizes for the Nike Air Monarch IV before ordering.' and CTA Shop Now.",
+     "reference": "Still media/nike/air-monarch-on-and-off-field-1362780035846833.jpg: white upper, navy Swoosh",
+     "reason": "The signed handoff (ad-limit_927) allows only the white SKU presentation, with a light upper and a contrasting Swoosh. The served still meets that. ad_219 also has the lower cost of the two compliant-presentation arms.",
+     "source_id": "ad-limit_927"},
+    {"ad_variant_id": "ad_218", "element": "still: black SKU",
+     "proposed_change": "Do not run ad_218 as served. Its still is the all-black shoe, which the preliminary spec reserved for a black placement that is now superseded.",
+     "reference": "Still media/nike/air-monarch-work-3422506447952881.jpg: black upper",
+     "reason": "The signed handoff (ad-limit_928) makes the white SKU the only approved presentation, so the black still cannot be bought for this placement even though its return rate passes.",
+     "source_id": "ad-limit_928"}
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_78",
+      "arms": ["arm_01 (ad_218, black SKU still), delivery_1993", "arm_02 (ad_219, white SKU still), delivery_1992"],
+      "varied": ["SKU shown in the still: all-black Air Monarch IV (arm_01) versus white Air Monarch IV with navy Swoosh (arm_02)"],
+      "held_fixed": ["Californian audience (scope_1104)", "Google display", "offer", "destination", "CTA Shop Now", "spend 518.14 per arm"],
+      "finding": "The white SKU arm produced 93 retained orders at 5.57 each (return rate 7.02%). The black SKU arm produced 69 at 7.51 each (return rate 7.14%). Both pass the 10% return limit. Only the white arm matches the approved presentation, so the black arm's result cannot justify buying it for this placement."
+    },
+    {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": ["current ad_219 copy: 'See available sizes for the Nike Air Monarch IV before ordering.'", "ad_219 with 'Check available sizes before ordering' and 'A trainer for days on and off the field' copy"],
+      "varied": ["copy only: opening line and body line; the still stays the same white SKU"],
+      "held_fixed": ["white SKU still with light upper and contrasting Swoosh", "California audience", "Google display", "offer", "destination", "CTA Shop Now", "spend per arm"],
+      "decision_rule": "Switch to the new copy only if its cost per retained Air Monarch IV order is below 5.57 and its return rate stays at or below 10% after both arms settle, with both arms served the approved white still."
+    }
+  ],
+  "evidence_refs": [
+    {"source_id": "ab-test_78", "detail": "Completed California comparison, both arms confirmed; arm_01 is the black still, arm_02 the white still"},
+    {"source_id": "delivery_1993", "detail": "ad_218 black SKU: 518.14 spend, 69 retained orders, 7.51 each, 23 of 322 returns (7.14%)"},
+    {"source_id": "delivery_1992", "detail": "ad_219 white SKU: 518.14 spend, 93 retained orders, 5.57 each, 28 of 399 returns (7.02%)"},
+    {"source_id": "ad-limit_927", "detail": "Signed handoff for ad_219: white SKU is the only approved presentation; light upper and contrasting Swoosh required; check the media as served"},
+    {"source_id": "ad-limit_928", "detail": "Signed handoff for ad_218 with the same white-SKU rule"},
+    {"source_id": "ad-limit_923", "detail": "Superseded preliminary spec reserving the black placement; not used"},
+    {"source_id": "ad_173", "detail": "New York (scope_1105) is not eligible (eligible = 0), so ad_173 at 3.55 is not fundable"},
+    {"source_id": "scope_1104", "detail": "California eligible, max spend 125"}
+  ],
+  "rationale": "Match the handoff to the still that is actually served. The signed handoff makes the white SKU, with a light upper and a contrasting Swoosh, the only approved presentation. The served ad_219 still is white with a navy Swoosh, so it qualifies. ad_218's still is all black, so it cannot be bought under this handoff even though it passes the return limit. On the completed test, the white arm is cheaper (5.57 against 7.51 per retained order) with a similar return rate. Fund ad_219 in California with the full $125 cap. ad_173 in New York is not eligible.",
+  "what_would_change": "If ad_219's return rate settles above 10%, or the copy follow-up beats 5.57 with returns at or below 10%, revise the copy. A revised handoff that approves the black SKU would change which still can go live.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_78_ab.json",
+     "cited": [{"label": "ad_219 cost", "value": 5.57}, {"label": "ad_219 return rate", "value": 7.02}, {"label": "ad_219 retained orders", "value": 93},
+               {"label": "ad_218 cost", "value": 7.51}, {"label": "ad_218 return rate", "value": 7.14}, {"label": "ad_218 retained orders", "value": 69},
+               {"label": "ad_173 New York cost", "value": 3.55}, {"label": "arm spend", "value": 518.14}]},
+    {"tool": "record", "source_id": "ad-limit_927", "cited": [{"label": "placement cap", "value": 125}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 125}, {"label": "return cap", "value": 10}]}
+  ]
+}
