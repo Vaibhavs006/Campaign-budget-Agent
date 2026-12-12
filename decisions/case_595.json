@@ -1,0 +1,146 @@
+{
+  "case_id": "case_595",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-21",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "allocations": [],
+  "unallocated_budget_usd": 150,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_71",
+      "scope_id": "scope_1355",
+      "primary": {
+        "name": "cost_per_verified_eligible_in_store_purchase",
+        "value": 5.2,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "249.36 spend / 48 receipt-verified purchases; the only ad with Panchvati, Nashik wording and a Nashik storefront, but its artwork prints a Sambhajinagar address; not funded, no crop or re-cut is approved"
+      },
+      "secondary": {
+        "name": "invalid_campaign_code_rate",
+        "value": 7.69,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "12 invalid of 156"
+      }
+    },
+    {
+      "ad_variant_id": "ad_72",
+      "scope_id": "scope_1356",
+      "primary": {
+        "name": "cost_per_verified_eligible_in_store_purchase",
+        "value": 5.2,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "249.36 spend / 48 purchases; Parbhani wording and storefront, so it does not meet the Panchvati, Nashik placement; not funded here"
+      },
+      "secondary": {
+        "name": "invalid_campaign_code_rate",
+        "value": 8.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "12 invalid of 150"
+      }
+    },
+    {
+      "ad_variant_id": "ad_73",
+      "scope_id": "scope_1357",
+      "primary": {
+        "name": "cost_per_verified_eligible_in_store_purchase",
+        "value": 4.38,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "scope_1357 is ineligible (X); excluded"
+      },
+      "secondary": {
+        "name": "invalid_campaign_code_rate",
+        "value": 7.14,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "27 invalid of 378"
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_71",
+      "element": "storefront artwork",
+      "proposed_change": "Do not ship ad_71 as it is. Its Nashik storefront image prints a 'SAMBHAJINAGAR, MAHARASHTRA' address band at the bottom, which contradicts the Panchvati, Nashik wording. Re-cut the artwork without the address band (a new asset) before it can be placed.",
+      "reference": "media/amul/nashik-scooping-parlour-1931441694681199.jpg, bottom band",
+      "reason": "The printed address is a location error source; the wording order does not fix it."
+    }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_2339",
+      "detail": "ad_71 scope_1355 delivery: 249.36 spend, 48 verified purchases, 12 invalid of 156"
+    },
+    {
+      "source_id": "delivery_2340",
+      "detail": "ad_72 scope_1356 delivery: 249.36 spend, 48 purchases, 12 invalid of 150; Parbhani creative"
+    },
+    {
+      "source_id": "delivery_2341",
+      "detail": "ad_73 scope_1357 delivery: ineligible (X), excluded"
+    }
+  ],
+  "rationale": "No existing ad can be funded under this placement review, so the full $150 stays unallocated. The placement requires Panchvati, Nashik parlour wording and storefront creative. ad_71 has the Panchvati, Nashik wording ('In Panchvati, Nashik? Visit the Amul Scooping Parlour...') and a Nashik storefront image, but the artwork prints a Sambhajinagar address band at the bottom, which is a location error. Putting the parlour name first would not remove a printed address, so the wording order is not the fix. ad_72 (5.20 per purchase, 48 purchases) is eligible but is Parbhani creative and fails the placement note. ad_73 is ineligible. The only route is a re-cut of ad_71 without the address band, which is a new asset and is not approved here. Keep visible: the Panchvati, Nashik wording and the storefront; remove the Sambhajinagar band before placement.",
+  "what_would_change": "A re-cut of ad_71 that removes the Sambhajinagar address band, with a signed placement approval, would let ad_71 take up to $150 at 5.20 per purchase.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_595.json",
+      "cited": [
+        {
+          "label": "ad_71 cost per outcome",
+          "value": 5.2
+        },
+        {
+          "label": "ad_72 cost per outcome",
+          "value": 5.2
+        },
+        {
+          "label": "ad_71 spend",
+          "value": 249.36
+        },
+        {
+          "label": "ad_71 outcomes",
+          "value": 48
+        },
+        {
+          "label": "ad_71 secondary rate pct",
+          "value": 7.69
+        },
+        {
+          "label": "ad_73 scope_1357 cost per outcome",
+          "value": 4.38
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 150
+        },
+        {
+          "label": "invalid code limit pct",
+          "value": 10
+        }
+      ]
+    }
+  ]
+}

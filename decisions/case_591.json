@@ -1,0 +1,162 @@
+{
+  "case_id": "case_591",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-18",
+  "budget_usd": 155,
+  "objective": "net_value",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_124",
+      "scope_id": "scope_1039",
+      "allocation_usd": 77
+    }
+  ],
+  "unallocated_budget_usd": 78,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_124",
+      "scope_id": "scope_1039",
+      "primary": {
+        "name": "net_value_per_dollar_retained_featured_coastal_collection_order",
+        "value": 4.77,
+        "unit": "net value per USD spent",
+        "status": "confirmed",
+        "derived": true,
+        "note": "42 value x 176 retained orders / 1281.28 spend, minus 1; placement approval ad-limit_464 at 77 = shared scope cap 77"
+      },
+      "secondary": {
+        "name": "coastal_collection_return_rate",
+        "value": 5.56,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true,
+        "note": "27 returned of 486"
+      }
+    },
+    {
+      "ad_variant_id": "ad_123",
+      "scope_id": "scope_1039",
+      "primary": {
+        "name": "net_value_per_dollar_retained_featured_coastal_collection_order",
+        "value": 2.61,
+        "unit": "net value per USD spent",
+        "status": "confirmed",
+        "derived": true,
+        "note": "42 x 110 / 1281.28 - 1; lower net, and shares the 77 cap"
+      },
+      "secondary": {
+        "name": "coastal_collection_return_rate",
+        "value": 6.25,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true,
+        "note": "58 returned of 928"
+      }
+    },
+    {
+      "ad_variant_id": "ad_124",
+      "scope_id": "scope_1040",
+      "primary": {
+        "name": "net_value_per_dollar_retained_featured_coastal_collection_order",
+        "value": 1.38,
+        "unit": "net value per USD spent",
+        "status": "confirmed",
+        "derived": true,
+        "note": "42 x 77 / 1361.36 - 1; eligible market but no placement approval visible for ad_124 here, so not fundable"
+      },
+      "secondary": {
+        "name": "coastal_collection_return_rate",
+        "value": 4.55,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true,
+        "note": "32 returned of 704"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_464",
+      "detail": "ad_124 scope_1039 placement approval 77, effective 2026-06-17"
+    },
+    {
+      "source_id": "ad-limit_465",
+      "detail": "ad_123 scope_1039 placement approval 77, effective 2026-06-17; shares the cap"
+    },
+    {
+      "source_id": "delivery_1890",
+      "detail": "ad_124 scope_1039 delivery: 1281.28 spend, 176 retained orders, 27 returned of 486"
+    },
+    {
+      "source_id": "delivery_1892",
+      "detail": "ad_124 scope_1040 delivery: 1361.36 spend, 77 retained orders, no visible approval"
+    }
+  ],
+  "rationale": "Fund ad_124 in scope_1039 at $77, the shared cap that both approvals sit under. It gives the best net value per dollar among those approved (42 x 176 / 1281.28, minus 1 = 4.77), with a 5.56% return rate (limit 8%). ad_123 yields 2.61 net per dollar in the same market and shares the same cap, so it gets nothing. The second eligible market, scope_1040, has ad_124 at 1.38 net per dollar with no placement approval visible, so that room cannot be used. The remaining $78 is unallocated.",
+  "what_would_change": "A visible placement approval for ad_124 in scope_1040 would let up to $78 go there, at 1.38 net per dollar, which is weak.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_591.json",
+      "cited": [
+        {
+          "label": "ad_124 outcomes",
+          "value": 176
+        },
+        {
+          "label": "ad_124 spend",
+          "value": 1281.28
+        },
+        {
+          "label": "ad_123 outcomes",
+          "value": 110
+        },
+        {
+          "label": "ad_124 secondary rate pct",
+          "value": 5.56
+        },
+        {
+          "label": "ad_123 secondary rate pct",
+          "value": 6.25
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_464",
+      "cited": [
+        {
+          "label": "ad_124 approval",
+          "value": 77
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 155
+        },
+        {
+          "label": "outcome value usd",
+          "value": 42
+        },
+        {
+          "label": "return limit pct",
+          "value": 8
+        }
+      ]
+    }
+  ]
+}

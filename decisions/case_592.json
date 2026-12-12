@@ -1,0 +1,192 @@
+{
+  "case_id": "case_592",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-22",
+  "budget_usd": 204,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_75",
+      "scope_id": "scope_315",
+      "allocation_usd": 69
+    }
+  ],
+  "unallocated_budget_usd": 135,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_75",
+      "scope_id": "scope_315",
+      "primary": {
+        "name": "cost_per_attended_eligible_kangoo_e_tech_test_drive",
+        "value": 4.52,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "Greater London, 104 spend / 23 attended test drives; signed rollout clearance ad-limit_52 at 69 (effective 04-21); ad-limit_53 (64, effective 04-23) is after the as-of and ignored"
+      },
+      "secondary": {
+        "name": "dealer_no_show_rate",
+        "value": 16.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 18,
+        "meets_limit": true,
+        "note": "8 no-shows of 50"
+      }
+    },
+    {
+      "ad_variant_id": "ad_76",
+      "scope_id": "scope_315",
+      "primary": {
+        "name": "cost_per_attended_eligible_kangoo_e_tech_test_drive",
+        "value": 3.47,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "Greater London, 30 attended test drives, but dealer no-show 20.69% fails the 18% ceiling, so not funded in Greater London"
+      },
+      "secondary": {
+        "name": "dealer_no_show_rate",
+        "value": 20.69,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 18,
+        "meets_limit": false,
+        "note": "12 no-shows of 58"
+      }
+    },
+    {
+      "ad_variant_id": "ad_76",
+      "scope_id": "scope_316",
+      "primary": {
+        "name": "cost_per_attended_eligible_kangoo_e_tech_test_drive",
+        "value": 6.5,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "West Midlands, 16 attended test drives; passes the no-show ceiling (15.22%) but has no placement approval visible, so the West Midlands rollout cannot be funded"
+      },
+      "secondary": {
+        "name": "dealer_no_show_rate",
+        "value": 15.22,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 18,
+        "meets_limit": true,
+        "note": "7 no-shows of 46"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+    {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+        "control: ad_75 as currently cleared (Greater London, 69)",
+        "treatment: ad_75 with a clearer booking cue (one added line about the electric van at the participating dealer)"
+      ],
+      "varied": [
+        "booking cue wording only"
+      ],
+      "held_fixed": [
+        "audience (small fleets and owner-operators)",
+        "placement (Greater London, Facebook feed, mobile iOS)",
+        "offer",
+        "destination",
+        "CTA",
+        "featured trim"
+      ],
+      "decision_rule": "Switch to the clearer cue only if its cost per attended test drive is below ad_75's 4.52 with the no-show rate at or below 18%, settled on at least 23 attended drives per arm.",
+      "estimated_cost_usd": 56,
+      "available_for_test_usd": 135,
+      "fits_budget": true,
+      "feasibility": "Budget supports two arms of at least 28 each from the 135 balance, but neither arm has a signed clearance yet for the cue variant, so the test cannot be placed today; it should be placed when the cue variant is cleared, before the 04-26 decision deadline."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_52",
+      "detail": "ad_75 scope_315 Greater London signed rollout clearance 69, effective 2026-04-21"
+    },
+    {
+      "source_id": "ad-limit_53",
+      "detail": "ad_75 scope_315 revised clearance 64, effective 2026-04-23, after the as-of; ignored"
+    },
+    {
+      "source_id": "ad-limit_51",
+      "detail": "ad_75 scope_315 provisional clearance 95, effective 2026-04-17; superseded"
+    },
+    {
+      "source_id": "delivery_792",
+      "detail": "ad_75 scope_315 delivery: 104 spend, 23 attended, 8 no-shows of 50"
+    },
+    {
+      "source_id": "delivery_794",
+      "detail": "ad_76 scope_315 delivery: 30 attended, 20.69% no-show, fails the 18% ceiling"
+    },
+    {
+      "source_id": "delivery_793",
+      "detail": "ad_76 scope_316 (West Midlands): 16 attended, no approval visible"
+    }
+  ],
+  "rationale": "Fund the Greater London rollout only: ad_75 in scope_315 at $69, the signed rollout clearance (ad-limit_52) and the cap that binds below the scope's 103 max. It attends at 4.52 per test drive (23 on 104 spend) with a 16.0% no-show rate (limit 18%). ad_76 is cheaper in Greater London (3.47) but its no-show rate is 20.69%, above the 18% ceiling, so it cannot run there. The West Midlands rollout (scope_316, cap 78) has no visible placement approval for any ad, so it is not funded. The $135 balance can support a cue test in Greater London (two arms of at least $28, so $56 total), but no clearance exists yet for the cue variant. The proposed test is therefore not placed today; it should run once the variant is cleared and before the 04-26 decision deadline, with the switch rule above. The 04-23 revised clearance (64) is after the as-of and does not reduce today's allocation.",
+  "what_would_change": "A cleared cue variant whose settled cost per attended drive beats 4.52 with no-show at or below 18% would justify switching; a West Midlands clearance for ad_76 would open the second rollout.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_592.json",
+      "cited": [
+        {
+          "label": "ad_75 cost per outcome",
+          "value": 4.52
+        },
+        {
+          "label": "ad_76 scope_315 cost per outcome",
+          "value": 3.47
+        },
+        {
+          "label": "ad_75 spend",
+          "value": 104.0
+        },
+        {
+          "label": "ad_75 outcomes",
+          "value": 23
+        },
+        {
+          "label": "ad_75 secondary rate pct",
+          "value": 16.0
+        },
+        {
+          "label": "ad_76 scope_315 secondary rate pct",
+          "value": 20.69
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_52",
+      "cited": [
+        {
+          "label": "ad_75 rollout clearance",
+          "value": 69
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 204
+        },
+        {
+          "label": "no-show ceiling pct",
+          "value": 18
+        }
+      ]
+    }
+  ]
+}
