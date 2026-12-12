@@ -1,0 +1,227 @@
+{
+  "case_id": "case_391",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-03",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_221",
+      "scope_id": "scope_1275",
+      "allocation_usd": 160
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_221",
+      "scope_id": "scope_1275",
+      "primary": {
+        "name": "cost_per_fulfilled_eligible_first_grocery_order",
+        "value": 8.1,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "664.08 spend / 82 orders; ad-limit_939 clearance 160 applies; shared meal table visible in the played footage"
+      },
+      "secondary": {
+        "name": "substitution_rate",
+        "value": 6.38,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_220",
+      "scope_id": "scope_1275",
+      "primary": {
+        "name": "cost_per_fulfilled_eligible_first_grocery_order",
+        "value": 6.04,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "664.08 spend / 110 orders; cheaper but its played footage has no visible shared meal table (ad-limit_940), not funded"
+      },
+      "secondary": {
+        "name": "substitution_rate",
+        "value": 7.41,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_220",
+      "element": "meal-planning scene",
+      "proposed_change": "Do not run in this placement until the shared meal table is visibly on screen in its played window",
+      "reference": "ad-limit_940",
+      "reason": "Sampled played frames at 5.5, 7.5 and 9.5 s show a kitchen and a solo counter scene, not a shared meal table",
+      "source_id": "ad-limit_940"
+    }
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_391",
+      "arms": [
+        "ad_221 (arm_01, delivery_2229): family table scene",
+        "ad_220 (arm_02, delivery_2230): kitchen scene"
+      ],
+      "varied": [
+        "on-screen scene (shared family table vs solo kitchen); the two arms are different ads, so the presentation is not a single edit"
+      ],
+      "held_fixed": [
+        "audience",
+        "placement",
+        "delivery dates",
+        "qualifying cohort",
+        "offer",
+        "destination"
+      ],
+      "finding": "ad_220 costs 6.04 per first fulfilled order (110) vs 8.10 for ad_221 (82) on equal spend (664.08). The cheaper arm does not show the shared meal table, so it does not meet the clearance. The comparison does not isolate one element and does not support crediting the table alone."
+    },
+    {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+        "ad_221 as approved",
+        "ad_221 with one caption change at the table scene"
+      ],
+      "varied": [
+        "one caption line shown during the shared table scene"
+      ],
+      "held_fixed": [
+        "shared meal table on screen",
+        "audience",
+        "placement",
+        "offer",
+        "destination",
+        "CTA",
+        "spend per arm"
+      ],
+      "decision_rule": "Switch the caption only if cost per fulfilled first grocery order is below 8.10 and substitution rate stays at or below 10% after both arms settle.",
+      "estimated_cost_usd": null,
+      "available_for_test_usd": 0,
+      "fits_budget": false,
+      "feasibility": "Not funded. All $160 goes to ad_221, leaving no balance, and the request states no test cost."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_939",
+      "detail": "ad_221 scope_1275 signed handoff 160, effective 2026-07-02; requires the shared meal table visibly on screen in the played window"
+    },
+    {
+      "source_id": "ad-limit_940",
+      "detail": "ad_220 scope_1275 signed handoff 160, effective 2026-07-02; same requirement, not met in sampled played frames"
+    },
+    {
+      "source_id": "ad-limit_936",
+      "detail": "ad_221 next booking proposal 160, effective 2026-07-04; after as-of, ignored"
+    },
+    {
+      "source_id": "delivery_2229",
+      "detail": "ad_221 played footage (4900-10500 ms): shared family table on screen"
+    },
+    {
+      "source_id": "delivery_2230",
+      "detail": "ad_220 played footage (4900-10500 ms): kitchen and solo counter scenes"
+    },
+    {
+      "source_id": "delivery_2231",
+      "detail": "ad_83 scope_1276 delivery; scope_1276 is ineligible (X), not funded"
+    }
+  ],
+  "rationale": "Put the full $160 into ad_221, whose played footage shows the shared family table, which the signed meal-planning clearance requires (ad-limit_939). ad_221 costs 8.10 per fulfilled eligible first grocery order on 82 orders, with a 6.38% substitution rate (limit 10%). ad_220 is cheaper (6.04 on 110 orders), but its played footage (4900-10500 ms) shows a kitchen and a solo counter scene with no shared meal table, so it does not meet the clearance and is not funded. ad_83 is in an ineligible scope. The comparison was between different ads, so it does not isolate one element.",
+  "what_would_change": "If ad_220's played footage showed the shared meal table, it would qualify at 6.04 per order and be the lower-cost choice. A higher cap would let the proposed caption test run.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_391.json",
+      "cited": [
+        {
+          "label": "ad_221 spend",
+          "value": 664.08
+        },
+        {
+          "label": "ad_221 outcomes",
+          "value": 82
+        },
+        {
+          "label": "ad_221 cost per outcome",
+          "value": 8.1
+        },
+        {
+          "label": "ad_221 secondary rate pct",
+          "value": 6.38
+        },
+        {
+          "label": "ad_220 outcomes",
+          "value": 110
+        },
+        {
+          "label": "ad_220 cost per outcome",
+          "value": 6.04
+        },
+        {
+          "label": "ad_220 secondary rate pct",
+          "value": 7.41
+        }
+      ]
+    },
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_391_ab.json",
+      "cited": [
+        {
+          "label": "ab-test_391 ad_221 outcomes",
+          "value": 82
+        },
+        {
+          "label": "ab-test_391 ad_220 outcomes",
+          "value": 110
+        }
+      ]
+    },
+    {
+      "tool": "inspect_creative",
+      "cache": "cache/creative/ad_221.json",
+      "cited": [
+        {
+          "label": "ad_221 delivery_2229 4900-6700 ms playbacks at start",
+          "value": 11128
+        },
+        {
+          "label": "ad_221 delivery_2229 8895-10500 ms playbacks at start",
+          "value": 6899
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_939",
+      "cited": [
+        {
+          "label": "ad_221 clearance",
+          "value": 160
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 160
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,189 @@
+{
+  "case_id": "case_392",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-18",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_24",
+      "scope_id": "scope_1421",
+      "allocation_usd": 80
+    },
+    {
+      "ad_variant_id": "ad_25",
+      "scope_id": "scope_1422",
+      "allocation_usd": 45
+    }
+  ],
+  "unallocated_budget_usd": 15,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_24",
+      "scope_id": "scope_1421",
+      "primary": {
+        "name": "cost_per_unique_confirmed_intended_guide_download",
+        "value": 5.69,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "797.3 spend / 140 downloads; ad-limit_566 signed clearance 80 applies"
+      },
+      "secondary": {
+        "name": "failed_guide_delivery_rate",
+        "value": 4.6,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_25",
+      "scope_id": "scope_1422",
+      "primary": {
+        "name": "cost_per_unique_confirmed_intended_guide_download",
+        "value": 8.14,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "797.3 spend / 98 downloads; ad-limit_567 clearance 60, reduced to 45 by the shared cap"
+      },
+      "secondary": {
+        "name": "failed_guide_delivery_rate",
+        "value": 5.68,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+    {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+        "ad_24 as approved (generic examples)",
+        "ad_24 with finance-specific examples"
+      ],
+      "varied": [
+        "example type in the guide ad (finance-specific vs generic)"
+      ],
+      "held_fixed": [
+        "audience",
+        "placement",
+        "offer",
+        "destination",
+        "CTA",
+        "spend per arm"
+      ],
+      "decision_rule": "Adopt the finance-specific examples only if cost per unique confirmed intended guide download is below 5.69 and failed guide delivery stays at or below 8% after both arms settle.",
+      "estimated_cost_usd": null,
+      "available_for_test_usd": 15,
+      "fits_budget": false,
+      "feasibility": "Not funded. Only 15 is unallocated after the rollout and the request states no test cost. The test is awaiting approval."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_565",
+      "detail": "ad_24 scope_1421 provisional 92, effective 2026-02-11; superseded"
+    },
+    {
+      "source_id": "ad-limit_566",
+      "detail": "ad_24 scope_1421 signed clearance 80, effective 2026-02-17; binding"
+    },
+    {
+      "source_id": "ad-limit_567",
+      "detail": "ad_25 scope_1422 signed clearance 60, effective 2026-02-17"
+    },
+    {
+      "source_id": "ad-limit_568",
+      "detail": "ad_24 next allocation 140, effective 2026-02-22; after as-of, ignored"
+    },
+    {
+      "source_id": "request",
+      "detail": "shared cap published 2026-02-17 is $125; the 2026-02-11 $148 cap is superseded"
+    }
+  ],
+  "rationale": "Allocate $125 under the shared cap published 2026-02-17 (zero margin): $80 to ad_24 and $45 to ad_25. ad_24 has the lower cost per unique confirmed intended download (5.69 vs 8.14), so it takes its signed $80 clearance (ad-limit_566). ad_25 takes the remaining $45 of the shared cap, below its own $60 clearance (ad-limit_567). Both failed-delivery rates (4.6% and 5.68%) are within the 8% limit. The $15 left is unallocated. The finance-specific example test is proposed, not funded, since the balance is $15 and no test cost is stated.",
+  "what_would_change": "If the shared cap rose above $125, ad_25 could take up to its $60 clearance. A confirmed test cost of $15 or less would let the example test run from the unallocated balance.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_392.json",
+      "cited": [
+        {
+          "label": "ad_24 spend",
+          "value": 797.3
+        },
+        {
+          "label": "ad_24 outcomes",
+          "value": 140
+        },
+        {
+          "label": "ad_24 cost per outcome",
+          "value": 5.69
+        },
+        {
+          "label": "ad_24 secondary rate pct",
+          "value": 4.6
+        },
+        {
+          "label": "ad_25 outcomes",
+          "value": 98
+        },
+        {
+          "label": "ad_25 cost per outcome",
+          "value": 8.14
+        },
+        {
+          "label": "ad_25 secondary rate pct",
+          "value": 5.68
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_566",
+      "cited": [
+        {
+          "label": "ad_24 clearance",
+          "value": 80
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_567",
+      "cited": [
+        {
+          "label": "ad_25 clearance",
+          "value": 60
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 140
+        },
+        {
+          "label": "shared cap 2026-02-17",
+          "value": 125
+        },
+        {
+          "label": "shared cap 2026-02-11 superseded",
+          "value": 148
+        }
+      ]
+    }
+  ]
+}

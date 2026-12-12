@@ -1,0 +1,125 @@
+{
+  "case_id": "case_389",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-15",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_54",
+      "scope_id": "scope_527",
+      "allocation_usd": 130
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_54",
+      "scope_id": "scope_527",
+      "primary": {
+        "name": "cost_per_attended_qualified_token_spend_demo",
+        "value": 4.17,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "187.77 spend / 45 attended demos; scope_527 cap 130 applies"
+      },
+      "secondary": {
+        "name": "target_company_share_of_booked_demos",
+        "value": 75.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": ">=",
+        "limit": 75,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_55",
+      "scope_id": "scope_527",
+      "primary": {
+        "name": "cost_per_attended_qualified_token_spend_demo",
+        "value": 3.29,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "187.77 spend / 57 attended demos; cheaper but fails the audited 75% floor, not funded"
+      },
+      "secondary": {
+        "name": "target_company_share_of_booked_demos",
+        "value": 72.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": ">=",
+        "limit": 75,
+        "meets_limit": false
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_1116",
+      "detail": "ad_54 scope_527 delivery: 187.77 spend, 45 attended demos, 60 of 80 audited bookings from target companies"
+    },
+    {
+      "source_id": "delivery_1117",
+      "detail": "ad_55 scope_527 delivery: 187.77 spend, 57 attended demos, 72 of 100 audited bookings, below the floor"
+    },
+    {
+      "source_id": "delivery_1118",
+      "detail": "ad_54 scope_528 delivery; scope_528 is ineligible (X), not funded despite 2.09 raw cost"
+    }
+  ],
+  "rationale": "Fund ad_54 at the full $130 of scope_527's cap. ad_55 is cheaper per attended qualifying demo (3.29 vs 4.17), but its audited target-company share is 72% (72 of 100), below the 75% floor, so it does not qualify. ad_54 meets the floor at exactly 75% (60 of 80), which passes the at-or-above test and is flagged as zero margin. Scope_528 is ineligible, so its 2.09 raw cost is not used.",
+  "what_would_change": "If ad_55's audited share reached 75%, it would be the lower-cost qualifying option. If ad_54's share fell below 75% in a later audit, neither option would qualify.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_389.json",
+      "cited": [
+        {
+          "label": "ad_54 spend",
+          "value": 187.77
+        },
+        {
+          "label": "ad_54 outcomes",
+          "value": 45
+        },
+        {
+          "label": "ad_54 cost per outcome",
+          "value": 4.17
+        },
+        {
+          "label": "ad_54 secondary rate pct",
+          "value": 75.0
+        },
+        {
+          "label": "ad_55 outcomes",
+          "value": 57
+        },
+        {
+          "label": "ad_55 cost per outcome",
+          "value": 3.29
+        },
+        {
+          "label": "ad_55 secondary rate pct",
+          "value": 72.0
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 130
+        },
+        {
+          "label": "audited rate floor",
+          "value": 75
+        }
+      ]
+    }
+  ]
+}

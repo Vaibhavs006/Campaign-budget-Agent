@@ -1,0 +1,216 @@
+{
+  "case_id": "case_394",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-05",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_193",
+      "scope_id": "scope_896",
+      "allocation_usd": 130
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_193",
+      "scope_id": "scope_896",
+      "primary": {
+        "name": "cost_per_first_fulfilled_attributed_app_order",
+        "value": 15.62,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "593.44 spend / 38 orders; full-length presentation with visible pickup-time selector at 5.0 s (ad-limit_778)"
+      },
+      "secondary": {
+        "name": "seven_day_uninstall_rate",
+        "value": 6.54,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_192",
+      "scope_id": "scope_896",
+      "primary": {
+        "name": "cost_per_first_fulfilled_attributed_app_order",
+        "value": 21.19,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "593.44 spend / 28 orders; not funded: played 0-3900 ms window shows no working pickup-time selector (ad-limit_777)"
+      },
+      "secondary": {
+        "name": "seven_day_uninstall_rate",
+        "value": 5.13,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_192",
+      "element": "pickup-time selector",
+      "proposed_change": "Do not run ad_192 in this placement; its played 4-second window does not show the pickup-time selector",
+      "reference": "ad-limit_777",
+      "reason": "Played frames at 0.5, 2.0 and 3.6 s show the 'Coffee break? We've got you' card and 'Order ahead in the app' with a phone, no selector. The selector appears only at 5.0 s in ad_193",
+      "source_id": "ad-limit_777"
+    }
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_394",
+      "arms": [
+        "ad_193 (arm_01, delivery_1690): full-length cut",
+        "ad_192 (arm_02, delivery_1689): 4-second cut"
+      ],
+      "varied": [
+        "presentation (full-length vs 4-second cut); CTA difference reported by the traffic handoff, so the change is bundled"
+      ],
+      "held_fixed": [
+        "audience",
+        "placement",
+        "delivery dates",
+        "qualifying cohort",
+        "offer",
+        "destination"
+      ],
+      "finding": "ad_193 costs 15.62 per first fulfilled app order (38) vs 21.19 for ad_192 (28) on equal spend (593.44 each). The arms differ in presentation and CTA together, so the gap cannot be credited to either alone. Only ad_193 meets the signed pickup-selector clearance in its played footage."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_777",
+      "detail": "ad_192 scope_896 signed handoff 130, effective 2026-06-04; requires a visible working pickup-time selector in the played footage"
+    },
+    {
+      "source_id": "ad-limit_778",
+      "detail": "ad_193 scope_896 signed handoff 130, effective 2026-06-04; same requirement"
+    },
+    {
+      "source_id": "ad-limit_774",
+      "detail": "ad_192 next booking proposal 130, effective 2026-06-06; after as-of, ignored"
+    },
+    {
+      "source_id": "delivery_1689",
+      "detail": "ad_192 played 0-3900 ms; no pickup-time selector in sampled frames"
+    },
+    {
+      "source_id": "delivery_1690",
+      "detail": "ad_193 played 0-10005 ms; pickup-time selector visible at 5.0 s ('Pick the time that works for you')"
+    },
+    {
+      "source_id": "delivery_1687",
+      "detail": "ad_13 scope_895 delivery; scope_895 is ineligible (X), not funded"
+    }
+  ],
+  "rationale": "Run ad_193 at the full $130 of scope_896's cap. Its played footage (0-10005 ms) includes the full-length presentation and shows the working pickup-time selector at 5.0 s ('Pick the time that works for you', pickup 3-6 mins), which meets the signed clearance (ad-limit_778). It costs 15.62 per first fulfilled app order on 38 orders, with a 6.54% uninstall rate (limit 10%). ad_192 is the same media file but its played window is only 0-3900 ms; that window shows the 'Coffee break?' card and 'Order ahead in the app', with no selector, so it does not qualify even though its cost is lower at 21.19 per order. The A/B result bundles presentation and CTA, so the follow-up tests one element.",
+  "what_would_change": "If ad_192's played window included the selector, its cost would need to fall below 15.62 to lead. Scopes 895 and 897 are ineligible and cannot back spend.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_394.json",
+      "cited": [
+        {
+          "label": "ad_193 spend",
+          "value": 593.44
+        },
+        {
+          "label": "ad_193 outcomes",
+          "value": 38
+        },
+        {
+          "label": "ad_193 cost per outcome",
+          "value": 15.62
+        },
+        {
+          "label": "ad_193 secondary rate pct",
+          "value": 6.54
+        },
+        {
+          "label": "ad_192 outcomes",
+          "value": 28
+        },
+        {
+          "label": "ad_192 cost per outcome",
+          "value": 21.19
+        },
+        {
+          "label": "ad_192 secondary rate pct",
+          "value": 5.13
+        }
+      ]
+    },
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_394_ab.json",
+      "cited": [
+        {
+          "label": "ab-test_394 ad_193 outcomes",
+          "value": 38
+        },
+        {
+          "label": "ab-test_394 ad_192 outcomes",
+          "value": 28
+        }
+      ]
+    },
+    {
+      "tool": "inspect_creative",
+      "cache": "cache/creative/ad_192.json",
+      "cited": [
+        {
+          "label": "ad_192 delivery_1689 2768-3900 ms playbacks at start",
+          "value": 6157
+        },
+        {
+          "label": "ad_192 delivery_1689 0-1247 ms CTA clicks",
+          "value": 34
+        }
+      ]
+    },
+    {
+      "tool": "inspect_creative",
+      "cache": "cache/creative/ad_193.json",
+      "cited": [
+        {
+          "label": "ad_193 delivery_1690 7102-10005 ms playbacks at end",
+          "value": 5777
+        },
+        {
+          "label": "ad_193 delivery_1690 3201-7102 ms CTA clicks",
+          "value": 78
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_778",
+      "cited": [
+        {
+          "label": "ad_193 clearance",
+          "value": 130
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 130
+        }
+      ]
+    }
+  ]
+}

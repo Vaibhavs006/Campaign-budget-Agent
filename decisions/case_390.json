@@ -1,0 +1,128 @@
+{
+  "case_id": "case_390",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-14",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_118",
+      "scope_id": "scope_529",
+      "allocation_usd": 75
+    }
+  ],
+  "unallocated_budget_usd": 75,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_118",
+      "scope_id": "scope_529",
+      "primary": {
+        "name": "cost_per_retained_eligible_soundgear_clips_order",
+        "value": 7.46,
+        "unit": "USD per order",
+        "status": "confirmed",
+        "note": "82.11 spend / 11 confirmed retained orders (9 required, so proven); ad-limit_107 ceiling 75 applies"
+      },
+      "secondary": {
+        "name": "eligible_soundgear_clips_return_rate",
+        "value": 8.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_117",
+      "scope_id": "scope_529",
+      "primary": {
+        "name": "cost_per_retained_eligible_soundgear_clips_order",
+        "value": null,
+        "unit": "USD per order",
+        "status": "pending",
+        "note": "0 confirmed outcomes; delivery_1119 pending; unproven, below the 9-outcome bar, not funded"
+      },
+      "secondary": {
+        "name": "eligible_soundgear_clips_return_rate",
+        "value": 7.14,
+        "unit": "percent",
+        "status": "pending",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_107",
+      "detail": "ad_118 scope_529 current approved ceiling 75, effective 2026-07-13; binding"
+    },
+    {
+      "source_id": "delivery_1119",
+      "detail": "ad_117 scope_529 delivery: 82.11 spend, 0 confirmed outcomes, pending settlement"
+    },
+    {
+      "source_id": "delivery_1120",
+      "detail": "ad_118 scope_529 delivery: 82.11 spend, 11 confirmed outcomes, 4 returns of 50"
+    }
+  ],
+  "rationale": "Only $75 of the $150 can be committed today. ad_118 has 11 confirmed retained orders, which clears the 9-outcome bar for a proven option, at 7.46 per order with an 8.0% return rate (limit 10%). Its current approved ceiling of 75 (ad-limit_107) binds, so the scope's $150 cap is not reached. ad_117 has no confirmed outcomes and a pending delivery, so it is unproven and not funded. The remaining $75 is unallocated.",
+  "what_would_change": "If ad_117 accumulated at least 9 confirmed retained orders, it could be considered. A higher approved ceiling for ad_118 would let more of the $150 go to it.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_390.json",
+      "cited": [
+        {
+          "label": "ad_118 spend",
+          "value": 82.11
+        },
+        {
+          "label": "ad_118 outcomes",
+          "value": 11
+        },
+        {
+          "label": "ad_118 cost per outcome",
+          "value": 7.46
+        },
+        {
+          "label": "ad_118 secondary rate pct",
+          "value": 8.0
+        },
+        {
+          "label": "ad_117 outcomes",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_107",
+      "cited": [
+        {
+          "label": "ad_118 ceiling",
+          "value": 75
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 150
+        },
+        {
+          "label": "confirmed outcome bar",
+          "value": 9
+        }
+      ]
+    }
+  ]
+}

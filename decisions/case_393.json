@@ -1,0 +1,172 @@
+{
+  "case_id": "case_393",
+  "campaign_id": "campaign_01",
+  "as_of": "2026-01-30",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_144",
+      "scope_id": "scope_129",
+      "allocation_usd": 120
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_144",
+      "scope_id": "scope_129",
+      "primary": {
+        "name": "cost_per_verified_eligible_kit_request",
+        "value": 3.57,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "464.45 spend / 130 verified requests; scope_129 cap 120 applies; this is the bundled edit arm"
+      },
+      "secondary": {
+        "name": "kit_eligibility_rejection_rate",
+        "value": 10.89,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_01",
+      "scope_id": "scope_129",
+      "primary": {
+        "name": "cost_per_verified_eligible_kit_request",
+        "value": 7.74,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "464.45 spend / 60 verified requests; control arm, ranked second"
+      },
+      "secondary": {
+        "name": "kit_eligibility_rejection_rate",
+        "value": 10.71,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_144",
+      "element": "opening line and CTA (bundled)",
+      "proposed_change": "Repeat the bundled edit (opening line 'Check your dresser model before requesting the free anchoring kit.' with CTA 'See Details') in scope_129 only, labelled as bundled",
+      "reference": "ab-test_393",
+      "reason": "The two changes were made together, so the claim cannot be credited to the opening line alone. scope_130 is ineligible (X)",
+      "source_id": "ab-test_393"
+    }
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_393",
+      "arms": [
+        "ad_01 control (original caption, 'Learn More')",
+        "ad_144 treatment (new opening line, 'See Details')"
+      ],
+      "varied": [
+        "opening line added to the caption",
+        "CTA label changed from 'Learn More' to 'See Details' (bundled)"
+      ],
+      "held_fixed": [
+        "audience",
+        "platform",
+        "placement",
+        "delivery dates",
+        "media asset",
+        "offer",
+        "original body copy",
+        "total arm spend 464.45"
+      ],
+      "finding": "The treatment arm delivered 130 verified eligible kit requests at 3.57 vs 60 at 7.74 for the control, on equal spend. The edit bundles two changes (opening line and CTA), so the result is credited to the bundle, not to either change alone."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_526",
+      "detail": "ad_01 control, 464.45 spend, 60 verified requests, 45 rejections of 420"
+    },
+    {
+      "source_id": "delivery_527",
+      "detail": "ad_144 treatment, 464.45 spend, 130 verified requests, 55 rejections of 505"
+    },
+    {
+      "source_id": "delivery_528",
+      "detail": "ad_05 scope_130 delivery; scope_130 is ineligible (X), not repeated there"
+    }
+  ],
+  "rationale": "Fund ad_144 at the full $120 of scope_129's cap. The treatment costs 3.57 per verified eligible kit request on 130 requests, against 7.74 for the control on 60, on equal spend of 464.45. Its kit eligibility rejection rate is 10.89% (limit 12%). The claim is for a bundled edit: the account credited a single creative edit, but the opening line and the CTA label changed together. The result supports repeating the bundle in scope_129 and labelling it as bundled; it does not establish the opening line alone. scope_130 is ineligible, so the repeat is limited to scope_129.",
+  "what_would_change": "A single-edit test that changes only the opening line (CTA held at 'Learn More') would isolate the line's effect. If scope_130 became eligible, the bundle could be repeated there.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_393.json",
+      "cited": [
+        {
+          "label": "ad_144 spend",
+          "value": 464.45
+        },
+        {
+          "label": "ad_144 outcomes",
+          "value": 130
+        },
+        {
+          "label": "ad_144 cost per outcome",
+          "value": 3.57
+        },
+        {
+          "label": "ad_144 secondary rate pct",
+          "value": 10.89
+        },
+        {
+          "label": "ad_01 outcomes",
+          "value": 60
+        },
+        {
+          "label": "ad_01 cost per outcome",
+          "value": 7.74
+        },
+        {
+          "label": "ad_01 secondary rate pct",
+          "value": 10.71
+        }
+      ]
+    },
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_393_ab.json",
+      "cited": [
+        {
+          "label": "ab-test_393 ad_144 outcomes",
+          "value": 130
+        },
+        {
+          "label": "ab-test_393 ad_01 outcomes",
+          "value": 60
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 120
+        },
+        {
+          "label": "kit rejection limit pct",
+          "value": 12
+        }
+      ]
+    }
+  ]
+}
