@@ -1,0 +1,169 @@
+{
+  "case_id": "case_151",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-21",
+  "budget_usd": 155,
+  "objective": "net_value",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_124",
+      "scope_id": "scope_394",
+      "allocation_usd": 155
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_124",
+      "scope_id": "scope_394",
+      "primary": {
+        "name": "net_contribution_per_usd_spent",
+        "value": 4.97,
+        "unit": "USD per USD",
+        "status": "confirmed",
+        "derived": true,
+        "note": "42 x 77 / 541.24 = 5.97 gross per $; minus 1 = 4.97 net per $"
+      },
+      "secondary": {
+        "name": "coastal_collection_return_rate",
+        "value": 6.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_123",
+      "scope_id": "scope_394",
+      "primary": {
+        "name": "net_contribution_per_usd_spent",
+        "value": 7.69,
+        "unit": "USD per USD",
+        "status": "confirmed",
+        "derived": true,
+        "note": "42 x 112 / 541.24 = 8.69 gross per $; minus 1 = 7.69 net per $ before the return cap; not funded because of the cap"
+      },
+      "secondary": {
+        "name": "coastal_collection_return_rate",
+        "value": 9.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": false
+      }
+    },
+    {
+      "ad_variant_id": "ad_123",
+      "scope_id": "scope_395",
+      "primary": {
+        "name": "net_contribution_per_usd_spent",
+        "value": 8.56,
+        "unit": "USD per USD",
+        "status": "confirmed",
+        "derived": true,
+        "note": "42 x 154 / 676.55 = 9.56 gross per $; minus 1 = 8.56 net per $; scope not eligible"
+      },
+      "secondary": {
+        "name": "coastal_collection_return_rate",
+        "value": 7.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_124",
+      "element": "creative version",
+      "proposed_change": "Fund ad_124 in New York as the Coastal Collection creative for the next $155.",
+      "reference": null,
+      "reason": "The only creative in the eligible New York scope that passes the 8% return cap (6.0%) with positive net contribution per dollar.",
+      "source_id": "delivery_915"
+    },
+    {
+      "ad_variant_id": "ad_123",
+      "element": "creative version",
+      "proposed_change": "Do not fund ad_123 in New York: its return rate (9.0%) fails the 8% cap, even though it has the most retained orders in the scope.",
+      "reference": null,
+      "reason": "Protected metric fails.",
+      "source_id": "delivery_914"
+    }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_915",
+      "detail": "ad_124 New York: 541.24 spend, 77 retained orders, 7.03 each; 18 of 300 returns (6.0%)"
+    },
+    {
+      "source_id": "delivery_914",
+      "detail": "ad_123 New York: 541.24 spend, 112 retained orders, 4.83 each; 36 of 400 returns (9.0%) fails the 8% cap"
+    },
+    {
+      "source_id": "delivery_916",
+      "detail": "ad_123 Massachusetts (scope_395, eligible 0): 4.39 each; not eligible"
+    },
+    {
+      "source_id": "scope_394",
+      "detail": "New York eligible, max spend 155"
+    }
+  ],
+  "rationale": "Fund ad_124 in New York with the full $155. The objective is net contribution after returns and spend, and each retained order is worth $42. ad_123 has more retained orders (112) and a higher gross contribution, but its return rate (9.0%) fails the 8% cap, so it is excluded. ad_124 has 77 retained orders at 7.03 each and a 6.0% return rate under the cap, with positive net contribution (4.97 per dollar). Massachusetts is not eligible.",
+  "what_would_change": "If ad_124's return rate settles above 8%, the placement would hold. If ad_123's return rate falls to 8% or below on a settled window, it would have the higher net contribution and could take the budget.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_151_ab.json",
+      "cited": [
+        {
+          "label": "ad_124 cost",
+          "value": 7.03
+        },
+        {
+          "label": "ad_124 return rate",
+          "value": 6.0
+        },
+        {
+          "label": "ad_124 retained orders",
+          "value": 77
+        },
+        {
+          "label": "ad_123 return rate",
+          "value": 9.0
+        },
+        {
+          "label": "ad_123 retained orders",
+          "value": 112
+        },
+        {
+          "label": "ad_123 Massachusetts cost",
+          "value": 4.39
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "outcome value",
+          "value": 42
+        },
+        {
+          "label": "budget",
+          "value": 155
+        },
+        {
+          "label": "return cap",
+          "value": 8
+        }
+      ]
+    }
+  ]
+}

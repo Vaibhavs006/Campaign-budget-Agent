@@ -1,0 +1,53 @@
+{
+  "case_id": "case_147",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-17",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_55", "scope_id": "scope_391", "allocation_usd": 130}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_55", "scope_id": "scope_391",
+      "primary": {"name": "cost_per_attended_qualified_demo", "value": 5.49, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "qualified_demo_no_show_rate", "value": 18.0, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 20, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_54", "scope_id": "scope_391",
+      "primary": {"name": "cost_per_attended_qualified_demo", "value": 4.05, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "qualified_demo_no_show_rate", "value": 21.0, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 20, "meets_limit": false}
+    },
+    {
+      "ad_variant_id": "ad_54", "scope_id": "scope_392",
+      "primary": {"name": "cost_per_attended_qualified_demo", "value": 3.84, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "qualified_demo_no_show_rate", "value": 19.0, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 20, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_55", "element": "creative version",
+     "proposed_change": "Fund ad_55 as the creative for the Northeast finance placement.",
+     "reference": null,
+     "reason": "The cheapest option that passes the 20% no-show cap in the eligible scope (5.49 on 56 demos, 18.0% no-shows). ad_54 is cheaper (4.05) but its 21.0% no-show rate fails the cap.",
+     "source_id": "delivery_910"}
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_910", "detail": "ad_55 Northeast (scope_391): 307.44 spend, 56 attended demos, 5.49 each; 18 of 100 no-shows (18.0%)"},
+    {"source_id": "delivery_909", "detail": "ad_54 Northeast (scope_391): 4.05 each on 76 demos, but 42 of 200 no-shows (21.0%) fails the 20% cap"},
+    {"source_id": "delivery_911", "detail": "ad_54 West Coast (scope_392, eligible 0): 3.84 each, not eligible"},
+    {"source_id": "scope_391", "detail": "Northeast eligible, max spend 130"}
+  ],
+  "rationale": "Fund ad_55 in the Northeast with the full $130. ad_54 has the lower cost per attended demo (4.05 against 5.49), but its no-show rate (21.0%) breaks the 20% cap. ad_55 passes at 18.0% with 56 attended demos. The West Coast placement is not eligible.",
+  "what_would_change": "If ad_55's no-show rate settles above 20%, the placement has no compliant creative in this scope. If ad_54's no-show rate falls to 20% or below on a settled window, it becomes the cheaper choice.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_147_ab.json",
+     "cited": [{"label": "ad_55 cost", "value": 5.49}, {"label": "ad_55 no-show rate", "value": 18.0}, {"label": "ad_55 demos", "value": 56},
+               {"label": "ad_54 cost", "value": 4.05}, {"label": "ad_54 no-show rate", "value": 21.0}, {"label": "ad_54 West Coast cost", "value": 3.84}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 130}, {"label": "no-show cap", "value": 20}]}
+  ]
+}

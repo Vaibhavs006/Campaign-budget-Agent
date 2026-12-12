@@ -1,0 +1,44 @@
+{
+  "case_id": "case_148",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-20",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_47", "scope_id": "scope_722", "allocation_usd": 60}
+  ],
+  "unallocated_budget_usd": 60,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_47", "scope_id": "scope_722",
+      "primary": {"name": "cost_per_unique_confirmed_guide_download", "value": 8.28, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "failed_guide_delivery_rate", "value": 5.73, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_46", "scope_id": "scope_721",
+      "primary": {"name": "cost_per_unique_confirmed_guide_download", "value": 5.52, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "failed_guide_delivery_rate", "value": 5.56, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "ad-limit_181", "detail": "Updated operations approval for ad_46 in the Northeast: capacity 0, effective 2026-08-19, not transferable; supersedes the $120 provisional"},
+    {"source_id": "ad-limit_180", "detail": "Provisional $120 for ad_46 superseded by the 08-19 approval"},
+    {"source_id": "ad-limit_183", "detail": "Approved local backup capacity of $60 for ad_47 in the West Coast (effective 2026-08-19)"},
+    {"source_id": "delivery_1412", "detail": "ad_46 Northeast: 496.85 spend, 90 confirmed downloads, 5.52 each; 18 of 324 failures (5.56%)"},
+    {"source_id": "delivery_1413", "detail": "ad_47 West Coast: 496.85 spend, 60 confirmed downloads, 8.28 each; 22 of 384 failures (5.73%)"},
+    {"source_id": "scope_722", "detail": "West Coast eligible, max spend 95"}
+  ],
+  "rationale": "Only $60 of the $120 is usable. The Northeast ad_46 (5.52 per download, 5.56% failures) has no usable capacity: the 19 August approval sets its capacity to zero and supersedes the $120 provisional. The West Coast ad_47 passes the 8% limit (5.73%) and has approved backup capacity of $60, below its $95 scope cap, so $60 goes there. The remaining $60 stays unallocated.",
+  "what_would_change": "A restored Northeast capacity approval would let ad_46 (5.52) take part of the remaining $60. A higher West Coast backup approval would let ad_47 take more.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_148_ab.json",
+     "cited": [{"label": "ad_46 Northeast cost", "value": 5.52}, {"label": "ad_46 failure rate", "value": 5.56}, {"label": "ad_47 cost", "value": 8.28},
+               {"label": "ad_47 failure rate", "value": 5.73}, {"label": "ad_47 backup capacity", "value": 60.0}]},
+    {"tool": "record", "source_id": "ad-limit_181", "cited": [{"label": "ad_46 updated capacity", "value": 0}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 120}, {"label": "failed-delivery cap", "value": 8}]}
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "case_id": "case_149",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-25",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_131", "scope_id": "scope_393", "allocation_usd": 120}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_131", "scope_id": "scope_393",
+      "primary": {"name": "cost_per_verified_first_sandbox_campaign", "value": 5.82, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "first_sandbox_publish_failure_rate", "value": 7.28, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_132", "scope_id": "scope_393",
+      "primary": {"name": "cost_per_verified_first_sandbox_campaign", "value": 11.05, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "first_sandbox_publish_failure_rate", "value": 8.14, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_131", "element": "creative version",
+     "proposed_change": "Fund ad_131 as the Texas creative for the last $120.",
+     "reference": null,
+     "reason": "Lowest confirmed cost per verified first sandbox campaign (5.82 on 19 confirmed campaigns), with a 7.28% publish-failure rate under the limit.",
+     "source_id": "delivery_912"}
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_912", "detail": "ad_131 Texas: 110.51 spend, 19 verified first campaigns, 5.82 each; 11 of 151 failures (7.28%)"},
+    {"source_id": "delivery_913", "detail": "ad_132 Texas: 11.05 each on 10 campaigns; 7 of 86 failures (8.14%); approved ceiling 60 (ad-limit_86)"},
+    {"source_id": "scope_393", "detail": "Texas eligible, max spend 120"}
+  ],
+  "rationale": "Commit the last $120 to ad_131 in Texas. It has 19 confirmed campaigns (above the 8-outcome minimum), 5.82 per verified campaign and a 7.28% failure rate under the 10% limit. ad_132 also clears the minimum but costs almost twice as much (11.05) and is capped at $60, so it is not needed. The scope cap is $120, so the full budget goes to ad_131.",
+  "what_would_change": "If ad_131's failure rate settles above 10%, move the budget to ad_132 up to its $60 ceiling. Scaling from about $110 of historical spend to $120 is a small extrapolation.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_149_ab.json",
+     "cited": [{"label": "ad_131 spend", "value": 110.51}, {"label": "ad_131 confirmed campaigns", "value": 19}, {"label": "ad_131 cost", "value": 5.82},
+               {"label": "ad_131 failure rate", "value": 7.28}, {"label": "ad_132 cost", "value": 11.05}, {"label": "ad_132 ceiling", "value": 60.0}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 120}, {"label": "minimum confirmed outcomes", "value": 8}, {"label": "failure cap", "value": 10}]}
+  ]
+}

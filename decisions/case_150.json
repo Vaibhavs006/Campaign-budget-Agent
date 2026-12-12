@@ -1,0 +1,186 @@
+{
+  "case_id": "case_150",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-17",
+  "budget_usd": 125,
+  "objective": "net_value",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_50",
+      "scope_id": "scope_723",
+      "allocation_usd": 62
+    },
+    {
+      "ad_variant_id": "ad_51",
+      "scope_id": "scope_724",
+      "allocation_usd": 35
+    }
+  ],
+  "unallocated_budget_usd": 28,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_50",
+      "scope_id": "scope_723",
+      "primary": {
+        "name": "net_contribution_per_usd_spent",
+        "value": 7.12,
+        "unit": "USD per USD",
+        "status": "confirmed",
+        "derived": true,
+        "note": "26 x 184 / 589.2 = 8.12 gross per $; minus 1 for spend = 7.12 net per $"
+      },
+      "secondary": {
+        "name": "late_gift_delivery_rate",
+        "value": 5.88,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_51",
+      "scope_id": "scope_723",
+      "primary": {
+        "name": "net_contribution_per_usd_spent",
+        "value": 5.0,
+        "unit": "USD per USD",
+        "status": "confirmed",
+        "derived": true,
+        "note": "26 x 136 / 589.2 = 6.00 gross per $; minus 1 = 5.00 net per $"
+      },
+      "secondary": {
+        "name": "late_gift_delivery_rate",
+        "value": 5.45,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_51",
+      "scope_id": "scope_724",
+      "primary": {
+        "name": "net_contribution_per_usd_spent",
+        "value": 3.65,
+        "unit": "USD per USD",
+        "status": "confirmed",
+        "derived": true,
+        "note": "26 x 112 / 626 = 4.65 gross per $; minus 1 = 3.65 net per $"
+      },
+      "secondary": {
+        "name": "late_gift_delivery_rate",
+        "value": 5.43,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_50",
+      "element": "creative version (Northeast)",
+      "proposed_change": "Fund ad_50 in the Northeast tablet placement, up to its $62 approval.",
+      "reference": null,
+      "reason": "Highest net contribution per dollar in the Northeast (7.12 net per $) with 184 retained playset orders at 3.20 each and 5.88% late deliveries.",
+      "source_id": "delivery_1414"
+    },
+    {
+      "ad_variant_id": "ad_51",
+      "element": "creative version (Midwest)",
+      "proposed_change": "Fund ad_51 in the Midwest mobile placement, up to the $35 scope cap.",
+      "reference": null,
+      "reason": "Positive net contribution (3.65 net per $) with 112 retained orders at 5.59 each and 5.43% late deliveries.",
+      "source_id": "delivery_1416"
+    }
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_1414",
+      "detail": "ad_50 Northeast tablet (scope_723): 589.2 spend, 184 retained orders, 3.20 each; 32 of 544 late (5.88%); approval 62 (ad-limit_184)"
+    },
+    {
+      "source_id": "delivery_1415",
+      "detail": "ad_51 Northeast tablet (scope_723): 589.2 spend, 136 retained orders, 4.33 each; 36 of 660 late (5.45%); approval 62 (ad-limit_185)"
+    },
+    {
+      "source_id": "delivery_1416",
+      "detail": "ad_51 Midwest mobile (scope_724): 626 spend, 112 retained orders, 5.59 each; 49 of 903 late (5.43%); scope cap 35"
+    },
+    {
+      "source_id": "scope_723",
+      "detail": "Northeast tablet eligible, max spend 62 shared by ad_50 and ad_51"
+    },
+    {
+      "source_id": "scope_724",
+      "detail": "Midwest mobile eligible, max spend 35"
+    }
+  ],
+  "rationale": "Fund the two markets where the delivery results support it. In the Northeast, ad_50 has the highest net contribution per dollar (7.12) and takes the scope's $62, the shared cap that ad_51 also needs, so ad_51 gets no Northeast room. In the Midwest, ad_51 is supported (3.65 net per $, 5.43% late) and takes its $35 scope cap. Both pass the 8% late-delivery limit. Total allocation is $97 and $28 stays unallocated. The net figures use the $26 value per order from the request and the delivery results; the deck's credit is not used as evidence.",
+  "what_would_change": "A higher Northeast cap would let ad_51 take room there, since its 5.00 net per dollar is also positive. If ad_50's late-delivery rate rises above 8%, move to ad_51 in the Northeast within its approval.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_150_ab.json",
+      "cited": [
+        {
+          "label": "ad_50 Northeast spend",
+          "value": 589.2
+        },
+        {
+          "label": "ad_50 retained orders",
+          "value": 184
+        },
+        {
+          "label": "ad_50 cost",
+          "value": 3.2
+        },
+        {
+          "label": "ad_51 Northeast retained orders",
+          "value": 136
+        },
+        {
+          "label": "ad_51 Midwest retained orders",
+          "value": 112
+        },
+        {
+          "label": "ad_51 Midwest spend",
+          "value": 626.0
+        },
+        {
+          "label": "ad_51 Midwest late rate",
+          "value": 5.43
+        },
+        {
+          "label": "ad_50 late rate",
+          "value": 5.88
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 125
+        },
+        {
+          "label": "contribution per order",
+          "value": 26
+        },
+        {
+          "label": "late-delivery cap",
+          "value": 8
+        }
+      ]
+    }
+  ]
+}
