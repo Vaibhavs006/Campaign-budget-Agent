@@ -1,0 +1,191 @@
+{
+  "case_id": "case_550",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-19",
+  "budget_usd": 125,
+  "objective": "max_confirmed_outcomes",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_145",
+      "scope_id": "scope_131",
+      "allocation_usd": 125
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_145",
+      "scope_id": "scope_131",
+      "primary": {
+        "name": "cost_per_net_fulfilled_featured_apple_unit",
+        "value": 5.61,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "864.64 spend / 154 net fulfilled units in Twin Cities; treatment with the opening line; scope cap 125"
+      },
+      "secondary": {
+        "name": "late_gift_fulfillment_rate",
+        "value": 5.36,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 6,
+        "meets_limit": true,
+        "note": "42 late of 784"
+      }
+    },
+    {
+      "ad_variant_id": "ad_09",
+      "scope_id": "scope_131",
+      "primary": {
+        "name": "cost_per_net_fulfilled_featured_apple_unit",
+        "value": 9.5,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "864.64 spend / 91 net units; control arm of the A/B"
+      },
+      "secondary": {
+        "name": "late_gift_fulfillment_rate",
+        "value": 5.49,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 6,
+        "meets_limit": true,
+        "note": "35 late of 637"
+      }
+    },
+    {
+      "ad_variant_id": "ad_11",
+      "scope_id": "scope_132",
+      "primary": {
+        "name": "cost_per_net_fulfilled_featured_apple_unit",
+        "value": 3.89,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "scope_132 is ineligible (X); excluded"
+      },
+      "secondary": {
+        "name": "late_gift_fulfillment_rate",
+        "value": 4.84,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 6,
+        "meets_limit": true,
+        "note": "39 late of 806"
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_145",
+      "element": "opening line in Twin Cities",
+      "proposed_change": "Apply the opening-line edit (the caption opens with the added line) to the Twin Cities Target ad before the next flight.",
+      "reference": "ab-test_550 arm_02 vs arm_01 in scope_131",
+      "reason": "The only changed element is the added opening line; the arms share audience, placement, media, offer, original body copy and delivery dates, so the 154 vs 91 net units is credited to that one edit."
+    }
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_550",
+      "arms": [
+        "arm_01 ad_09: existing copy (control, delivery_529)",
+        "arm_02 ad_145: existing copy with added opening line (treatment, delivery_530)"
+      ],
+      "varied": [
+        "added opening line only"
+      ],
+      "held_fixed": [
+        "audience eligibility",
+        "platform and placement",
+        "media asset",
+        "offer",
+        "original body copy",
+        "delivery dates"
+      ],
+      "finding": "Treatment ad_145 gives 154 net fulfilled featured Apple units on 864.64 spend (5.61 each) vs 91 for the control ad_09 (9.50 each), with the late rate at 5.36% (limit 6%), within the limit.",
+      "estimated_cost_usd": 0,
+      "available_for_test_usd": 0,
+      "fits_budget": true,
+      "feasibility": "Completed single-edit comparison; no new spend."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "ab-test_550",
+      "detail": "single-edit opening-line test in Twin Cities scope_131, held fixed on audience, placement, media, offer, body copy"
+    },
+    {
+      "source_id": "delivery_530",
+      "detail": "ad_145 scope_131 treatment delivery: 864.64 spend, 154 net units, 42 late of 784"
+    },
+    {
+      "source_id": "delivery_529",
+      "detail": "ad_09 scope_131 control delivery: 864.64 spend, 91 net units, 35 late of 637"
+    },
+    {
+      "source_id": "delivery_531",
+      "detail": "ad_11 scope_132 delivery: ineligible (X), excluded"
+    }
+  ],
+  "rationale": "Yes, the team can apply the proposed edit in Twin Cities before the next flight. The A/B is a clean single-edit test: the treatment only adds an opening line, and the arms share audience, placement, media, offer, body copy and dates. The treatment ad_145 produces 154 net fulfilled featured Apple units on 864.64 spend (5.61 per unit) against 91 for the control (9.50 per unit), and its late-fulfillment rate is 5.36%, under the 6% limit. Fund ad_145 in scope_131 at the full $125 (the cap). ad_11 in scope_132 is cheaper (3.89), but that market is ineligible and is excluded.",
+  "what_would_change": "If the late-fulfillment rate for ad_145 rose above 6% in the next flight, the edit would need review before scaling.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_550_ab.json",
+      "cited": [
+        {
+          "label": "ad_145 outcomes",
+          "value": 154
+        },
+        {
+          "label": "ad_09 outcomes",
+          "value": 91
+        },
+        {
+          "label": "ad_145 spend",
+          "value": 864.64
+        }
+      ]
+    },
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_550.json",
+      "cited": [
+        {
+          "label": "ad_145 cost per outcome",
+          "value": 5.61
+        },
+        {
+          "label": "ad_09 cost per outcome",
+          "value": 9.5
+        },
+        {
+          "label": "ad_145 secondary rate pct",
+          "value": 5.36
+        },
+        {
+          "label": "ad_11 scope_132 cost per outcome",
+          "value": 3.89
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 125
+        },
+        {
+          "label": "late limit pct",
+          "value": 6
+        }
+      ]
+    }
+  ]
+}

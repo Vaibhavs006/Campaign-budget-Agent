@@ -1,0 +1,144 @@
+{
+  "case_id": "case_553",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-15",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_139",
+      "scope_id": "scope_615",
+      "allocation_usd": 130
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_139",
+      "scope_id": "scope_615",
+      "primary": {
+        "name": "cost_per_first_verified_assigned_workflow_after_install",
+        "value": 4.6,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "386.16 spend / 84 verified workflows in the eligible market; scope cap 130"
+      },
+      "secondary": {
+        "name": "workflow_verification_failure_rate",
+        "value": 12.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true,
+        "note": "45 failed of 375; passes at exactly the 12% cap, zero margin"
+      }
+    },
+    {
+      "ad_variant_id": "ad_140",
+      "scope_id": "scope_615",
+      "primary": {
+        "name": "cost_per_first_verified_assigned_workflow_after_install",
+        "value": 6.03,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "386.16 spend / 64 verified workflows; costs more than ad_139"
+      },
+      "secondary": {
+        "name": "workflow_verification_failure_rate",
+        "value": 10.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true,
+        "note": "39 failed of 390"
+      }
+    },
+    {
+      "ad_variant_id": "ad_139",
+      "scope_id": "scope_616",
+      "primary": {
+        "name": "cost_per_first_verified_assigned_workflow_after_install",
+        "value": 4.47,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "scope_616 is ineligible (X); excluded"
+      },
+      "secondary": {
+        "name": "workflow_verification_failure_rate",
+        "value": 11.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true,
+        "note": "44 failed of 400"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_1251",
+      "detail": "ad_139 scope_615 delivery: 386.16 spend, 84 verified workflows, 45 failed of 375"
+    },
+    {
+      "source_id": "delivery_1252",
+      "detail": "ad_140 scope_615 delivery: 386.16 spend, 64 verified workflows, 39 failed of 390"
+    },
+    {
+      "source_id": "delivery_1253",
+      "detail": "ad_139 scope_616 delivery: ineligible (X), excluded"
+    }
+  ],
+  "rationale": "Fund ad_139 in scope_615 at the full $130. It gives the lowest cost per first verified assigned workflow (4.60 on 84 verified workflows). Its verification failure rate is exactly 12.0% (45 of 375), which meets the limit with zero margin; the rule passes equality, but this is flagged as a tight result. ad_140 is a safer fallback at 10.0% but costs 6.03 per workflow. Because it sits on the limit, the failure rate should be checked early in the flight. scope_616 is ineligible, so its 4.47 is excluded.",
+  "what_would_change": "If ad_139's failure rate moved above 12% in the flight, ad_140 (10.0%, 6.03 per workflow) would be the replacement in scope_615.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_553.json",
+      "cited": [
+        {
+          "label": "ad_139 cost per outcome",
+          "value": 4.6
+        },
+        {
+          "label": "ad_140 cost per outcome",
+          "value": 6.03
+        },
+        {
+          "label": "ad_139 secondary rate pct",
+          "value": 12.0
+        },
+        {
+          "label": "ad_140 secondary rate pct",
+          "value": 10.0
+        },
+        {
+          "label": "ad_139 spend",
+          "value": 386.16
+        },
+        {
+          "label": "ad_139 outcomes",
+          "value": 84
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 130
+        },
+        {
+          "label": "failure limit pct",
+          "value": 12
+        }
+      ]
+    }
+  ]
+}

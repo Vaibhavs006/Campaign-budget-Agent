@@ -1,0 +1,144 @@
+{
+  "case_id": "case_551",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-10",
+  "budget_usd": 125,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_136",
+      "scope_id": "scope_613",
+      "allocation_usd": 125
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_136",
+      "scope_id": "scope_613",
+      "primary": {
+        "name": "cost_per_first_submitted_review_of_passing_agent_change",
+        "value": 6.03,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "307.74 spend / 51 submitted reviews; the only option in the eligible market that passes the failure cap; scope cap 125"
+      },
+      "secondary": {
+        "name": "first_exercise_test_failure_rate",
+        "value": 10.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true,
+        "note": "26 failed of 260"
+      }
+    },
+    {
+      "ad_variant_id": "ad_135",
+      "scope_id": "scope_613",
+      "primary": {
+        "name": "cost_per_first_submitted_review_of_passing_agent_change",
+        "value": 4.66,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "307.74 spend / 66 reviews; cheaper but its failure rate fails the 12% cap, not funded"
+      },
+      "secondary": {
+        "name": "first_exercise_test_failure_rate",
+        "value": 13.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": false,
+        "note": "26 failed of 200"
+      }
+    },
+    {
+      "ad_variant_id": "ad_135",
+      "scope_id": "scope_614",
+      "primary": {
+        "name": "cost_per_first_submitted_review_of_passing_agent_change",
+        "value": 4.58,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "scope_614 is ineligible (X); excluded"
+      },
+      "secondary": {
+        "name": "first_exercise_test_failure_rate",
+        "value": 11.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true,
+        "note": "33 failed of 300"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_1249",
+      "detail": "ad_136 scope_613 delivery: 307.74 spend, 51 reviews, 26 failed of 260"
+    },
+    {
+      "source_id": "delivery_1248",
+      "detail": "ad_135 scope_613 delivery: 307.74 spend, 66 reviews, 26 failed of 200 (13.0%), fails the 12% cap"
+    },
+    {
+      "source_id": "delivery_1250",
+      "detail": "ad_135 scope_614 delivery: ineligible (X), excluded"
+    }
+  ],
+  "rationale": "Fund ad_136 in scope_613 at the full $125. ad_135 is cheaper per review (4.66 vs 6.03) but its first exercise test failure rate is 13.0% (26 of 200), above the 12% cap, so it cannot be funded. ad_136 passes at 10.0% (26 of 260). The eligible market, scope_613, is the only usable one; scope_614 is ineligible even though ad_135 looks cheaper there (4.58).",
+  "what_would_change": "If ad_135's failure rate fell to 12% or lower on a larger sample, it would be the cheaper option to fund.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_551.json",
+      "cited": [
+        {
+          "label": "ad_136 cost per outcome",
+          "value": 6.03
+        },
+        {
+          "label": "ad_135 cost per outcome",
+          "value": 4.66
+        },
+        {
+          "label": "ad_135 secondary rate pct",
+          "value": 13.0
+        },
+        {
+          "label": "ad_136 secondary rate pct",
+          "value": 10.0
+        },
+        {
+          "label": "ad_136 spend",
+          "value": 307.74
+        },
+        {
+          "label": "ad_136 outcomes",
+          "value": 51
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 125
+        },
+        {
+          "label": "test failure limit pct",
+          "value": 12
+        }
+      ]
+    }
+  ]
+}
