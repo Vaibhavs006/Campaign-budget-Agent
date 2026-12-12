@@ -1,0 +1,52 @@
+{
+  "case_id": "case_256",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-18",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_86", "scope_id": "scope_800", "allocation_usd": 60},
+    {"ad_variant_id": "ad_86", "scope_id": "scope_801", "allocation_usd": 35}
+  ],
+  "unallocated_budget_usd": 25,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_86", "scope_id": "scope_800",
+      "primary": {"name": "cost_per_completed_first_app_order", "value": 4.08, "unit": "USD per order", "status": "confirmed",
+                  "note": "1027.56 spend / 252 first paid delivered eligible app orders; ceiling 60 (ad-limit_230)"},
+      "secondary": {"name": "first_order_delivery_failure_rate", "value": 7.14, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_86", "scope_id": "scope_801",
+      "primary": {"name": "cost_per_completed_first_app_order", "value": 7.58, "unit": "USD per order", "status": "confirmed",
+                  "note": "Pune: 1091.88 spend / 144 orders; no ad-level ceiling, so the scope cap of 35 applies"},
+      "secondary": {"name": "first_order_delivery_failure_rate", "value": 7.41, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_85", "scope_id": "scope_800",
+      "primary": {"name": "cost_per_completed_first_app_order", "value": 5.71, "unit": "USD per order", "status": "confirmed",
+                  "note": "Costlier than ad_86 in the same market; ceiling 60 (ad-limit_231) not used"},
+      "secondary": {"name": "first_order_delivery_failure_rate", "value": 7.65, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_1545", "detail": "ad_86 Hyderabad: 1027.56 spend, 252 first paid delivered eligible orders at 4.08 each, 7.14% failures (120 of 1680); ceiling 60 (ad-limit_230, effective 2026-11-17)"},
+    {"source_id": "delivery_1547", "detail": "ad_86 Pune: 1091.88 spend, 144 orders at 7.58 each, 7.41% failures (72 of 972); Pune scope cap 35"},
+    {"source_id": "delivery_1546", "detail": "ad_85 Hyderabad: 1027.56 spend, 180 orders at 5.71 each, 7.65% failures; ceiling 60 (ad-limit_231)"}
+  ],
+  "rationale": "Fund ad_86 in both approved markets, using the room each market allows. In Hyderabad it has the lowest cost in the market: 252 first paid delivered orders on $1,027.56, which is $4.08 each, against $5.71 for ad_85. It is funded at its ceiling of $60 (ad-limit_230), with a 7.14% delivery failure rate under the 10% cap. In Pune, ad_86 has 144 orders on $1,091.88 ($7.58 each) and a 7.41% failure rate, and no ad-level ceiling applies, so it takes the Pune scope cap of $35. Total allocation is $95 of the $120 budget, which leaves $25 unallocated because the ceilings and caps bind before the budget does. ad_85 is not funded, since ad_86 beats it in the same market.",
+  "what_would_change": "If ad_85's delivery-level result moved below $4.08 per order in Hyderabad, it could replace ad_86 at its $60 ceiling. If the Pune cap or ad_86's ceilings were raised, the remaining $25 could go to the market with the lower cost per order, Hyderabad.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_256_ab.json",
+     "cited": [{"label": "ad_86 Hyderabad cost per order", "value": 4.08}, {"label": "ad_86 Hyderabad orders", "value": 252}, {"label": "ad_86 Hyderabad spend", "value": 1027.56},
+               {"label": "ad_86 Hyderabad failure rate", "value": 7.14}, {"label": "ad_86 Hyderabad ceiling", "value": 60.0},
+               {"label": "ad_85 Hyderabad cost per order", "value": 5.71}, {"label": "ad_86 Pune cost per order", "value": 7.58},
+               {"label": "ad_86 Pune failure rate", "value": 7.41}, {"label": "Pune scope cap", "value": 35.0}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 120}]}
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "case_id": "case_263",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-07",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_61", "scope_id": "scope_459", "allocation_usd": 67}
+  ],
+  "unallocated_budget_usd": 68,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_61", "scope_id": "scope_459",
+      "primary": {"name": "cost_per_first_confirmed_two_channel_cross_post", "value": 7.16, "unit": "USD per cross-post", "status": "confirmed",
+                  "note": "314.84 spend / 44 confirmed cross-posts; ceiling 67 (ad-limit_99)"},
+      "secondary": {"name": "two_channel_publication_failure_rate", "value": 10.11, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 12, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_58", "scope_id": "scope_459",
+      "primary": {"name": "cost_per_first_confirmed_two_channel_cross_post", "value": null, "unit": "USD per cross-post", "status": "pending",
+                  "note": "delivery_1013 (265.16 spend) has no settled confirmed count; 0 confirmed, so no test and not funded"},
+      "secondary": {"name": "two_channel_publication_failure_rate", "value": 10.32, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 12, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_58", "scope_id": "scope_460",
+      "primary": {"name": "cost_per_first_confirmed_two_channel_cross_post", "value": 16.57, "unit": "USD per cross-post", "status": "confirmed",
+                  "note": "US Pacific scope is not eligible (eligible 0); not funded"},
+      "secondary": {"name": "two_channel_publication_failure_rate", "value": 8.77, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 12, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_1014", "detail": "ad_61 US Eastern (scope_459): 314.84 spend, 44 confirmed two-channel cross-posts at 7.16 each, 10.11% failures (36 of 356); ceiling 67 (ad-limit_99, effective 2026-04-06)"},
+    {"source_id": "delivery_1013", "detail": "ad_58 US Eastern (scope_459): 265.16 spend; confirmed count pending (0 settled), 10.32% failures (26 of 252)"},
+    {"source_id": "scope_459", "detail": "US Eastern eligible; no scope cap listed, so ad-limit_99 (67) and the request budget (135) apply"}
+  ],
+  "rationale": "Commit $67 now to ad_61 in US Eastern, its approved ceiling (ad-limit_99). It has 44 confirmed two-channel cross-posts on $314.84, which is $7.16 each, with a 10.11% failure rate under the 12% cap. On the client's question about revising the creative after a disappointing launch: ad_58 in the same scope has no settled confirmed cross-post count yet ($265.16 pending), so the account note does not allow a follow-up test (it needs a settled count of zero, and this count is pending, not zero). The Pacific scope is not eligible, even though ad_58 there is $16.57 per cross-post. The remaining $68 stays unallocated until ad_58 settles.",
+  "what_would_change": "If ad_58 settles with confirmed cross-posts below $7.16 and failures at or below 12%, it could take part of the unallocated $68. If it settles at zero confirmed cross-posts, the account note would allow a follow-up creative test for ad_58. If ad_61's ceiling rises, it could take more of the $68 at $7.16 per cross-post.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_263_ab.json",
+     "cited": [{"label": "ad_61 cost per cross-post", "value": 7.16}, {"label": "ad_61 cross-posts", "value": 44}, {"label": "ad_61 spend", "value": 314.84},
+               {"label": "ad_61 failure rate", "value": 10.11}, {"label": "ad_61 ceiling", "value": 67.0}, {"label": "ad_58 failure rate", "value": 10.32},
+               {"label": "ad_58 Pacific cost per cross-post", "value": 16.57}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 135}]}
+  ]
+}

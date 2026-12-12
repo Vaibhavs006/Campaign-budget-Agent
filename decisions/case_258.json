@@ -1,0 +1,51 @@
+{
+  "case_id": "case_258",
+  "campaign_id": "campaign_23",
+  "as_of": "2026-10-22",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_108", "scope_id": "scope_802", "allocation_usd": 70},
+    {"ad_variant_id": "ad_108", "scope_id": "scope_803", "allocation_usd": 35}
+  ],
+  "unallocated_budget_usd": 35,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_108", "scope_id": "scope_802",
+      "primary": {"name": "cost_per_completed_test_checkout", "value": 6.04, "unit": "USD per checkout", "status": "confirmed",
+                  "note": "483.20 spend / 80 completed test checkouts; ceiling 70 (ad-limit_233)"},
+      "secondary": {"name": "live_mode_misrouting_rate", "value": 0.0, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 2, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_107", "scope_id": "scope_802",
+      "primary": {"name": "cost_per_completed_test_checkout", "value": 9.66, "unit": "USD per checkout", "status": "confirmed",
+                  "note": "483.20 spend / 50 checkouts; costlier than ad_108 in the same scope cap"},
+      "secondary": {"name": "live_mode_misrouting_rate", "value": 0.0, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 2, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_108", "scope_id": "scope_803",
+      "primary": {"name": "cost_per_completed_test_checkout", "value": 14.67, "unit": "USD per checkout", "status": "confirmed",
+                  "note": "513.40 spend / 35 checkouts; Pacific scope cap 35, no ad-level ceiling"},
+      "secondary": {"name": "live_mode_misrouting_rate", "value": 0.0, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 2, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_1549", "detail": "ad_108 US Eastern (scope_802): 483.20 spend, 80 completed test checkouts at 6.04 each, 0 live-mode misroutes of 330; ceiling 70 (ad-limit_233, effective 2026-10-21)"},
+    {"source_id": "delivery_1550", "detail": "ad_108 US Pacific (scope_803): 513.40 spend, 35 completed test checkouts at 14.67 each, 0 misroutes of 330; scope cap 35"},
+    {"source_id": "delivery_1548", "detail": "ad_107 US Eastern (scope_802): 483.20 spend, 50 checkouts at 9.66 each, 0 misroutes; ceiling 70 (ad-limit_232)"}
+  ],
+  "rationale": "Fund ad_108 in both approved markets, using each market's room. In US Eastern, it has 80 completed test checkouts on $483.20, which is $6.04 each, the lowest cost in that scope. The scope's cap of $70 is shared, and ad_108's ceiling is also $70, so it takes the full $70. ad_107 costs $9.66 per checkout in the same scope and gets nothing. In US Pacific, ad_108 has 35 completed checkouts on $513.40 ($14.67 each) and no ad-level ceiling, so it takes the $35 scope cap. Both markets show zero live-mode misrouting, under the 2% cap. Total allocation is $105 of the $140 budget, so $35 stays unallocated because the caps bind before the budget.",
+  "what_would_change": "If the Pacific cap rose, ad_108 at $14.67 per checkout would absorb more, though at a higher cost. If ad_107's cost in US Eastern fell below ad_108's $6.04, it could take part of the Eastern cap.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_258_ab.json",
+     "cited": [{"label": "ad_108 Eastern cost per checkout", "value": 6.04}, {"label": "ad_108 Eastern checkouts", "value": 80}, {"label": "ad_108 Eastern spend", "value": 483.2},
+               {"label": "ad_107 Eastern cost per checkout", "value": 9.66}, {"label": "ad_108 Pacific cost per checkout", "value": 14.67},
+               {"label": "ad_108 Pacific checkouts", "value": 35}, {"label": "ad_108 Pacific spend", "value": 513.4}, {"label": "Eastern ceiling", "value": 70.0}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 140}]}
+  ]
+}

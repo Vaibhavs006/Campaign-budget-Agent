@@ -1,0 +1,56 @@
+{
+  "case_id": "case_257",
+  "campaign_id": "campaign_14",
+  "as_of": "2026-09-17",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_63", "scope_id": "scope_1192", "allocation_usd": 140}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_63", "scope_id": "scope_1192",
+      "primary": {"name": "cost_per_eligible_first_app_open", "value": 7.75, "unit": "USD per open", "status": "confirmed",
+                  "note": "604.38 spend / 78 eligible first app opens; the Battle Royale explainer creative, which the placement approval requires"},
+      "secondary": {"name": "install_eligibility_rejection_rate", "value": 1.67, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 5, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_64", "scope_id": "scope_1192",
+      "primary": {"name": "cost_per_eligible_first_app_open", "value": 7.75, "unit": "USD per open", "status": "confirmed",
+                  "note": "Same cost and open count as ad_63, but the image is a football-season lineup offer, not the Battle Royale explainer; not placement-approved"},
+      "secondary": {"name": "install_eligibility_rejection_rate", "value": 2.27, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 5, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_164", "scope_id": "scope_1193",
+      "primary": {"name": "cost_per_eligible_first_app_open", "value": 6.46, "unit": "USD per open", "status": "confirmed",
+                  "note": "Android scope is not eligible (eligible 0); not funded"},
+      "secondary": {"name": "install_eligibility_rejection_rate", "value": 2.24, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 5, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_64", "element": "image (not placement-approved)",
+     "proposed_change": "Do not run ad_64 in the placement until its image is the Battle Royale explainer. Its current image is the football-season lineup card ('THIS PLAYER WON $50,000 WITH ONE $3 LINEUP').",
+     "reference": "media/draftkings/football-season-app-1321092556798997.jpg (lineup card, not the Battle Royale explainer)",
+     "reason": "The placement review requires the shipped creative to use the Battle Royale first-session explainer. ad_64's copy mentions the first session, but its image does not explain it.",
+     "source_id": "delivery_2117"}
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_2116", "detail": "ad_63 designated area A: 604.38 spend, 78 eligible first app opens at 7.75 each, 1.67% rejections (6 of 360); image 'INTRODUCING BATTLE ROYALE' with copy 'Want to see how Battle Royale works?'"},
+    {"source_id": "delivery_2117", "detail": "ad_64 designated area A: 604.38 spend, 78 opens at 7.75 each, 2.27% rejections (6 of 264); football-season lineup image, not the Battle Royale explainer"},
+    {"source_id": "scope_1192", "detail": "designated area A eligible, max spend 140"}
+  ],
+  "rationale": "Fund ad_63 at $140, the designated area A cap. It is the approved creative: the image reads 'INTRODUCING BATTLE ROYALE' and the copy reads 'Want to see how Battle Royale works?', which is the first-session explainer the placement review requires. It has 78 eligible first app opens on $604.38, which is $7.75 each, with a 1.67% rejection rate under the 5% cap. ad_64 has the same cost and open count, but its image is the football-season lineup offer, so it cannot be placed. On the question of whether a plainer first-session explainer improves opens: the only explainer-type creative (ad_63) and the first-session copy on ad_64 produced identical results (78 each at $7.75), so the data shows no lift from the wording. The designated area B scope is not eligible.",
+  "what_would_change": "If ad_64's image were replaced with the Battle Royale explainer and the placement approved, it could share the cap at the same $7.75 per open. A plain first-session explainer test would need an arm that changes only the explainer wording on the approved image.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_257_ab.json",
+     "cited": [{"label": "ad_63 cost per open", "value": 7.75}, {"label": "ad_63 opens", "value": 78}, {"label": "ad_63 spend", "value": 604.38},
+               {"label": "ad_63 rejection rate", "value": 1.67}, {"label": "ad_64 rejection rate", "value": 2.27}, {"label": "ad_164 area B cost per open", "value": 6.46},
+               {"label": "designated area A cap", "value": 140.0}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 140}]}
+  ]
+}

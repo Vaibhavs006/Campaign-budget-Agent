@@ -1,0 +1,50 @@
+{
+  "case_id": "case_260",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-19",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_47", "scope_id": "scope_457", "allocation_usd": 60}
+  ],
+  "unallocated_budget_usd": 60,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_47", "scope_id": "scope_457",
+      "primary": {"name": "cost_per_unique_confirmed_ai_factory_guide_download", "value": 5.29, "unit": "USD per download", "status": "confirmed",
+                  "note": "190.41 spend / 36 confirmed downloads; ceiling 60 (ad-limit_98)"},
+      "secondary": {"name": "failed_guide_delivery_rate", "value": 5.31, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_46", "scope_id": "scope_457",
+      "primary": {"name": "cost_per_unique_confirmed_ai_factory_guide_download", "value": null, "unit": "USD per download", "status": "pending",
+                  "note": "delivery_1010 (160.35 spend) has no settled confirmed download count; 0 confirmed, so not funded"},
+      "secondary": {"name": "failed_guide_delivery_rate", "value": 5.52, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_46", "scope_id": "scope_458",
+      "primary": {"name": "cost_per_unique_confirmed_ai_factory_guide_download", "value": 13.36, "unit": "USD per download", "status": "confirmed",
+                  "note": "West Coast scope is not eligible (eligible 0); not funded"},
+      "secondary": {"name": "failed_guide_delivery_rate", "value": 5.17, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_1011", "detail": "ad_47 Northeast: 190.41 spend, 36 confirmed downloads at 5.29 each, 5.31% failed deliveries (12 of 226); ceiling 60 (ad-limit_98, effective 2026-08-18)"},
+    {"source_id": "delivery_1010", "detail": "ad_46 Northeast: 160.35 spend; confirmed download count pending (0 settled), 5.52% failed deliveries (16 of 290)"},
+    {"source_id": "scope_457", "detail": "Northeast eligible, max spend 120"}
+  ],
+  "rationale": "Commit $60 now to ad_47 in the Northeast, its approved ceiling (ad-limit_98). It has 36 confirmed unique downloads on $190.41, which is $5.29 each, and a 5.31% failed-delivery rate under the 8% cap. On the client's question about revising the creative after a disappointing launch: ad_46 has no settled download count yet (its $160.35 is pending), so it is not a proven underperformer, and the account note allows a follow-up test only when the settled count is zero. Because the count is pending, not zero, no test is recommended. The West Coast scope is not eligible. The remaining $60 stays unallocated until ad_46 settles.",
+  "what_would_change": "If ad_46 settles with at least one confirmed download and a cost below $5.29, it could take part of the unallocated $60. If it settles at zero confirmed downloads, the account note would allow a follow-up creative test for ad_46.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_260_ab.json",
+     "cited": [{"label": "ad_47 cost per download", "value": 5.29}, {"label": "ad_47 downloads", "value": 36}, {"label": "ad_47 spend", "value": 190.41},
+               {"label": "ad_47 failed rate", "value": 5.31}, {"label": "ad_47 ceiling", "value": 60.0}, {"label": "ad_46 failed rate", "value": 5.52},
+               {"label": "ad_46 West Coast cost per download", "value": 13.36}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 120}]}
+  ]
+}
