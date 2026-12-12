@@ -1,0 +1,159 @@
+{
+  "case_id": "case_575",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-14",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_34",
+      "scope_id": "scope_1029",
+      "allocation_usd": 75
+    }
+  ],
+  "unallocated_budget_usd": 75,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_34",
+      "scope_id": "scope_1029",
+      "primary": {
+        "name": "cost_per_retained_eligible_stack_case_order",
+        "value": 3.26,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "521.36 spend / 160 retained orders; placement approval ad-limit_450 at 75 = shared scope cap 75"
+      },
+      "secondary": {
+        "name": "eligible_case_return_rate",
+        "value": 8.51,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "32 returned of 376"
+      }
+    },
+    {
+      "ad_variant_id": "ad_33",
+      "scope_id": "scope_1029",
+      "primary": {
+        "name": "cost_per_retained_eligible_stack_case_order",
+        "value": 4.66,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "521.36 spend / 112 retained orders; costs more than ad_34 and shares the 75 cap"
+      },
+      "secondary": {
+        "name": "eligible_case_return_rate",
+        "value": 7.55,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "80 returned of 1060"
+      }
+    },
+    {
+      "ad_variant_id": "ad_34",
+      "scope_id": "scope_1030",
+      "primary": {
+        "name": "cost_per_retained_eligible_stack_case_order",
+        "value": 6.29,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "553.92 spend / 88 retained orders; eligible market but no placement approval visible for ad_34 here, so not fundable"
+      },
+      "secondary": {
+        "name": "eligible_case_return_rate",
+        "value": 7.76,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "108 returned of 1392"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_450",
+      "detail": "ad_34 scope_1029 placement approval 75, effective 2026-05-13"
+    },
+    {
+      "source_id": "ad-limit_451",
+      "detail": "ad_33 scope_1029 placement approval 75, effective 2026-05-13; shares the scope cap"
+    },
+    {
+      "source_id": "delivery_1877",
+      "detail": "ad_34 scope_1029 delivery: 521.36 spend, 160 retained orders, 32 returned of 376"
+    },
+    {
+      "source_id": "delivery_1879",
+      "detail": "ad_34 scope_1030 delivery: 553.92 spend, 88 retained orders, no visible approval"
+    }
+  ],
+  "rationale": "Fund ad_34 in scope_1029 at $75, the shared cap that both approvals (ad-limit_450 and ad-limit_451) sit under. It is the cheapest retained eligible case order (3.26 on 160 orders) and passes the 10% return limit at 8.51%. ad_33 costs more (4.66) and shares the same 75 cap, so it gets nothing there. The second eligible market, scope_1030, has ad_34 at 6.29, but no placement approval is visible for ad_34 there, so that room cannot be used. The remaining $75 is unallocated until such an approval exists.",
+  "what_would_change": "A visible placement approval for ad_34 in scope_1030 would let up to $75 go there, at 6.29 per order.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_575.json",
+      "cited": [
+        {
+          "label": "ad_34 cost per outcome",
+          "value": 3.26
+        },
+        {
+          "label": "ad_33 cost per outcome",
+          "value": 4.66
+        },
+        {
+          "label": "ad_34 spend",
+          "value": 521.36
+        },
+        {
+          "label": "ad_34 outcomes",
+          "value": 160
+        },
+        {
+          "label": "ad_34 secondary rate pct",
+          "value": 8.51
+        },
+        {
+          "label": "ad_34 scope_1030 cost per outcome",
+          "value": 6.29
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_450",
+      "cited": [
+        {
+          "label": "ad_34 approval",
+          "value": 75
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 150
+        },
+        {
+          "label": "return limit pct",
+          "value": 10
+        }
+      ]
+    }
+  ]
+}

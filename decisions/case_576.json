@@ -1,0 +1,146 @@
+{
+  "case_id": "case_576",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-08",
+  "budget_usd": 135,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_61",
+      "scope_id": "scope_1032",
+      "allocation_usd": 67
+    }
+  ],
+  "unallocated_budget_usd": 68,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_61",
+      "scope_id": "scope_1032",
+      "primary": {
+        "name": "cost_per_first_confirmed_two_channel_cross_post",
+        "value": 7.17,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "465.85 spend / 65 workspaces confirmed live on both channels; local backup approval ad-limit_455 at 67"
+      },
+      "secondary": {
+        "name": "two_channel_publication_failure_rate",
+        "value": 9.21,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true,
+        "note": "35 failed of 380"
+      }
+    },
+    {
+      "ad_variant_id": "ad_58",
+      "scope_id": "scope_1031",
+      "primary": {
+        "name": "cost_per_first_confirmed_two_channel_cross_post",
+        "value": 4.9,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "465.85 spend / 95 workspaces; cheapest, but the latest visible approval is 0 (ad-limit_453, effective 04-07; local, cannot be transferred), so not fundable; the 135 release (04-12) is after the as-of"
+      },
+      "secondary": {
+        "name": "two_channel_publication_failure_rate",
+        "value": 8.75,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true,
+        "note": "35 failed of 400"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_455",
+      "detail": "ad_61 scope_1032 approved local backup 67, effective 2026-04-07"
+    },
+    {
+      "source_id": "ad-limit_453",
+      "detail": "ad_58 scope_1031 updated operations approval 0, effective 2026-04-07; local, cannot be transferred"
+    },
+    {
+      "source_id": "ad-limit_454",
+      "detail": "ad_58 scope_1031 next release 135, effective 2026-04-12, after the as-of; ignored"
+    },
+    {
+      "source_id": "ad-limit_452",
+      "detail": "ad_58 scope_1031 provisional 135, effective 2026-04-02; superseded"
+    },
+    {
+      "source_id": "delivery_1881",
+      "detail": "ad_61 scope_1032 delivery: 465.85 spend, 65 confirmed cross-posts, 35 failed of 380"
+    },
+    {
+      "source_id": "delivery_1880",
+      "detail": "ad_58 scope_1031 delivery: 465.85 spend, 95 confirmed cross-posts, 35 failed of 400"
+    }
+  ],
+  "rationale": "Only $67 of additional spend can be used, on ad_61 in scope_1032, its approved local backup capacity (ad-limit_455). ad_58 is cheaper (4.90 per workspace) but its latest visible approval is 0 (ad-limit_453, effective 04-07), since its workspaces cannot be transferred; the 135 release starts 04-12, after the cutoff, and the provisional 135 is superseded. ad_61 gives 7.17 per workspace confirmed live on both channels (65 on 465.85), with a 9.21% publication failure rate (limit 12%). The remaining $68 is unallocated.",
+  "what_would_change": "If the 04-12 release for ad_58 were visible before the cutoff, its 135 approval would let it take the $68 remainder at 4.90 per workspace.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_576.json",
+      "cited": [
+        {
+          "label": "ad_61 cost per outcome",
+          "value": 7.17
+        },
+        {
+          "label": "ad_58 cost per outcome",
+          "value": 4.9
+        },
+        {
+          "label": "ad_61 spend",
+          "value": 465.85
+        },
+        {
+          "label": "ad_61 outcomes",
+          "value": 65
+        },
+        {
+          "label": "ad_61 secondary rate pct",
+          "value": 9.21
+        },
+        {
+          "label": "ad_58 secondary rate pct",
+          "value": 8.75
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_455",
+      "cited": [
+        {
+          "label": "ad_61 backup approval",
+          "value": 67
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 135
+        },
+        {
+          "label": "publication failure limit pct",
+          "value": 12
+        }
+      ]
+    }
+  ]
+}

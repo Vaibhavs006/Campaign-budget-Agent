@@ -1,0 +1,188 @@
+{
+  "case_id": "case_578",
+  "campaign_id": "campaign_23",
+  "as_of": "2026-10-21",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_108",
+      "scope_id": "scope_632",
+      "allocation_usd": 70
+    }
+  ],
+  "unallocated_budget_usd": 70,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_108",
+      "scope_id": "scope_632",
+      "primary": {
+        "name": "cost_per_first_completed_assigned_test_mode_checkout",
+        "value": 5.11,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "265.64 spend / 52 completed checkouts; current approved ceiling ad-limit_124 at 70"
+      },
+      "secondary": {
+        "name": "live_mode_misrouting_rate",
+        "value": 0.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 2,
+        "meets_limit": true,
+        "note": "0 of 380"
+      }
+    },
+    {
+      "ad_variant_id": "ad_107",
+      "scope_id": "scope_632",
+      "primary": {
+        "name": "cost_per_first_completed_assigned_test_mode_checkout",
+        "value": null,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "223.68 spend, settled zero completed checkouts (0 of 223.68); no approved ceiling visible, so not funded now"
+      },
+      "secondary": {
+        "name": "live_mode_misrouting_rate",
+        "value": 0.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 2,
+        "meets_limit": true,
+        "note": "0 of 564"
+      }
+    },
+    {
+      "ad_variant_id": "ad_107",
+      "scope_id": "scope_633",
+      "primary": {
+        "name": "cost_per_first_completed_assigned_test_mode_checkout",
+        "value": 13.98,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "scope_633 is ineligible (X); excluded"
+      },
+      "secondary": {
+        "name": "live_mode_misrouting_rate",
+        "value": 0.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 2,
+        "meets_limit": true,
+        "note": "0 of 204"
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_107",
+      "element": "follow-up creative test",
+      "proposed_change": "Run a follow-up creative test for ad_107 only once it has a visible approved ceiling in scope_632; the test is allowed because its current cohort has a settled count of zero (0 completed checkouts on 223.68), not a pending one.",
+      "reference": "delivery_1278",
+      "reason": "The account note allows the follow-up test only at a settled zero, which this cohort is."
+    }
+  ],
+  "comparisons": [
+    {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+        "control: ad_108 (current, funded at 70)",
+        "treatment: ad_107 (disappointing cohort, settled at zero)"
+      ],
+      "varied": [
+        "creative (one ad against the other)"
+      ],
+      "held_fixed": [
+        "audience",
+        "placement",
+        "offer",
+        "destination (test-mode Payment Link)",
+        "CTA",
+        "market scope_632"
+      ],
+      "decision_rule": "Keep ad_107 only if it reaches first completed test-mode checkouts at or below ad_108's 5.11 per checkout while misrouting stays at or below 2%.",
+      "estimated_cost_usd": 0,
+      "available_for_test_usd": 70,
+      "fits_budget": false,
+      "feasibility": "Not funded now: no approved ceiling for ad_107 in scope_632, so the test cannot be placed; the remaining 70 stays unallocated."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_124",
+      "detail": "ad_108 scope_632 current approved ceiling 70, effective 2026-10-20"
+    },
+    {
+      "source_id": "delivery_1278",
+      "detail": "ad_107 scope_632 delivery: 223.68 spend, 0 completed checkouts, settled zero"
+    },
+    {
+      "source_id": "delivery_1279",
+      "detail": "ad_108 scope_632 delivery: 265.64 spend, 52 completed checkouts, 0 misrouted of 380"
+    },
+    {
+      "source_id": "delivery_1280",
+      "detail": "ad_107 scope_633 delivery: ineligible (X), excluded"
+    }
+  ],
+  "rationale": "Commit $70 now, to ad_108 in scope_632, which is its approved ceiling (ad-limit_124). It has 52 completed test-mode checkouts at 5.11 each, with zero misrouting (limit 2%). ad_107 has a settled zero in scope_632 (0 completed checkouts on 223.68), which meets the account note's trigger for a follow-up creative test. But it has no visible approved ceiling there, so the test cannot be placed or funded now. The remaining $70 stays unallocated until a ceiling is approved for the follow-up. ad_107's 13.98 result in scope_633 is ineligible and excluded.",
+  "what_would_change": "An approved ceiling for ad_107 in scope_632 would let the follow-up test run with the remaining $70; ad_107 would need completed checkouts at or below 5.11 per checkout to keep.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_578.json",
+      "cited": [
+        {
+          "label": "ad_108 cost per outcome",
+          "value": 5.11
+        },
+        {
+          "label": "ad_108 spend",
+          "value": 265.64
+        },
+        {
+          "label": "ad_108 outcomes",
+          "value": 52
+        },
+        {
+          "label": "ad_107 spend",
+          "value": 223.68
+        },
+        {
+          "label": "ad_107 scope_633 cost per outcome",
+          "value": 13.98
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_124",
+      "cited": [
+        {
+          "label": "ad_108 ceiling",
+          "value": 70
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 140
+        },
+        {
+          "label": "misrouting limit pct",
+          "value": 2
+        }
+      ]
+    }
+  ]
+}

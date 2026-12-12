@@ -1,0 +1,147 @@
+{
+  "case_id": "case_577",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-20",
+  "budget_usd": 125,
+  "objective": "net_value",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_51",
+      "scope_id": "scope_630",
+      "allocation_usd": 125
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_51",
+      "scope_id": "scope_630",
+      "primary": {
+        "name": "net_value_per_dollar_retained_eligible_playset_order",
+        "value": 2.67,
+        "unit": "net value per USD spent",
+        "status": "confirmed",
+        "derived": true,
+        "note": "26 value x 168 retained orders / 1191.36 spend, minus 1; passes the late cap; scope cap 125"
+      },
+      "secondary": {
+        "name": "late_gift_delivery_rate",
+        "value": 6.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true,
+        "note": "72 late of 1200"
+      }
+    },
+    {
+      "ad_variant_id": "ad_50",
+      "scope_id": "scope_630",
+      "primary": {
+        "name": "net_value_per_dollar_retained_eligible_playset_order",
+        "value": 3.98,
+        "unit": "net value per USD spent",
+        "status": "confirmed",
+        "derived": true,
+        "note": "26 value x 228 retained orders / 1191.36 spend, minus 1; higher net but fails the late cap, so not funded"
+      },
+      "secondary": {
+        "name": "late_gift_delivery_rate",
+        "value": 9.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": false,
+        "note": "81 late of 900; above the 8% cap"
+      }
+    },
+    {
+      "ad_variant_id": "ad_50",
+      "scope_id": "scope_631",
+      "primary": {
+        "name": "net_value_per_dollar_retained_eligible_playset_order",
+        "value": null,
+        "unit": "net value per USD spent",
+        "status": "confirmed",
+        "derived": true,
+        "note": "scope_631 is ineligible (X); excluded"
+      },
+      "secondary": {
+        "name": "late_gift_delivery_rate",
+        "value": 7.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true,
+        "note": "63 late of 900"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_1276",
+      "detail": "ad_51 scope_630 delivery: 1191.36 spend, 168 retained orders, 72 late of 1200"
+    },
+    {
+      "source_id": "delivery_1275",
+      "detail": "ad_50 scope_630 delivery: 1191.36 spend, 228 retained orders, 81 late of 900 (9.0%), fails the 8% cap"
+    },
+    {
+      "source_id": "delivery_1277",
+      "detail": "ad_50 scope_631 delivery: ineligible (X), excluded"
+    }
+  ],
+  "rationale": "Fund ad_51 in scope_630 at the full $125. ad_50 nets more per dollar (3.98 vs 2.67), but its late gift delivery rate is 9.0% (81 of 900), above the 8% cap, so it cannot be funded. ad_51 is at 6.0% (72 of 1200), under the cap, and yields 2.67 net per dollar (26 x 168 / 1191.36, minus 1). scope_631 is ineligible, so ad_50's 7.0% there does not help. The $125 is fully used in scope_630.",
+  "what_would_change": "If ad_50's late rate fell to 8% or lower in scope_630, its higher net per dollar would make it the lead creative.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_577.json",
+      "cited": [
+        {
+          "label": "ad_51 outcomes",
+          "value": 168
+        },
+        {
+          "label": "ad_50 outcomes",
+          "value": 228
+        },
+        {
+          "label": "ad_51 spend",
+          "value": 1191.36
+        },
+        {
+          "label": "ad_50 late rate pct",
+          "value": 9.0
+        },
+        {
+          "label": "ad_51 late rate pct",
+          "value": 6.0
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 125
+        },
+        {
+          "label": "outcome value usd",
+          "value": 26
+        },
+        {
+          "label": "late gift cap pct",
+          "value": 8
+        }
+      ]
+    }
+  ]
+}

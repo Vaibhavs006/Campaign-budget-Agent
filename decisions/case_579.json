@@ -1,0 +1,250 @@
+{
+  "case_id": "case_579",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-20",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_210",
+      "scope_id": "scope_1342",
+      "allocation_usd": 140
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_210",
+      "scope_id": "scope_1342",
+      "primary": {
+        "name": "unique_confirmed_intended_guide_download",
+        "value": 6.07,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "558.46 spend / 92 unique confirmed downloads of the intended guide; the financial-services PDF and its cover are the only edition cleared by the signed handoff (ad-limit_886, effective 2026-02-19); ceiling 140"
+      },
+      "secondary": {
+        "name": "failed_guide_delivery_rate",
+        "value": 5.88,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true,
+        "note": "17 failed of 289"
+      }
+    },
+    {
+      "ad_variant_id": "ad_211",
+      "scope_id": "scope_1342",
+      "primary": {
+        "name": "unique_confirmed_intended_guide_download",
+        "value": 8.21,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "558.46 spend / 68 downloads; general-engineering PDF, which the signed handoff does not clear for this flight (ad-limit_885 clears only the financial-services PDF); not funded"
+      },
+      "secondary": {
+        "name": "failed_guide_delivery_rate",
+        "value": 5.56,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true,
+        "note": "20 failed of 360"
+      }
+    },
+    {
+      "ad_variant_id": "ad_26",
+      "scope_id": "scope_1343",
+      "primary": {
+        "name": "unique_confirmed_intended_guide_download",
+        "value": 3.73,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "scope_1343 is ineligible (X); excluded"
+      },
+      "secondary": {
+        "name": "failed_guide_delivery_rate",
+        "value": 6.02,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true,
+        "note": "40 failed of 665"
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_210",
+      "element": "rollout cover and copy as served",
+      "proposed_change": "Go live with ad_210 as served: the cover reads 'Platform Engineering for Financial Services: From API Sprawl to Governed by Default' (edition label visible), with the copy 'Download the assigned Postman guide to managing API sprawl.' and the Download CTA. Serve it in the one placement this flight.",
+      "reference": "ad-limit_886 (effective 2026-02-19); image at media/postman/api-platform-finserv-guide-4126846444292440.jpg",
+      "reason": "The signed handoff clears only the financial-services PDF and its matching cover, and requires the edition name to stay visible. The preliminary 02-17 general-edition instruction is superseded."
+    },
+    {
+      "ad_variant_id": "ad_211",
+      "element": "general-edition cover",
+      "proposed_change": "Do not serve the general-engineering cover (its cover reads 'API Platform Engineering: From API Sprawl to Governed by Default' with no edition label) in this flight.",
+      "reference": "ad-limit_885 vs ad-limit_881 (02-17, superseded)",
+      "reason": "Only the financial-services edition is cleared by the signed handoff."
+    }
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_579",
+      "arms": [
+        "arm_01 ad_211: general-engineering PDF and its destination (delivery_2322, 68 downloads)",
+        "arm_02 ad_210: financial-services PDF and its destination (delivery_2323, 92 downloads)"
+      ],
+      "varied": [
+        "advertised PDF edition AND destination (bundled, two elements); the copy and CTA are the same in both arms"
+      ],
+      "held_fixed": [
+        "eligible randomized audience",
+        "placement",
+        "delivery dates",
+        "qualifying cohort",
+        "offer",
+        "CTA",
+        "copy line"
+      ],
+      "finding": "Financial-services arm (ad_210): 92 unique confirmed downloads on 558.46 (6.07 each). General arm (ad_211): 68 on 558.46 (8.21 each). The gain cannot be credited to the PDF edition alone, since the destination changed with it; it is a bundled effect. Both arms pass the 8% failed-delivery limit.",
+      "estimated_cost_usd": 0,
+      "available_for_test_usd": 0,
+      "fits_budget": true,
+      "feasibility": "Completed comparison; no new spend."
+    },
+    {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+        "control: ad_210 as served (financial-services cover, current copy)",
+        "treatment: ad_210 with one copy change"
+      ],
+      "varied": [
+        "one word in the caption line: 'managing API sprawl' changed to 'governing API sprawl'"
+      ],
+      "held_fixed": [
+        "cover and edition label",
+        "audience",
+        "placement",
+        "offer",
+        "destination",
+        "CTA"
+      ],
+      "decision_rule": "Adopt the copy change only if unique confirmed downloads per dollar rise above ad_210's current 6.07 per download with failed deliveries at or below 8%.",
+      "estimated_cost_usd": 0,
+      "available_for_test_usd": 0,
+      "fits_budget": false,
+      "feasibility": "Proposed for the next flight after rollout; no balance remains today because ad_210 uses the full 140 ceiling."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_886",
+      "detail": "ad_210 signed handoff effective 2026-02-19: financial-services PDF and cover cleared; edition name visible; check the media as served"
+    },
+    {
+      "source_id": "ad-limit_885",
+      "detail": "ad_211 signed handoff effective 2026-02-19: only the financial-services PDF is cleared; general edition not cleared"
+    },
+    {
+      "source_id": "ad-limit_883",
+      "detail": "ad_210 preliminary 2026-02-17, superseded by the signed handoff"
+    },
+    {
+      "source_id": "ad-limit_884",
+      "detail": "ad_210 next booking proposal 2026-02-21, after the as-of; ignored"
+    },
+    {
+      "source_id": "ab-test_579",
+      "detail": "bundled edition and destination comparison, equal audience, placement and dates"
+    },
+    {
+      "source_id": "delivery_2323",
+      "detail": "ad_210 scope_1342 delivery: 558.46 spend, 92 downloads, 17 failed of 289"
+    },
+    {
+      "source_id": "delivery_2322",
+      "detail": "ad_211 scope_1342 delivery: 558.46 spend, 68 downloads, 20 failed of 360"
+    },
+    {
+      "source_id": "delivery_2324",
+      "detail": "ad_26 scope_1343 delivery: ineligible (X), excluded"
+    }
+  ],
+  "rationale": "Go live today with ad_210 only, the financial-services PDF, at the full $140 in scope_1342. The signed trafficking handoff (ad-limit_886, effective 2026-02-19) clears only the financial-services PDF and its matching cover and requires the edition name to stay visible. The cover of ad_210, the book on the right of the image, carries that label ('Platform Engineering for Financial Services'). The general-engineering cover of ad_211 has no label, but it is not cleared for this flight; the 02-17 instruction to use it was preliminary and is superseded. Results: ad_210 gives 92 unique confirmed downloads on 558.46 (6.07 each) with a 5.88% failed-delivery rate; ad_211 gives 68 (8.21 each). The completed comparison (ab-test_579) is bundled: the edition and the destination changed together, so the gap cannot be credited to the cover alone. Both arms pass the 8% limit. A follow-up A/B on ad_210 should change one copy word ('managing' to 'governing') and hold the cover, cue, audience, placement, offer, destination and CTA fixed.",
+  "what_would_change": "If the financial-services clearance were withdrawn, the general-engineering cover would need a new signed handoff before it could run.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_579_ab.json",
+      "cited": [
+        {
+          "label": "ad_210 outcomes",
+          "value": 92
+        },
+        {
+          "label": "ad_211 outcomes",
+          "value": 68
+        },
+        {
+          "label": "ad_210 spend",
+          "value": 558.46
+        }
+      ]
+    },
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_579.json",
+      "cited": [
+        {
+          "label": "ad_210 cost per outcome",
+          "value": 6.07
+        },
+        {
+          "label": "ad_211 cost per outcome",
+          "value": 8.21
+        },
+        {
+          "label": "ad_210 secondary rate pct",
+          "value": 5.88
+        },
+        {
+          "label": "ad_211 secondary rate pct",
+          "value": 5.56
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_886",
+      "cited": [
+        {
+          "label": "ad_210 ceiling",
+          "value": 140
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 140
+        },
+        {
+          "label": "failed delivery limit pct",
+          "value": 8
+        }
+      ]
+    }
+  ]
+}
