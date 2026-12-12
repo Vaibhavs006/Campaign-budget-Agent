@@ -1,0 +1,155 @@
+{
+  "case_id": "case_520",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-04",
+  "budget_usd": 130,
+  "objective": "max_confirmed_outcomes",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_13",
+      "scope_id": "scope_596",
+      "allocation_usd": 123
+    }
+  ],
+  "unallocated_budget_usd": 7,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_13",
+      "scope_id": "scope_596",
+      "primary": {
+        "name": "projected_first_paid_app_orders_for_block",
+        "value": 13,
+        "unit": "orders (projected)",
+        "status": "projected",
+        "derived": true,
+        "note": "floor(123 / 811.3 x 91) = 13; signed indivisible block ad-limit_724 (123, effective 06-03); outcomes from delivery_1221"
+      },
+      "secondary": {
+        "name": "seven_day_uninstall_rate",
+        "value": 7.89,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "63 uninstalls of 798"
+      }
+    },
+    {
+      "ad_variant_id": "ad_12",
+      "scope_id": "scope_596",
+      "primary": {
+        "name": "projected_first_paid_app_orders_for_block",
+        "value": 8,
+        "unit": "orders (projected)",
+        "status": "projected",
+        "derived": true,
+        "note": "floor(60 / 811.3 x 119) = 8; signed indivisible block ad-limit_722 (60, effective 06-03); outcomes from delivery_1222; the alternative block, not booked"
+      },
+      "secondary": {
+        "name": "seven_day_uninstall_rate",
+        "value": 7.14,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "35 uninstalls of 490"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_724",
+      "detail": "ad_13 signed indivisible block 123, effective 2026-06-03; full block price, no partial placement"
+    },
+    {
+      "source_id": "ad-limit_722",
+      "detail": "ad_12 signed indivisible block 60, effective 2026-06-03; the other block, not booked"
+    },
+    {
+      "source_id": "ad-limit_723",
+      "detail": "ad_12 earlier provisional quote 66, effective 2026-06-01; superseded"
+    },
+    {
+      "source_id": "delivery_1221",
+      "detail": "ad_13 scope_596 delivery: 811.3 spend, 91 orders, 63 uninstalls of 798"
+    },
+    {
+      "source_id": "delivery_1222",
+      "detail": "ad_12 scope_596 delivery: 811.3 spend, 119 orders, 35 uninstalls of 490"
+    },
+    {
+      "source_id": "scope_597",
+      "detail": "ad_13 in scope_597 ineligible (X), not funded"
+    }
+  ],
+  "rationale": "Book the ad_13 block at its signed $123 in scope_596. Projection: 123 / 811.3 x 91 = 13.8, rounded down to 13 first paid app orders. The alternative block (ad_12, $60) projects floor(60 / 811.3 x 119) = 8, so it has fewer orders. Both blocks are within the uninstall ceiling on settled rates (ad_13 7.89%, ad_12 7.14%, limit 10%). Only one whole block can be booked, so the $7 left is unallocated. The ad_13 row in scope_597 is ineligible.",
+  "what_would_change": "If the ad_13 block were unavailable, the ad_12 block ($60, 8 projected orders) would be the alternative.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_520.json",
+      "cited": [
+        {
+          "label": "ad_13 historical spend",
+          "value": 811.3
+        },
+        {
+          "label": "ad_13 outcomes delivery_1221",
+          "value": 91
+        },
+        {
+          "label": "ad_12 outcomes delivery_1222",
+          "value": 119
+        },
+        {
+          "label": "ad_13 uninstall rate pct",
+          "value": 7.89
+        },
+        {
+          "label": "ad_12 uninstall rate pct",
+          "value": 7.14
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_724",
+      "cited": [
+        {
+          "label": "ad_13 signed block",
+          "value": 123
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_722",
+      "cited": [
+        {
+          "label": "ad_12 signed block",
+          "value": 60
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 130
+        },
+        {
+          "label": "uninstall limit pct",
+          "value": 10
+        }
+      ]
+    }
+  ]
+}

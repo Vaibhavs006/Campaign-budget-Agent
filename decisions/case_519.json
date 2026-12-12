@@ -1,0 +1,169 @@
+{
+  "case_id": "case_519",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-21",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_24",
+      "scope_id": "scope_984",
+      "allocation_usd": 140
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_24",
+      "scope_id": "scope_984",
+      "primary": {
+        "name": "cost_per_unique_confirmed_intended_guide_download",
+        "value": 2.73,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "376.56 spend / 138 confirmed intended guide downloads in an eligible scope; scope cap 140"
+      },
+      "secondary": {
+        "name": "failed_guide_delivery_rate",
+        "value": 6.35,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true,
+        "note": "12 failed of 189"
+      }
+    },
+    {
+      "ad_variant_id": "ad_25",
+      "scope_id": "scope_986",
+      "primary": {
+        "name": "cost_per_unique_confirmed_intended_guide_download",
+        "value": 3.49,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "376.56 spend / 108 downloads in an eligible scope; costs more than ad_24, not funded"
+      },
+      "secondary": {
+        "name": "failed_guide_delivery_rate",
+        "value": 5.77,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true,
+        "note": "18 failed of 312"
+      }
+    },
+    {
+      "ad_variant_id": "ad_24",
+      "scope_id": "scope_985",
+      "primary": {
+        "name": "cost_per_unique_confirmed_intended_guide_download",
+        "value": 4.18,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "376.56 spend / 90 downloads; scope_985 cap 0, unfundable"
+      },
+      "secondary": {
+        "name": "failed_guide_delivery_rate",
+        "value": 5.56,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true,
+        "note": "19 failed of 342"
+      }
+    },
+    {
+      "ad_variant_id": "ad_25",
+      "scope_id": "scope_987",
+      "primary": {
+        "name": "cost_per_unique_confirmed_intended_guide_download",
+        "value": 2.99,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "376.56 spend / 126 downloads; scope_987 ineligible (X), not a funding source"
+      },
+      "secondary": {
+        "name": "failed_guide_delivery_rate",
+        "value": 5.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true,
+        "note": "15 failed of 300"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_1814",
+      "detail": "ad_24 scope_984 delivery: 376.56 spend, 138 confirmed downloads, 12 failed of 189"
+    },
+    {
+      "source_id": "delivery_1815",
+      "detail": "ad_24 scope_985 delivery: 90 downloads; scope cap 0, not fundable"
+    },
+    {
+      "source_id": "delivery_1816",
+      "detail": "ad_25 scope_986 delivery: 108 downloads, 3.49 each"
+    },
+    {
+      "source_id": "delivery_1817",
+      "detail": "ad_25 scope_987 delivery: ineligible (X), 2.99 raw"
+    }
+  ],
+  "rationale": "Put the full $140 into ad_24 in scope_984, the eligible market with the lowest cost per unique confirmed intended guide download: 2.73 on 138 downloads, with a 6.35% failed-delivery rate (limit 8%). The breakdown that matters is scope eligibility and cap. scope_985 is eligible but has a cap of 0, so its ad_24 row (4.18) cannot be funded. scope_987's ad_25 row (2.99) is cheaper than scope_986's, but scope_987 is ineligible (X). The eligible scope_986 gives ad_25 at 3.49, which is more expensive than ad_24 in scope_984, so it gets no spend.",
+  "what_would_change": "If scope_985's cap rose above zero, its ad_24 row (4.18) would still cost more than 2.73, so the choice would hold. If scope_987 became eligible, its ad_25 row at 2.99 would be a candidate that beats 2.73 only narrowly.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_519.json",
+      "cited": [
+        {
+          "label": "ad_24 scope_984 spend",
+          "value": 376.56
+        },
+        {
+          "label": "ad_24 scope_984 outcomes",
+          "value": 138
+        },
+        {
+          "label": "ad_24 scope_984 cost per outcome",
+          "value": 2.73
+        },
+        {
+          "label": "ad_24 scope_984 failure rate pct",
+          "value": 6.35
+        },
+        {
+          "label": "ad_25 scope_986 cost per outcome",
+          "value": 3.49
+        },
+        {
+          "label": "ad_24 scope_985 cost per outcome",
+          "value": 4.18
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 140
+        },
+        {
+          "label": "failure limit pct",
+          "value": 8
+        }
+      ]
+    }
+  ]
+}

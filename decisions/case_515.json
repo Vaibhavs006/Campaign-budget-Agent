@@ -1,0 +1,183 @@
+{
+  "case_id": "case_515",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-19",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_72",
+      "scope_id": "scope_1437",
+      "allocation_usd": 85
+    },
+    {
+      "ad_variant_id": "ad_71",
+      "scope_id": "scope_1438",
+      "allocation_usd": 65
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_72",
+      "scope_id": "scope_1437",
+      "primary": {
+        "name": "cost_per_receipt_verified_eligible_in_store_purchase",
+        "value": 5.11,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "531.88 spend / 104 verified purchases; current signed spend clearance 85 (ad-limit_598) applies; shared cap 150 covers ad_71 and ad_72 together"
+      },
+      "secondary": {
+        "name": "invalid_campaign_code_rate",
+        "value": 8.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "24 invalid of 300"
+      }
+    },
+    {
+      "ad_variant_id": "ad_71",
+      "scope_id": "scope_1438",
+      "primary": {
+        "name": "cost_per_receipt_verified_eligible_in_store_purchase",
+        "value": 6.65,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "531.88 spend / 80 verified purchases; current signed spend clearance 65 (ad-limit_599) applies"
+      },
+      "secondary": {
+        "name": "invalid_campaign_code_rate",
+        "value": 9.09,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "12 invalid of 132"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+    {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+        "control: current ad_71 copy (Nashik name first)",
+        "treatment: correct parlour name placed first"
+      ],
+      "varied": [
+        "position of the parlour name in the opening line only"
+      ],
+      "held_fixed": [
+        "storefront image",
+        "CTA",
+        "placement",
+        "audience",
+        "offer",
+        "shared cap"
+      ],
+      "decision_rule": "Move the parlour name first only if the invalid campaign code rate falls below the current rate with verified purchases holding.",
+      "estimated_cost_usd": 0,
+      "available_for_test_usd": 0,
+      "fits_budget": false,
+      "feasibility": "Not funded. The test is awaiting approval and the shared cap of 150 is fully used by the two signed clearances (85 + 65); no balance remains for a second arm."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_598",
+      "detail": "ad_72 scope_1437 current signed spend clearance 85, effective 2026-05-18"
+    },
+    {
+      "source_id": "ad-limit_599",
+      "detail": "ad_71 scope_1438 current signed spend clearance 65, effective 2026-05-18"
+    },
+    {
+      "source_id": "ad-limit_600",
+      "detail": "ad_72 next allocation window 150, effective 2026-05-22, after as-of; ignored"
+    },
+    {
+      "source_id": "ad-limit_597",
+      "detail": "ad_72 provisional 97, effective 2026-05-12; superseded"
+    },
+    {
+      "source_id": "delivery_2445",
+      "detail": "ad_72 scope_1437 delivery: 531.88 spend, 104 verified purchases, 24 invalid of 300"
+    },
+    {
+      "source_id": "delivery_2446",
+      "detail": "ad_71 scope_1438 delivery: 531.88 spend, 80 verified purchases, 12 invalid of 132"
+    }
+  ],
+  "rationale": "Up to $150 can go into next week's budget under the shared cap, which the latest publication (2026-05-18) sets at $150 and which supersedes the $158 of 2026-05-12. The two current signed clearances sum to exactly that cap: $85 for ad_72 in scope_1437 (ad-limit_598) and $65 for ad_71 in scope_1438 (ad-limit_599). ad_72 costs 5.11 per receipt-verified eligible in-store purchase (104 purchases), with an 8.0% invalid code rate (limit 10%). ad_71 costs 6.65 (80), with 9.09% invalid codes. The draft question (name first) has no completed arm and is awaiting approval, so the comparison is recommended but not funded; the shared cap leaves no room for a second arm.",
+  "what_would_change": "A raised shared cap or a later clearance would free room for the comparison. The 150 window for ad_72 (ad-limit_600) takes effect 05-22, after the cutoff.",
+  "evidence_used": [
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_598",
+      "cited": [
+        {
+          "label": "ad_72 clearance",
+          "value": 85
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_599",
+      "cited": [
+        {
+          "label": "ad_71 clearance",
+          "value": 65
+        }
+      ]
+    },
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_515.json",
+      "cited": [
+        {
+          "label": "ad_72 cost per outcome",
+          "value": 5.11
+        },
+        {
+          "label": "ad_72 invalid rate pct",
+          "value": 8.0
+        },
+        {
+          "label": "ad_71 cost per outcome",
+          "value": 6.65
+        },
+        {
+          "label": "ad_71 invalid rate pct",
+          "value": 9.09
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 150
+        },
+        {
+          "label": "shared cap latest published",
+          "value": 150
+        },
+        {
+          "label": "invalid code limit pct",
+          "value": 10
+        }
+      ]
+    }
+  ]
+}
