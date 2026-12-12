@@ -1,0 +1,183 @@
+{
+  "case_id": "case_500",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-11",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_139",
+      "scope_id": "scope_1435",
+      "allocation_usd": 75
+    },
+    {
+      "ad_variant_id": "ad_140",
+      "scope_id": "scope_1436",
+      "allocation_usd": 55
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_139",
+      "scope_id": "scope_1435",
+      "primary": {
+        "name": "cost_per_first_verified_assigned_workflow_after_install",
+        "value": 5.21,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "875.84 spend / 168 verified workflows; signed spend clearance 75 (ad-limit_594) applies; the shared cap of 130 (published 2026-11-10) covers ad_139 and ad_140 together"
+      },
+      "secondary": {
+        "name": "workflow_verification_failure_rate",
+        "value": 9.15,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true,
+        "note": "70 failed of 765"
+      }
+    },
+    {
+      "ad_variant_id": "ad_140",
+      "scope_id": "scope_1436",
+      "primary": {
+        "name": "cost_per_first_verified_assigned_workflow_after_install",
+        "value": 6.95,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "875.84 spend / 126 verified workflows; signed spend clearance 55 (ad-limit_595) applies"
+      },
+      "secondary": {
+        "name": "workflow_verification_failure_rate",
+        "value": 8.93,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true,
+        "note": "35 failed of 392"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+    {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+        "control: current verification copy (no cue)",
+        "treatment: result verification cue"
+      ],
+      "varied": [
+        "result verification cue only"
+      ],
+      "held_fixed": [
+        "workflow",
+        "CTA",
+        "placement",
+        "audience",
+        "offer",
+        "shared cap"
+      ],
+      "decision_rule": "Adopt the cue only if completed practice runs rise over the control at equal spend with the verification failure rate at or below 12%.",
+      "estimated_cost_usd": 0,
+      "available_for_test_usd": 0,
+      "fits_budget": false,
+      "feasibility": "Not funded. The draft question is awaiting approval, the shared cap of 130 is fully used by the two rollout clearances (75 + 55), and no balance remains for a second arm."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_594",
+      "detail": "ad_139 scope_1435 current signed spend clearance 75, effective 2026-11-10"
+    },
+    {
+      "source_id": "ad-limit_595",
+      "detail": "ad_140 scope_1436 current signed spend clearance 55, effective 2026-11-10"
+    },
+    {
+      "source_id": "ad-limit_596",
+      "detail": "ad_139 next allocation window 130, effective 2026-11-15, after as-of; ignored"
+    },
+    {
+      "source_id": "ad-limit_593",
+      "detail": "ad_139 provisional 87, effective 2026-11-04; superseded"
+    },
+    {
+      "source_id": "delivery_2443",
+      "detail": "ad_139 scope_1435 delivery: 875.84 spend, 168 verified workflows, 70 failed of 765"
+    },
+    {
+      "source_id": "delivery_2444",
+      "detail": "ad_140 scope_1436 delivery: 875.84 spend, 126 verified workflows, 35 failed of 392"
+    }
+  ],
+  "rationale": "Up to $130 can go into next week's budget under the shared cap. The latest publication (2026-11-10) sets the cap at $130 and supersedes the $138 cap of 2026-11-04. The two current signed clearances sum to exactly that cap: $75 for ad_139 in scope_1435 (ad-limit_594) and $55 for ad_140 in scope_1436 (ad-limit_595). ad_139 costs 5.21 per first verified assigned workflow (168) with a 9.15% failure rate (limit 12%). ad_140 costs 6.95 (126) with an 8.93% failure rate. The draft question (a result verification cue) has no completed arm and is awaiting approval, so the cue comparison is recommended but not funded; the shared cap leaves no room for a second arm.",
+  "what_would_change": "A raised shared cap or a later clearance would free room for the comparison. The 130 window for ad_139 (ad-limit_596) takes effect 11-15, after the cutoff.",
+  "evidence_used": [
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_594",
+      "cited": [
+        {
+          "label": "ad_139 clearance",
+          "value": 75
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_595",
+      "cited": [
+        {
+          "label": "ad_140 clearance",
+          "value": 55
+        }
+      ]
+    },
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_500.json",
+      "cited": [
+        {
+          "label": "ad_139 cost per outcome",
+          "value": 5.21
+        },
+        {
+          "label": "ad_139 failure rate pct",
+          "value": 9.15
+        },
+        {
+          "label": "ad_140 cost per outcome",
+          "value": 6.95
+        },
+        {
+          "label": "ad_140 failure rate pct",
+          "value": 8.93
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 130
+        },
+        {
+          "label": "shared cap latest published",
+          "value": 130
+        },
+        {
+          "label": "failure limit pct",
+          "value": 12
+        }
+      ]
+    }
+  ]
+}

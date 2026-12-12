@@ -1,0 +1,142 @@
+{
+  "case_id": "case_499",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-25",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_41",
+      "scope_id": "scope_970",
+      "allocation_usd": 160
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_41",
+      "scope_id": "scope_970",
+      "primary": {
+        "name": "cost_per_retained_eligible_fold8_switcher_order",
+        "value": 4.44,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "1212.64 spend / 273 retained orders in the eligible scope; updated operations approval 160 (ad-limit_393) is the latest visible limit; the 03-29 release is after the as-of"
+      },
+      "secondary": {
+        "name": "eligible_fold8_return_rate",
+        "value": 7.94,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "65 returns of 819"
+      }
+    },
+    {
+      "ad_variant_id": "ad_42",
+      "scope_id": "scope_971",
+      "primary": {
+        "name": "cost_per_retained_eligible_fold8_switcher_order",
+        "value": 6.22,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "1212.64 spend / 195 retained orders; approved local backup 80 (ad-limit_395); costs more than ad_41, not funded because the budget is used"
+      },
+      "secondary": {
+        "name": "eligible_fold8_return_rate",
+        "value": 4.88,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "26 returns of 533"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_393",
+      "detail": "ad_41 scope_970 updated operations approval 160, effective 2026-03-24; latest visible; availability local and not transferable"
+    },
+    {
+      "source_id": "ad-limit_394",
+      "detail": "ad_41 next release 160, effective 2026-03-29, after as-of; ignored"
+    },
+    {
+      "source_id": "ad-limit_392",
+      "detail": "ad_41 provisional 160, effective 2026-03-19; superseded"
+    },
+    {
+      "source_id": "ad-limit_395",
+      "detail": "ad_42 scope_971 approved local backup 80, effective 2026-03-24"
+    },
+    {
+      "source_id": "delivery_1792",
+      "detail": "ad_41 scope_970 delivery: 1212.64 spend, 273 retained orders, 65 returns of 819"
+    },
+    {
+      "source_id": "delivery_1793",
+      "detail": "ad_42 scope_971 delivery: 1212.64 spend, 195 retained orders, 26 returns of 533"
+    }
+  ],
+  "rationale": "The full $160 can be used on ad_41 in scope_970. Its latest visible approval is 160 (ad-limit_393, effective 03-24), and the 03-29 release is after the 03-25 cutoff, so it is ignored. ad_41 costs 4.44 per retained eligible Fold8 switcher order on 273 orders, with a 7.94% return rate (limit 10%). ad_42 in scope_971 has approved local backup of 80 but costs more (6.22), and the budget is used up by ad_41, so it is not funded.",
+  "what_would_change": "If ad_41's approval fell below 160, ad_42 (up to 80, 6.22 per order, 4.88% returns) would take the remainder.",
+  "evidence_used": [
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_393",
+      "cited": [
+        {
+          "label": "ad_41 approval",
+          "value": 160
+        }
+      ]
+    },
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_499.json",
+      "cited": [
+        {
+          "label": "ad_41 spend",
+          "value": 1212.64
+        },
+        {
+          "label": "ad_41 outcomes",
+          "value": 273
+        },
+        {
+          "label": "ad_41 cost per outcome",
+          "value": 4.44
+        },
+        {
+          "label": "ad_41 return rate pct",
+          "value": 7.94
+        },
+        {
+          "label": "ad_42 cost per outcome",
+          "value": 6.22
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 160
+        },
+        {
+          "label": "return limit pct",
+          "value": 10
+        }
+      ]
+    }
+  ]
+}

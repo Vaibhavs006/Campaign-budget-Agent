@@ -1,0 +1,123 @@
+{
+  "case_id": "case_502",
+  "campaign_id": "campaign_01",
+  "as_of": "2026-01-31",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_01",
+      "scope_id": "scope_1321",
+      "allocation_usd": 120
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_01",
+      "scope_id": "scope_1321",
+      "primary": {
+        "name": "cost_per_verified_eligible_kit_request",
+        "value": 5.34,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "341.72 spend / 64 verified eligible wall-anchoring kit requests in the eligible scope; scope cap 120"
+      },
+      "secondary": {
+        "name": "kit_eligibility_rejection_rate",
+        "value": 9.09,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true,
+        "note": "16 rejections of 176"
+      }
+    },
+    {
+      "ad_variant_id": "ad_05",
+      "scope_id": "scope_1321",
+      "primary": {
+        "name": "cost_per_verified_eligible_kit_request",
+        "value": 7.12,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "341.72 spend / 48 requests; costs more than ad_01 in the same scope, not funded"
+      },
+      "secondary": {
+        "name": "kit_eligibility_rejection_rate",
+        "value": 9.23,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true,
+        "note": "18 rejections of 195"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_2294",
+      "detail": "Reference extract in scope_1320 (X): 322.76 spend, 0 confirmed outcomes, pending; not a usable benchmark"
+    },
+    {
+      "source_id": "delivery_2291",
+      "detail": "ad_01 scope_1321 delivery: 341.72 spend, 64 verified requests, 16 rejections of 176"
+    },
+    {
+      "source_id": "delivery_2292",
+      "detail": "ad_05 scope_1321 delivery: 341.72 spend, 48 requests, 18 rejections of 195"
+    },
+    {
+      "source_id": "delivery_2293",
+      "detail": "ad_05 scope_1322 delivery: ineligible (X), 3.87 raw, not funded"
+    }
+  ],
+  "rationale": "The past report is not a usable benchmark. delivery_2294, the reference extract, is in scope_1320 (X, ineligible), with no confirmed outcomes and pending figures, and pending is not zero. Fund ad_01 in scope_1321 at the full $120. It is the eligible scope with confirmed results: 5.34 per verified eligible kit request on 64 requests, with a 9.09% rejection rate (limit 12%). ad_05 in the same scope costs more (7.12). The cheaper row for ad_05 in scope_1322 (3.87) is ineligible and cannot back spend.",
+  "what_would_change": "If scope_1320 settled with confirmed requests and became eligible, its ad_01 row would need to beat 5.34 to take spend.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_502.json",
+      "cited": [
+        {
+          "label": "ad_01 scope_1321 spend",
+          "value": 341.72
+        },
+        {
+          "label": "ad_01 scope_1321 outcomes",
+          "value": 64
+        },
+        {
+          "label": "ad_01 scope_1321 cost per outcome",
+          "value": 5.34
+        },
+        {
+          "label": "ad_01 scope_1321 rejection rate pct",
+          "value": 9.09
+        },
+        {
+          "label": "ad_05 scope_1321 cost per outcome",
+          "value": 7.12
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 120
+        },
+        {
+          "label": "rejection limit pct",
+          "value": 12
+        }
+      ]
+    }
+  ]
+}

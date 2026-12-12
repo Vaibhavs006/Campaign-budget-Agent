@@ -1,0 +1,130 @@
+{
+  "case_id": "case_498",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-16",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_68",
+      "scope_id": "scope_583",
+      "allocation_usd": 72
+    }
+  ],
+  "unallocated_budget_usd": 73,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_68",
+      "scope_id": "scope_583",
+      "primary": {
+        "name": "cost_per_fulfilled_featured_multipack_order",
+        "value": 8.6,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "111.76 spend / 13 fulfilled featured multipack orders; 13 meets the 11-outcome proven threshold; current approved ceiling 72 (ad-limit_115) applies"
+      },
+      "secondary": {
+        "name": "stock_related_cancellation_rate",
+        "value": 5.41,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true,
+        "note": "4 cancellations of 74"
+      }
+    },
+    {
+      "ad_variant_id": "ad_67",
+      "scope_id": "scope_583",
+      "primary": {
+        "name": "cost_per_fulfilled_featured_multipack_order",
+        "value": null,
+        "unit": "USD per outcome",
+        "status": "pending",
+        "note": "0 confirmed orders; delivery_1201 pending; below the 11-outcome threshold, unproven, not funded"
+      },
+      "secondary": {
+        "name": "stock_related_cancellation_rate",
+        "value": 6.25,
+        "unit": "percent",
+        "status": "pending",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true,
+        "note": "5 cancellations of 80; not settled"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_115",
+      "detail": "ad_68 scope_583 current approved ceiling 72, effective 2026-12-15"
+    },
+    {
+      "source_id": "delivery_1202",
+      "detail": "ad_68 scope_583 delivery: 111.76 spend, 13 fulfilled featured multipack orders, 4 cancellations of 74"
+    },
+    {
+      "source_id": "delivery_1201",
+      "detail": "ad_67 scope_583 delivery: pending, 0 confirmed orders; unproven, not funded"
+    }
+  ],
+  "rationale": "Commit $72 today, not the full $145: ad_68 in scope_583 is the only option that clears the proven threshold. It has 13 confirmed fulfilled featured multipack orders, above the 11-outcome requirement, at 8.60 per order, with a stock-related cancellation rate of 5.41% (limit 8%). Its approved ceiling is 72 (ad-limit_115). ad_67 has no confirmed orders and its delivery is pending, so it is unproven and below the threshold; it cannot be funded. The remaining $73 stays unallocated until a proven option is approved.",
+  "what_would_change": "If ad_67 reached 11 confirmed fulfilled orders with cancellations at or below 8%, the remaining room could be committed to it. A higher ceiling for ad_68 would also let more of the $145 run on the proven option.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_498.json",
+      "cited": [
+        {
+          "label": "ad_68 spend",
+          "value": 111.76
+        },
+        {
+          "label": "ad_68 outcomes",
+          "value": 13
+        },
+        {
+          "label": "ad_68 cost per outcome",
+          "value": 8.6
+        },
+        {
+          "label": "ad_68 cancellation rate pct",
+          "value": 5.41
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_115",
+      "cited": [
+        {
+          "label": "ad_68 approved ceiling",
+          "value": 72
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 145
+        },
+        {
+          "label": "outcome threshold",
+          "value": 11
+        },
+        {
+          "label": "cancellation cap pct",
+          "value": 8
+        }
+      ]
+    }
+  ]
+}

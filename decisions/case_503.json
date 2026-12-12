@@ -1,0 +1,167 @@
+{
+  "case_id": "case_503",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-09",
+  "budget_usd": 125,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_186",
+      "scope_id": "scope_246",
+      "allocation_usd": 125
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_186",
+      "scope_id": "scope_246",
+      "primary": {
+        "name": "cost_per_first_submitted_review_of_passing_agent_change",
+        "value": 3.12,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "324.68 spend / 104 first submitted reviews; treatment arm of ab-test_503 (bundled: opener and CTA); scope cap 125"
+      },
+      "secondary": {
+        "name": "first_exercise_test_failure_rate",
+        "value": 11.46,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true,
+        "note": "44 failures of 384; close to the 12% limit"
+      }
+    },
+    {
+      "ad_variant_id": "ad_135",
+      "scope_id": "scope_246",
+      "primary": {
+        "name": "cost_per_first_submitted_review_of_passing_agent_change",
+        "value": 6.76,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "324.68 spend / 48 reviews; control arm of ab-test_503, not funded"
+      },
+      "secondary": {
+        "name": "first_exercise_test_failure_rate",
+        "value": 10.68,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true,
+        "note": "33 failures of 309"
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_186",
+      "element": "opener and CTA (bundled)",
+      "proposed_change": "Run the bundle as served: opener 'Run the starter tests before submitting your first agent-change review.' with CTA 'Learn More'. Label it bundled; do not credit the opener alone.",
+      "reference": "ab-test_503, delivery_705",
+      "reason": "The treatment changed the opener and the CTA label together, so the claim covers the bundle only."
+    }
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_503",
+      "arms": [
+        "arm_01 control ad_135: 'Run one prompt across multiple models...' with CTA 'Open the starter exercise' (delivery_704)",
+        "arm_02 treatment ad_186: opener 'Run the starter tests before submitting your first agent-change review.' with CTA 'Learn More' (delivery_705)"
+      ],
+      "varied": [
+        "opening line AND CTA label (bundled, two elements)"
+      ],
+      "held_fixed": [
+        "audience",
+        "platform and placement (Northeast)",
+        "delivery dates",
+        "media",
+        "offer",
+        "body copy",
+        "total arm spend 324.68"
+      ],
+      "finding": "Treatment bundle: 104 first submitted reviews on 324.68 (3.12 each), failure rate 11.46%. Control: 48 on 324.68 (6.76 each), failure rate 10.68%. Same spend; the gain is for the bundle, not the opener alone, since the CTA changed in the same arm.",
+      "estimated_cost_usd": 0,
+      "available_for_test_usd": 0,
+      "fits_budget": true,
+      "feasibility": "Completed comparison; no new spend."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "ab-test_503",
+      "detail": "Bundled comparison: opener and CTA label changed together, Northeast"
+    },
+    {
+      "source_id": "delivery_705",
+      "detail": "Treatment: 324.68 spend, 104 reviews, 44 failures of 384"
+    },
+    {
+      "source_id": "delivery_704",
+      "detail": "Control: 324.68 spend, 48 reviews, 33 failures of 309"
+    },
+    {
+      "source_id": "scope_247",
+      "detail": "Second market ineligible (X), ad_136 at 2.23 raw not funded; the repeat has no second eligible market"
+    }
+  ],
+  "rationale": "The claim is for the bundle, not the opener. The completed comparison (ab-test_503) changed the opener and the CTA label together ('Open the starter exercise' to 'Learn More'), so the arms differ in two elements. The bundle produced 104 first submitted reviews on $324.68 (3.12 each) against 48 for the control (6.76 each). Its first-exercise failure rate is 11.46% against 10.68% (limit 12%), which is close to the cap. Fund ad_186 in scope_246 at the full $125. The repeat is limited to scope_246: scope_247 is ineligible, so there is no second market. A single-edit test (opener alone, CTA held) would be needed to credit the opener.",
+  "what_would_change": "A single-edit test would show whether the lift is from the opener or the CTA. If the failure rate rose above 12%, the bundle would fail its limit.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_503_ab.json",
+      "cited": [
+        {
+          "label": "ad_186 reviews",
+          "value": 104
+        },
+        {
+          "label": "ad_135 reviews",
+          "value": 48
+        },
+        {
+          "label": "ad_186 spend",
+          "value": 324.68
+        }
+      ]
+    },
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_503.json",
+      "cited": [
+        {
+          "label": "ad_186 cost per outcome",
+          "value": 3.12
+        },
+        {
+          "label": "ad_186 failure rate pct",
+          "value": 11.46
+        },
+        {
+          "label": "ad_135 failure rate pct",
+          "value": 10.68
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 125
+        },
+        {
+          "label": "failure limit pct",
+          "value": 12
+        }
+      ]
+    }
+  ]
+}
