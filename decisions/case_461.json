@@ -1,0 +1,123 @@
+{
+  "case_id": "case_461",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-18",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_97",
+      "scope_id": "scope_560",
+      "allocation_usd": 130
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_97",
+      "scope_id": "scope_560",
+      "primary": {
+        "name": "cost_per_fulfilled_first_app_order_from_new_install",
+        "value": 3.69,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "775.4 spend / 210 fulfilled first app orders in an eligible scope; budget governs (cap not printed)"
+      },
+      "secondary": {
+        "name": "seven_day_uninstall_rate",
+        "value": 10.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "67 uninstalls of 670; exactly at the cap, passes with zero margin"
+      }
+    },
+    {
+      "ad_variant_id": "ad_98",
+      "scope_id": "scope_560",
+      "primary": {
+        "name": "cost_per_fulfilled_first_app_order_from_new_install",
+        "value": 4.85,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "775.4 spend / 160 orders; costs more than ad_97, the cheaper pick that passes"
+      },
+      "secondary": {
+        "name": "seven_day_uninstall_rate",
+        "value": 8.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "40 uninstalls of 500; more margin than ad_97"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_1166",
+      "detail": "ad_97 scope_560 delivery: 775.4 spend, 210 orders, 67 uninstalls of 670 (10.0%)"
+    },
+    {
+      "source_id": "delivery_1167",
+      "detail": "ad_98 scope_560 delivery: 775.4 spend, 160 orders, 40 uninstalls of 500 (8.0%)"
+    },
+    {
+      "source_id": "delivery_1168",
+      "detail": "ad_97 scope_561 delivery: ineligible (X), not funded"
+    }
+  ],
+  "rationale": "Fund ad_97 in scope_560 with the full $130. It earns the next spend because it is the cheapest eligible creative that meets the 10% uninstall cap: 3.69 per fulfilled first app order on 210 orders, with a seven-day uninstall rate of exactly 10.0% (67 of 670). Equality at the cap passes under the rule (<=), with zero margin, so the choice should be re-checked if the rate moves. ad_98 is the safer pick (8.0% uninstalls, 4.85 per order), but it costs more per order and its margin does not change the funded amount. The scope_561 row for ad_97 is ineligible and is not a funding source.",
+  "what_would_change": "If ad_97's uninstall rate moved above 10% in a settled report, the spend would move to ad_98 (8.0%, 4.85 per order). A cap of 10% was measured at exact equality, so any new uninstall in the next report would break it.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_461.json",
+      "cited": [
+        {
+          "label": "ad_97 scope_560 spend",
+          "value": 775.4
+        },
+        {
+          "label": "ad_97 scope_560 outcomes",
+          "value": 210
+        },
+        {
+          "label": "ad_97 scope_560 cost per outcome",
+          "value": 3.69
+        },
+        {
+          "label": "ad_97 scope_560 secondary rate pct",
+          "value": 10.0
+        },
+        {
+          "label": "ad_98 scope_560 cost per outcome",
+          "value": 4.85
+        },
+        {
+          "label": "ad_98 scope_560 secondary rate pct",
+          "value": 8.0
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 130
+        },
+        {
+          "label": "uninstall limit pct",
+          "value": 10
+        }
+      ]
+    }
+  ]
+}

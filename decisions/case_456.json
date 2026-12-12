@@ -1,0 +1,191 @@
+{
+  "case_id": "case_456",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-26",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_194",
+      "scope_id": "scope_1303",
+      "allocation_usd": 160
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_194",
+      "scope_id": "scope_1303",
+      "primary": {
+        "name": "cost_per_retained_eligible_fold8_switcher_order",
+        "value": 11.24,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "775.44 spend / 69 retained orders; played window 7800-12000 ms shows the labeled Quick Share screen, meeting ad-limit_790; scope cap 160"
+      },
+      "secondary": {
+        "name": "eligible_fold8_return_rate",
+        "value": 7.46,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "40 returns of 536"
+      }
+    },
+    {
+      "ad_variant_id": "ad_195",
+      "scope_id": "scope_1303",
+      "primary": {
+        "name": "cost_per_retained_eligible_fold8_switcher_order",
+        "value": 8.34,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "775.44 spend / 93 retained orders; played window 0-5200 ms shows only the cast-led opening, no labeled Quick Share screen, so it cannot be renewed under ad-limit_789"
+      },
+      "secondary": {
+        "name": "eligible_fold8_return_rate",
+        "value": 6.56,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "28 returns of 427"
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_194",
+      "element": "played window",
+      "proposed_change": "Keep the 7800-12000 ms window (Quick Share screen at about 9.5 s and 11.0 s) as the footage served in the how-it-works placement.",
+      "reference": "ad-limit_790; frames at 9.5 s and 11.0 s",
+      "reason": "Product support cleared the placement only if the labeled Quick Share screen is visible in the played footage."
+    }
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_456",
+      "arms": [
+        "arm_01 ad_194: played window 7800-12000 ms with Quick Share (delivery_2269)",
+        "arm_02 ad_195: played window 0-5200 ms with the cast-led opening (delivery_2268)"
+      ],
+      "varied": [
+        "played footage window of the same Fold8 file (opening vs Quick Share segment)"
+      ],
+      "held_fixed": [
+        "same mp4 file fold8-quick-share",
+        "copy 'Explore what you can do on the Galaxy Z Fold8.'",
+        "CTA 'Learn More'",
+        "placement",
+        "audience",
+        "offer",
+        "destination"
+      ],
+      "finding": "Opening window (ad_195): 93 retained orders on 775.44 (8.34 each). Quick Share window (ad_194): 69 on 775.44 (11.24 each). The opening arm shows 24 more orders (about 35% lift), but that window does not show the labeled Quick Share screen the clearance requires.",
+      "estimated_cost_usd": 0,
+      "available_for_test_usd": 0,
+      "fits_budget": false,
+      "feasibility": "Read-out of a completed test; no new spend."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_789",
+      "detail": "ad_195 signed handoff (2026-03-25): how-it-works placement cleared only if Quick Share is visible in the played footage"
+    },
+    {
+      "source_id": "ad-limit_790",
+      "detail": "ad_194 signed handoff (2026-03-25): same condition, applied to the footage that actually played"
+    },
+    {
+      "source_id": "ad-limit_785",
+      "detail": "Preliminary cast-led opening slot spec (2026-03-23), superseded"
+    },
+    {
+      "source_id": "ad-limit_786",
+      "detail": "Next booking proposal (2026-03-27), after the as-of date, ignored"
+    },
+    {
+      "source_id": "scope_1304",
+      "detail": "Second market ineligible (X), ad_45 not funded"
+    }
+  ],
+  "rationale": "The team can renew ad_194 at the full $160 in scope_1303. Its played window (7800-12000 ms) contains the labeled Quick Share screen at about 9.5 s and 11.0 s, which the signed clearance requires. It costs 11.24 per retained eligible Fold8 switcher order on 69 orders, with a 7.46% return rate (limit 10%). The observed lift belongs to ad_195: 93 orders against 69 (about 35% more) at 8.34 per order. None of that lift can be used, because ad_195's played window (0-5200 ms) shows only the cast-led opening and no Quick Share screen, so it cannot be renewed. The follow-up should isolate the footage the placement actually plays: run the Quick Share window with the same opening, so only the Quick Share screen is the difference, and make the clearance check on the played window before buying.",
+  "what_would_change": "If the played window of ad_195 were cut to include the Quick Share screen (about 9.5 s or later) with the cast opening kept, it could be re-cleared and would then be the cheaper option at 8.34 per order.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_456_ab.json",
+      "cited": [
+        {
+          "label": "ad_195 retained orders",
+          "value": 93
+        },
+        {
+          "label": "ad_194 retained orders",
+          "value": 69
+        },
+        {
+          "label": "ad_194 spend",
+          "value": 775.44
+        }
+      ]
+    },
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_456.json",
+      "cited": [
+        {
+          "label": "ad_194 cost per outcome",
+          "value": 11.24
+        },
+        {
+          "label": "ad_195 cost per outcome",
+          "value": 8.34
+        },
+        {
+          "label": "ad_194 return rate pct",
+          "value": 7.46
+        }
+      ]
+    },
+    {
+      "tool": "inspect_creative",
+      "cache": "cache/creative/ad_194.json",
+      "cited": [
+        {
+          "label": "ad_194 playback start at 7800 ms",
+          "value": 14918
+        }
+      ]
+    },
+    {
+      "tool": "inspect_creative",
+      "cache": "cache/creative/ad_195.json",
+      "cited": [
+        {
+          "label": "ad_195 playback start at 0 ms",
+          "value": 11879
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 160
+        },
+        {
+          "label": "return limit pct",
+          "value": 10
+        }
+      ]
+    }
+  ]
+}

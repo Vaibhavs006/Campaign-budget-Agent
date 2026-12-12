@@ -1,0 +1,137 @@
+{
+  "case_id": "case_460",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-20",
+  "budget_usd": 155,
+  "objective": "net_value",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_123",
+      "scope_id": "scope_935",
+      "allocation_usd": 155
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_123",
+      "scope_id": "scope_935",
+      "primary": {
+        "name": "net_value_per_dollar_retained_coastal_collection_order",
+        "value": 8.58,
+        "unit": "net value per USD spent",
+        "status": "confirmed",
+        "derived": true,
+        "note": "42.0 x 286 retained orders / 1253.98 spend, minus 1; scope_935 cap 155"
+      },
+      "secondary": {
+        "name": "coastal_collection_return_rate",
+        "value": 5.77,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true,
+        "note": "63 returns of 1092"
+      }
+    },
+    {
+      "ad_variant_id": "ad_124",
+      "scope_id": "scope_935",
+      "primary": {
+        "name": "net_value_per_dollar_retained_coastal_collection_order",
+        "value": 5.1,
+        "unit": "net value per USD spent",
+        "status": "confirmed",
+        "derived": true,
+        "note": "42.0 x 182 / 1253.98 - 1; lower net value than ad_123"
+      },
+      "secondary": {
+        "name": "coastal_collection_return_rate",
+        "value": 4.41,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true,
+        "note": "36 returns of 816"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_1745",
+      "detail": "ad_123 scope_935 delivery: 1253.98 spend, 286 retained orders, 63 returns of 1092"
+    },
+    {
+      "source_id": "delivery_1746",
+      "detail": "ad_124 scope_935 delivery: 182 retained orders, 36 returns of 816"
+    },
+    {
+      "source_id": "delivery_1747",
+      "detail": "ad_123 scope_936 delivery: cap 0, unfundable"
+    },
+    {
+      "source_id": "delivery_1748",
+      "detail": "ad_124 scope_936 delivery: 3.71 cost per order, but scope cap 0 so not fundable"
+    },
+    {
+      "source_id": "scope_937",
+      "detail": "ineligible (X), not a funding source"
+    }
+  ],
+  "rationale": "Put the full $155 into ad_123 in scope_935, the eligible market with a cap of 155. Net contribution per dollar is 8.58 (42 per order x 286 retained orders on 1253.98, minus 1), and its return rate is 5.77% (limit 8%). ad_124 in scope_935 returns 5.10 per dollar. The breakdown that matters is scope cap and eligibility, not raw cost. ad_124 in scope_936 has the lowest cost per order (3.71), but scope_936's cap is 0, so no spend can go there. scope_937 is ineligible (X), with higher-volume rows that cannot back spend.",
+  "what_would_change": "If scope_936's cap were raised above zero, ad_124 there (3.71 per order) would be the most efficient row to compare against ad_123. If its return rate exceeded 8%, the scope_935 choice would need review.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_460.json",
+      "cited": [
+        {
+          "label": "ad_123 scope_935 spend",
+          "value": 1253.98
+        },
+        {
+          "label": "ad_123 scope_935 outcomes",
+          "value": 286
+        },
+        {
+          "label": "ad_123 scope_935 cost per outcome",
+          "value": 4.38
+        },
+        {
+          "label": "ad_123 scope_935 return rate pct",
+          "value": 5.77
+        },
+        {
+          "label": "ad_124 scope_935 outcomes",
+          "value": 182
+        },
+        {
+          "label": "ad_124 scope_936 cost per outcome",
+          "value": 3.71
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 155
+        },
+        {
+          "label": "value per order",
+          "value": 42
+        },
+        {
+          "label": "return limit pct",
+          "value": 8
+        }
+      ]
+    }
+  ]
+}

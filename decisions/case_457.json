@@ -1,0 +1,176 @@
+{
+  "case_id": "case_457",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-22",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_167",
+      "scope_id": "scope_189",
+      "allocation_usd": 150
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_167",
+      "scope_id": "scope_189",
+      "primary": {
+        "name": "cost_per_paid_receipt_verified_eligible_purchase",
+        "value": 4.35,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "352.23 combined spend across deliveries 618 and 619 with 81 verified purchases (not sum-of-spend double count); opening line in this caption"
+      },
+      "secondary": {
+        "name": "invalid_campaign_code_rate",
+        "value": 8.41,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "27 invalid of 321"
+      }
+    },
+    {
+      "ad_variant_id": "ad_71",
+      "scope_id": "scope_189",
+      "primary": {
+        "name": "cost_per_paid_receipt_verified_eligible_purchase",
+        "value": 7.34,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "352.23 spend / 48 verified purchases; incumbent caption, not funded"
+      },
+      "secondary": {
+        "name": "invalid_campaign_code_rate",
+        "value": 9.17,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "30 invalid of 327"
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_167",
+      "element": "storefront artwork",
+      "proposed_change": "Render the storefront photo at the top 76% of its height only, keep the Nashik caption and CTA unchanged, and exclude any artwork showing another store address.",
+      "reference": "ad-limit_706",
+      "reason": "The signed clearance for the next Nashik placement allows only this cropped render. The uncropped source shows a Sambhajinagar store address at the bottom, which the crop removes."
+    }
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_457",
+      "arms": [
+        "arm_01 ad_71: incumbent caption (delivery_617)",
+        "arm_02 ad_167: caption adds 'Visit the Panchvati parlour in Nashik for this campaign.' (deliveries 618 and 619)"
+      ],
+      "varied": [
+        "added opening line (single caption edit)"
+      ],
+      "held_fixed": [
+        "original first sentence 'In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.'",
+        "storefront image (uncropped in both historical arms)",
+        "CTA 'Learn more'",
+        "placement",
+        "audience",
+        "offer",
+        "destination",
+        "spend per arm 352.23"
+      ],
+      "finding": "Opening line (ad_167): 81 verified purchases on 352.23 (4.35 each). Incumbent (ad_71): 48 on 352.23 (7.34 each). Equal spend; the opening line adds 33 purchases. Invalid-code rates 8.41% vs 9.17%, both under the 10% limit.",
+      "estimated_cost_usd": 0,
+      "available_for_test_usd": 0,
+      "fits_budget": true,
+      "feasibility": "Completed comparison; no new spend. The crop is a new condition and was not tested in these arms."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_706",
+      "detail": "ad_167 signed next-Nashik-placement clearance (2026-05-21): top 76% of the storefront photo only, Nashik caption and CTA unchanged, no artwork showing another store address"
+    },
+    {
+      "source_id": "ad-limit_705",
+      "detail": "ad_71 signed clearance (2026-05-21), same storefront crop condition"
+    },
+    {
+      "source_id": "ab-test_457",
+      "detail": "Single-edit comparison; the caption line is the only change between arms"
+    },
+    {
+      "source_id": "scope_190",
+      "detail": "Second market ineligible (X), ad_72 at 2.99 raw cost not funded"
+    }
+  ],
+  "rationale": "Fund ad_167 at the full $150 in scope_189 with its opening line 'Visit the Panchvati parlour in Nashik for this campaign.' before the original sentence. The completed comparison (ab-test_457) is a clean single-caption edit at equal spend: 81 verified purchases against 48 (4.35 against 7.34 per purchase), with both arms inside the 10% invalid-code limit. The opening line can be credited with that +33 purchases at equal spend. The clearance (ad-limit_706) is for the next Nashik placement and requires the storefront photo cropped to its top 76%, with the Nashik caption and CTA unchanged, and no artwork showing another store address; the uncropped source shows a Sambhajinagar address at the bottom. Both historical arms used the uncropped image, so the crop is not tested, and the credit above is for the opening line on the uncropped image only. The second market (scope_190) is ineligible.",
+  "what_would_change": "If the cropped render performed worse than the uncropped historical arms, the opening-line credit would need to be re-checked. A completed crop-versus-uncropped test would settle this.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_457_ab.json",
+      "cited": [
+        {
+          "label": "ad_167 verified purchases",
+          "value": 81
+        },
+        {
+          "label": "ad_71 verified purchases",
+          "value": 48
+        },
+        {
+          "label": "ad_167 spend delivery 618",
+          "value": 211.32
+        },
+        {
+          "label": "ad_167 spend delivery 619",
+          "value": 140.91
+        }
+      ]
+    },
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_457.json",
+      "cited": [
+        {
+          "label": "ad_167 cost per outcome",
+          "value": 4.35
+        },
+        {
+          "label": "ad_71 cost per outcome",
+          "value": 7.34
+        },
+        {
+          "label": "ad_167 invalid rate pct",
+          "value": 8.41
+        },
+        {
+          "label": "ad_71 invalid rate pct",
+          "value": 9.17
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 150
+        },
+        {
+          "label": "invalid code limit pct",
+          "value": 10
+        }
+      ]
+    }
+  ]
+}

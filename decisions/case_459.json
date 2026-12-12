@@ -1,0 +1,129 @@
+{
+  "case_id": "case_459",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-22",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_24",
+      "scope_id": "scope_1306",
+      "allocation_usd": 110
+    }
+  ],
+  "unallocated_budget_usd": 30,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_24",
+      "scope_id": "scope_1306",
+      "primary": {
+        "name": "cost_per_unique_confirmed_intended_guide_download",
+        "value": 5.29,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "74.04 spend / 14 delivered intended guides; general US guide (ad_24) in an eligible scope; cap 110 from ad-limit_701 applies"
+      },
+      "secondary": {
+        "name": "failed_guide_delivery_rate",
+        "value": 4.65,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true,
+        "note": "2 failed of 43"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+    {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+        "control: ad_24 general US guide opening copy (current)",
+        "treatment: opening-copy variant of the same general PDF"
+      ],
+      "varied": [
+        "opening copy only"
+      ],
+      "held_fixed": [
+        "PDF",
+        "CTA",
+        "placement",
+        "US population rules",
+        "delivery start 2026-02-22"
+      ],
+      "decision_rule": "Read the test only if the readout date is on or before 2026-02-25 with each arm at its minimum sample.",
+      "estimated_cost_usd": 28,
+      "available_for_test_usd": 30,
+      "fits_budget": true,
+      "feasibility": "Not funded. The standard slot ($28, 24 users per arm, 12 per arm per day) takes 2 delivery days plus 2 review days from start 2026-02-22, so the result is 2026-02-26, after the 2026-02-25 readout. The accelerated slot ($22, 16 per arm, 16 per day) reads out 2026-02-25, but it has 13 approved unique users per arm against a 16 minimum, so it cannot be a valid test."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_701",
+      "detail": "Approved quotes (2026-02-21): standard $28, 24 per arm needed, 30 available per arm, 12 per arm per day; accelerated $22, 16 per arm needed, 16 per arm per day, 13 approved unique users per arm; minimums apply to both arms; start 2026-02-22"
+    },
+    {
+      "source_id": "ad-limit_700",
+      "detail": "Provisional accelerated quote (2026-02-19), superseded; roster not deduplicated, ignored"
+    },
+    {
+      "source_id": "ad-limit_702",
+      "detail": "Next roster refresh (2026-02-23), after the as-of date and too late to use, ignored"
+    },
+    {
+      "source_id": "delivery_2271",
+      "detail": "ad_24 general US guide: 74.04 spend, 14 delivered guides, 2 failed of 43"
+    },
+    {
+      "source_id": "delivery_2273",
+      "detail": "ad_25 FinServ guide in scope_1307 (X), not funded"
+    }
+  ],
+  "rationale": "Fund the supported US general guide ad_24 in scope_1306 at $110, the scope cap from the latest approved quote (ad-limit_701). It costs 5.29 per delivered intended guide on 14 deliveries, with a 4.65% failed-delivery rate (limit 8%). The remaining $30 does not fund a meaningful opening-copy test by 2026-02-25. The standard slot costs $28 and has enough users (24 needed, 30 available per arm), but it takes 2 delivery days plus 2 review days, so the result is 2026-02-26, one day late. The accelerated slot reads out on time (2026-02-25) but has only 13 approved unique users per arm against a 16 minimum, so it cannot be valid. The provisional quote (19 and 28 users, not deduplicated) and the next roster refresh (after the cutoff) are both ignored. The larger sample would be the standard slot, but it misses the readout, so no test is funded. The $30 stays unallocated.",
+  "what_would_change": "A new approved accelerated quote with at least 16 unique users per arm, or a readout date of 2026-02-26 or later, would make a test feasible within the remaining $30. The standard slot would fit the $30 balance if the readout were moved.",
+  "evidence_used": [
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_701",
+      "cited": [
+        {
+          "label": "standard cost",
+          "value": 28
+        },
+        {
+          "label": "accelerated approved unique users per arm",
+          "value": 13
+        }
+      ]
+    },
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_459.json",
+      "cited": [
+        {
+          "label": "ad_24 cost per outcome",
+          "value": 5.29
+        },
+        {
+          "label": "ad_24 secondary rate pct",
+          "value": 4.65
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 140
+        }
+      ]
+    }
+  ]
+}

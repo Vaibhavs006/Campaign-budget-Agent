@@ -1,0 +1,170 @@
+{
+  "case_id": "case_458",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-19",
+  "budget_usd": 125,
+  "objective": "net_value",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_159",
+      "scope_id": "scope_169",
+      "allocation_usd": 125
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_159",
+      "scope_id": "scope_169",
+      "primary": {
+        "name": "net_value_per_dollar_retained_eligible_playset",
+        "value": 4.75,
+        "unit": "net value per USD spent",
+        "status": "confirmed",
+        "derived": true,
+        "note": "26.0 x 161 retained eligible playset orders / 728.28 spend, minus 1; treatment arm (delivery_588) with the Cozy Cottage delivery opening line; scope cap 125"
+      },
+      "secondary": {
+        "name": "late_gift_delivery_rate",
+        "value": 7.08,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true,
+        "note": "48 late of 678"
+      }
+    },
+    {
+      "ad_variant_id": "ad_50",
+      "scope_id": "scope_169",
+      "primary": {
+        "name": "net_value_per_dollar_retained_eligible_playset",
+        "value": 2.5,
+        "unit": "net value per USD spent",
+        "status": "confirmed",
+        "derived": true,
+        "note": "26.0 x 98 / 728.28 - 1; control arm (delivery_587), not funded"
+      },
+      "secondary": {
+        "name": "late_gift_delivery_rate",
+        "value": 7.14,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true,
+        "note": "43 late of 602"
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_159",
+      "element": "opening line",
+      "proposed_change": "Apply the opening line 'Check when the Cozy Cottage playset can arrive before ordering.' above the existing copy in Northeast, with the Cozy Cottage video, 'Shop now' CTA, and original body unchanged.",
+      "reference": "ab-test_458, delivery_588",
+      "reason": "This is the single change the completed comparison tested. It was served in Northeast on 2026-12-02 with 161 confirmed retained orders against 98 for the control, and it is already in the served catalog for ad_159."
+    }
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_458",
+      "arms": [
+        "arm_01 control ad_50: original copy (delivery_587)",
+        "arm_02 treatment ad_159: opening line 'Check when the Cozy Cottage playset can arrive before ordering.' (delivery_588)"
+      ],
+      "varied": [
+        "opening line only"
+      ],
+      "held_fixed": [
+        "audience eligibility",
+        "platform and placement (Instagram feed, Northeast)",
+        "delivery dates",
+        "media asset",
+        "offer",
+        "original body copy",
+        "CTA 'Shop now'",
+        "total arm spend 728.28"
+      ],
+      "finding": "Treatment: 161 retained eligible playset orders on 728.28 (4.52 each). Control: 98 on 728.28 (7.43 each). Same spend, single opening-line edit; the treatment added 63 retained orders. Both arms stayed under the 8% late-gift limit (7.08% and 7.14%).",
+      "estimated_cost_usd": 0,
+      "available_for_test_usd": 0,
+      "fits_budget": true,
+      "feasibility": "Completed comparison; no new spend."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "ab-test_458",
+      "detail": "Single-edit comparison (opening line only), Northeast Instagram feed, 2026-12-02"
+    },
+    {
+      "source_id": "delivery_588",
+      "detail": "Treatment: 728.28 spend, 161 retained orders; late gift 48 of 678"
+    },
+    {
+      "source_id": "delivery_587",
+      "detail": "Control: 728.28 spend, 98 retained orders; late gift 43 of 602"
+    },
+    {
+      "source_id": "scope_170",
+      "detail": "Second market ineligible (X), ad_51 at 3.16 raw not funded"
+    }
+  ],
+  "rationale": "Yes, the team can apply the edit in Northeast before the next flight. The completed comparison (ab-test_458) is a single-line change: the treatment opens with 'Check when the Cozy Cottage playset can arrive before ordering.' and the same spend bought 161 retained eligible playset orders against 98 for the control, a net value of 4.75 against 2.50 per dollar. Both arms stayed under the 8% late-gift limit (7.08% and 7.14%). Fund ad_159 in scope_169 at the full $125; the scope is eligible and the ad has no limit printed that blocks it. The second market (scope_170) is ineligible.",
+  "what_would_change": "If the treatment's late-gift rate rose above 8% in a settled report, the edit would be pulled back. A higher scope cap would let the remaining value of the edit grow, but the cap is not printed.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_458_ab.json",
+      "cited": [
+        {
+          "label": "ad_159 retained orders",
+          "value": 161
+        },
+        {
+          "label": "ad_50 retained orders",
+          "value": 98
+        },
+        {
+          "label": "ad_159 spend",
+          "value": 728.28
+        }
+      ]
+    },
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_458.json",
+      "cited": [
+        {
+          "label": "ad_159 secondary rate pct",
+          "value": 7.08
+        },
+        {
+          "label": "ad_50 secondary rate pct",
+          "value": 7.14
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 125
+        },
+        {
+          "label": "value per order",
+          "value": 26
+        },
+        {
+          "label": "late gift limit pct",
+          "value": 8
+        }
+      ]
+    }
+  ]
+}
