@@ -1,0 +1,56 @@
+{
+  "case_id": "case_221",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-11",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_139", "scope_id": "scope_1396", "allocation_usd": 75},
+    {"ad_variant_id": "ad_140", "scope_id": "scope_1397", "allocation_usd": 40}
+  ],
+  "unallocated_budget_usd": 15,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_139", "scope_id": "scope_1396",
+      "primary": {"name": "cost_per_first_verified_assigned_workflow", "value": 5.97, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "workflow_verification_failure_rate", "value": 9.15, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 12, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_140", "scope_id": "scope_1397",
+      "primary": {"name": "cost_per_first_verified_assigned_workflow", "value": 7.97, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "workflow_verification_failure_rate", "value": 8.93, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 12, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+    {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": ["current opener (no verification cue)", "opener with a result verification cue"],
+      "varied": ["adds a result verification cue to the opener (the workflow output is shown as verified)"],
+      "held_fixed": ["New Copilot users who viewed the sample workflow", "YouTube in-feed", "audience", "placement", "offer", "CTA", "spend per arm"],
+      "decision_rule": "Switch to the verification-cue opener only if its cost per first verified completed workflow is below 5.97 and its verification-failure rate stays at or below 12% after both arms settle.",
+      "feasibility": "The test is awaiting approval, so it does not change next week's spend. No test prices are given."
+    }
+  ],
+  "evidence_refs": [
+    {"source_id": "ad-limit_518", "detail": "Shared cap signed 2026-11-10 is $115 for ad_139 and ad_140 together; the $138 cap from 2026-11-04 is superseded"},
+    {"source_id": "ad-limit_519", "detail": "Signed $55 clearance for ad_140 in the West Coast (effective 2026-11-10)"},
+    {"source_id": "ad-limit_517", "detail": "Earlier provisional $87 for ad_139, superseded by the 11-10 clearance"},
+    {"source_id": "delivery_2395", "detail": "ad_139 Northeast: 717 spend, 120 verified workflows, 5.97 each; 70 of 765 failures (9.15%)"},
+    {"source_id": "delivery_2396", "detail": "ad_140 West Coast: 717 spend, 90 verified workflows, 7.97 each; 25 of 280 failures (8.93%)"},
+    {"source_id": "scope_1396", "detail": "Northeast eligible, max spend 90"},
+    {"source_id": "scope_1397", "detail": "West Coast eligible, max spend 75"}
+  ],
+  "rationale": "The shared cap binds. The two signed clearances add to $130 ($75 for ad_139 and $55 for ad_140), but the shared cap published on 10 November is $115. Next week can take $115 of the $130. Fund ad_139 at its $75 clearance (5.97 per workflow, 9.15% failures), then ad_140 with the remaining $40 of the shared cap (7.97 per workflow, 8.93% failures). Both pass the 12% limit. $15 stays unallocated. The verification-cue question is a proposed test that waits for approval.",
+  "what_would_change": "If the shared cap changes, the split changes with it. If ad_139's failure rate settles above 12%, move its share to ad_140 within its $55 clearance.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_221_ab.json",
+     "cited": [{"label": "ad_139 cost", "value": 5.97}, {"label": "ad_139 failure rate", "value": 9.15}, {"label": "ad_140 cost", "value": 7.97},
+               {"label": "ad_140 failure rate", "value": 8.93}, {"label": "ad_139 signed clearance", "value": 75.0}, {"label": "ad_140 signed clearance", "value": 55.0}]},
+    {"tool": "record", "source_id": "ad-limit_518", "cited": [{"label": "ad_139 signed clearance", "value": 75}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget left", "value": 130}, {"label": "shared cap", "value": 115}, {"label": "superseded shared cap", "value": 138}]}
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "case_id": "case_222",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-19",
+  "budget_usd": 125,
+  "objective": "net_value",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_50",
+      "scope_id": "scope_171",
+      "allocation_usd": 125
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_50",
+      "scope_id": "scope_171",
+      "primary": {
+        "name": "net_contribution_per_usd_spent",
+        "value": 1.94,
+        "unit": "USD per USD",
+        "status": "confirmed",
+        "derived": true,
+        "note": "26 x 84 / 742.62 = 2.94 gross per $; minus 1 = 1.94 net per $"
+      },
+      "secondary": {
+        "name": "late_gift_delivery_rate",
+        "value": 7.14,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_159",
+      "scope_id": "scope_171",
+      "primary": {
+        "name": "net_contribution_per_usd_spent",
+        "value": 3.83,
+        "unit": "USD per USD",
+        "status": "confirmed",
+        "derived": true,
+        "note": "26 x 138 / 742.62 = 4.83 gross per $; minus 1 = 3.83 net per $; not applied because its late-delivery rate is pending"
+      },
+      "secondary": {
+        "name": "late_gift_delivery_rate",
+        "value": null,
+        "unit": "percent",
+        "status": "pending",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": null
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_50",
+      "element": "creative version (control, current)",
+      "proposed_change": "Keep the current Northeast control opener for the next flight.",
+      "reference": "“Shopping for a Calico Critters fan? Take a c...” (ab-test_222 control)",
+      "reason": "Confirmed late-delivery rate (7.14%) under the 8% cap and a positive net contribution (1.94 per dollar).",
+      "source_id": "delivery_590"
+    },
+    {
+      "ad_variant_id": "ad_159",
+      "element": "caption opening line (proposed edit, not yet applicable)",
+      "proposed_change": "Do not apply the 'Check when the Cozy Cottage playset can arrive...' opener before the next flight. Hold it until its late-delivery rate settles.",
+      "reference": "“Check when the Cozy Cottage playset can ar...” (ab-test_222 treatment)",
+      "reason": "The treatment's primary result is stronger (5.38 against 8.84 per order), but its late-delivery rate is pending: the first report had no count and the confirmed count (16 of 226, 7.08%) is reported 2026-12-25, after this cutoff.",
+      "source_id": "ab-test_222"
+    }
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_222",
+      "arms": [
+        "arm_01 (ad_50, B&N control)",
+        "arm_02 (ad_159, treatment)"
+      ],
+      "varied": [
+        "caption opening: 'Shopping for a Calico Critters fan? Take a c...' (control) versus 'Check when the Cozy Cottage playset can ar...' (treatment)"
+      ],
+      "held_fixed": [
+        "audience eligibility",
+        "platform and placement",
+        "delivery dates",
+        "media asset",
+        "offer",
+        "original body copy",
+        "arm spend 742.62"
+      ],
+      "finding": "Treatment ad_159 produced 138 retained playset orders at 5.38 each; control ad_50 produced 84 at 8.84 each. The control's late-delivery rate is confirmed at 7.14%. The treatment's late-delivery rate is pending until 2026-12-23 and confirmed on 2026-12-25, so the edit cannot be applied before the next flight."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "ab-test_222",
+      "detail": "Completed Northeast comparison; treatment late-delivery rate pending until 2026-12-23 (confirmed 2026-12-25)"
+    },
+    {
+      "source_id": "delivery_590",
+      "detail": "control ad_50 Northeast: 742.62 spend, 84 retained orders, 8.84 each; 18 of 252 late (7.14%)"
+    },
+    {
+      "source_id": "delivery_591",
+      "detail": "treatment ad_159 Northeast: 742.62 spend, 138 retained orders, 5.38 each; late count pending"
+    },
+    {
+      "source_id": "delivery_592",
+      "detail": "ad_51 Midwest (scope_172, eligible 0): 3.76 each; not eligible"
+    },
+    {
+      "source_id": "scope_171",
+      "detail": "Northeast eligible, max spend 125"
+    }
+  ],
+  "rationale": "The team cannot apply the edit before the next flight. The treatment's primary result is better (5.38 against 8.84 per order), but its late-delivery rate is still pending at the cutoff, and the 8% cap cannot be confirmed in time. Fund the confirmed control ad_50 in the Northeast with the full $125. It has a positive net contribution (1.94 per dollar) and passes the 8% late-delivery limit (7.14%). The Midwest placement is not eligible.",
+  "what_would_change": "If the treatment's confirmed late-delivery rate (2026-12-25 report) is at or below 8% and the next flight is later, the opener can be applied then. Its net per dollar would be higher than the control's.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_222_ab.json",
+      "cited": [
+        {
+          "label": "ad_50 Northeast cost",
+          "value": 8.84
+        },
+        {
+          "label": "ad_50 Northeast late rate",
+          "value": 7.14
+        },
+        {
+          "label": "ad_50 Northeast orders",
+          "value": 84
+        },
+        {
+          "label": "ad_159 cost",
+          "value": 5.38
+        },
+        {
+          "label": "ad_159 orders",
+          "value": 138
+        },
+        {
+          "label": "arm spend",
+          "value": 742.62
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 125
+        },
+        {
+          "label": "value per order",
+          "value": 26
+        },
+        {
+          "label": "late-delivery cap",
+          "value": 8
+        }
+      ]
+    }
+  ]
+}

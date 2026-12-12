@@ -1,0 +1,41 @@
+{
+  "case_id": "case_227",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-17",
+  "budget_usd": 155,
+  "objective": "net_value",
+  "allocations": [
+    {"ad_variant_id": "ad_124", "scope_id": "scope_435", "allocation_usd": 77}
+  ],
+  "unallocated_budget_usd": 78,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_124", "scope_id": "scope_435",
+      "primary": {"name": "net_contribution_per_usd_spent", "value": 4.35, "unit": "USD per USD", "status": "confirmed", "derived": true,
+                  "note": "42 x 12 / 94.21 = 5.35 gross per $; minus 1 = 4.35 net per $"},
+      "secondary": {"name": "coastal_collection_return_rate", "value": 5.83, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_123", "scope_id": "scope_435",
+      "primary": {"name": "net_contribution_per_usd_spent", "value": null, "unit": "USD per USD", "status": "pending"},
+      "secondary": {"name": "coastal_collection_return_rate", "value": 5.56, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_976", "detail": "ad_124 New York: 94.21 spend, 12 confirmed retained orders (clears the 10-order minimum), 7.85 each; 6 of 103 returns (5.83%); approval 77 (ad-limit_92)"},
+    {"source_id": "delivery_975", "detail": "ad_123 New York: 94.21 spend; retained-order outcome pending, so it is unproven under the 10-order minimum and not funded"},
+    {"source_id": "scope_435", "detail": "New York eligible, max spend 155"}
+  ],
+  "rationale": "Commit $77 now to ad_124 in New York, its approved ceiling. It has 12 confirmed retained orders (above the 10-order minimum), a net contribution of 4.35 per dollar at $42 per order, and a 5.83% return rate under the 8% cap. ad_123 has no confirmed orders yet, so it is an unproven option and is not funded. The other $78 stays unallocated until ad_123 settles.",
+  "what_would_change": "If ad_123's pending orders settle with at least 10 confirmed, a net contribution per dollar above 4.35 and returns at or below 8%, it could take part of the remaining $78. A higher ceiling for ad_124 would let more go there.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_227_ab.json",
+     "cited": [{"label": "ad_124 spend", "value": 94.21}, {"label": "ad_124 orders", "value": 12}, {"label": "ad_124 cost", "value": 7.85},
+               {"label": "ad_124 return rate", "value": 5.83}, {"label": "ad_124 ceiling", "value": 77.0}, {"label": "ad_123 return rate", "value": 5.56}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 155}, {"label": "outcome value", "value": 42}, {"label": "minimum confirmed outcomes", "value": 10}, {"label": "return cap", "value": 8}]}
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "case_id": "case_226",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-26",
+  "budget_usd": 155,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_76", "scope_id": "scope_433", "allocation_usd": 155}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_76", "scope_id": "scope_433",
+      "primary": {"name": "cost_per_attended_eligible_test_drive", "value": 5.71, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "dealer_no_show_rate", "value": 16.0, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 18, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_75", "scope_id": "scope_433",
+      "primary": {"name": "cost_per_attended_eligible_test_drive", "value": 4.41, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "dealer_no_show_rate", "value": 19.0, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 18, "meets_limit": false}
+    },
+    {
+      "ad_variant_id": "ad_75", "scope_id": "scope_434",
+      "primary": {"name": "cost_per_attended_eligible_test_drive", "value": 4.33, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "dealer_no_show_rate", "value": 17.0, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 18, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_76", "element": "creative version",
+     "proposed_change": "Fund ad_76 in Greater London (scope_433) with the full $155.",
+     "reference": null,
+     "reason": "The only creative in the eligible scope that passes the 18% no-show cap (16.0%), at 5.71 per attended drive on 85 drives.",
+     "source_id": "delivery_973"}
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_973", "detail": "ad_76 London (scope_433): 485.05 spend, 85 attended drives, 5.71 each; 68 of 425 no-shows (16.0%)"},
+    {"source_id": "delivery_972", "detail": "ad_75 London: 4.41 each on 110 drives, but 95 of 500 no-shows (19.0%) fails the 18% cap"},
+    {"source_id": "delivery_974", "detail": "ad_75 West Midlands tablet (scope_434, eligible 0): 4.33 each; not eligible"},
+    {"source_id": "scope_433", "detail": "Greater London eligible, max spend 155"}
+  ],
+  "rationale": "Fund ad_76 in Greater London with the full $155. ad_75 is cheaper (4.41 against 5.71) but its no-show rate (19.0%) breaks the 18% cap, so it is excluded. ad_76 passes at 16.0% with 85 attended drives. The West Midlands placement is not eligible.",
+  "what_would_change": "If ad_76's no-show rate settles above 18%, the placement has no compliant creative in this scope. If ad_75's no-show rate falls to 18% or below on a settled window, it becomes the cheaper choice.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_226_ab.json",
+     "cited": [{"label": "ad_76 cost", "value": 5.71}, {"label": "ad_76 no-show rate", "value": 16.0}, {"label": "ad_76 drives", "value": 85},
+               {"label": "ad_75 cost", "value": 4.41}, {"label": "ad_75 no-show rate", "value": 19.0}, {"label": "ad_75 West Midlands cost", "value": 4.33}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 155}, {"label": "no-show cap", "value": 18}]}
+  ]
+}
