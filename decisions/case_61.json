@@ -1,0 +1,68 @@
+{
+  "case_id": "case_61",
+  "campaign_id": "campaign_14",
+  "as_of": "2026-09-17",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_64", "scope_id": "scope_1087", "allocation_usd": 140}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_64", "scope_id": "scope_1087",
+      "primary": {"name": "cost_per_eligible_first_app_open", "value": 8.14, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "install_eligibility_rejection_rate", "value": 2.27, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 5, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_63", "scope_id": "scope_1087",
+      "primary": {"name": "cost_per_eligible_first_app_open", "value": 8.14, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "install_eligibility_rejection_rate", "value": 1.67, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 5, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_164", "scope_id": "scope_1088",
+      "primary": {"name": "cost_per_eligible_first_app_open", "value": 6.79, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "install_eligibility_rejection_rate", "value": 2.24, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 5, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_64", "element": "first-session explainer copy with football-season media",
+     "proposed_change": "Keep visible: 'New to the DraftKings fantasy app? Eligible adults can download it and see what the first session looks like.' with the football-season NFL image and CTA Install Now.",
+     "reference": "media/draftkings/football-season-app-1321092556798997.jpg (NFL lineup image, responsible-gambling notice visible)",
+     "reason": "Only this ad pairs the football-season media with the first-session explainer copy, which the placement approval requires. ad_63 uses the battle-royale image and fails that requirement.",
+     "source_id": "ad_64"},
+    {"ad_variant_id": "ad_63", "element": "creative media", "proposed_change": "Do not fund for this placement review.",
+     "reference": "media/draftkings/battle-royale-app-1697032385453118.jpg",
+     "reason": "Its media is not the football-season creative the approval requires.", "source_id": "ad_63"}
+  ],
+  "comparisons": [
+    {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": ["current first-session line (ad_64)", "plainer first-session walkthrough line (same football media)"],
+      "varied": ["first-session line wording only"],
+      "held_fixed": ["eligible football-season audience (scope_1087)", "Facebook feed", "iOS mobile", "football-season media", "CTA Install Now", "spend per arm"],
+      "decision_rule": "Switch to the plainer line only if its cost per eligible first app open is below 8.14 and its install-eligibility rejection rate stays at or below 5% after both arms settle.",
+      "feasibility": "No A/B test exists yet. ad_63 and ad_64 differ in both copy and image, so their 8.14 tie cannot isolate the explainer."
+    }
+  ],
+  "evidence_refs": [
+    {"source_id": "delivery_1968", "detail": "ad_63 designated area A: 635.16 spend, 78 eligible first app opens, 8.14 each, 1.67% rejections"},
+    {"source_id": "delivery_1969", "detail": "ad_64 designated area A: 635.16 spend, 78 eligible first app opens, 8.14 each, 2.27% rejections"},
+    {"source_id": "delivery_1970", "detail": "ad_164 designated area B: 6.79 each, but scope_1088 is not eligible"},
+    {"source_id": "ad_64", "detail": "ad_64 copy is the first-session explainer; ad_64 media is media/draftkings/football-season-app-1321092556798997.jpg; ad_63 media is the battle-royale image"},
+    {"source_id": "scope_1087", "detail": "designated area A eligible, max spend 140"}
+  ],
+  "rationale": "The placement review requires football-season creative with a first-app-session explainer. ad_64 meets both parts: its media is the football-season image and its copy explains the first session. ad_63 has the same cost per open (8.14) but uses the battle-royale image, so it does not meet the approval. Fund ad_64 in designated area A with the full $140 cap, since its rejection rate (2.27%) passes the 5% limit. The explainer does not show a cost advantage over ad_63 yet: both tie at 8.14, and the two ads differ in image as well as copy, so the test cannot isolate the explainer.",
+  "what_would_change": "A proposed plainer-line test that beats 8.14 with rejections at or below 5% would justify a copy change. If the designated area B scope becomes eligible, ad_164 (6.79) would be a candidate.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_61_ab.json",
+     "cited": [{"label": "ad_64 cost", "value": 8.14}, {"label": "ad_64 rejection", "value": 2.27}, {"label": "ad_63 cost", "value": 8.14},
+               {"label": "ad_63 rejection", "value": 1.67}, {"label": "ad_164 cost", "value": 6.79}, {"label": "ad_64 opens", "value": 78},
+               {"label": "ad_63 opens", "value": 78}, {"label": "eligible cap", "value": 140.0}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 140}, {"label": "rejection cap", "value": 5}]}
+  ]
+}

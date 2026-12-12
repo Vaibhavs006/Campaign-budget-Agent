@@ -1,0 +1,50 @@
+{
+  "case_id": "case_67",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-19",
+  "budget_usd": 155,
+  "objective": "net_value",
+  "allocations": [
+    {"ad_variant_id": "ad_124", "scope_id": "scope_349", "allocation_usd": 155}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_124", "scope_id": "scope_349",
+      "primary": {"name": "contribution_per_usd_spent", "value": 4.91, "unit": "USD per USD", "status": "confirmed", "derived": true,
+                  "note": "42 outcome value x 112 retained orders / 958.08 spend; net per $ 3.91 after spend"},
+      "secondary": {"name": "coastal_collection_return_rate", "value": 6.32, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_123", "scope_id": "scope_349",
+      "primary": {"name": "contribution_per_usd_spent", "value": 3.51, "unit": "USD per USD", "status": "confirmed", "derived": true,
+                  "note": "42 x 80 retained orders / 958.08; net per $ 2.51"},
+      "secondary": {"name": "coastal_collection_return_rate", "value": 5.74, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_123", "scope_id": "scope_350",
+      "primary": {"name": "contribution_per_usd_spent", "value": 8.77, "unit": "USD per USD", "status": "confirmed", "derived": true,
+                  "note": "42 x 200 / 958.08; scope not eligible"},
+      "secondary": {"name": "coastal_collection_return_rate", "value": 5.47, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_844", "detail": "ad_124 New York: 958.08 spend, 112 retained eligible orders, 6.32% returns; 190 coastal orders placed (funnel, reported 2026-06-02)"},
+    {"source_id": "delivery_843", "detail": "ad_123 New York: 958.08 spend, 80 retained orders (latest report, 2026-06-10; earlier 160 report from 2026-06-08 superseded); 488 orders placed (funnel); 5.74% returns"},
+    {"source_id": "delivery_845", "detail": "ad_123 Osaka: 200 retained orders, but scope_350 is not eligible"},
+    {"source_id": "scope_349", "detail": "New York eligible, max spend 155"}
+  ],
+  "rationale": "Why the figures disagree: featured orders placed (190 for ad_124, 488 for ad_123) is a funnel count before returns and cancellations, while the qualifying outcome is retained orders after returns (112 and 80). Using the retained count and the $42 value per outcome, ad_124 returns 4.91 per dollar of spend, against 3.51 for ad_123, and passes the 8% return limit (6.32%). The full $155 goes to ad_124 in New York, which has a $155 cap. Osaka is not eligible.",
+  "what_would_change": "ad_123 would lead if its retained count rose above about 112 at its current spend, or if ad_124's return rate rose above 8%. A supersession of the 80-order report would also change the ranking.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_67_ab.json",
+     "cited": [{"label": "ad_124 spend", "value": 958.08}, {"label": "ad_124 retained orders", "value": 112}, {"label": "ad_124 return rate", "value": 6.32},
+               {"label": "ad_123 retained orders", "value": 80}, {"label": "ad_123 return rate", "value": 5.74}, {"label": "ad_123 Osaka retained orders", "value": 200}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "outcome value", "value": 42}, {"label": "budget", "value": 155}, {"label": "return cap", "value": 8}]}
+  ]
+}

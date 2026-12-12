@@ -1,0 +1,59 @@
+{
+  "case_id": "case_64",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-27",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_132", "scope_id": "scope_1089", "allocation_usd": 120}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_132", "scope_id": "scope_1089",
+      "primary": {"name": "cost_per_verified_first_sandbox_campaign", "value": 8.17, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "first_sandbox_publish_failure_rate", "value": 6.35, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_131", "scope_id": "scope_1089",
+      "primary": {"name": "cost_per_verified_first_sandbox_campaign", "value": 8.17, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "first_sandbox_publish_failure_rate", "value": 7.84, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_134", "scope_id": "scope_1090",
+      "primary": {"name": "cost_per_verified_first_sandbox_campaign", "value": 5.97, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "first_sandbox_publish_failure_rate", "value": 7.75, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_132", "element": "headline and CTA",
+     "proposed_change": "Keep visible: '3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads' with the CTA 'Try the campaign exercise'.",
+     "reference": "“3M+ views and no conversions? Smells a lot like bullspend.”",
+     "reason": "This is the only ad whose copy is the views-without-conversions creative the placement approval requires. It also has the same 8.17 cost as the incumbent with a 6.35% failure rate.",
+     "source_id": "delivery_1972"},
+    {"ad_variant_id": "ad_184", "element": "opening: draft-to-publish step before the benefit",
+     "proposed_change": "Do not move the draft-to-publish step before the benefit under this approval. The question is answered by the pending comparison in ab-test_58 (see case_58), and this creative is not the views-without-conversions copy.",
+     "reference": null,
+     "reason": "The draft-first opening has no settled result, and the placement approval requires the views-without-conversions copy.",
+     "source_id": "ab-test_58"}
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_1972", "detail": "ad_132 Texas (scope_1089): 294.12 spend, 36 verified campaigns, 8.17 each, 16 of 252 failures (6.35%)"},
+    {"source_id": "delivery_1971", "detail": "ad_131 Texas (scope_1089): 294.12 spend, 36 verified campaigns, 8.17 each, 7.84% failures"},
+    {"source_id": "delivery_1973", "detail": "ad_134 New York (scope_1090): 5.97 each, but scope_1090 is not eligible"},
+    {"source_id": "ab-test_58", "detail": "Draft-first comparison in scope_241 is still pending, so it cannot answer the ordering question here"},
+    {"source_id": "scope_1089", "detail": "Texas eligible, max spend 120"}
+  ],
+  "rationale": "Fund ad_132 in Texas with the full $120 cap. It is the only option that meets the placement approval's views-without-conversions copy, and its verified cost (8.17) and failure rate (6.35%) pass. ad_131 has the same cost but is not the approved creative. ad_134 is cheaper (5.97) but its New York scope is not eligible. The draft-first question cannot be settled here: the pending comparison in ab-test_58 is the only evidence, and it has not settled.",
+  "what_would_change": "A settled ab-test_58 with the draft-first caption at or below the incumbent cost and failures at or below 10% would support testing the draft-first ordering, but only if the approved copy still meets the views-without-conversions requirement. If the ad_132 failure rate rose above 10%, spend would move to ad_131.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_64_ab.json",
+     "cited": [{"label": "ad_132 cost", "value": 8.17}, {"label": "ad_132 failure rate", "value": 6.35}, {"label": "ad_131 failure rate", "value": 7.84},
+               {"label": "ad_134 cost", "value": 5.97}, {"label": "ad_134 failure rate", "value": 7.75}, {"label": "ad_132 outcomes", "value": 36}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 120}, {"label": "failure cap", "value": 10}]}
+  ]
+}

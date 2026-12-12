@@ -1,0 +1,52 @@
+{
+  "case_id": "case_62",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-07",
+  "budget_usd": 125,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_136", "scope_id": "scope_675", "allocation_usd": 62}
+  ],
+  "unallocated_budget_usd": 63,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_136", "scope_id": "scope_675",
+      "primary": {"name": "cost_per_first_verified_agent_change_review", "value": 5.59, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "first_exercise_test_failure_rate", "value": 10.34, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 12, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_135", "scope_id": "scope_674",
+      "primary": {"name": "cost_per_first_verified_agent_change_review", "value": 4.07, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "first_exercise_test_failure_rate", "value": 9.72, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 12, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_136", "element": "creative version",
+     "proposed_change": "Keep ad_136 ('Try Cursor on the starter repository. Check that the assigned change passes the exercise tests before submitting your first review.') for the West Coast placement.",
+     "reference": null,
+     "reason": "Only funded creative with capacity; 80 confirmed reviews at 5.59 with a 10.34% test-failure rate under the 12% limit.",
+     "source_id": "delivery_1346"}
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "ad-limit_138", "detail": "Northeast ad_135 worker slots: updated approval of 0 capacity effective Oct 6; availability cannot be transferred"},
+    {"source_id": "ad-limit_137", "detail": "Earlier provisional $125 allocation for ad_135, superseded by the Oct 6 approval"},
+    {"source_id": "ad-limit_140", "detail": "West Coast ad_136: approved local backup capacity of 62 effective Oct 6"},
+    {"source_id": "delivery_1345", "detail": "ad_135 Northeast: 447.55 spend, 110 confirmed reviews, 4.07 each, 70 of 720 test failures (9.72%)"},
+    {"source_id": "delivery_1346", "detail": "ad_136 West Coast: 447.55 spend, 80 confirmed reviews, 5.59 each, 60 of 580 failures (10.34%)"},
+    {"source_id": "scope_675", "detail": "West Coast eligible, max spend 75"}
+  ],
+  "rationale": "Only $62 of the $125 is usable. The Northeast option (ad_135, 4.07 per review, 9.72% failures) has no usable capacity under the Oct 6 approval, which sets the scope's worker slots to 0 and supersedes the $125 provisional allocation. The West Coast ad_136 passes the 12% limit (10.34%) and the approved local backup capacity of $62 is below the $75 scope cap, so $62 goes there. The remaining $63 is unallocated because no other eligible capacity is approved.",
+  "what_would_change": "A higher West Coast capacity approval or a restored Northeast worker-slot approval would let more of the $63 be used. Northeast's $125 provisional approval (superseded) is not a basis for spend.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_62_ab.json",
+     "cited": [{"label": "ad_135 cost", "value": 4.07}, {"label": "ad_135 failure rate", "value": 9.72}, {"label": "ad_136 cost", "value": 5.59},
+               {"label": "ad_136 failure rate", "value": 10.34}, {"label": "ad_136 reviews", "value": 80}, {"label": "ad_136 spend", "value": 447.55},
+               {"label": "ad_136 capacity", "value": 62.0}]},
+    {"tool": "record", "source_id": "ad-limit_138", "cited": [{"label": "Northeast capacity", "value": 0}]},
+    {"tool": "record", "source_id": "ad-limit_140", "cited": [{"label": "backup capacity", "value": 62}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 125}, {"label": "test-failure cap", "value": 12}]}
+  ]
+}
