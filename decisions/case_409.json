@@ -1,0 +1,191 @@
+{
+  "case_id": "case_409",
+  "campaign_id": "campaign_01",
+  "as_of": "2026-01-29",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_212",
+      "scope_id": "scope_1281",
+      "allocation_usd": 120
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_212",
+      "scope_id": "scope_1281",
+      "primary": {
+        "name": "cost_per_confirmed_eligible_kit_request",
+        "value": 19.15,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "689.43 spend / 36 requests; ad-limit_898 signed clearance 120 applies; served image shows the tilted dresser with open drawers"
+      },
+      "secondary": {
+        "name": "kit_eligibility_rejection_rate",
+        "value": 9.8,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_213",
+      "scope_id": "scope_1281",
+      "primary": {
+        "name": "cost_per_confirmed_eligible_kit_request",
+        "value": 14.07,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "689.43 spend / 49 requests; cheaper, but its served image (family context) does not show the tilted dresser and open drawers, so it is outside ad-limit_897 and not funded"
+      },
+      "secondary": {
+        "name": "kit_eligibility_rejection_rate",
+        "value": 8.82,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_213",
+      "element": "served image",
+      "proposed_change": "Do not run the family-context image in this slot; the trafficking note needs the tilted dresser with open drawers",
+      "reference": "ad-limit_897",
+      "reason": "The served image shows a family and a drill with the headline 'Anchoring furniture keeps homes safer', with no tilted dresser or open drawers in frame",
+      "source_id": "ad-limit_897"
+    }
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_409",
+      "arms": [
+        "ad_213 (arm_01, delivery_2238): family-context image",
+        "ad_212 (arm_02, delivery_2239): tilted-dresser image"
+      ],
+      "varied": [
+        "served image only (copy and CTA 'Learn More' are the same in both arms)"
+      ],
+      "held_fixed": [
+        "copy 'Check your dresser model before you request IKEA's free wall-anchoring kit.'",
+        "CTA",
+        "audience",
+        "placement",
+        "spend per arm 689.43"
+      ],
+      "finding": "The family-context image costs 14.07 per confirmed kit request (49) vs 19.15 for the tilted-dresser image (36) on equal spend. The gap is credited to the image, but the cheaper image is outside the trafficking note, so the cost result does not support a live claim in this slot."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_897",
+      "detail": "ad_213 scope_1281 signed trafficking handoff 120, effective 2026-01-28; requires the image to show the tilted dresser and open drawers"
+    },
+    {
+      "source_id": "ad-limit_898",
+      "detail": "ad_212 scope_1281 signed trafficking handoff 120, effective 2026-01-28; same image requirement, met by the served image"
+    },
+    {
+      "source_id": "ad-limit_894",
+      "detail": "ad_213 next booking proposal 120, effective 2026-01-30; after as-of, ignored"
+    },
+    {
+      "source_id": "delivery_2238",
+      "detail": "ad_213 served image: family-context, fails the trafficking image requirement"
+    },
+    {
+      "source_id": "delivery_2239",
+      "detail": "ad_212 served image: tilted dresser with open drawers, meets the requirement"
+    },
+    {
+      "source_id": "delivery_2240",
+      "detail": "ad_02 scope_1282 delivery; scope_1282 is ineligible (X), not funded"
+    }
+  ],
+  "rationale": "Fund ad_212 at the full $120 of scope_1281's cap. Its served image shows the tilted dresser with open drawers, which the signed trafficking note requires (ad-limit_898). It costs 19.15 per confirmed kit request on 36 requests, with a 9.80% rejection rate (limit 12%). ad_213 is cheaper (14.07 on 49), but its served image is a family scene with a drill and no tilted dresser or open drawers, so it is outside the clearance and not funded. The existing comparison therefore supports only that the image change lowered cost, which cannot be used here. A next edit inside the clearance keeps the tilted-dresser image and changes only the body copy, since a headline-only asset is outside this slot.",
+  "what_would_change": "If the partner cleared the family-context image, ad_213 at 14.07 would lead on cost. A test budget freed from ad_212 would let the proposed copy test run.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_409.json",
+      "cited": [
+        {
+          "label": "ad_212 spend",
+          "value": 689.43
+        },
+        {
+          "label": "ad_212 outcomes",
+          "value": 36
+        },
+        {
+          "label": "ad_212 cost per outcome",
+          "value": 19.15
+        },
+        {
+          "label": "ad_212 secondary rate pct",
+          "value": 9.8
+        },
+        {
+          "label": "ad_213 outcomes",
+          "value": 49
+        },
+        {
+          "label": "ad_213 cost per outcome",
+          "value": 14.07
+        },
+        {
+          "label": "ad_213 secondary rate pct",
+          "value": 8.82
+        }
+      ]
+    },
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_409_ab.json",
+      "cited": [
+        {
+          "label": "ab-test_409 ad_213 outcomes",
+          "value": 49
+        },
+        {
+          "label": "ab-test_409 ad_212 outcomes",
+          "value": 36
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_898",
+      "cited": [
+        {
+          "label": "ad_212 clearance",
+          "value": 120
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 120
+        },
+        {
+          "label": "rejection limit pct",
+          "value": 12
+        }
+      ]
+    }
+  ]
+}

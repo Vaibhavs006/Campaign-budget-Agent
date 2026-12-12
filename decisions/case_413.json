@@ -1,0 +1,145 @@
+{
+  "case_id": "case_413",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-09",
+  "budget_usd": 160,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_127",
+      "scope_id": "scope_1284",
+      "allocation_usd": 160
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_127",
+      "scope_id": "scope_1284",
+      "primary": {
+        "name": "cost_per_retained_order_with_featured_creme_bar",
+        "value": 4.66,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "923.49 spend / 198 retained orders; scope_1284 cap 160 applies"
+      },
+      "secondary": {
+        "name": "featured_bar_substitution_rate",
+        "value": 8.11,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_127",
+      "scope_id": "scope_1283",
+      "primary": {
+        "name": "cost_per_retained_order_with_featured_creme_bar",
+        "value": null,
+        "unit": "USD per outcome",
+        "status": "pending",
+        "note": "reference delivery_2244: 872.28 spend, 0 counted, outcomes pending; scope_1283 is ineligible (X), so it is not a benchmark or a funding source"
+      },
+      "secondary": {
+        "name": "featured_bar_substitution_rate",
+        "value": null,
+        "unit": "percent",
+        "status": "pending",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": null
+      }
+    },
+    {
+      "ad_variant_id": "ad_128",
+      "scope_id": "scope_1284",
+      "primary": {
+        "name": "cost_per_retained_order_with_featured_creme_bar",
+        "value": 5.7,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "923.49 spend / 162 retained orders; ranked second, no room after ad_127 takes the 160"
+      },
+      "secondary": {
+        "name": "featured_bar_substitution_rate",
+        "value": 7.81,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_2244",
+      "detail": "reference report: scope_1283 is ineligible (X); 872.28 spend, outcomes pending, no settled count, not a usable benchmark"
+    },
+    {
+      "source_id": "delivery_2241",
+      "detail": "ad_127 scope_1284 delivery: 923.49 spend, 198 retained orders, 27 substitutions of 333"
+    },
+    {
+      "source_id": "delivery_2242",
+      "detail": "ad_128 scope_1284 delivery: 923.49 spend, 162 retained orders, 35 substitutions of 448"
+    },
+    {
+      "source_id": "delivery_2243",
+      "detail": "ad_128 scope_1285 delivery; scope_1285 is ineligible (X), not funded despite 3.78 raw cost"
+    }
+  ],
+  "rationale": "The stronger past report is not a usable benchmark. Its reference extract (delivery_2244, ad_127 in scope_1283) is in an ineligible scope with 872.28 of spend and outcomes still pending, so no settled count supports it. Spend the full $160 in scope_1284, the eligible scope: ad_127 costs 4.66 per retained Creme Bar order on 198 orders, with an 8.11% substitution rate (limit 10%), and is cheaper than ad_128 (5.70 on 162). scope_1285's cheaper ad_128 (3.78) is ineligible and not used.",
+  "what_would_change": "If scope_1283 became eligible and its outcomes settled, the past report could serve as a benchmark. If ad_127's substitution rate rose above 10%, ad_128 (7.81%) would be the option.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_413.json",
+      "cited": [
+        {
+          "label": "ad_127 spend",
+          "value": 923.49
+        },
+        {
+          "label": "ad_127 outcomes",
+          "value": 198
+        },
+        {
+          "label": "ad_127 cost per outcome",
+          "value": 4.66
+        },
+        {
+          "label": "ad_127 secondary rate pct",
+          "value": 8.11
+        },
+        {
+          "label": "ad_128 outcomes",
+          "value": 162
+        },
+        {
+          "label": "ad_128 cost per outcome",
+          "value": 5.7
+        },
+        {
+          "label": "ad_128 secondary rate pct",
+          "value": 7.81
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 160
+        }
+      ]
+    }
+  ]
+}

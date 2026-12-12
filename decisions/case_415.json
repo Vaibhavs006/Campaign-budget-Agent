@@ -1,0 +1,162 @@
+{
+  "case_id": "case_415",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-19",
+  "budget_usd": 145,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_166",
+      "scope_id": "scope_185",
+      "allocation_usd": 145
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_166",
+      "scope_id": "scope_185",
+      "primary": {
+        "name": "cost_per_fulfilled_featured_multipack_order",
+        "value": 4.24,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "584.94 spend / 138 orders (Greater London); treatment of ab-test_415; scope_185 cap 145 applies"
+      },
+      "secondary": {
+        "name": "stock_related_cancellation_rate",
+        "value": 6.6,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_67",
+      "scope_id": "scope_185",
+      "primary": {
+        "name": "cost_per_fulfilled_featured_multipack_order",
+        "value": 6.96,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "584.94 spend / 84 orders; control of ab-test_415, ranked second, no room after ad_166 takes 145"
+      },
+      "secondary": {
+        "name": "stock_related_cancellation_rate",
+        "value": 7.29,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_166",
+      "element": "opening line",
+      "proposed_change": "Apply the opening line 'Check participating retailers for the featured multipack before the holidays.' in Greater London",
+      "reference": "ab-test_415",
+      "reason": "The arms differ only by the added opening line; the CTA 'Learn more', media, offer and spend are identical. scope_186 (West Midlands) is ineligible, so the edit applies to Greater London only",
+      "source_id": "ab-test_415"
+    }
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_415",
+      "arms": [
+        "ad_67 (arm_01, delivery_611): control caption",
+        "ad_166 (arm_02, delivery_612): opening line added"
+      ],
+      "varied": [
+        "added opening line only"
+      ],
+      "held_fixed": [
+        "CTA 'Learn more'",
+        "media asset",
+        "offer",
+        "original body copy",
+        "audience",
+        "placement",
+        "spend per arm 584.94"
+      ],
+      "finding": "The opening line raised fulfilled featured multipack orders from 84 (cost 6.96) to 138 (cost 4.24) on equal spend, with cancellation at 6.6% (within 8%). This is a single-edit result, so the line can be credited, and it can be applied in Greater London before the flight."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_611",
+      "detail": "ad_67 control, Instagram feed, Greater London, 584.94 spend, 84 orders"
+    },
+    {
+      "source_id": "delivery_612",
+      "detail": "ad_166 treatment, Instagram feed, Greater London, 584.94 spend, 138 orders"
+    },
+    {
+      "source_id": "delivery_613",
+      "detail": "ad_68 scope_186 (West Midlands) delivery; scope_186 is ineligible (X), not funded"
+    }
+  ],
+  "rationale": "Yes, apply the edit in Greater London before the flight. The A/B report is a single-edit comparison: the only change is the added opening line 'Check participating retailers for the featured multipack before the holidays.' with the CTA, media and spend held fixed. The treatment (ad_166) delivered 138 fulfilled orders at 4.24 each, against 84 at 6.96 for the control. Its cancellation rate is 6.6%, within the 8% limit. Fund ad_166 at the full $145 of scope_185's cap. ad_67, the control, is not funded because the budget is used.",
+  "what_would_change": "If the treatment's cancellation rate rose above 8%, the edit would not qualify. A West Midlands rollout would need scope_186 to be eligible.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_415.json",
+      "cited": [
+        {
+          "label": "ad_166 spend",
+          "value": 584.94
+        },
+        {
+          "label": "ad_166 outcomes",
+          "value": 138
+        },
+        {
+          "label": "ad_166 cost per outcome",
+          "value": 4.24
+        },
+        {
+          "label": "ad_166 secondary rate pct",
+          "value": 6.6
+        },
+        {
+          "label": "ad_67 outcomes",
+          "value": 84
+        },
+        {
+          "label": "ad_67 cost per outcome",
+          "value": 6.96
+        }
+      ]
+    },
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_415_ab.json",
+      "cited": [
+        {
+          "label": "ab-test_415 ad_67 outcomes",
+          "value": 84
+        },
+        {
+          "label": "ab-test_415 ad_166 outcomes",
+          "value": 138
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 145
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,191 @@
+{
+  "case_id": "case_412",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-05",
+  "budget_usd": 130,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_146",
+      "scope_id": "scope_135",
+      "allocation_usd": 130
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_146",
+      "scope_id": "scope_135",
+      "primary": {
+        "name": "cost_per_first_fulfilled_attributed_app_order",
+        "value": 4.58,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "880.16 spend / 192 orders across two delivery blocks (528.08 and 352.08); scope_135 cap 130 applies"
+      },
+      "secondary": {
+        "name": "seven_day_uninstall_rate",
+        "value": 8.89,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_13",
+      "scope_id": "scope_135",
+      "primary": {
+        "name": "cost_per_first_fulfilled_attributed_app_order",
+        "value": 8.46,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "880.16 spend / 104 orders in one block; incumbent, ranked second on cost"
+      },
+      "secondary": {
+        "name": "seven_day_uninstall_rate",
+        "value": 8.73,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_146",
+      "element": "caption opening line",
+      "proposed_change": "Next test: one delivery block per arm, randomized, with equal spend per arm, before the opening line is credited or promoted as a lift",
+      "reference": "ab-test_412",
+      "reason": "The treatment arm (ad_146) ran in two delivery blocks with unequal spend, while the control ran in one block. The lift therefore mixes assignment with the opening line",
+      "source_id": "ab-test_412"
+    }
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_412",
+      "arms": [
+        "ad_13 control (original first sentence, delivery_535)",
+        "ad_146 treatment (pickup-time sentence added, delivery_536 and delivery_537)"
+      ],
+      "varied": [
+        "added caption sentence 'Choose a pickup time in the Starbucks app before you leave.' (single edit)"
+      ],
+      "held_fixed": [
+        "media asset (scheduled pickup)",
+        "CTA 'Install Now'",
+        "audience",
+        "placement",
+        "offer",
+        "total spend per arm 880.16"
+      ],
+      "finding": "The treatment arm's 192 orders at 4.58 vs 104 at 8.46 for the control look like a strong lift, but the treatment arm was split into two delivery blocks with unequal spend (528.08 and 352.08) against one control block. The assignment is not one-block-per-arm, so the lift cannot be credited to the opening line on this evidence. The next test needs a different assignment."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_535",
+      "detail": "ad_13 control: one delivery block dated 2025-11-24, 880.16 spend, 104 orders"
+    },
+    {
+      "source_id": "delivery_536",
+      "detail": "ad_146 treatment block 1: 528.08 spend, dated 2025-11-24"
+    },
+    {
+      "source_id": "delivery_537",
+      "detail": "ad_146 treatment block 2: 352.08 spend, dated 2025-11-24"
+    },
+    {
+      "source_id": "delivery_538",
+      "detail": "ad_12 scope_136 delivery; scope_136 is ineligible (X), not funded"
+    }
+  ],
+  "rationale": "Book ad_146 at the full $130 of scope_135's cap. It has the lower cost per first fulfilled attributed app order (4.58 vs 8.46) and an 8.89% seven-day uninstall rate (limit 10%). The booking decision rests on those per-ad outcomes, not on the caption lift. The opening-line lift cannot be credited or promoted from this comparison: the treatment arm ran in two delivery blocks with unequal spend (528.08 and 352.08) against one control block, so the assignment is not one block per arm. The next test needs a different assignment (one randomized block per arm, equal spend). scope_136 is ineligible.",
+  "what_would_change": "If a clean one-block-per-arm rerun showed the opening line still lowers cost, the line could be promoted. If ad_13 became cheaper in a clean rerun, it would be the choice for the next booking.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_412.json",
+      "cited": [
+        {
+          "label": "ad_146 spend",
+          "value": 880.16
+        },
+        {
+          "label": "ad_146 outcomes",
+          "value": 192
+        },
+        {
+          "label": "ad_146 cost per outcome",
+          "value": 4.58
+        },
+        {
+          "label": "ad_146 secondary rate pct",
+          "value": 8.89
+        },
+        {
+          "label": "ad_13 outcomes",
+          "value": 104
+        },
+        {
+          "label": "ad_13 cost per outcome",
+          "value": 8.46
+        },
+        {
+          "label": "ad_13 secondary rate pct",
+          "value": 8.73
+        }
+      ]
+    },
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_412_ab.json",
+      "cited": [
+        {
+          "label": "ab-test_412 ad_13 outcomes",
+          "value": 104
+        },
+        {
+          "label": "ab-test_412 ad_146 outcomes",
+          "value": 192
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "delivery_report",
+      "source_id": "delivery_536",
+      "cited": [
+        {
+          "label": "ad_146 block 1 spend",
+          "value": 528.08
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "delivery_report",
+      "source_id": "delivery_537",
+      "cited": [
+        {
+          "label": "ad_146 block 2 spend",
+          "value": 352.08
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 130
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,207 @@
+{
+  "case_id": "case_414",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-23",
+  "budget_usd": 184,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_92",
+      "scope_id": "scope_321",
+      "allocation_usd": 73
+    },
+    {
+      "ad_variant_id": "ad_93",
+      "scope_id": "scope_322",
+      "allocation_usd": 70
+    }
+  ],
+  "unallocated_budget_usd": 41,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_92",
+      "scope_id": "scope_321",
+      "primary": {
+        "name": "cost_per_retained_eligible_air_monarch_iv_order",
+        "value": 3.54,
+        "unit": "USD per order",
+        "status": "confirmed",
+        "note": "92.00 spend / 26 retained orders (California); ad-limit_61 signed placement clearance 73 applies"
+      },
+      "secondary": {
+        "name": "eligible_air_monarch_iv_return_rate",
+        "value": 7.55,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_93",
+      "scope_id": "scope_322",
+      "primary": {
+        "name": "cost_per_retained_eligible_air_monarch_iv_order",
+        "value": 4.84,
+        "unit": "USD per order",
+        "status": "confirmed",
+        "note": "92.00 spend / 19 retained orders (New York); no ad-limit row, scope cap 70 applies, equal to cap (zero margin)"
+      },
+      "secondary": {
+        "name": "eligible_air_monarch_iv_return_rate",
+        "value": 8.16,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_93",
+      "scope_id": "scope_321",
+      "primary": {
+        "name": "cost_per_retained_eligible_air_monarch_iv_order",
+        "value": 2.79,
+        "unit": "USD per order",
+        "status": "confirmed",
+        "note": "92.00 spend / 33 retained orders; cheaper in California but return rate fails the 10% cap, not funded"
+      },
+      "secondary": {
+        "name": "eligible_air_monarch_iv_return_rate",
+        "value": 13.11,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": false
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [
+    {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": [
+        "current product page: size cue after product detail",
+        "size cue shown earlier, before purchase"
+      ],
+      "varied": [
+        "timing of the size cue (earlier in the ad flow)"
+      ],
+      "held_fixed": [
+        "audience (eligible Air Monarch IV shoppers in California)",
+        "platform (Facebook)",
+        "placement (facebook_feed)",
+        "offer",
+        "CTA",
+        "destination",
+        "spend per arm"
+      ],
+      "decision_rule": "Switch to the earlier size cue only if its cost per retained eligible Air Monarch IV order is below 3.54 and the return rate stays at or below 10% after both arms settle.",
+      "estimated_cost_usd": 60,
+      "available_for_test_usd": 41,
+      "fits_budget": false,
+      "feasibility": "Does not fit: the test needs 27 of media per arm for two arms plus a one-time 6 setup fee (60 total), against 41 left after the rollout (73 + 70 = 143 of 184). The request states no review date, so the budget does not support a test now. It is not funded."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_61",
+      "detail": "ad_92 scope_321 (California) signed placement clearance 73, effective 2026-09-22; binding"
+    },
+    {
+      "source_id": "ad-limit_62",
+      "detail": "ad_92 revised clearance 47, effective 2026-09-24; after as-of, ignored"
+    },
+    {
+      "source_id": "ad-limit_60",
+      "detail": "ad_92 provisional 83, effective 2026-09-18; superseded"
+    },
+    {
+      "source_id": "delivery_801",
+      "detail": "ad_92 California delivery: 92.00 spend, 26 retained orders, 4 returns of 53"
+    },
+    {
+      "source_id": "delivery_802",
+      "detail": "ad_93 New York delivery: 92.00 spend, 19 retained orders, 4 returns of 49"
+    },
+    {
+      "source_id": "delivery_803",
+      "detail": "ad_93 California delivery: 92.00 spend, 33 retained orders, 8 returns of 61; fails the 10% return cap"
+    }
+  ],
+  "rationale": "Fund the two approved rollout placements up to their applicable caps: $73 for ad_92 in California (its signed placement clearance, ad-limit_61; 3.54 per retained order, 7.55% return rate) and $70 for ad_93 in New York (its scope cap; 4.84 per order, 8.16% return rate). That is $143 of $184, leaving $41. ad_93 in California is cheaper (2.79) but its 13.11% return rate is above the 10% cap, so it is not funded there. The size-cue test would need $60 (2 arms at $27 plus a $6 setup fee), which exceeds the $41 left, so it is proposed but not funded. No review date is stated in the request.",
+  "what_would_change": "If the balance reached $60 or more, the California size-cue test could run. A settled California return rate at or below 10% would make ad_93 a candidate there.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_414.json",
+      "cited": [
+        {
+          "label": "ad_92 spend",
+          "value": 92.0
+        },
+        {
+          "label": "ad_92 outcomes",
+          "value": 26
+        },
+        {
+          "label": "ad_92 cost per outcome",
+          "value": 3.54
+        },
+        {
+          "label": "ad_92 secondary rate pct",
+          "value": 7.55
+        },
+        {
+          "label": "ad_93 NY outcomes",
+          "value": 19
+        },
+        {
+          "label": "ad_93 NY cost per outcome",
+          "value": 4.84
+        },
+        {
+          "label": "ad_93 NY secondary rate pct",
+          "value": 8.16
+        },
+        {
+          "label": "ad_93 CA secondary rate pct",
+          "value": 13.11
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_61",
+      "cited": [
+        {
+          "label": "ad_92 clearance",
+          "value": 73
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 184
+        },
+        {
+          "label": "media per arm",
+          "value": 27
+        },
+        {
+          "label": "setup fee",
+          "value": 6
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "case_id": "case_411",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-20",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_171",
+      "scope_id": "scope_202",
+      "allocation_usd": 120
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_171",
+      "scope_id": "scope_202",
+      "primary": {
+        "name": "cost_per_first_paid_delivered_eligible_app_order",
+        "value": 3.81,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "640.8 spend / 168 orders; scope_202 cap 120 applies"
+      },
+      "secondary": {
+        "name": "first_order_delivery_failure_rate",
+        "value": 9.09,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_85",
+      "scope_id": "scope_202",
+      "primary": {
+        "name": "cost_per_first_paid_delivered_eligible_app_order",
+        "value": 7.63,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "640.8 spend / 84 orders; control arm, ranked second"
+      },
+      "secondary": {
+        "name": "first_order_delivery_failure_rate",
+        "value": 9.09,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_171",
+      "element": "opening line",
+      "proposed_change": "Keep the opening line 'Check delivery for your PIN code before browsing the first-order offer.' and repeat it in scope_202 only",
+      "reference": "ab-test_411",
+      "reason": "The arms differ only by the added opening line; the CTA 'Shop Now', media and spend are the same. scope_203 is ineligible (X), so the repeat stays in scope_202",
+      "source_id": "ab-test_411"
+    }
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_411",
+      "arms": [
+        "ad_85 control (original caption)",
+        "ad_171 treatment (PIN-code opening line added)"
+      ],
+      "varied": [
+        "added opening line only"
+      ],
+      "held_fixed": [
+        "CTA 'Shop Now'",
+        "media asset",
+        "offer",
+        "original body copy",
+        "audience",
+        "placement",
+        "spend per arm 640.8"
+      ],
+      "finding": "Adding the PIN-code delivery opening line raised first paid delivered eligible orders from 84 (cost 7.63) to 168 (cost 3.81) on equal spend. This is a single-edit result, so the claim can credit the opening line alone."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_637",
+      "detail": "ad_85 control, Google display, Hyderabad, 640.8 spend, 84 orders, 60 of 660 failures"
+    },
+    {
+      "source_id": "delivery_638",
+      "detail": "ad_171 treatment, same media and CTA, 640.8 spend, 168 orders, 66 of 726 failures"
+    },
+    {
+      "source_id": "delivery_639",
+      "detail": "ad_86 scope_203 delivery; scope_203 is ineligible (X), so the claim is not repeated there"
+    }
+  ],
+  "rationale": "Claim the opening line alone: the PIN-code delivery line raised cost-efficiency from 7.63 to 3.81 per first paid delivered eligible order, on 84 vs 168 orders at equal spend (640.8). Only that one element changed (the CTA, media and offer are held fixed), so the claim credits the line. Repeat it in scope_202, where the rollout is funded at the full $120 (ad_171 at 3.81, failure rate 9.09% against the 10% limit). scope_203 is ineligible, so ad_86's lower raw cost there is not used as a repeat site.",
+  "what_would_change": "If the opening line's effect did not hold at a settled re-run, the claim would be withdrawn. A repeat in scope_203 would need that scope to become eligible.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_411.json",
+      "cited": [
+        {
+          "label": "ad_171 spend",
+          "value": 640.8
+        },
+        {
+          "label": "ad_171 outcomes",
+          "value": 168
+        },
+        {
+          "label": "ad_171 cost per outcome",
+          "value": 3.81
+        },
+        {
+          "label": "ad_171 secondary rate pct",
+          "value": 9.09
+        },
+        {
+          "label": "ad_85 outcomes",
+          "value": 84
+        },
+        {
+          "label": "ad_85 cost per outcome",
+          "value": 7.63
+        }
+      ]
+    },
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_411_ab.json",
+      "cited": [
+        {
+          "label": "ab-test_411 ad_85 outcomes",
+          "value": 84
+        },
+        {
+          "label": "ab-test_411 ad_171 outcomes",
+          "value": 168
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 120
+        }
+      ]
+    }
+  ]
+}
