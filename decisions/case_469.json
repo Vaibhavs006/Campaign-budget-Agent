@@ -1,0 +1,123 @@
+{
+  "case_id": "case_469",
+  "campaign_id": "campaign_08",
+  "as_of": "2026-11-08",
+  "budget_usd": 155,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_37",
+      "scope_id": "scope_1309",
+      "allocation_usd": 155
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_37",
+      "scope_id": "scope_1309",
+      "primary": {
+        "name": "cost_per_first_completed_eligible_trade_in_estimate",
+        "value": 5.31,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "796.6 spend / 150 completed estimates in an eligible scope; scope cap 155"
+      },
+      "secondary": {
+        "name": "invalid_estimate_rate",
+        "value": 5.41,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true,
+        "note": "20 invalid of 370"
+      }
+    },
+    {
+      "ad_variant_id": "ad_38",
+      "scope_id": "scope_1309",
+      "primary": {
+        "name": "cost_per_first_completed_eligible_trade_in_estimate",
+        "value": 7.24,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "796.6 spend / 110 estimates; costs more than ad_37, not funded"
+      },
+      "secondary": {
+        "name": "invalid_estimate_rate",
+        "value": 5.88,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true,
+        "note": "28 invalid of 476"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_2275",
+      "detail": "ad_37 scope_1309 delivery: 796.6 spend, 150 completed estimates, 20 invalid of 370"
+    },
+    {
+      "source_id": "delivery_2276",
+      "detail": "ad_38 scope_1309 delivery: 796.6 spend, 110 estimates, 28 invalid of 476"
+    },
+    {
+      "source_id": "delivery_2278",
+      "detail": "Reference extract in scope_1308 (X): 752.3 spend, 0 confirmed outcomes, pending; not a usable benchmark"
+    },
+    {
+      "source_id": "delivery_2277",
+      "detail": "ad_38 scope_1310 delivery: ineligible (X), 3.75 raw, not funded"
+    }
+  ],
+  "rationale": "The past report is not a usable benchmark. delivery_2278, the reference extract, sits in scope_1308 (X, ineligible) and has no confirmed outcomes: its primary and secondary numbers are both pending, and pending is not zero. Fund ad_37 in scope_1309 at the full $155. It is the eligible scope with confirmed results: 5.31 per completed trade-in estimate on 150 estimates, with a 5.41% invalid rate (limit 8%). ad_38 in the same scope costs more (7.24). The cheaper row for ad_38 in scope_1310 (3.75) is ineligible and cannot back spend.",
+  "what_would_change": "If the scope_1308 reference settled with confirmed outcomes and its scope became eligible, its ad_37 row would need to beat 5.31 to take spend.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_469.json",
+      "cited": [
+        {
+          "label": "ad_37 scope_1309 spend",
+          "value": 796.6
+        },
+        {
+          "label": "ad_37 scope_1309 outcomes",
+          "value": 150
+        },
+        {
+          "label": "ad_37 scope_1309 cost per outcome",
+          "value": 5.31
+        },
+        {
+          "label": "ad_37 scope_1309 invalid rate pct",
+          "value": 5.41
+        },
+        {
+          "label": "ad_38 scope_1309 cost per outcome",
+          "value": 7.24
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 155
+        },
+        {
+          "label": "invalid estimate limit pct",
+          "value": 8
+        }
+      ]
+    }
+  ]
+}

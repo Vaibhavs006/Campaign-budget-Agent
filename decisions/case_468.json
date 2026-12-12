@@ -1,0 +1,148 @@
+{
+  "case_id": "case_468",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-18",
+  "budget_usd": 155,
+  "objective": "net_value",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_123",
+      "scope_id": "scope_947",
+      "allocation_usd": 155
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_123",
+      "scope_id": "scope_947",
+      "primary": {
+        "name": "net_value_per_dollar_retained_coastal_collection_order",
+        "value": 12.21,
+        "unit": "net value per USD spent",
+        "status": "confirmed",
+        "derived": true,
+        "note": "42.0 x 253 retained orders / 804.1 spend, minus 1; updated operations approval 155 (ad-limit_365) is the latest visible limit; release 06-22 is after the as-of"
+      },
+      "secondary": {
+        "name": "coastal_collection_return_rate",
+        "value": 4.76,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true,
+        "note": "16 returns of 336"
+      }
+    },
+    {
+      "ad_variant_id": "ad_124",
+      "scope_id": "scope_948",
+      "primary": {
+        "name": "net_value_per_dollar_retained_coastal_collection_order",
+        "value": 6.27,
+        "unit": "net value per USD spent",
+        "status": "confirmed",
+        "derived": true,
+        "note": "42.0 x 187 / 804.1 - 1; second market, approved local backup 77 (ad-limit_367), not funded because the budget is used by ad_123"
+      },
+      "secondary": {
+        "name": "coastal_collection_return_rate",
+        "value": 4.35,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true,
+        "note": "11 returns of 253"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_365",
+      "detail": "ad_123 scope_947 updated operations approval 155, effective 2026-06-17; latest visible; availability local and not transferable"
+    },
+    {
+      "source_id": "ad-limit_366",
+      "detail": "ad_123 next release 155, effective 2026-06-22, after as-of; ignored"
+    },
+    {
+      "source_id": "ad-limit_364",
+      "detail": "ad_123 provisional 155, effective 2026-06-12; superseded"
+    },
+    {
+      "source_id": "ad-limit_367",
+      "detail": "ad_124 scope_948 approved local backup 77, effective 2026-06-17"
+    },
+    {
+      "source_id": "delivery_1764",
+      "detail": "ad_123 scope_947 delivery: 804.1 spend, 253 retained orders, 16 returns of 336"
+    },
+    {
+      "source_id": "delivery_1765",
+      "detail": "ad_124 scope_948 delivery: 804.1 spend, 187 retained orders, 11 returns of 253"
+    }
+  ],
+  "rationale": "Put the full $155 into ad_123 in scope_947. Its latest visible approval is 155 (ad-limit_365, effective 06-17), and the 06-22 release is after the as-of date, so it is ignored. It earns 12.21 of net value per dollar on 253 retained orders, with a 4.76% return rate (limit 8%). ad_124 in scope_948 has its own approved backup capacity of 77 and a lower net value per dollar (6.27, 187 orders), but the 155 budget is used up by ad_123, so it is not funded. The additional spend the account can use before the cutoff is the $155 on ad_123.",
+  "what_would_change": "If ad_123's approval fell below 155, the remainder would go to ad_124 (up to 77), which also passes the return cap.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_468.json",
+      "cited": [
+        {
+          "label": "ad_123 spend",
+          "value": 804.1
+        },
+        {
+          "label": "ad_123 outcomes",
+          "value": 253
+        },
+        {
+          "label": "ad_123 return rate pct",
+          "value": 4.76
+        },
+        {
+          "label": "ad_124 outcomes",
+          "value": 187
+        },
+        {
+          "label": "ad_124 return rate pct",
+          "value": 4.35
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_365",
+      "cited": [
+        {
+          "label": "ad_123 approval",
+          "value": 155
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 155
+        },
+        {
+          "label": "value per order",
+          "value": 42
+        },
+        {
+          "label": "return limit pct",
+          "value": 8
+        }
+      ]
+    }
+  ]
+}

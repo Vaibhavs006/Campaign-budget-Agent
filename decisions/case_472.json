@@ -1,0 +1,175 @@
+{
+  "case_id": "case_472",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-17",
+  "budget_usd": 125,
+  "objective": "net_value",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_51",
+      "scope_id": "scope_949",
+      "allocation_usd": 62
+    },
+    {
+      "ad_variant_id": "ad_51",
+      "scope_id": "scope_950",
+      "allocation_usd": 35
+    }
+  ],
+  "unallocated_budget_usd": 28,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_51",
+      "scope_id": "scope_949",
+      "primary": {
+        "name": "net_value_per_dollar_retained_eligible_playset",
+        "value": 7.64,
+        "unit": "net value per USD spent",
+        "status": "confirmed",
+        "derived": true,
+        "note": "26.0 x 184 retained orders / 553.6 spend, minus 1; placement approval ad-limit_369 (62); scope_949 cap 62 shared with ad_50"
+      },
+      "secondary": {
+        "name": "late_gift_delivery_rate",
+        "value": 5.45,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true,
+        "note": "36 late of 660"
+      }
+    },
+    {
+      "ad_variant_id": "ad_51",
+      "scope_id": "scope_950",
+      "primary": {
+        "name": "net_value_per_dollar_retained_eligible_playset",
+        "value": 3.95,
+        "unit": "net value per USD spent",
+        "status": "confirmed",
+        "derived": true,
+        "note": "26.0 x 112 / 588.16 - 1; second approved market, scope_950 cap 35 applies"
+      },
+      "secondary": {
+        "name": "late_gift_delivery_rate",
+        "value": 5.43,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true,
+        "note": "49 late of 903"
+      }
+    },
+    {
+      "ad_variant_id": "ad_50",
+      "scope_id": "scope_949",
+      "primary": {
+        "name": "net_value_per_dollar_retained_eligible_playset",
+        "value": 2.86,
+        "unit": "net value per USD spent",
+        "status": "confirmed",
+        "derived": true,
+        "note": "26.0 x 136 / 553.6 - 1; same scope as ad_51 with the shared 62 cap; ranked below ad_51, not funded"
+      },
+      "secondary": {
+        "name": "late_gift_delivery_rate",
+        "value": 5.88,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true,
+        "note": "30 late of 510"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_369",
+      "detail": "ad_51 scope_949 placement approval 62, effective 2026-12-16"
+    },
+    {
+      "source_id": "ad-limit_368",
+      "detail": "ad_50 scope_949 placement approval 62, effective 2026-12-16; the scope cap is shared, so ad_51 takes it"
+    },
+    {
+      "source_id": "delivery_1767",
+      "detail": "ad_51 scope_949 delivery: 553.6 spend, 184 retained orders, 36 late of 660"
+    },
+    {
+      "source_id": "delivery_1768",
+      "detail": "ad_51 scope_950 delivery: 588.16 spend, 112 retained orders, 49 late of 903"
+    },
+    {
+      "source_id": "delivery_1766",
+      "detail": "ad_50 scope_949 delivery: 553.6 spend, 136 retained orders, 30 late of 510"
+    }
+  ],
+  "rationale": "The deck's credited creative is not named in the request, so the choice rests on the delivery data. ad_51 has the best net value per dollar in scope_949 (7.64: 184 retained orders on $553.6, 26 per order, minus 1) and a 5.45% late rate (limit 8%). Its approval is 62, and scope_949's cap of 62 is shared with ad_50, so ad_51 takes all of it. Under the account note, the second approved market gets room where delivery results pass: ad_51 in scope_950 (3.95, 112 retained orders, 5.43% late) is funded at its cap of 35. Total: $97, with $28 unallocated. ad_50 in scope_949 has lower net value (2.86) and no room after ad_51.",
+  "what_would_change": "A larger cap in scope_949 would let ad_50 take room, but ad_51 ranks higher there, so the order would not change. If ad_51's late rate rose above 8%, the second market and the first would need review.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_472.json",
+      "cited": [
+        {
+          "label": "ad_51 scope_949 spend",
+          "value": 553.6
+        },
+        {
+          "label": "ad_51 scope_949 outcomes",
+          "value": 184
+        },
+        {
+          "label": "ad_51 scope_949 secondary rate pct",
+          "value": 5.45
+        },
+        {
+          "label": "ad_51 scope_950 outcomes",
+          "value": 112
+        },
+        {
+          "label": "ad_51 scope_950 spend",
+          "value": 588.16
+        },
+        {
+          "label": "ad_50 scope_949 outcomes",
+          "value": 136
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_369",
+      "cited": [
+        {
+          "label": "ad_51 approval",
+          "value": 62
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 125
+        },
+        {
+          "label": "value per order",
+          "value": 26
+        },
+        {
+          "label": "late gift limit pct",
+          "value": 8
+        }
+      ]
+    }
+  ]
+}

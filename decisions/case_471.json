@@ -1,0 +1,172 @@
+{
+  "case_id": "case_471",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-16",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_153",
+      "scope_id": "scope_152",
+      "allocation_usd": 150
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_153",
+      "scope_id": "scope_152",
+      "primary": {
+        "name": "cost_per_retained_eligible_stack_case_order",
+        "value": 5.33,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "981.6 spend / 184 retained eligible orders; treatment arm of ab-test_471 (opening line); scope cap 150"
+      },
+      "secondary": {
+        "name": "eligible_case_return_rate",
+        "value": 9.2,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "64 returns of 696; control 8.74%"
+      }
+    },
+    {
+      "ad_variant_id": "ad_33",
+      "scope_id": "scope_152",
+      "primary": {
+        "name": "cost_per_retained_eligible_stack_case_order",
+        "value": 8.76,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "981.6 spend / 112 retained orders; control arm of ab-test_471, incumbent copy, not funded"
+      },
+      "secondary": {
+        "name": "eligible_case_return_rate",
+        "value": 8.74,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true,
+        "note": "72 returns of 824"
+      }
+    }
+  ],
+  "creative_recommendations": [
+    {
+      "ad_variant_id": "ad_153",
+      "element": "opening line",
+      "proposed_change": "Apply 'Check your iPhone model before choosing a Stack Leatherette color.' above the existing copy in Mumbai, with the same media and no CTA label.",
+      "reference": "ab-test_471, delivery_562",
+      "reason": "This is the single line the completed comparison tested. It was served in Mumbai on 2025-12-14 with 184 retained orders against 112 for the control, and the return rate stayed under the 10% limit."
+    }
+  ],
+  "comparisons": [
+    {
+      "status": "analyzed",
+      "comparison_id": "ab-test_471",
+      "arms": [
+        "arm_01 control ad_33: original copy (delivery_561)",
+        "arm_02 treatment ad_153: opening line 'Check your iPhone model before choosing a Stack Leatherette color.' (delivery_562)"
+      ],
+      "varied": [
+        "opening line only"
+      ],
+      "held_fixed": [
+        "audience eligibility",
+        "platform and placement (Instagram feed, Mumbai)",
+        "delivery dates",
+        "media asset",
+        "offer",
+        "original body copy",
+        "CTA label (none)",
+        "total arm spend 981.6"
+      ],
+      "finding": "Treatment: 184 retained eligible case orders on 981.6 (5.33 each), return rate 9.2%. Control: 112 on 981.6 (8.76 each), return rate 8.74%. Same spend; the opening line adds 72 retained orders, with a return rate 0.46 points higher, still under the 10% limit.",
+      "estimated_cost_usd": 0,
+      "available_for_test_usd": 0,
+      "fits_budget": true,
+      "feasibility": "Completed comparison; no new spend."
+    }
+  ],
+  "evidence_refs": [
+    {
+      "source_id": "ab-test_471",
+      "detail": "Single-edit comparison (opening line only), Mumbai Instagram feed, 2025-12-14"
+    },
+    {
+      "source_id": "delivery_562",
+      "detail": "Treatment: 981.6 spend, 184 retained orders, 64 returns of 696"
+    },
+    {
+      "source_id": "delivery_561",
+      "detail": "Control: 981.6 spend, 112 retained orders, 72 returns of 824"
+    },
+    {
+      "source_id": "scope_153",
+      "detail": "Second market ineligible (X), ad_34 at 3.73 raw not funded"
+    }
+  ],
+  "rationale": "Yes, the team can apply the edit in Mumbai before the next flight. It is the same single-line opening change as the completed comparison (ab-test_471): the treatment's line 'Check your iPhone model before choosing a Stack Leatherette color.' brought 184 retained eligible case orders on the same $981.6 spend, against 112 for the control (5.33 against 8.76 per order). Returns rose slightly (9.2% vs 8.74%), but both remain under the 10% limit, so the edit passes. Fund ad_153 in scope_152 at the full $150. The second market (scope_153) is ineligible.",
+  "what_would_change": "If the treatment's returns rose above 10% in a settled report, the edit would be pulled. Because the return rate increased slightly, the margin to the cap should be watched.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_471_ab.json",
+      "cited": [
+        {
+          "label": "ad_153 retained orders",
+          "value": 184
+        },
+        {
+          "label": "ad_33 retained orders",
+          "value": 112
+        },
+        {
+          "label": "ad_153 spend",
+          "value": 981.6
+        }
+      ]
+    },
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_471.json",
+      "cited": [
+        {
+          "label": "ad_153 cost per outcome",
+          "value": 5.33
+        },
+        {
+          "label": "ad_33 cost per outcome",
+          "value": 8.76
+        },
+        {
+          "label": "ad_153 return rate pct",
+          "value": 9.2
+        },
+        {
+          "label": "ad_33 return rate pct",
+          "value": 8.74
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 150
+        },
+        {
+          "label": "return limit pct",
+          "value": 10
+        }
+      ]
+    }
+  ]
+}

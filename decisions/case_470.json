@@ -1,0 +1,153 @@
+{
+  "case_id": "case_470",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-24",
+  "budget_usd": 135,
+  "objective": "net_value",
+  "allocations": [],
+  "unallocated_budget_usd": 135,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_101",
+      "scope_id": "scope_564",
+      "primary": {
+        "name": "projected_net_contribution_after_reservation",
+        "value": -35.25,
+        "unit": "USD",
+        "status": "projected",
+        "derived": true,
+        "note": "floor(135 x 144 / 988.47) = 19 projected orders; (5.85 - 0.60) x 19 - 135 = -35.25; signed contribution from ad-limit_740"
+      },
+      "secondary": {
+        "name": "paid_pickup_cancellation_rate",
+        "value": 6.19,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true,
+        "note": "54 cancellations of 873"
+      }
+    },
+    {
+      "ad_variant_id": "ad_102",
+      "scope_id": "scope_564",
+      "primary": {
+        "name": "projected_net_contribution_after_reservation",
+        "value": -44.0,
+        "unit": "USD",
+        "status": "projected",
+        "derived": true,
+        "note": "floor(135 x 108 / 988.47) = 14 projected orders; (7.10 - 0.60) x 14 - 135 = -44.00; signed contribution from ad-limit_742"
+      },
+      "secondary": {
+        "name": "paid_pickup_cancellation_rate",
+        "value": 5.88,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true,
+        "note": "35 cancellations of 595"
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_740",
+      "detail": "ad_101 scope_564 signed account finance terms (2026-07-23): contribution 5.85 per qualifying order before incentive, for this booking only"
+    },
+    {
+      "source_id": "ad-limit_742",
+      "detail": "ad_102 scope_564 signed account finance terms (2026-07-23): contribution 7.10 per qualifying order before incentive, for this booking only"
+    },
+    {
+      "source_id": "ad-limit_741",
+      "detail": "ad_101 next-cycle revision 8.10 (2026-07-25), not approved for the current booking; ignored"
+    },
+    {
+      "source_id": "delivery_1173",
+      "detail": "ad_101 scope_564 delivery: 988.47 spend, 144 featured drink orders, 54 cancellations of 873"
+    },
+    {
+      "source_id": "delivery_1172",
+      "detail": "ad_102 scope_564 delivery: 988.47 spend, 108 orders, 35 cancellations of 595"
+    },
+    {
+      "source_id": "scope_565",
+      "detail": "ineligible (X); ad_102 with 4.07 raw cost not a funding source"
+    }
+  ],
+  "rationale": "Neither approved booking is worth reserving, so the $135 stays unallocated. The contributions are the signed per-order figures before the $0.60 incentive. For ad_101 (scope_564, $5.85 contribution): the historical rate is 144 orders on $988.47, so the reservation projects floor(135 x 144 / 988.47) = 19 orders. Net is 19 x (5.85 - 0.60) - 135 = -35.25. For ad_102 (scope_564, $7.10 contribution): 108 orders on $988.47 projects 14 orders, and the net is 14 x (7.10 - 0.60) - 135 = -44.00. Both fail to pay back the reservation price, although both pass the 8% cancellation cap (6.19% and 5.88%). The next-cycle $8.10 revision for ad_101 is not approved and is ignored. ad_102's scope_565 row is ineligible.",
+  "what_would_change": "Break-even signed contribution before incentive: about $7.71 per order for ad_101 (135 / 19 + 0.60) and about $10.24 for ad_102 (135 / 14 + 0.60). Neither approved booking clears that at today's signed terms.",
+  "evidence_used": [
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_740",
+      "cited": [
+        {
+          "label": "ad_101 signed contribution per order",
+          "value": 5.85
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_742",
+      "cited": [
+        {
+          "label": "ad_102 signed contribution per order",
+          "value": 7.1
+        }
+      ]
+    },
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_470.json",
+      "cited": [
+        {
+          "label": "ad_101 scope_564 spend",
+          "value": 988.47
+        },
+        {
+          "label": "ad_101 scope_564 outcomes",
+          "value": 144
+        },
+        {
+          "label": "ad_101 cancellation rate pct",
+          "value": 6.19
+        },
+        {
+          "label": "ad_102 scope_564 outcomes",
+          "value": 108
+        },
+        {
+          "label": "ad_102 cancellation rate pct",
+          "value": 5.88
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 135
+        },
+        {
+          "label": "incentive per order",
+          "value": 0.6
+        },
+        {
+          "label": "cancellation cap pct",
+          "value": 8
+        }
+      ]
+    }
+  ]
+}
