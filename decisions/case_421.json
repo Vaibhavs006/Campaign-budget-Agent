@@ -1,0 +1,132 @@
+{
+  "case_id": "case_421",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-18",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_24",
+      "scope_id": "scope_546",
+      "allocation_usd": 140
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_24",
+      "scope_id": "scope_546",
+      "primary": {
+        "name": "cost_per_unique_confirmed_intended_guide_download",
+        "value": 5.38,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "107.67 spend / 20 downloads; 20 clears the 9-outcome bar, so it is proven; no ad-limit row, scope cap 140 applies"
+      },
+      "secondary": {
+        "name": "failed_guide_delivery_rate",
+        "value": 5.83,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_25",
+      "scope_id": "scope_546",
+      "primary": {
+        "name": "cost_per_unique_confirmed_intended_guide_download",
+        "value": 9.79,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "107.67 spend / 11 downloads; 11 clears the 9-outcome bar, so it is proven; ranked second, and ad-limit_110 ceiling 70 is not reached"
+      },
+      "secondary": {
+        "name": "failed_guide_delivery_rate",
+        "value": 5.83,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_1144",
+      "detail": "ad_24 scope_546 delivery: 107.67 spend, 20 downloads, 7 failures of 120"
+    },
+    {
+      "source_id": "delivery_1145",
+      "detail": "ad_25 scope_546 delivery: 107.67 spend, 11 downloads, 6 failures of 103"
+    },
+    {
+      "source_id": "ad-limit_110",
+      "detail": "ad_25 scope_546 current approved ceiling 70, effective 2026-02-17"
+    }
+  ],
+  "rationale": "Yes, commit the last $140, all to ad_24 in scope_546. Both candidates clear the 9-confirmed-outcome bar (20 and 11), so neither is an unproven option. ad_24 costs 5.38 per unique confirmed download, against 9.79 for ad_25, and both have a 5.83% failed-delivery rate (limit 8%). ad_25's approved ceiling of 70 (ad-limit_110) is not needed once the cheaper option takes the full budget.",
+  "what_would_change": "If ad_24's failed-delivery rate rose above 8%, ad_25 (5.83%, up to its 70 ceiling) would be the eligible option.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_421.json",
+      "cited": [
+        {
+          "label": "ad_24 spend",
+          "value": 107.67
+        },
+        {
+          "label": "ad_24 outcomes",
+          "value": 20
+        },
+        {
+          "label": "ad_24 cost per outcome",
+          "value": 5.38
+        },
+        {
+          "label": "ad_24 secondary rate pct",
+          "value": 5.83
+        },
+        {
+          "label": "ad_25 outcomes",
+          "value": 11
+        },
+        {
+          "label": "ad_25 cost per outcome",
+          "value": 9.79
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_110",
+      "cited": [
+        {
+          "label": "ad_25 ceiling",
+          "value": 70
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 140
+        },
+        {
+          "label": "confirmed outcome bar",
+          "value": 9
+        }
+      ]
+    }
+  ]
+}

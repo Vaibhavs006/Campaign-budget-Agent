@@ -1,0 +1,125 @@
+{
+  "case_id": "case_417",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-22",
+  "budget_usd": 140,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_24",
+      "scope_id": "scope_540",
+      "allocation_usd": 140
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_24",
+      "scope_id": "scope_540",
+      "primary": {
+        "name": "cost_per_unique_confirmed_intended_guide_download",
+        "value": 4.0,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "335.84 spend / 84 downloads; scope_540 has no cap, so the full budget applies"
+      },
+      "secondary": {
+        "name": "failed_guide_delivery_rate",
+        "value": 8.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_25",
+      "scope_id": "scope_540",
+      "primary": {
+        "name": "cost_per_unique_confirmed_intended_guide_download",
+        "value": 5.25,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "335.84 spend / 64 downloads; ranked second, no room after ad_24 takes the 140"
+      },
+      "secondary": {
+        "name": "failed_guide_delivery_rate",
+        "value": 6.0,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 8,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_1136",
+      "detail": "ad_24 scope_540 delivery: 335.84 spend, 84 downloads, 20 failures of 250 (exactly at the 8% cap, zero margin)"
+    },
+    {
+      "source_id": "delivery_1137",
+      "detail": "ad_25 scope_540 delivery: 335.84 spend, 64 downloads, 9 failures of 150"
+    },
+    {
+      "source_id": "delivery_1138",
+      "detail": "ad_24 scope_541 delivery; scope_541 is ineligible (X), not funded despite 3.89 raw cost"
+    }
+  ],
+  "rationale": "Fund ad_24 at the full $140 in scope_540, which has no cap. It has the lowest cost per unique confirmed intended download (4.00 vs 5.25 for ad_25), on 84 downloads. Its failed guide delivery rate is exactly 8.0% (20 of 250), which passes the at-or-below 8% cap but has zero margin. ad_25's rate is 6.0%, but it costs more and the budget is used by ad_24. scope_541 is ineligible, so ad_24's raw 3.89 there is not used.",
+  "what_would_change": "If ad_24's failed-delivery rate rose above 8% in a later settlement, ad_25 (6.0%) would be the eligible option. A cap on scope_540 would limit ad_24's share.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_417.json",
+      "cited": [
+        {
+          "label": "ad_24 spend",
+          "value": 335.84
+        },
+        {
+          "label": "ad_24 outcomes",
+          "value": 84
+        },
+        {
+          "label": "ad_24 cost per outcome",
+          "value": 4.0
+        },
+        {
+          "label": "ad_24 secondary rate pct",
+          "value": 8.0
+        },
+        {
+          "label": "ad_25 outcomes",
+          "value": 64
+        },
+        {
+          "label": "ad_25 cost per outcome",
+          "value": 5.25
+        },
+        {
+          "label": "ad_25 secondary rate pct",
+          "value": 6.0
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 140
+        },
+        {
+          "label": "failed delivery cap pct",
+          "value": 8
+        }
+      ]
+    }
+  ]
+}

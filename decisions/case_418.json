@@ -1,0 +1,132 @@
+{
+  "case_id": "case_418",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-19",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_72",
+      "scope_id": "scope_542",
+      "allocation_usd": 150
+    }
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_72",
+      "scope_id": "scope_542",
+      "primary": {
+        "name": "cost_per_receipt_verified_eligible_in_store_purchase",
+        "value": 3.78,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "71.84 spend / 19 verified purchases; 19 clears the 8-outcome bar, so it is a proven option"
+      },
+      "secondary": {
+        "name": "invalid_campaign_code_rate",
+        "value": 7.56,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_71",
+      "scope_id": "scope_543",
+      "primary": {
+        "name": "cost_per_receipt_verified_eligible_in_store_purchase",
+        "value": 7.18,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "71.84 spend / 10 verified purchases; clears the 8-outcome bar; ad-limit_109 ceiling 75; ranked second on cost, no budget left"
+      },
+      "secondary": {
+        "name": "invalid_campaign_code_rate",
+        "value": 7.96,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 10,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "delivery_1139",
+      "detail": "ad_72 scope_542 delivery: 71.84 spend, 19 verified purchases, 9 invalid codes of 119"
+    },
+    {
+      "source_id": "delivery_1140",
+      "detail": "ad_71 scope_543 delivery: 71.84 spend, 10 verified purchases, 9 invalid codes of 113"
+    },
+    {
+      "source_id": "ad-limit_109",
+      "detail": "ad_71 scope_543 current approved ceiling 75, effective 2026-05-18"
+    }
+  ],
+  "rationale": "Yes, commit the last $150, all to ad_72 in scope_542: 19 receipt-verified purchases at 3.78 each, on 71.84 spend, with an invalid campaign code rate of 7.56% (limit 10%). Both candidates clear the 8-outcome bar, so neither is an unproven option. ad_71 in scope_543 is more expensive (7.18 per purchase, 10 verified) and is not funded once the budget is used on ad_72. Its approved ceiling of 75 (ad-limit_109) is not binding here.",
+  "what_would_change": "If ad_72's invalid-code rate rose above 10%, ad_71 (7.96%) would be the eligible option. A higher budget would let ad_71 take up to its 75 ceiling.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_418.json",
+      "cited": [
+        {
+          "label": "ad_72 spend",
+          "value": 71.84
+        },
+        {
+          "label": "ad_72 outcomes",
+          "value": 19
+        },
+        {
+          "label": "ad_72 cost per outcome",
+          "value": 3.78
+        },
+        {
+          "label": "ad_72 secondary rate pct",
+          "value": 7.56
+        },
+        {
+          "label": "ad_71 outcomes",
+          "value": 10
+        },
+        {
+          "label": "ad_71 cost per outcome",
+          "value": 7.18
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_109",
+      "cited": [
+        {
+          "label": "ad_71 ceiling",
+          "value": 75
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 150
+        },
+        {
+          "label": "confirmed outcome bar",
+          "value": 8
+        }
+      ]
+    }
+  ]
+}

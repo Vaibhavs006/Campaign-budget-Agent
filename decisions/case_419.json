@@ -1,0 +1,165 @@
+{
+  "case_id": "case_419",
+  "campaign_id": "campaign_01",
+  "as_of": "2026-01-28",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_01",
+      "scope_id": "scope_906",
+      "allocation_usd": 60
+    },
+    {
+      "ad_variant_id": "ad_05",
+      "scope_id": "scope_907",
+      "allocation_usd": 35
+    }
+  ],
+  "unallocated_budget_usd": 25,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_01",
+      "scope_id": "scope_906",
+      "primary": {
+        "name": "cost_per_confirmed_eligible_kit_request",
+        "value": 3.56,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "224.19 spend / 63 requests (New York City); ad-limit_332 placement approval 60 applies"
+      },
+      "secondary": {
+        "name": "kit_eligibility_rejection_rate",
+        "value": 9.46,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_05",
+      "scope_id": "scope_907",
+      "primary": {
+        "name": "cost_per_confirmed_eligible_kit_request",
+        "value": 6.62,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "238.20 spend / 36 requests (Chicago); no ad-limit row, scope_907 cap 35 applies"
+      },
+      "secondary": {
+        "name": "kit_eligibility_rejection_rate",
+        "value": 9.73,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true
+      }
+    },
+    {
+      "ad_variant_id": "ad_05",
+      "scope_id": "scope_906",
+      "primary": {
+        "name": "cost_per_confirmed_eligible_kit_request",
+        "value": 4.98,
+        "unit": "USD per outcome",
+        "status": "confirmed",
+        "note": "224.19 spend / 45 requests (New York City); ranked second, cap 60 used by ad_01"
+      },
+      "secondary": {
+        "name": "kit_eligibility_rejection_rate",
+        "value": 9.38,
+        "unit": "percent",
+        "status": "confirmed",
+        "operator": "<=",
+        "limit": 12,
+        "meets_limit": true
+      }
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {
+      "source_id": "ad-limit_332",
+      "detail": "ad_01 scope_906 placement approval 60, effective 2026-01-27; binding"
+    },
+    {
+      "source_id": "ad-limit_333",
+      "detail": "ad_05 scope_906 placement approval 60, effective 2026-01-27; New York City cap used by ad_01"
+    },
+    {
+      "source_id": "delivery_1702",
+      "detail": "ad_01 New York City delivery: 224.19 spend, 63 requests, 35 rejections of 370"
+    },
+    {
+      "source_id": "delivery_1704",
+      "detail": "ad_05 Chicago delivery: 238.20 spend, 36 requests, 22 rejections of 226; results pass the 12% limit"
+    }
+  ],
+  "rationale": "Fund the strongest version, ad_01, in New York City at its $60 cap (ad-limit_332; 3.56 per confirmed eligible kit request, 9.46% rejection rate, limit 12%). Under the account note, the remaining room in each approved market is used where the delivery-level results support it. New York's cap is full, so the second market, Chicago, takes ad_05 at its $35 cap: 6.62 per request with a 9.73% rejection rate, which passes the limit. The $25 left is unallocated: ad_05 in New York has no room, and no other eligible, confirmed placement is supported.",
+  "what_would_change": "If New York's cap rose, ad_05 there (4.98 per request) would be the cheaper use of spend. The $25 would go to the next eligible confirmed placement if one qualified.",
+  "evidence_used": [
+    {
+      "tool": "query_perf",
+      "cache": "cache/query_perf/case_419.json",
+      "cited": [
+        {
+          "label": "ad_01 spend",
+          "value": 224.19
+        },
+        {
+          "label": "ad_01 outcomes",
+          "value": 63
+        },
+        {
+          "label": "ad_01 cost per outcome",
+          "value": 3.56
+        },
+        {
+          "label": "ad_01 secondary rate pct",
+          "value": 9.46
+        },
+        {
+          "label": "ad_05 Chicago outcomes",
+          "value": 36
+        },
+        {
+          "label": "ad_05 Chicago cost per outcome",
+          "value": 6.62
+        },
+        {
+          "label": "ad_05 Chicago secondary rate pct",
+          "value": 9.73
+        }
+      ]
+    },
+    {
+      "tool": "record",
+      "cache": "ad_limits",
+      "source_id": "ad-limit_332",
+      "cited": [
+        {
+          "label": "ad_01 approval",
+          "value": 60
+        }
+      ]
+    },
+    {
+      "tool": "request",
+      "cache": "request",
+      "cited": [
+        {
+          "label": "budget",
+          "value": 120
+        },
+        {
+          "label": "rejection limit pct",
+          "value": 12
+        }
+      ]
+    }
+  ]
+}
