@@ -1,0 +1,66 @@
+{
+  "case_id": "case_55",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-19",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_47", "scope_id": "scope_338", "allocation_usd": 60}
+  ],
+  "unallocated_budget_usd": 60,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_47", "scope_id": "scope_338",
+      "primary": {"name": "cost_per_unique_confirmed_guide_download", "value": 5.28, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "failed_guide_delivery_rate", "value": 5.31, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_46", "scope_id": "scope_338",
+      "primary": {"name": "unique_confirmed_guide_downloads", "value": 0, "unit": "count", "status": "confirmed"},
+      "secondary": {"name": "failed_guide_delivery_rate", "value": 5.52, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_46", "scope_id": "scope_339",
+      "primary": {"name": "cost_per_unique_confirmed_guide_download", "value": 13.34, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "failed_guide_delivery_rate", "value": 5.17, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_46", "element": "CTA and copy",
+     "proposed_change": "Test a download-led version: use the Download CTA and a cost-and-capacity line like ad_47 ('Sizing your next AI deployment? Download the NVIDIA DGX guide...'), keeping the audience and media unchanged.",
+     "reference": "Current ad_46 copy: 'Planning an AI factory? Read the NVIDIA DGX guide for an overview...' with CTA 'Learn more'",
+     "reason": "ad_46 produced 0 settled unique downloads on 266.9 spend in Northeast, while ad_47 with the Download CTA produced 60 at 5.28.",
+     "source_id": "delivery_828"}
+  ],
+  "comparisons": [
+    {
+      "status": "proposed",
+      "comparison_id": null,
+      "arms": ["current ad_46 (Learn more, overview copy)", "ad_46 download-led version"],
+      "varied": ["CTA: Learn more to Download", "copy: overview to cost-and-capacity line"],
+      "held_fixed": ["Northeast eligible audience (scope_338)", "Facebook feed", "iOS mobile", "media asset", "offer", "spend per arm"],
+      "decision_rule": "Switch to the download-led version if it yields a cost per unique confirmed download below ad_47's 5.28 and its failed-delivery rate stays at or below 8% after both arms settle.",
+      "fits_budget": null,
+      "feasibility": "No test prices are given in the request; the 60 left unallocated is the only budget available and is not committed to the test."
+    }
+  ],
+  "evidence_refs": [
+    {"source_id": "delivery_828", "detail": "ad_46 Northeast: 266.9 spend, 0 settled unique downloads, 5.52% failed deliveries"},
+    {"source_id": "delivery_829", "detail": "ad_47 Northeast: 316.95 spend, 60 unique downloads, 5.28 each, 5.31% failed deliveries"},
+    {"source_id": "delivery_830", "detail": "ad_46 West Coast: 13.34 each, but scope_339 is not eligible (eligible = 0)"},
+    {"source_id": "ad-limit_72", "detail": "ad_47 Northeast current approved ceiling 60"},
+    {"source_id": "scope_338", "detail": "Northeast eligible, max spend 120"}
+  ],
+  "rationale": "The client's own condition for a follow-up test is met: ad_46's Northeast cohort has a settled count of zero unique confirmed downloads. So the response is to recommend a download-led follow-up test for ad_46 and not fund ad_46. Commit the $60 that ad_47 can take (its approved ceiling) in Northeast at 5.28 per download and 5.31% failed deliveries. The other $60 stays unallocated because no other eligible placement has settled evidence (ad_46 in the West Coast is not eligible).",
+  "what_would_change": "A settled ad_46 count above zero in a re-run would remove the test trigger. If ad_47's failed-delivery rate rises above 8%, move the $60 to a held state. Raising the ad_47 ceiling would let more of the $120 go to ad_47.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_55_ab.json",
+     "cited": [{"label": "ad_46 Northeast spend", "value": 266.9}, {"label": "ad_46 Northeast failed rate", "value": 5.52}, {"label": "ad_47 cost", "value": 5.28},
+               {"label": "ad_47 downloads", "value": 60}, {"label": "ad_47 failed rate", "value": 5.31}, {"label": "ad_46 West Coast cost", "value": 13.34}]},
+    {"tool": "record", "source_id": "ad-limit_72", "cited": [{"label": "ad_47 ceiling", "value": 60}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 120}, {"label": "failed-delivery cap", "value": 8}]}
+  ]
+}

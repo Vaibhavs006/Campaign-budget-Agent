@@ -1,0 +1,47 @@
+{
+  "case_id": "case_59",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-24",
+  "budget_usd": 135,
+  "objective": "net_value",
+  "allocations": [
+    {"ad_variant_id": "ad_101", "scope_id": "scope_340", "allocation_usd": 135}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_101", "scope_id": "scope_340",
+      "primary": {"name": "projected_net_contribution_after_reservation", "value": 46.65, "unit": "USD", "status": "projected", "derived": true,
+                  "note": "floor(135 x 160 / 1024.2) = 21 orders; 21 x (9.20 - 0.55) = 181.65; minus 135 = 46.65"},
+      "secondary": {"name": "paid_pickup_cancellation_rate", "value": 6.19, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_102", "scope_id": "scope_340",
+      "primary": {"name": "projected_net_contribution_after_reservation", "value": 26.00, "unit": "USD", "status": "projected", "derived": true,
+                  "note": "floor(135 x 220 / 1024.2) = 28 orders; 28 x (6.30 - 0.55) = 161.00; minus 135 = 26.00"},
+      "secondary": {"name": "paid_pickup_cancellation_rate", "value": 5.88, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 8, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "ad-limit_737", "detail": "Signed terms for the $135 ad_101 booking: $9.20 contribution per qualifying order before the per-order incentive; applies to this reservation only"},
+    {"source_id": "ad-limit_739", "detail": "Signed terms for the $135 ad_102 booking: $6.30 contribution per qualifying order before the per-order incentive"},
+    {"source_id": "ad-limit_738", "detail": "Next-cycle revision of $11.45 for ad_101 is not approved for the current booking, so it is not used"},
+    {"source_id": "delivery_832", "detail": "ad_101 Los Angeles: 1024.2 historical spend, 160 confirmed featured-drink orders, 6.19% cancellations"},
+    {"source_id": "delivery_831", "detail": "ad_102 Los Angeles: 1024.2 historical spend, 220 confirmed orders, 5.88% cancellations"},
+    {"source_id": "scope_340", "detail": "Los Angeles eligible, max spend 135"}
+  ],
+  "rationale": "Book the signed $135 ad_101 reservation. Projecting whole orders from the historical rate (floor of 135 x outcomes / spend) gives 21 orders for ad_101 and 28 for ad_102. After the $0.55 per-order incentive, ad_101 contributes 181.65 and nets 46.65 after the $135 reservation. ad_102 contributes 161.00 and nets 26.00. Both pass the 8% cancellation limit (6.19% and 5.88%), and the reservations are alternatives, so only one is booked. The $11.45 revision is not approved for this booking.",
+  "what_would_change": "ad_102 would be the better booking if ad_101's signed contribution fell below about $8.22 per order (21 x (c - 0.55) - 135 would drop under 26.00), or if the next-cycle $11.45 terms become approved for ad_101 (a higher figure would widen the lead). A cancellation rate above 8% on either ad would remove it.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_59_ab.json",
+     "cited": [{"label": "ad_101 historical spend", "value": 1024.2}, {"label": "ad_101 outcomes", "value": 160}, {"label": "ad_101 cancellation rate", "value": 6.19},
+               {"label": "ad_102 outcomes", "value": 220}, {"label": "ad_102 cancellation rate", "value": 5.88}]},
+    {"tool": "record", "source_id": "ad-limit_737", "cited": [{"label": "ad_101 contribution", "value": 9.2}, {"label": "booking", "value": 135}]},
+    {"tool": "record", "source_id": "ad-limit_739", "cited": [{"label": "ad_102 contribution", "value": 6.3}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "per-order incentive", "value": 0.55}, {"label": "budget", "value": 135}, {"label": "cancellation cap", "value": 8}]}
+  ]
+}

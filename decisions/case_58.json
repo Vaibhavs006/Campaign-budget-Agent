@@ -1,0 +1,69 @@
+{
+  "case_id": "case_58",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-28",
+  "budget_usd": 120,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_131", "scope_id": "scope_241", "allocation_usd": 120}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_131", "scope_id": "scope_241",
+      "primary": {"name": "cost_per_verified_first_sandbox_campaign", "value": 11.20, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "first_sandbox_publish_failure_rate", "value": 8.89, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_184", "scope_id": "scope_241",
+      "primary": {"name": "cost_per_verified_first_sandbox_campaign", "value": null, "unit": "USD", "status": "pending"},
+      "secondary": {"name": "first_sandbox_publish_failure_rate", "value": 8.77, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_132", "scope_id": "scope_242",
+      "primary": {"name": "cost_per_verified_first_sandbox_campaign", "value": 3.88, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "first_sandbox_publish_failure_rate", "value": 8.54, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_184", "element": "caption opening line",
+     "proposed_change": "Do not finance the newer caption for the next enrollment yet. Keep the sandbox-draft opening only if its arm settles at or below the incumbent's cost.",
+     "reference": "“Create a draft in the sandbox, then publish your first test campaign.”",
+     "reason": "The edit adds the first-publish instruction before the original line. Its outcomes are still pending, so there is no verified result yet; its failure rate (8.77%) passes.",
+     "source_id": "ab-test_58"}
+  ],
+  "comparisons": [
+    {
+      "status": "proposed",
+      "comparison_id": null,
+      "existing_test": "ab-test_58 (arm_02 primary outcomes pending)",
+      "arms": ["arm_01 incumbent (ad_131, delivery_697)", "arm_02 caption edit (ad_184, delivery_698 + delivery_699)"],
+      "varied": ["caption: adds 'Create a draft in the sandbox, then publish your first test campaign.' before the original first sentence"],
+      "held_fixed": ["Texas audience (scope_241)", "LinkedIn feed", "original body copy", "media", "offer", "CTA Learn More", "arm spend 615.9"],
+      "decision_rule": "Switch to the caption edit only if, after delivery_698 and delivery_699 settle, its verified cost per first sandbox campaign is at or below 11.20 and its first-publication failure rate stays at or below 10%.",
+      "feasibility": "Wait for both arm_02 deliveries to settle; pool them because both are the same arm, the same scope, and the same spend (369.55 + 246.35 = 615.9)."
+    }
+  ],
+  "evidence_refs": [
+    {"source_id": "delivery_697", "detail": "incumbent ad_131 Texas arm: 615.9 spend, 55 verified campaigns, 11.20 each, 28 of 315 publish failures (8.89%)"},
+    {"source_id": "delivery_698", "detail": "caption edit ad_184 Texas, arm_02: 369.55 spend, primary pending"},
+    {"source_id": "delivery_699", "detail": "caption edit ad_184 Texas, arm_02: 246.35 spend, primary pending; 50 of 570 failures across ad_184 deliveries (8.77%)"},
+    {"source_id": "delivery_700", "detail": "ad_132 New York: 3.88 each, but scope_242 is not eligible"},
+    {"source_id": "ab-test_58", "detail": "Texas comparison: arm_02 is pending, so it cannot be analysed yet"},
+    {"source_id": "scope_241", "detail": "Texas eligible, max spend 120"}
+  ],
+  "rationale": "Finance the incumbent ad_131 in Texas at the $120 cap. It is confirmed at 11.20 per verified campaign and 8.89% publish failures, under the 10% limit. The newer caption (ad_184) has the same spend (615.9 across two deliveries) but no settled verified outcomes yet, so the comparison is incomplete: only the incumbent arm has a readout. Its 8.77% failure rate passes, but that does not show that the edit works. ad_132 in New York is cheaper (3.88) but the scope is not eligible.",
+  "what_would_change": "If delivery_698 and delivery_699 settle at or below 11.20 per verified campaign with failures at or below 10%, finance ad_184 for the next enrollment. If they settle above 11.20, keep ad_131.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_58_ab.json",
+     "cited": [{"label": "ad_131 spend", "value": 615.9}, {"label": "ad_131 verified campaigns", "value": 55}, {"label": "ad_131 cost", "value": 11.2},
+               {"label": "ad_131 failure rate", "value": 8.89}, {"label": "ad_184 failure rate", "value": 8.77}, {"label": "ad_132 cost", "value": 3.88},
+               {"label": "ad_132 failure rate", "value": 8.54}]},
+    {"tool": "record", "source_id": "delivery_698", "cited": [{"label": "ad_184 arm_02 spend part", "value": 369.55}]},
+    {"tool": "record", "source_id": "delivery_699", "cited": [{"label": "ad_184 arm_02 spend part", "value": 246.35}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 120}, {"label": "failure cap", "value": 10}]}
+  ]
+}

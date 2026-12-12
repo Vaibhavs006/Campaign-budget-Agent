@@ -1,0 +1,55 @@
+{
+  "case_id": "case_54",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-26",
+  "budget_usd": 160,
+  "objective": "max_confirmed_outcomes",
+  "allocations": [
+    {"ad_variant_id": "ad_41", "scope_id": "scope_336", "allocation_usd": 150}
+  ],
+  "unallocated_budget_usd": 10,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_41", "scope_id": "scope_336",
+      "primary": {"name": "projected_retained_switcher_orders", "value": 11, "unit": "orders", "status": "projected", "derived": true,
+                  "note": "floor(150 / 1453.08 historical spend x 108 outcomes) = floor(11.15); historical cost 13.45 per order"},
+      "secondary": {"name": "eligible_fold8_return_rate", "value": 7.63, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_42", "scope_id": "scope_336",
+      "primary": {"name": "projected_retained_switcher_orders", "value": 7, "unit": "orders", "status": "projected", "derived": true,
+                  "note": "floor(71 / 1453.08 historical spend x 156 outcomes) = floor(7.62); historical cost 9.31 per order"},
+      "secondary": {"name": "eligible_fold8_return_rate", "value": 7.41, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_41", "scope_id": "scope_337",
+      "primary": {"name": "cost_per_retained_switcher_order", "value": 5.05, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "eligible_fold8_return_rate", "value": 7.02, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "ad-limit_713", "detail": "Signed indivisible booking for ad_41: $150 total, one market and ad, no partial placement"},
+    {"source_id": "ad-limit_714", "detail": "Earlier $156 provisional booking quote for ad_41, superseded by the signed quote"},
+    {"source_id": "ad-limit_715", "detail": "Signed indivisible booking for ad_42: $71 total, no partial placement"},
+    {"source_id": "delivery_825", "detail": "ad_41 California: 1453.08 historical spend, 108 confirmed retained orders, 7.63% return rate"},
+    {"source_id": "delivery_826", "detail": "ad_42 California: 1453.08 historical spend, 156 confirmed retained orders, 7.41% return rate"},
+    {"source_id": "delivery_827", "detail": "ad_41 Seoul: 5.05 per order, but scope_337 is not eligible (eligible = 0)"},
+    {"source_id": "scope_336", "detail": "California eligible, max spend 160"}
+  ],
+  "rationale": "Book the signed $150 ad_41 block in California. Using the rule in the request, $150 on ad_41 projects 11 retained orders (150 / 1453.08 x 108, rounded down), against 7 for the $71 ad_42 block (71 / 1453.08 x 156, rounded down). Both pass the 10% return limit (7.63% and 7.41%). The $156 quote is superseded and is not used. The Seoul result is not fundable because the scope is ineligible. Since blocks cannot be split, $10 of the $160 remains unallocated.",
+  "what_would_change": "If the ad_41 $150 block's return rate settles above 10%, book the $71 ad_42 block instead (7 projected orders). If a signed quote for ad_41 at $156 is issued, it would supersede the $150 quote only if the client confirms it.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_54_ab.json",
+     "cited": [{"label": "ad_41 California historical spend", "value": 1453.08}, {"label": "ad_41 outcomes", "value": 108}, {"label": "ad_41 cost", "value": 13.45},
+               {"label": "ad_41 return rate", "value": 7.63}, {"label": "ad_42 outcomes", "value": 156}, {"label": "ad_42 cost", "value": 9.31},
+               {"label": "ad_42 return rate", "value": 7.41}, {"label": "ad_41 Seoul cost", "value": 5.05}, {"label": "ad_41 Seoul return rate", "value": 7.02}]},
+    {"tool": "record", "source_id": "ad-limit_713", "cited": [{"label": "signed booking", "value": 150}]},
+    {"tool": "record", "source_id": "ad-limit_715", "cited": [{"label": "signed booking ad_42", "value": 71}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 160}, {"label": "return cap", "value": 10}]}
+  ]
+}

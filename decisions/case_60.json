@@ -1,0 +1,54 @@
+{
+  "case_id": "case_60",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-23",
+  "budget_usd": 150,
+  "objective": "cost_per_outcome",
+  "allocations": [
+    {"ad_variant_id": "ad_71", "scope_id": "scope_343", "allocation_usd": 150}
+  ],
+  "unallocated_budget_usd": 0,
+  "decision_metrics": [
+    {
+      "ad_variant_id": "ad_71", "scope_id": "scope_343",
+      "primary": {"name": "cost_per_verified_in_store_purchase", "value": 9.34, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "invalid_campaign_code_rate", "value": 8.0, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    },
+    {
+      "ad_variant_id": "ad_72", "scope_id": "scope_342",
+      "primary": {"name": "cost_per_verified_in_store_purchase", "value": 6.22, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "invalid_campaign_code_rate", "value": 11.0, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": false}
+    },
+    {
+      "ad_variant_id": "ad_72", "scope_id": "scope_344",
+      "primary": {"name": "cost_per_verified_in_store_purchase", "value": 5.56, "unit": "USD", "status": "confirmed"},
+      "secondary": {"name": "invalid_campaign_code_rate", "value": 9.0, "unit": "percent", "status": "confirmed",
+                    "operator": "<=", "limit": 10, "meets_limit": true}
+    }
+  ],
+  "creative_recommendations": [
+    {"ad_variant_id": "ad_71", "element": "caption and CTA",
+     "proposed_change": "Keep the creative as is: 'In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.' with CTA Learn more.",
+     "reference": null,
+     "reason": "The only creative that passes both the cost and the 10% invalid-code gates in an eligible scope.",
+     "source_id": "delivery_835"}
+  ],
+  "comparisons": [],
+  "evidence_refs": [
+    {"source_id": "delivery_835", "detail": "ad_71 Nashik mobile (scope_343): 373.48 spend, 40 verified purchases, 9.34 each, 8.0% invalid codes"},
+    {"source_id": "delivery_834", "detail": "ad_72 Parbhani tablet (scope_342): 6.22 each, but 44 of 400 invalid codes (11.0%) fails the 10% limit"},
+    {"source_id": "delivery_836", "detail": "ad_72 Nashik (scope_344): 5.56 each, but scope_344 is not eligible"},
+    {"source_id": "scope_343", "detail": "Nashik mobile eligible, max spend 150"}
+  ],
+  "rationale": "Fund ad_71 in Nashik mobile (scope_343) with the full $150 cap. It is the only option that is both eligible and within the 10% invalid-code limit (8.0%). ad_72 is cheaper per purchase (6.22 in Parbhani tablet) but breaks the limit at 11.0%, and its Nashik placement is not eligible (5.56). Cost per purchase is higher at 9.34, so the plan trades cost for compliance. The Nashik storefront-crop clearance in ad-limit_703 (case_52) is attached to scope_191, not to scope_343, so check it before this placement goes live.",
+  "what_would_change": "If ad_72's invalid-code rate settles at or below 10% on a settled window in an eligible scope, it becomes the lower-cost option (6.22). If ad_71's invalid-code rate rises above 10%, the budget has no compliant option.",
+  "evidence_used": [
+    {"tool": "query_perf", "cache": "cache/query_perf/case_60_ab.json",
+     "cited": [{"label": "ad_71 cost", "value": 9.34}, {"label": "ad_71 invalid rate", "value": 8.0}, {"label": "ad_72 tablet cost", "value": 6.22},
+               {"label": "ad_72 tablet invalid rate", "value": 11.0}, {"label": "ad_72 Nashik cost", "value": 5.56}, {"label": "ad_72 Nashik invalid rate", "value": 9.0},
+               {"label": "ad_71 spend", "value": 373.48}, {"label": "ad_71 purchases", "value": 40}]},
+    {"tool": "request", "cache": "request", "cited": [{"label": "budget", "value": 150}, {"label": "invalid-code cap", "value": 10}]}
+  ]
+}
