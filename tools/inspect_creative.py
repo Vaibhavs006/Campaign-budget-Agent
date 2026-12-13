@@ -64,7 +64,6 @@ def parse_mp4(path):
             elif btype == b"hdlr" and track is not None:
                 track["handler"] = buf[bs + 8:bs + 12].decode("latin1")
             elif btype == b"tkhd" and track is not None:
-                ver = buf[bs]
                 track["width"], track["height"] = [v / 65536 for v in struct.unpack(">II", buf[be - 8:be])]
             elif btype == b"stsz" and track is not None:
                 track["sample_count"] = struct.unpack(">I", buf[bs + 8:bs + 12])[0]
