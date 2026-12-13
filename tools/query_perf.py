@@ -19,7 +19,7 @@ import argparse
 import json
 from collections import defaultdict
 
-from common import MAX_ROWS, campaign_for, connect, emit, get_request, rows, trunc
+from common import MAX_ROWS, connect, emit, get_request, rows, trunc
 
 
 NON_SIGNED = ("dashboard", "placeholder", "operational")
