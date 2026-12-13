@@ -20,9 +20,8 @@ import csv
 import json
 import re
 import sys
-from pathlib import Path
 
-from common import CACHE, DATA, DECISIONS, ROOT, get_request, load_requests, rows
+from common import DATA, ROOT, get_request, load_requests, rows
 from validate_plan import check_decision, load_decisions
 from common import connect
 
