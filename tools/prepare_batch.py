@@ -11,8 +11,6 @@ query_perf and A/B output. Each tool's full output is cached under cache/. Nothi
 import argparse
 import json
 import subprocess
-import sys
-from pathlib import Path
 
 from common import DECISIONS, ROOT, load_requests, trunc
 
