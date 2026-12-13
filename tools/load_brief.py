@@ -7,7 +7,7 @@ import json
 import re
 import sys
 
-from common import DATA, emit, get_request, load_requests
+from common import DATA, emit, get_request
 
 BRIEFS = DATA / "campaign_briefs"
 
